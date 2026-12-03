@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1 — Workshop Metadata Update
+
+- Remove the incorrectly selected Translation category when republishing the existing Steam Workshop item.
+- English and Simplified Chinese localization remains fully supported.
+- No changes to projectile rendering, configuration schema, client-only multiplayer behavior, or assets.
+
+### 中文更新日志
+
+- 重新发布现有创意工坊项目时，移除误选的翻译模组（Translation）标签。
+- 完整保留英文及简体中文本地化支持。
+- 弹幕渲染、配置结构、纯客户端联机机制及图标资源均保持不变。
+
 ## 1.0.0 — Initial Stable Release
 
 - First stable release: eight independent opacity controls, native sliders and numeric input (0–100%, step 1%).

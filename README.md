@@ -8,7 +8,7 @@
 
 *Sometimes, less is more.*
 
-![Version](https://img.shields.io/badge/version-1.0.0-dc2626)
+![Version](https://img.shields.io/badge/version-1.0.1-dc2626)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -122,9 +122,9 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 
 ## Changelog / 更新日志
 
-Version 1.0.0 is the first stable release, with eight independent opacity controls, bilingual configuration, matching artwork and full release documentation. Rendering and configuration code are unchanged from v0.4.3.
+Version 1.0.1 is a metadata-only update to remove the incorrectly selected Workshop Translation category. English and Simplified Chinese localization, projectile rendering and client-only multiplayer behavior remain unchanged.
 
-v1.0.0 为首个正式版本，包含八项独立透明度控制、双语配置、系列图标与完整发布文档；渲染及配置代码与 v0.4.3 保持一致。 See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [release readiness review](docs/release-readiness.md).
+v1.0.1 仅用于修正创意工坊分类标签，移除误选的 Translation 标签。中英文支持、弹幕渲染及纯客户端联机机制保持不变。 See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [release readiness review](docs/release-readiness.md).
 
 ## 💬 Feedback & credits / 反馈与致谢
 
