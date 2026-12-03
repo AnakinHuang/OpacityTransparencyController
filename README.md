@@ -14,7 +14,7 @@
 
 <img src="./icon_workshop.png" width="480" alt="Projectile & Effect Opacity Controller artwork">
 
-[English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) · [Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
+[Steam Workshop — Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) · [Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
 
 </div>
 
@@ -84,8 +84,8 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 
 ## 📦 Installation
 
-- **Steam Workshop:** After publication, search for **Projectile & Effect Opacity Controller** in tModLoader Workshop and subscribe, then enable it.
-- **Manual:** Once a compiled release is available, download `ProjectileEffectOpacity.tmod` from [GitHub Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases), place it in the tModLoader Mods directory and enable it.
+- **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669), then enable the mod in tModLoader.
+- **Manual:** Download [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) from the [latest published release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest), place it in the tModLoader Mods directory and enable it.
 - **From source:** Place the source folder named `ProjectileEffectOpacity` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop → Develop Mods**, select **Build + Reload**, then enable the mod.
 
 ## 中文介绍
@@ -118,7 +118,7 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 
 本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；低于 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
-发布后可在 Steam 创意工坊搜索模组名称并订阅，或在 [GitHub Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) 有编译文件后下载 `ProjectileEffectOpacity.tmod`。源码编译方式见上方 Installation。
+可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
 
 ## Changelog / 更新日志
 

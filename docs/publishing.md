@@ -8,3 +8,13 @@
 6. Verify Workshop subscription/download on a clean installation; check the published version and description. Update README links with the real Workshop ID and release asset URL once available.
 
 No server-side dependency or mod references should be declared. The mod is a client-side quality-of-life tool. Suggested Workshop tags: Quality of Life, Client-side (if available), English and Simplified Chinese where supported; use the actual publishing UI choices.
+
+## v1.0.0 publication record / 正式发布记录
+
+- [Steam Workshop — 3850014669](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- [GitHub Release v1.0.0](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/tag/v1.0.0)
+- [Compiled v1.0.0 package](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/download/v1.0.0/ProjectileEffectOpacity.tmod)
+- [Latest compiled package](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod)
+- Tagged source: `db49d5df4dd54f270417929a36d9d8cb47254c04`
+
+All final checklist items completed; see [release readiness review](release-readiness.md) for verification scope.

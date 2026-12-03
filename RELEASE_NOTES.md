@@ -14,7 +14,7 @@ First stable release for tModLoader 1.4.4. Client-only; no dependencies. MIT.
 
 ## Installation
 
-Download `ProjectileEffectOpacity.tmod` from the release once attached, place it in the tModLoader Mods directory and enable it, or subscribe via Workshop after publication. See [README](README.md) for source build and configuration.
+Download [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/download/v1.0.0/ProjectileEffectOpacity.tmod), place it in the tModLoader Mods directory and enable it, or [subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669). See [README](README.md) for source build and configuration.
 
 ## Compatibility
 
@@ -30,10 +30,10 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 - 统一系列图标、双语文档及创意工坊发布资源。
 - 与 v0.4.3 相比，不修改已测试的渲染逻辑或配置结构。
 
-正式编译包上传后，将 `ProjectileEffectOpacity.tmod` 放入 tModLoader Mods 目录并启用，或在创意工坊发布后订阅。已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；低于 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/download/v1.0.0/ProjectileEffectOpacity.tmod)，放入 tModLoader Mods 目录并启用，或直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)。已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；低于 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 ## Release verification / 发布验证
 
-Development baseline: v0.4.3 (7714fcffe531caae75ab135011d19200f1bf4e9a); maintainer reported all v0.4.1 checks passed and subsequent icon rebuild succeeded. Final v1.0.0 build, compiled artifact attachment, Git tag, GitHub Release and Steam Workshop publication are pending at preparation time.
+Development baseline: v0.4.3 (7714fcffe531caae75ab135011d19200f1bf4e9a); maintainer reported all v0.4.1 checks passed and subsequent icon rebuild succeeded. Final v1.0.0 Build + Reload, package inspection and Workshop subscription tests passed according to the maintainer. The annotated v1.0.0 tag points to db49d5df4dd54f270417929a36d9d8cb47254c04; the public [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/tag/v1.0.0) and its 456,978-byte compiled asset were independently confirmed through GitHub metadata. Workshop publication and subscription verification were reported by the maintainer (Workshop ID 3850014669).
 
 [Changelog](CHANGELOG.md) · [Review](docs/release-readiness.md) · [MIT License](LICENSE)
