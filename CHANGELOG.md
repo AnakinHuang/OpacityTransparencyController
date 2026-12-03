@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- Added mod icons and updated docs.
+
 ## 0.4.1
 
 - Guard invalid projectile IDs and null override lists; preserve missing mod definitions.
