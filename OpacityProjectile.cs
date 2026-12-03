@@ -14,6 +14,12 @@ public sealed class OpacityProjectile : GlobalProjectile
     private bool accessorySource;
     private bool buffSource;
 
+    public override void SetDefaults(Projectile projectile)
+    {
+        accessorySource = false;
+        buffSource = false;
+    }
+
     public override void OnSpawn(Projectile projectile, IEntitySource source)
     {
         accessorySource = source is EntitySource_Accessory;
@@ -33,13 +39,12 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (!c.Enabled || Contains(c.ExcludedTypes, p.type)) return 100;
         if (p.hostile) return c.HostileProjectiles;
         if (ProjectileID.Sets.LightPet[p.type]) return c.LightPets;
-        if (p.minion || p.sentry) return c.Minions;
+        if (p.minion || p.sentry || p.minionSlots > 0f) return c.Minions;
         if (Main.projPet[p.type]) return c.Pets;
         if (Contains(c.OrbitalTypes, p.type)) return c.AccessoryOrbitals;
         if (Contains(c.AuraTypes, p.type)) return c.AuraEffects;
         if (p.owner >= 0 && p.owner < Main.maxPlayers)
         {
-            if (accessorySource && p.damage == 0) return c.AccessoryOrbitals;
             if (buffSource && p.damage == 0) return c.AuraEffects;
             if (accessorySource) return c.AccessoryOrbitals;
             if (p.friendly && p.damage == 0) return c.AuraEffects;
@@ -48,12 +53,19 @@ public sealed class OpacityProjectile : GlobalProjectile
         return 100;
     }
 
-    public override bool PreDraw(Projectile projectile, ref Color lightColor)
+    // Rendering approach adapted from FargoGlobalProjectile.GetAlpha (MIT).
+    // See THIRD-PARTY-NOTICES.md for attribution.
+    public override Color? GetAlpha(Projectile projectile, Color lightColor)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
         int opacity = Resolve(projectile, config);
-        if (opacity == 100) return true;
-        lightColor *= MathHelper.Clamp(opacity / 100f, 0f, 1f);
-        return opacity != 0;
+        if (opacity >= 100)
+            return null;
+
+        float multiplier = MathHelper.Clamp(opacity / 100f, 0f, 1f);
+        Color? customColor = projectile.ModProjectile?.GetAlpha(lightColor);
+        return customColor.HasValue
+            ? customColor.Value * multiplier
+            : lightColor * projectile.Opacity * multiplier;
     }
 }

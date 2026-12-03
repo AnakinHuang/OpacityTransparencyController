@@ -1,1 +1,1 @@
-Client-side projectile opacity prototype. Eight independent settings, explicit orbital/aura type lists and exclusions. Custom rendering may bypass the light-color hook. No gameplay changes intended.
+Client-side projectile opacity controller with eight independent sliders, optional type overrides and exclusions. Uses GetAlpha-based rendering inspired by Fargo's Mutant Mod. No dependencies or gameplay changes intended. Custom rendering may bypass opacity control.
