@@ -1,61 +1,149 @@
-# Projectile & Effect Opacity Controller v0.4.1
+<div align="center">
 
-Client-only, dependency-free tModLoader 1.4.4 development version. Inspired by Fargo's Mutant Mod.
+<img src="./icon.png" width="80" alt="Projectile & Effect Opacity Controller icon">
 
-## Features / 功能
+# Projectile & Effect Opacity Controller
 
-Eight independent opacity sliders (0–100%, default 100%): minions/sentries, pets, light pets, own friendly projectiles,
-other players' friendly projectiles, accessory orbitals, aura/shield projectiles and hostile projectiles. Optional
-orbital/aura type lists and exclusions. English and Simplified Chinese.
+**Your effects. Your control.**
 
-八项独立不透明度滑块（0–100%，默认 100%）：召唤物与哨兵、普通宠物、光照宠物、自己的弹幕、其他玩家弹幕、饰品环绕物、光环与护盾、敌方弹幕。支持手动类型分类和排除列表，无前置依赖。
+*Sometimes, less is more.*
 
-## Screenshots / 截图
+![Version](https://img.shields.io/badge/version-1.0.0-dc2626)
+![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-![English settings](docs/screenshots/settings-en.png)
+<img src="./icon_workshop.png" width="480" alt="Projectile & Effect Opacity Controller artwork">
 
-![简体中文设置](docs/screenshots/settings-zh.png)
+[English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) · [Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
 
-## Rendering / 渲染
+</div>
 
-Uses GlobalProjectile.GetAlpha instead of PreDraw. At 100% or when disabled, returns null to leave normal rendering
-alone. At 0% returns transparent directly. At intermediate values scales the ModProjectile custom color if provided, or lightColor multiplied by the projectile's existing opacity. This fallback approximates vanilla color calculation; some special vanilla tints may differ. Does not write projectile alpha, AI, damage or lighting state. Source flags reset in SetDefaults and
-are assigned in OnSpawn. Accessory sources are identified by EntitySource_ItemUse with Item.accessory (tModLoader 1.4.4
-API).
+## Why this mod?
 
-使用 GetAlpha 替代 PreDraw，保留自定义颜色或原有弹幕不透明度，不修改弹幕属性。分类优先级：排除、敌方、光宠、召唤物/哨兵（含
-minionSlots > 0）、普通宠物、手动类型、无伤害 Buff 来源、饰品来源、无伤害友方弹幕、玩家归属。
+In heavily modded Terraria, especially in late-game Calamity playthroughs, minions, pets, projectiles, orbiting accessories and shields can fill the screen. It becomes difficult to see your character, enemies and incoming attacks.
 
-## Limitations / 限制
+I didn't want to give up my equipment or summons just to make combat easier to read. I wanted to control how visible each kind of effect is, independently, without changing what it does.
 
-Classification is heuristic. Spawn sources may be unavailable on remote clients; damaging accessory projectiles may
-count as orbitals, and zero-damage friendly tools may count as auras. Independent particles, equipment draw layers and
-custom rendering that bypasses GetAlpha are not covered; even 0% is not guaranteed to hide those effects. Other
-GlobalProjectile.GetAlpha overrides may conflict. No SpriteBatch hooks. Keep hostile opacity at 100% for visibility.
-Disable overlapping opacity controls when testing.
+That's why I created Projectile & Effect Opacity Controller.
 
-分类为近似判断；联机生成来源可能缺失，自定义绘制、独立粒子、装备绘制层不保证生效，0% 也可能有残留。建议敌方弹幕保持
-100%，测试时关闭其他透明度控制。未引入 SpriteBatch Hook。
+## ✨ Features
 
-## Multiplayer and settings / 联机与设置
+- Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
+- Native slider and precise numeric input, 0–100%, in increments of 1%.
+- Immediate visual adjustment after saving configuration; no reload required.
+- Optional orbital/aura type lists and an exclusion list.
+- Client-only multiplayer support; no server installation or custom network packets required.
+- English and Simplified Chinese configuration UI.
+- No additional mod dependencies.
 
-Client-only: each player controls their own screen; the server and other players do not need this mod. No custom packets or gameplay synchronization. Spawn-source flags are local, so remote accessory/buff classification can differ; use type lists for consistent overrides. Exclusions take priority over all categories; hostile and pet/minion categories precede manual orbital/aura lists. If both manual lists contain a type, orbital wins. Missing mod types are retained and ignored until available again.
+## 📸 Screenshots / 游戏截图
 
-仅客户端生效，不要求服务器或其他玩家安装，不发送自定义网络包。远端饰品/Buff 来源可能缺失，可用类型列表辅助分类。排除列表优先于所有分类；敌方、宠物及召唤物优先于手动环绕物/光环列表；两个手动列表冲突时环绕物优先。缺失模组类型保留配置，不参与匹配。
+<table>
+<tr><th>Opacity Settings</th><th>透明度设置</th></tr>
+<tr><td><img src="docs/screenshots/settings-en.png" width="400" alt="English opacity configuration"></td><td><img src="docs/screenshots/settings-zh.png" width="400" alt="简体中文透明度配置"></td></tr>
+</table>
 
-## Installation / 安装
+Both languages use the same native configuration controls.
 
-Place the project in tModLoader/ModSources/ProjectileEffectOpacity, then Build + Reload. Configuration keys are
-unchanged from v0.2.0.
+中英文界面均使用相同的原生配置控件。
 
-## Development status / 开发状态
+## 🎮 Configuration
 
-v0.4.0 passed all 14 functional checks and all 10 release acceptance checks reported by the author, including multiplayer and Calamity testing. v0.4.1 adds defensive guards and packaging/documentation fixes; rebuild and regression testing are pending.
+| Setting | Value |
+| --- | --- |
+| Default | `100%` for all eight categories |
+| Range | `0%` to `100%` |
+| Increment | `1%` |
+| Enabled | `true` |
+| Scope | Client-side |
 
-v0.4.0 已由作者完成全部 14 项功能测试及 10 项验收，包括联机和灾厄。v0.4.1 增加防御性检查并完善打包及文档，尚待重新编译及回归测试。
+Open Mod Configuration → Projectile & Effect Opacity Controller → Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier. Keep hostile projectiles at 100% for combat visibility.
 
-## Credits / 致谢
+| Category | What it controls |
+| --- | --- |
+| Minions and sentries | Summon bodies, including minion-slot users |
+| Pets | Ordinary pet projectiles |
+| Light pets | Light pet appearance, not emitted light |
+| Own friendly projectiles | Remaining friendly projectiles owned by you |
+| Other players' friendly projectiles | Remaining friendly projectiles owned by other players |
+| Accessory orbitals | Accessory item-use sources and manual orbital types |
+| Aura and shield projectiles | Zero-damage friendly/buff projectiles and manual aura types |
+| Hostile projectiles | Hostile projectile appearance |
 
-Rendering approach adapted from Fargo
-Team's [GetAlpha implementation](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs#L193-L210).
-See [third-party notices](THIRD-PARTY-NOTICES.md). Both MIT notices are also included in the packaged `LICENSE` file.
+Optional lists: **Orbital projectile types**, **Aura projectile types**, and **Excluded projectile types**. Exclusions win over every category. Priority is hostile → light pet → minion/sentry → ordinary pet → manual orbital → manual aura → zero-damage buff source → accessory source → zero-damage friendly → remaining friendly by owner. Automatic owner-based classification requires a valid player owner. If both manual lists match, orbital wins. Unloaded types are ignored until available again.
+
+## Multiplayer
+
+This is a client-only mod. Each player controls their own screen; neither the server nor other players need to install it. No custom packets or gameplay state synchronization are added. Remote spawn-source metadata may be unavailable; manual type lists can help with eligible projectiles.
+
+## ⚡ How it works
+
+Inspired by Fargo's Mutant Mod, the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Intermediate values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state; no SpriteBatch hooks.
+
+Tested by the maintainer in single-player, multiplayer (including a server without this mod) and Calamity gameplay. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ below 100%; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+
+## 📦 Installation
+
+- **Steam Workshop:** After publication, search for **Projectile & Effect Opacity Controller** in tModLoader Workshop and subscribe, then enable it.
+- **Manual:** Once a compiled release is available, download `ProjectileEffectOpacity.tmod` from [GitHub Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases), place it in the tModLoader Mods directory and enable it.
+- **From source:** Place the source folder named `ProjectileEffectOpacity` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop → Develop Mods**, select **Build + Reload**, then enable the mod.
+
+## 中文介绍
+
+**你的特效，由你掌控。**
+
+*有时候，少一点反而更好。*
+
+在灾厄等大型模组的后期，召唤物、宠物、攻击弹幕、饰品环绕物及光环护盾不断叠加，画面容易变得眼花缭乱，甚至难以看清角色、敌人和来袭弹幕。
+
+我不想为了看清画面而舍弃装备或召唤物，也不想改变它们原有的功能。我只是想独立调整不同特效的可见程度，让战斗画面更清晰。
+
+于是，Projectile & Effect Opacity Controller 诞生了。
+
+### 主要功能
+
+- 八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
+- 原生滑动条与精确数值输入，范围 0–100%，步进 1%。
+- 保存配置后即时生效，无需重新加载模组。
+- 支持手动环绕物、光环分类及排除列表。
+- 纯客户端联机支持，无需服务器安装，不发送自定义网络包。
+- 简体中文与英文支持。
+- 无额外前置模组依赖。
+
+### 使用与安装
+
+进入模组配置 → 弹幕与特效透明度控制器 → 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半。建议敌方弹幕保持 100%，以便躲避攻击。
+
+手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
+
+本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；低于 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+
+发布后可在 Steam 创意工坊搜索模组名称并订阅，或在 [GitHub Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) 有编译文件后下载 `ProjectileEffectOpacity.tmod`。源码编译方式见上方 Installation。
+
+## Changelog / 更新日志
+
+Version 1.0.0 is the first stable release, with eight independent opacity controls, bilingual configuration, matching artwork and full release documentation. Rendering and configuration code are unchanged from v0.4.3.
+
+v1.0.0 为首个正式版本，包含八项独立透明度控制、双语配置、系列图标与完整发布文档；渲染及配置代码与 v0.4.3 保持一致。 See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [release readiness review](docs/release-readiness.md).
+
+## 💬 Feedback & credits / 反馈与致谢
+
+Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues).
+
+Thanks to the tModLoader community and Fargo Team for inspiration. The rendering approach adapts [FargoGlobalProjectile.GetAlpha](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs) under MIT; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+See also [Movement Speed Limiter](https://github.com/AnakinHuang/MovementSpeedLimiter), another lightweight mod in the same series.
+
+## License / 开源协议
+
+[MIT License](LICENSE), including the third-party MIT notice.
+
+---
+
+<div align="center">
+
+**Made for players who want to enjoy Terraria with a clearer view.**
+
+献给每一位希望拥有更清晰泰拉瑞亚战斗画面的玩家。
+
+</div>

@@ -1,6 +1,6 @@
 displayName = Projectile & Effect Opacity Controller
 author = Yuesong Huang
-version = 0.4.3
+version = 1.0.0
 homepage = https://github.com/AnakinHuang/ProjectileEffectOpacity
 side = Client
 buildIgnore = .git/*, .idea/*, .vs/*, bin/*, obj/*, *.csproj, *.md, Properties/*, .gitignore, docs/*, .vscode/*, *.user, *.suo, *.tmod

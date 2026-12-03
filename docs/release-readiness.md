@@ -11,7 +11,7 @@ Baseline: 88a95b3078a5b27efd8b62ed16b577905b553887 (v0.4.0). Author reported 14/
 | Performance | Constant-time flags and scalar operations plus linear scans of up to three optional lists per color query; Type resolves via name lookup. Empty lists cheap; no benchmark. No cache introduced because invalidation across config edits/content reloads adds complexity. |
 | Gameplay | No writes to projectile gameplay state; only per-instance source flags. Custom rendering bypass remains. |
 | Packaging | Preserve screenshot exclusion and localization casing. Include both MIT notices in LICENSE because markdown is excluded. Root ignore added; IDE-only tracked ignore removed. |
-| Release | Icons, Workshop description, final package inspection and v1.0.0 release remain pending. |
+| Release | Maintainer reported the v0.4.1 regression gate and package inspection passed; v0.4.3 icons and rebuild also passed. v1.0.0 release documents prepared; final binary and publication pending. |
 
 API references: [ProjectileLoader](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/ProjectileLoader.cs), [EntityDefinition](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/EntityDefinition.cs), [ModSide](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/ModSide.cs), [Projectile patch](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Projectile.cs.patch).
 
@@ -23,3 +23,7 @@ API references: [ProjectileLoader](https://github.com/tModLoader/tModLoader/blob
 - Test two clients with different settings, including server without this mod.
 - Inspect packaged LICENSE and localization files; confirm screenshots excluded.
 - Repeat v0.4.0 functional checklist before v1.0.0.
+
+## v1.0.0 release preparation
+
+Maintainer reported all 19 v0.4.1 readiness checks completed, including compilation, multiplayer with a server without the mod, missing content and license/localization package inspection. The v0.4.3 artwork update was pushed and rebuilt successfully. The release preparation commit intentionally preserves all C# files, localization, project file, license, artwork and screenshots. Final v1.0.0 Build + Reload, package inspection, GitHub release artifact and Workshop publication must be performed against the final build. No independent runtime or profiler measurements were performed by this review.
