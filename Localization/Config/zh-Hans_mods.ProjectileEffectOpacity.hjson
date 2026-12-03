@@ -1,0 +1,67 @@
+DisplayName: 透明度设置
+
+Configs: {
+	OpacityConfig: {
+		DisplayName: 透明度设置
+
+		Enabled: {
+			Label: 启用
+			Tooltip: 启用本地渲染调整。
+		}
+
+		Minions: {
+			Label: 召唤物与哨兵
+			Tooltip: 调整召唤物与哨兵的不透明度。
+		}
+
+		Pets: {
+			Label: 普通宠物
+			Tooltip: 调整普通宠物的不透明度。
+		}
+
+		LightPets: {
+			Label: 光照宠物
+			Tooltip: 仅调整外观，不改变照明。
+		}
+
+		OwnProjectiles: {
+			Label: 自己的友方弹幕
+			Tooltip: 调整本地玩家友方弹幕。
+		}
+
+		OtherProjectiles: {
+			Label: 其他玩家友方弹幕
+			Tooltip: 调整其他玩家友方弹幕。
+		}
+
+		AccessoryOrbitals: {
+			Label: 饰品环绕物
+			Tooltip: 作用于饰品直接生成的弹幕及可选手动指定类型。
+		}
+
+		AuraEffects: {
+			Label: 光环与护盾弹幕
+			Tooltip: 作用于无伤害友方弹幕、Buff 直接生成的无伤害弹幕及可选手动指定类型。
+		}
+
+		HostileProjectiles: {
+			Label: 敌方弹幕
+			Tooltip: 建议保持100以便躲避攻击。
+		}
+
+		OrbitalTypes: {
+			Label: 环绕物类型列表
+			Tooltip: 选择饰品环绕物弹幕类型。
+		}
+
+		AuraTypes: {
+			Label: 光环类型列表
+			Tooltip: 选择光环和护盾弹幕类型。
+		}
+
+		ExcludedTypes: {
+			Label: 排除类型列表
+			Tooltip: 这些类型始终保持原样。
+		}
+	}
+}

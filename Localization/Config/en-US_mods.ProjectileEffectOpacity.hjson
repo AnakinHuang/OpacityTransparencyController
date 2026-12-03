@@ -1,0 +1,67 @@
+DisplayName: Projectile & Effect Opacity Controller
+
+Configs: {
+	OpacityConfig: {
+		DisplayName: Opacity settings
+
+		Enabled: {
+			Label: Enabled
+			Tooltip: Enable local rendering changes.
+		}
+
+		Minions: {
+			Label: Minions and sentries
+			Tooltip: Opacity of minions and sentries.
+		}
+
+		Pets: {
+			Label: Pets
+			Tooltip: Opacity of ordinary pets.
+		}
+
+		LightPets: {
+			Label: Light pets
+			Tooltip: Visual opacity only; emitted light is unchanged.
+		}
+
+		OwnProjectiles: {
+			Label: Own friendly projectiles
+			Tooltip: Opacity of local friendly projectiles.
+		}
+
+		OtherProjectiles: {
+			Label: Other players’ friendly projectiles
+			Tooltip: Opacity of remote friendly projectiles.
+		}
+
+		AccessoryOrbitals: {
+			Label: Accessory orbitals
+			Tooltip: Accessory-sourced projectiles and optional manually selected types.
+		}
+
+		AuraEffects: {
+			Label: Aura and shield projectiles
+			Tooltip: Zero-damage friendly projectiles, buff-sourced zero-damage projectiles and optional selected types.
+		}
+
+		HostileProjectiles: {
+			Label: Hostile projectiles
+			Tooltip: Keep at 100 for combat visibility.
+		}
+
+		OrbitalTypes: {
+			Label: Orbital projectile types
+			Tooltip: Select accessory orbital projectile types.
+		}
+
+		AuraTypes: {
+			Label: Aura projectile types
+			Tooltip: Select aura and shield projectile types.
+		}
+
+		ExcludedTypes: {
+			Label: Excluded projectile types
+			Tooltip: Always keep these projectile types unchanged.
+		}
+	}
+}
