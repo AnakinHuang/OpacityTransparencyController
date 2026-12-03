@@ -1,4 +1,4 @@
-# Projectile & Effect Opacity Controller v0.3.1
+# Projectile & Effect Opacity Controller v0.4.0
 
 Client-only, dependency-free tModLoader 1.4.4 development version. Inspired by Fargo's Mutant Mod.
 
@@ -9,6 +9,12 @@ other players' friendly projectiles, accessory orbitals, aura/shield projectiles
 orbital/aura type lists and exclusions. English and Simplified Chinese.
 
 八项独立不透明度滑块（0–100%，默认 100%）：召唤物与哨兵、普通宠物、光照宠物、自己的弹幕、其他玩家弹幕、饰品环绕物、光环与护盾、敌方弹幕。支持手动类型分类和排除列表，无前置依赖。
+
+## Screenshots / 截图
+
+![English settings](docs/screenshots/settings-en.png)
+
+![简体中文设置](docs/screenshots/settings-zh.png)
 
 ## Rendering / 渲染
 
@@ -39,7 +45,9 @@ unchanged from v0.2.0.
 
 ## Development status / 开发状态
 
-Source revision only; compilation and in-game tests pending. 源码更新，尚待编译及游戏测试。
+The user confirmed successful compilation and normal operation of all features before v0.4.0. This release fixes localization filenames and packaging metadata; localization runtime verification is pending.
+
+此前版本已由作者确认编译成功且所有功能正常。v0.4.0 修复本地化文件名并更新打包元数据，尚待游戏内验证汉化。
 
 ## Credits / 致谢
 
