@@ -28,15 +28,20 @@ public sealed class OpacityProjectile : GlobalProjectile
 
     private static bool Contains(List<ProjectileDefinition> definitions, int type)
     {
+        if (definitions == null || type <= 0)
+            return false;
+
         foreach (var definition in definitions)
-            if (definition != null && definition.Type == type && type > 0)
+            if (definition != null && definition.Type == type)
                 return true;
         return false;
     }
 
     internal int Resolve(Projectile p, OpacityConfig c)
     {
-        if (!c.Enabled || Contains(c.ExcludedTypes, p.type)) return 100;
+        if (!c.Enabled || p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount)
+            return 100;
+        if (Contains(c.ExcludedTypes, p.type)) return 100;
         if (p.hostile) return c.HostileProjectiles;
         if (ProjectileID.Sets.LightPet[p.type]) return c.LightPets;
         if (p.minion || p.sentry || p.minionSlots > 0f) return c.Minions;
@@ -61,6 +66,8 @@ public sealed class OpacityProjectile : GlobalProjectile
         int opacity = Resolve(projectile, config);
         if (opacity >= 100)
             return null;
+        if (opacity <= 0)
+            return Color.Transparent;
 
         float multiplier = MathHelper.Clamp(opacity / 100f, 0f, 1f);
         Color? customColor = projectile.ModProjectile?.GetAlpha(lightColor);
