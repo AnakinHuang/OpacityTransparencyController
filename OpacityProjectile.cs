@@ -22,7 +22,7 @@ public sealed class OpacityProjectile : GlobalProjectile
 
     public override void OnSpawn(Projectile projectile, IEntitySource source)
     {
-        accessorySource = source is EntitySource_Accessory;
+        accessorySource = source is EntitySource_ItemUse itemSource && itemSource.Item.accessory;
         buffSource = source is EntitySource_Buff;
     }
 

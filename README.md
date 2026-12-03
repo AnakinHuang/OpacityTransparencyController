@@ -1,4 +1,4 @@
-# Projectile & Effect Opacity Controller v0.3.0
+# Projectile & Effect Opacity Controller v0.3.1
 
 Client-only, dependency-free tModLoader 1.4.4 development version. Inspired by Fargo's Mutant Mod.
 
@@ -10,7 +10,7 @@ Eight independent opacity sliders (0–100%, default 100%): minions/sentries, pe
 
 ## Rendering / 渲染
 
-Uses GlobalProjectile.GetAlpha instead of PreDraw. At 100% or when disabled, returns null to leave normal rendering alone. Otherwise scales the ModProjectile custom color if provided, or lightColor multiplied by the projectile's existing opacity. Does not write projectile alpha, AI, damage or lighting state. Source flags reset in SetDefaults and are assigned in OnSpawn.
+Uses GlobalProjectile.GetAlpha instead of PreDraw. At 100% or when disabled, returns null to leave normal rendering alone. Otherwise scales the ModProjectile custom color if provided, or lightColor multiplied by the projectile's existing opacity. Does not write projectile alpha, AI, damage or lighting state. Source flags reset in SetDefaults and are assigned in OnSpawn. Accessory sources are identified by EntitySource_ItemUse with Item.accessory (tModLoader 1.4.4 API).
 
 使用 GetAlpha 替代 PreDraw，保留自定义颜色或原有弹幕不透明度，不修改弹幕属性。分类优先级：排除、敌方、光宠、召唤物/哨兵（含 minionSlots > 0）、普通宠物、手动类型、饰品来源、无伤害 Buff/友方弹幕、玩家归属。
 

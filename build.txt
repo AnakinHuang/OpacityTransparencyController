@@ -1,4 +1,4 @@
 displayName = Projectile & Effect Opacity Controller
 author = AnakinHuang
-version = 0.3.0
+version = 0.3.1
 side = Client
