@@ -1,16 +1,18 @@
-# Projectile & Effect Opacity Controller v1.0.1 — Workshop Metadata Update
+# Projectile & Effect Opacity Controller v1.0.1 — Workshop Metadata & Visual Update
 
 **Your effects. Your control.**
 
-- Remove the incorrectly selected Translation category when republishing the existing Steam Workshop item.
+- Corrected the Steam Workshop classification by removing the incorrectly selected Translation tag.
+- Added unified gold pixel-art borders to all three mod icons for consistent series branding.
 - English and Simplified Chinese localization remains fully supported.
-- No changes to projectile rendering, configuration schema, client-only multiplayer behavior, or assets.
+- No changes to projectile rendering, configuration schema, or client-only multiplayer behavior.
 
 ## 中文更新日志
 
-- 重新发布现有创意工坊项目时，移除误选的翻译模组（Translation）标签。
+- 修正 Steam 创意工坊分类，移除误选的翻译模组（Translation）标签。
+- 为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。
 - 完整保留英文及简体中文本地化支持。
-- 弹幕渲染、配置结构、纯客户端联机机制及图标资源均保持不变。
+- 弹幕渲染、配置结构及纯客户端联机机制保持不变。
 
 ## Installation / 安装
 

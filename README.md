@@ -122,9 +122,9 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 
 ## Changelog / 更新日志
 
-Version 1.0.1 is a metadata-only update to remove the incorrectly selected Workshop Translation category. English and Simplified Chinese localization, projectile rendering and client-only multiplayer behavior remain unchanged.
+Version 1.0.1 is a Workshop metadata and visual update to remove the incorrectly selected Translation category and add unified gold pixel-art borders to all three mod icons. English and Simplified Chinese localization, projectile rendering, configuration schema and client-only multiplayer behavior remain unchanged.
 
-v1.0.1 仅用于修正创意工坊分类标签，移除误选的 Translation 标签。中英文支持、弹幕渲染及纯客户端联机机制保持不变。 See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [release readiness review](docs/release-readiness.md).
+v1.0.1 修正创意工坊分类标签，移除误选的 Translation 标签，并为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。中英文支持、弹幕渲染、配置结构及纯客户端联机机制保持不变。 See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [release readiness review](docs/release-readiness.md).
 
 ## 💬 Feedback & credits / 反馈与致谢
 
