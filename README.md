@@ -18,6 +18,12 @@
 
 </div>
 
+## Development branch
+
+This is an unverified v2.0.1 integration candidate, not the published release. The public release remains v1.0.1. The new 0–200% relative rendering multiplier and optional enlarged projectile texture preview require local validation. See [review and test gate](docs/review-v2.0.1.md). Existing artwork/screenshots and download links still refer to the published baseline until the final asset update.
+
+本分支为 v2.0.1 整合候选版，公开版本仍为 v1.0.1。0–200% 相对绘制倍率与可选放大纹理预览尚需实机验收，正式视觉资源及发行文档待统一更新。
+
 ## Why this mod?
 
 In heavily modded Terraria, especially in late-game Calamity playthroughs, minions, pets, projectiles, orbiting accessories and shields can fill the screen. It becomes difficult to see your character, enemies and incoming attacks.
@@ -29,9 +35,9 @@ That's why I created Projectile & Effect Opacity Controller.
 ## ✨ Features
 
 - Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
-- Native slider and precise numeric input, 0–100%, in increments of 1%.
+- Native slider and precise numeric input, 0–200%, in increments of 1%.
 - Immediate visual adjustment after saving configuration; no reload required.
-- Optional orbital/aura type lists and an exclusion list.
+- Optional orbital/aura type lists and an exclusion list, with a best-effort enlarged animated texture preview when hovering a native picker entry.
 - Client-only multiplayer support; no server installation or custom network packets required.
 - English and Simplified Chinese configuration UI.
 - No additional mod dependencies.
@@ -43,7 +49,7 @@ That's why I created Projectile & Effect Opacity Controller.
 <tr><td><img src="docs/screenshots/settings-en.png" width="400" alt="English opacity configuration"></td><td><img src="docs/screenshots/settings-zh.png" width="400" alt="简体中文透明度配置"></td></tr>
 </table>
 
-Both languages use the same native configuration controls.
+Both languages use the same native configuration controls. Screenshots below show the previous published version.
 
 中英文界面均使用相同的原生配置控件。
 
@@ -52,12 +58,12 @@ Both languages use the same native configuration controls.
 | Setting | Value |
 | --- | --- |
 | Default | `100%` for all eight categories |
-| Range | `0%` to `100%` |
+| Range | `0%` to `200%` |
 | Increment | `1%` |
 | Enabled | `true` |
 | Scope | Client-side |
 
-Open Mod Configuration → Projectile & Effect Opacity Controller → Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier. Keep hostile projectiles at 100% for combat visibility.
+Open Mod Configuration → Projectile & Effect Opacity Controller → Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier; 101–200% amplifies supported draw colors up to channel saturation. It cannot make already opaque pixels more opaque or guarantee a brighter result for every effect. Keep hostile projectiles at 100% for combat visibility.
 
 | Category | What it controls |
 | --- | --- |
@@ -78,7 +84,7 @@ This is a client-only mod. Each player controls their own screen; neither the se
 
 ## ⚡ How it works
 
-Inspired by Fargo's Mutant Mod, the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Intermediate values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state; no SpriteBatch hooks.
+Inspired by Fargo's Mutant Mod, the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks.
 
 Tested by the maintainer in single-player, multiplayer (including a server without this mod) and Calamity gameplay. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ below 100%; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
@@ -103,16 +109,16 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 ### 主要功能
 
 - 八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
-- 原生滑动条与精确数值输入，范围 0–100%，步进 1%。
+- 原生滑动条与精确数值输入，范围 0–200%，步进 1%。
 - 保存配置后即时生效，无需重新加载模组。
-- 支持手动环绕物、光环分类及排除列表。
+- 支持手动环绕物、光环分类及排除列表；悬停原生选择器条目时尽可能显示放大动画纹理预览。
 - 纯客户端联机支持，无需服务器安装，不发送自定义网络包。
 - 简体中文与英文支持。
 - 无额外前置模组依赖。
 
 ### 使用与安装
 
-进入模组配置 → 弹幕与特效透明度控制器 → 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半。建议敌方弹幕保持 100%，以便躲避攻击。
+进入模组配置 → 弹幕与特效透明度控制器 → 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101–200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
 
 手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
 
@@ -132,7 +138,10 @@ Feedback and contributions are welcome through [GitHub Issues](https://github.co
 
 Thanks to the tModLoader community and Fargo Team for inspiration. The rendering approach adapts [FargoGlobalProjectile.GetAlpha](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs) under MIT; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-See also [Movement Speed Limiter](https://github.com/AnakinHuang/MovementSpeedLimiter), another lightweight mod in the same series.
+Part of Anakin's QoL Collection:
+
+- Movement Speed Limiter — [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- Live Mod Config — [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
 
 ## License / 开源协议
 

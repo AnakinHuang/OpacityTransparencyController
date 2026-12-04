@@ -11,42 +11,42 @@ Configs: {
 
 		Minions: {
 			Label: Minions and sentries
-			Tooltip: Opacity of minions and sentries.
+			Tooltip: Opacity of minions and sentries. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		Pets: {
 			Label: Pets
-			Tooltip: Opacity of ordinary pets.
+			Tooltip: Opacity of ordinary pets. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		LightPets: {
 			Label: Light pets
-			Tooltip: Visual opacity only; emitted light is unchanged.
+			Tooltip: Visual opacity only; emitted light is unchanged. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		OwnProjectiles: {
 			Label: Own friendly projectiles
-			Tooltip: Opacity of local friendly projectiles.
+			Tooltip: Opacity of local friendly projectiles. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		OtherProjectiles: {
 			Label: Other players’ friendly projectiles
-			Tooltip: Opacity of remote friendly projectiles.
+			Tooltip: Opacity of remote friendly projectiles. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		AccessoryOrbitals: {
 			Label: Accessory orbitals
-			Tooltip: Accessory-sourced projectiles and optional manually selected types.
+			Tooltip: Accessory-sourced projectiles and optional manually selected types. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		AuraEffects: {
 			Label: Aura and shield projectiles
-			Tooltip: Zero-damage friendly projectiles, buff-sourced zero-damage projectiles and optional selected types.
+			Tooltip: Zero-damage friendly projectiles, buff-sourced zero-damage projectiles and optional selected types. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		HostileProjectiles: {
 			Label: Hostile projectiles
-			Tooltip: Keep at 100 for combat visibility.
+			Tooltip: Keep at 100 for combat visibility. 100% preserves normal drawing; above 100% amplifies supported RGBA colors up to saturation.
 		}
 
 		OrbitalTypes: {

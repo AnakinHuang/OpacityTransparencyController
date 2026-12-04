@@ -1,24 +1,23 @@
-# Projectile & Effect Opacity Controller v1.0.1 — Workshop Metadata & Visual Update
+# Projectile & Effect Opacity Controller v2.0.1 — Series Integration Candidate
 
 **Your effects. Your control.**
 
-- Corrected the Steam Workshop classification by removing the incorrectly selected Translation tag.
-- Added unified gold pixel-art borders to all three mod icons for consistent series branding.
-- English and Simplified Chinese localization remains fully supported.
-- No changes to projectile rendering, configuration schema, or client-only multiplayer behavior.
+- Extend all eight independent relative rendering multipliers to 0–200% (step 1%); 100% remains the exact native drawing path, channels saturate at 255.
+- Add optional enlarged animated native projectile texture previews on hover in the three existing definition pickers; no projectile simulation or custom draw execution, native fallback on UI incompatibility.
+- Preserve config names, default values, classification, exclusions, client-only behavior and Fargo MIT attribution.
+- Prepare common series documentation and package exclusions. Final artwork and local regression still pending.
 
 ## 中文更新日志
 
-- 修正 Steam 创意工坊分类，移除误选的翻译模组（Translation）标签。
-- 为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。
-- 完整保留英文及简体中文本地化支持。
-- 弹幕渲染、配置结构及纯客户端联机机制保持不变。
+- 八项相对绘制倍率扩大至 0–200%（步进 1%），100% 仍完全保留原生绘制，颜色通道达到 255 后饱和。
+- 三个原生类型选择器增加可选悬停动画纹理放大预览，不生成弹幕、不执行 AI 或自定义绘制；内部 UI 不兼容时回退原生选择器。
+- 保留配置字段、默认值、分类、排除优先级、纯客户端机制及 Fargo MIT 署名。
+- 准备系列统一文档及打包规则；正式图标更新与本地回归待完成。
 
-## Installation / 安装
+100% means normal drawing, not necessarily fully opaque pixels. 200% is a relative color multiplier, not an alpha above 1. Custom rendering, texture alpha and lighting may limit the result. Preview is an animated texture sample, not an actual effect simulation. Keep hostile projectiles visible. See [review](docs/review-v2.0.1.md).
 
-- [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
-- [GitHub Releases / 正式版本](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases)
+100% 表示原始绘制，200% 表示相对颜色倍率，并非实际 Alpha 超过 1。纹理透明度、光照及自定义绘制可能限制效果。预览仅为动画纹理，不模拟实际特效。建议保留敌方弹幕可见性。
 
-Enable the mod in tModLoader after subscribing or installing the compiled package. / 订阅或安装编译包后，在 tModLoader 中启用模组。
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [GitHub Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases)
 
-[Initial stable release notes / 首个正式版本说明](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/6749935554e3fb9ba20371a94ddf313cdc537fec/RELEASE_NOTES.md)
+Development candidate only; no new binary or Workshop update has been published.

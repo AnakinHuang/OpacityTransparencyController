@@ -64,13 +64,17 @@ public sealed class OpacityProjectile : GlobalProjectile
     {
         var config = ModContent.GetInstance<OpacityConfig>();
         int opacity = Resolve(projectile, config);
-        if (opacity >= 100)
+        // 100 means native drawing, not fully opaque pixels. Preserve the
+        // exact existing path for disabled, excluded and neutral settings.
+        if (opacity == 100)
             return null;
         if (opacity <= 0)
             return Color.Transparent;
 
-        float multiplier = MathHelper.Clamp(opacity / 100f, 0f, 1f);
+        float multiplier = MathHelper.Clamp(opacity / 100f, 0f, 2f);
         Color? customColor = projectile.ModProjectile?.GetAlpha(lightColor);
+        // FNA Color multiplication saturates each RGBA channel at 255.
+        // Above 100 is relative amplification, not alpha greater than one.
         return customColor.HasValue
             ? customColor.Value * multiplier
             : lightColor * projectile.Opacity * multiplier;

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.1 — Series Integration Candidate
+
+- Extend all eight independent relative rendering multipliers to 0–200% (step 1%); 100% remains the exact native drawing path, channels saturate at 255.
+- Add optional enlarged animated native projectile texture previews on hover in the three existing definition pickers; no projectile simulation or custom draw execution, native fallback on UI incompatibility.
+- Preserve config names, default values, classification, exclusions, client-only behavior and Fargo MIT attribution.
+- Prepare common series documentation and package exclusions. Final artwork and local regression still pending.
+
+### 中文更新日志
+
+- 八项相对绘制倍率扩大至 0–200%（步进 1%），100% 仍完全保留原生绘制，颜色通道达到 255 后饱和。
+- 三个原生类型选择器增加可选悬停动画纹理放大预览，不生成弹幕、不执行 AI 或自定义绘制；内部 UI 不兼容时回退原生选择器。
+- 保留配置字段、默认值、分类、排除优先级、纯客户端机制及 Fargo MIT 署名。
+- 准备系列统一文档及打包规则；正式图标更新与本地回归待完成。
+
 ## 1.0.1 — Workshop Metadata & Visual Update
 
 - Remove the incorrectly selected Translation category when republishing the existing Steam Workshop item.
