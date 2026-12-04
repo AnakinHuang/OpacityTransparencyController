@@ -14,11 +14,13 @@
 
 <img src="./icon_workshop.png" width="480" alt="Projectile & Effect Opacity Controller artwork">
 
-[Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [English](#why-this-mod) / [简体中文](#中文介绍) / [Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) / [Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
+[🎮 Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [🌐 English](#why-this-mod) / [🇨🇳 简体中文](#中文介绍) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975) / [📦 Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) / [💬 Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
 
 </div>
 
-## Why this mod?
+<a name="why-this-mod"></a>
+
+## 💡 Why this mod?
 
 In heavily modded Terraria, especially in late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) playthroughs, minions, pets, projectiles, orbiting accessories and shields can fill the screen. It becomes difficult to see your character, enemies and incoming attacks.
 
@@ -74,7 +76,7 @@ Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity sett
 
 Optional lists: **Orbital projectile types**, **Aura projectile types**, and **Excluded projectile types**. Exclusions win over every category. Priority is hostile -> light pet -> minion/sentry -> ordinary pet -> manual orbital -> manual aura -> zero-damage buff source -> accessory source -> zero-damage friendly -> remaining friendly by owner. Automatic owner-based classification requires a valid player owner. If both manual lists match, orbital wins. Unloaded types are ignored until available again.
 
-## Multiplayer
+## 🌐 Multiplayer
 
 This is a client-only mod. Each player controls their own screen; neither the server nor other players need to install it. No custom packets or gameplay state synchronization are added. Remote spawn-source metadata may be unavailable; manual type lists can help with eligible projectiles.
 
@@ -86,11 +88,13 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ## 📦 Installation
 
-- **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669), then enable the mod in tModLoader.
-- **Manual:** Download [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) from the [latest published release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest), place it in the tModLoader Mods directory and enable it.
-- **From source:** Place the source folder named `ProjectileEffectOpacity` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, select **Build + Reload**, then enable the mod.
+- 🎮 **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669), then enable the mod in tModLoader.
+- 📦 **Manual:** Download [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) from the [latest published release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest), place it in the tModLoader Mods directory and enable it.
+- 🛠️ **From source:** Place the source folder named `ProjectileEffectOpacity` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, select **Build + Reload**, then enable the mod.
 
-## 中文介绍
+<a name="中文介绍"></a>
+
+## 🇨🇳 中文介绍
 
 **你的特效，由你掌控。**
 
@@ -102,7 +106,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 于是，Projectile & Effect Opacity Controller 诞生了。
 
-### 主要功能
+### ✨ 主要功能
 
 - 八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
 - 原生整数滑块，范围 0-200%，步进 1%；可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 精确输入及恢复符合条件的标量默认值（保留复杂规则列表）。
@@ -112,7 +116,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 - 简体中文与英文支持，配置提示分行显示。
 - 无额外前置模组依赖。
 
-### 使用与安装
+### 📦 使用与安装
 
 进入模组配置 -> 弹幕与特效透明度控制器 -> 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101-200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
 
@@ -122,16 +126,18 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
 
-## Changelog / 更新日志
+## 📋 Changelog / 更新日志
 
 v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review-v2.0.1.md).
 
 v2.0.1 整合已验收的 0-200% 相对绘制倍率、原生纹理放大预览及系列发行资源。
 
-## Anakin's QoL Collection / 同系列模组
+## 🧩 Anakin's QoL Collection / 同系列模组
 
-- [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+[🔗 View the complete collection / 查看完整合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+- 🧩 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- 🧩 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [💻 GitHub](https://github.com/AnakinHuang/LiveModConfig) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
 
 All three mods work independently; [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
 
@@ -141,7 +147,7 @@ Feedback and contributions are welcome through [GitHub Issues](https://github.co
 
 Thanks to the tModLoader community and Fargo Team for inspiration. The rendering approach adapts [FargoGlobalProjectile.GetAlpha](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs) under MIT; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-## License / 开源协议
+## 📜 License / 开源协议
 
 [MIT License](LICENSE), including the third-party MIT notice.
 

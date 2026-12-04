@@ -34,7 +34,7 @@ Use the optional type lists for effects that are difficult to classify automatic
 We completed the v2.0.1 release, joint gameplay and multiplayer regression, and tooltip checks, including [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] integration, multiplayer with a server without Projectile & Effect Opacity Controller and large modpack observations. No measured performance benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
 [hr][/hr]
-[h1]弹幕与特效透明度控制器[/h1]
+[h1]🇨🇳 弹幕与特效透明度控制器[/h1]
 [b]你的特效，由你掌控。[/b]
 [i]有时候，少一点反而更好。[/i]
 
@@ -69,14 +69,15 @@ We completed the v2.0.1 release, joint gameplay and multiplayer regression, and 
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
-[url=https://github.com/AnakinHuang/ProjectileEffectOpacity]GitHub / 开源项目主页[/url]
-[url=https://github.com/AnakinHuang/ProjectileEffectOpacity/releases]Releases / 正式版本[/url]
-[url=https://github.com/AnakinHuang/ProjectileEffectOpacity/issues]Issues / 问题反馈[/url]
-[url=https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
-[url=https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/main/LICENSE]MIT License / 开源协议[/url]
-[h2]Anakin's QoL Collection / 同系列模组[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter[/url] / [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] / [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+💻 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity]GitHub / 开源项目主页[/url]
+📦 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity/releases]Releases / 正式版本[/url]
+💬 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity/issues]Issues / 问题反馈[/url]
+📋 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
+📜 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/main/LICENSE]MIT License / 开源协议[/url]
+[h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
+🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]View the complete collection / 查看完整合集[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 
 All three mods work independently. / 三个模组均可独立运行。
 

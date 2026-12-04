@@ -1,4 +1,4 @@
-# Changelog
+# 📋 Changelog
 
 ## 2.0.1 - Series Integration
 
@@ -8,7 +8,7 @@
 - Improve bilingual native configuration tooltips with readable line breaks.
 - Consolidate series artwork, bilingual documentation, release checks and project links. Preserve MIT licensing and Fargo Team attribution; no additional mod dependencies.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 八项独立相对绘制倍率扩展至 0-200%，步进 1%，100% 保留原生绘制，RGBA 通道达到 255 后饱和。
 - 三个原生类型选择器在可用时提供悬停动画纹理放大预览，不模拟真实弹幕、不执行 AI 或自定义绘制。
@@ -23,7 +23,7 @@
 - English and Simplified Chinese localization remains fully supported.
 - No changes to projectile rendering, configuration schema, or client-only multiplayer behavior.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 重新发布现有创意工坊项目时，移除误选的翻译模组（Translation）标签。
 - 为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。
@@ -38,7 +38,7 @@
 - Series-matched artwork, bilingual documentation and Workshop publishing resources.
 - No changes to the tested rendering logic or configuration schema since v0.4.3.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 首个正式版本：八项独立不透明度控制、原生整数滑块（0-100%，步进 1%）。
 - 纯客户端视觉调整，保存后即时生效，支持手动分类及排除列表。

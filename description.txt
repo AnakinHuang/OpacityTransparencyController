@@ -12,3 +12,6 @@ Adjust eight projectile categories independently with native integer sliders (0-
 
 Related mods / 相关模组 (optional / 可选):
 Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384
+
+Anakin's QoL Collection / 同系列模组合集:
+https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975
