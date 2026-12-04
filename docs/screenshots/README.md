@@ -1,6 +1,6 @@
 # Real in-game screenshots
 
-Maintainer-supplied v2.0.1 screenshots, displayed in the [README](../../README.md).
+Our v2.0.1 screenshots, displayed in the [README](../../README.md).
 
 - [settings_en.png](settings_en.png)
 - [settings_zh.png](settings_zh.png)

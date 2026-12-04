@@ -13,7 +13,7 @@ Baseline: 88a95b3078a5b27efd8b62ed16b577905b553887 (v0.4.0). Author reported 14/
 | Performance | Constant-time flags and scalar operations plus linear scans of up to three optional lists per color query; Type resolves via name lookup. Empty lists cheap; no benchmark. No cache introduced because invalidation across config edits/content reloads adds complexity. |
 | Gameplay | No writes to projectile gameplay state; only per-instance source flags. Custom rendering bypass remains. |
 | Packaging | Preserve screenshot exclusion and localization casing. Include both MIT notices in LICENSE because markdown is excluded. Root ignore added; IDE-only tracked ignore removed. |
-| Release | Maintainer reported the v0.4.1 regression gate and package inspection passed; v0.4.3 icons and rebuild also passed. v1.0.0 publication completed; GitHub release metadata verified, Workshop publication and subscription tests reported by maintainer. |
+| Release | We reported the v0.4.1 regression gate and package inspection passed; v0.4.3 icons and rebuild also passed. v1.0.0 publication completed; GitHub release metadata verified, Workshop publication and subscription tests reported by us. |
 
 API references: [ProjectileLoader](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/ProjectileLoader.cs), [EntityDefinition](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/EntityDefinition.cs), [ModSide](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/ModSide.cs), [Projectile patch](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Projectile.cs.patch).
 
@@ -28,16 +28,16 @@ API references: [ProjectileLoader](https://github.com/tModLoader/tModLoader/blob
 
 ## v1.0.0 release preparation
 
-Maintainer reported all 19 v0.4.1 readiness checks completed, including compilation, multiplayer with a server without the mod, missing content and license/localization package inspection. The v0.4.3 artwork update was pushed and rebuilt successfully. The release preparation commit intentionally preserves all C# files, localization, project file, license, artwork and screenshots. Final v1.0.0 Build + Reload and package inspection subsequently passed according to the maintainer. No independent runtime or profiler measurements were performed by this review.
+We reported all 19 v0.4.1 readiness checks completed, including compilation, multiplayer with a server without the mod, missing content and license/localization package inspection. The v0.4.3 artwork update was pushed and rebuilt successfully. The release preparation commit intentionally preserves all C# files, localization, project file, license, artwork and screenshots. Final v1.0.0 Build + Reload and package inspection subsequently passed as we reported. No independent runtime or profiler measurements were performed by this review.
 
 ## v1.0.0 publication closure
 
-- [x] Maintainer confirmed final Build + Reload and package inspection.
+- [x] We confirmed final Build + Reload and package inspection.
 - [x] Annotated v1.0.0 tag verified: db49d5df4dd54f270417929a36d9d8cb47254c04.
 - [x] Public, non-prerelease [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/tag/v1.0.0) verified.
 - [x] Compiled [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/download/v1.0.0/ProjectileEffectOpacity.tmod) asset verified in GitHub metadata (456,978 bytes).
-- [x] [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) published, including images (maintainer report).
-- [x] Workshop subscription/download test passed (maintainer report).
+- [x] [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) published, including images (we report).
+- [x] Workshop subscription/download test passed (we report).
 - [x] README and repository release notes synchronized with published links.
 
 All 32 release checklist items are complete. GitHub asset metadata was checked, not the binary contents; Workshop was not independently accessible during closure. This is a documentation-only update; the v1.0.0 tag, release asset, version and runtime files remain unchanged.

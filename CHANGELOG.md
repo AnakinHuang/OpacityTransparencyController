@@ -54,7 +54,7 @@
 - Return transparent directly at 0% without invoking custom color hooks.
 - Document multiplayer classification limits, precedence and vanilla color approximation.
 - Include Fargo MIT notice in packaged LICENSE; add root Git ignore rules.
-- Record v0.4.0 acceptance results; v0.4.1 regression gate subsequently passed (maintainer report).
+- Record v0.4.0 acceptance results; v0.4.1 regression gate subsequently passed (we report).
 
 ## 0.4.0
 

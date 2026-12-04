@@ -3,7 +3,7 @@
 1. Use the accepted integration commit; confirm build.txt matches the tested release version. Use the tModLoader 1.4.4 stable branch.
 2. Build + Reload and verify no errors or warnings; inspect both languages, icon rendering, default/disabled settings and the eight sliders.
 3. Inspect the generated ProjectileEffectOpacity.tmod: both MIT notices in LICENSE, both HJSON files, icons and description. Verify docs, IDE files, project files and previous .tmod files are excluded.
-4. Publish via Workshop → Develop Mods → Publish. Use icon_workshop.png and the bilingual description_workshop.txt; verify changelog.txt appears as Change Notes. Review visibility and tags before confirming.
+4. Publish via Workshop -> Develop Mods -> Publish. Use icon_workshop.png and the bilingual description_workshop.txt; verify changelog.txt appears as Change Notes. Review visibility and tags before confirming.
 5. Create the matching version tag on the exact tested source commit and GitHub Release with RELEASE_NOTES.md; attach the exact tested ProjectileEffectOpacity.tmod. Do not publish an untested or stale binary.
 6. Verify Workshop subscription/download on a clean installation; check the published version and description. Keep existing Workshop ID 3850014669; verify release asset links.
 

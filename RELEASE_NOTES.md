@@ -24,7 +24,7 @@ Client-only; neither other players nor servers need PEOC. No gameplay state or e
 
 纯客户端，其他玩家及服务器无需安装 PEOC。不修改游戏状态或照明。分类为近似判断，远端生成来源可能缺失；独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍可见，同类透明度 Hook 可能冲突。建议保留敌方弹幕可见性。不保证兼容所有模组。 200% 为相对绘制颜色倍率，并非绝对 Alpha 超过 100%；预览不是完整特效模拟。
 
-[Technical review / 技术审查](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/docs/review-v2.0.1.md) · [Third-party notices / 第三方署名](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/THIRD-PARTY-NOTICES.md)
+[Technical review / 技术审查](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/docs/review-v2.0.1.md) / [Third-party notices / 第三方署名](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/THIRD-PARTY-NOTICES.md)
 
 ## Installation / 安装
 
@@ -34,6 +34,6 @@ Client-only; neither other players nor servers need PEOC. No gameplay state or e
 
 ## Project links / 项目链接
 
-[GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Releases / 正式版本](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) · [Issues / 问题反馈](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/CHANGELOG.md) · [MIT License / 开源协议](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/LICENSE)
+[GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [Releases / 正式版本](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) / [Issues / 问题反馈](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues) / [Changelog / 更新日志](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/CHANGELOG.md) / [MIT License / 开源协议](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/LICENSE)
 
 Thanks to the tModLoader community and Fargo Team for inspiration and the MIT-licensed rendering approach. / 感谢 tModLoader 社区与 Fargo Team 带来的启发及 MIT 开源渲染实现。

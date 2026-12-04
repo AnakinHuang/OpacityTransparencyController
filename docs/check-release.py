@@ -56,7 +56,13 @@ def keys(lang):
     require(data.endswith("\n"), lang + ": trailing newline")
     result = []
     stack = []
+    multiline = False
     for line in data.splitlines():
+        if line.strip() == "'''":
+            multiline = not multiline
+            continue
+        if multiline:
+            continue
         if not line.strip():
             continue
         if line.strip() == "}":
@@ -71,6 +77,7 @@ def keys(lang):
         result.append(full)
         if value.strip() == "{":
             stack.append(key)
+    require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
     for field in ("Enabled",) + fields + ("OrbitalTypes", "AuraTypes", "ExcludedTypes"):
@@ -95,14 +102,13 @@ for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RE
 for p in root.rglob("*.cs"):
     if not any(x in (".git", "bin", "obj") for x in p.relative_to(root).parts):
         require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8-sig"), re.M), "Merge markers " + str(p))
-# Reject long dash typography across tracked-style text resources; keep
-# mathematical minus glyphs and Chinese punctuation unchanged.
+# Reject replaceable decorative symbols; preserve Chinese text and punctuation.
 for path in root.rglob("*"):
     if not path.is_file() or any(part in {".git", ".idea", ".vs", ".vscode", "bin", "obj", "__pycache__"} for part in path.relative_to(root).parts):
         continue
     if path.suffix in {".cs", ".hjson", ".md", ".txt", ".py", ".json", ".csproj"} or path.name in {".gitignore", "LICENSE"}:
-        require(not any(chr(cp) in read(str(path.relative_to(root))) for cp in (0x2013, 0x2014)),
-                "Non-ASCII dash: " + str(path.relative_to(root)))
+        require(not any(chr(cp) in read(str(path.relative_to(root))) for cp in (0x2013, 0x2014, 0x2192, 0x2190, 0x2194, 0x2212, 0x2026, 0x00B7, 0x00D7, 0x2018, 0x2019, 0x201C, 0x201D)),
+                "Replaceable typography: " + str(path.relative_to(root)))
 if args.final:
     expected_icons = {
         "icon.png": "24e5097d0cfd50a0c66ad74543c57e357f7009dfd1de863e2c0161098107322a",

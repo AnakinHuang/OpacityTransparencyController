@@ -1,6 +1,6 @@
 # PEOC v2.0.1 final source audit and release gate
 
-Baseline: published v1.0.1, main 4bdf9ebf5ba1ed7ecb069e908be537c98c4d9af1. Target v2.0.1 for coordinated series integration. The accepted runtime baseline was locally built and tested by the maintainer; this review independently inspects source, not the runtime or profiler.
+Baseline: published v1.0.1, main 4bdf9ebf5ba1ed7ecb069e908be537c98c4d9af1. Target v2.0.1 for coordinated series integration. The accepted runtime baseline was locally built and tested by us; this review independently inspects source, not the runtime or profiler.
 
 ## Findings
 
@@ -14,12 +14,12 @@ Baseline: published v1.0.1, main 4bdf9ebf5ba1ed7ecb069e908be537c98c4d9af1. Targe
 | Multiplayer | Client-only, no custom packets; remote spawn sources may be unavailable. No server installation required. |
 | License | Preserve original and Fargo MIT notices in LICENSE; THIRD-PARTY-NOTICES.md remains unchanged. |
 | Build | Normalize exclusions to series convention, including docs, IDE metadata and Workshop-only description. Verify actual tmod. |
-| Resources | Maintainer replaced all three icons and updated four screenshots; file references updated. Final icon hash and rendered README checks remain part of final gate. |
+| Resources | We replaced all three icons and updated four screenshots; file references updated. Final icon hash and rendered README checks remain part of final gate. |
 | Compatibility | [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) can edit eight ordinary integer fields and Enabled in both filter modes; complex lists remain native-only. No compatibility registration needed. |
 
 References: [tML Projectile patch](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Projectile.cs.patch), [native projectile picker](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/UI/ProjectileDefinitionElement.cs), [native config UI](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/UI/UIModConfig.cs), [FNA Color](https://github.com/FNA-XNA/FNA/blob/master/src/Color.cs).
 
-## Historical feature gate (33/33 maintainer report)
+## Historical feature gate (33/33 we report)
 
 - [ ] Build + Reload, both languages, no new warnings; all eight sliders 0-200 step 1, 100 default; preserve old config.
 - [ ] Disabled/excluded/100 exact native appearance; 0/50 retain previous behavior. 101/150/200: check translucent, opaque, additive and custom-color projectiles; expect saturation rather than guaranteed amplification.
@@ -36,7 +36,7 @@ The final checker additionally compares SHA-256 digests of all three supplied ic
 
 ## Feature freeze - 2026-12-04
 
-Maintainer reported **33/33** functional validation on the accepted PEOC candidate, with runtime source unchanged at 4e6754931b190cb5963d703d80f6e7d47697dedc: 5/5 build and native settings; 8/8 rendering; 9/9 hover preview; 6/6 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/multiplayer compatibility and large modpack responsiveness; 5/5 repository and resource checks. New icons, base checker, HJSON, client.log and clean Git were confirmed by the maintainer. All feature work is frozen. This is maintainer-reported acceptance, not independently reproduced runtime or benchmark data. The final --final checker, exact artwork digest checks, final visual review and actual package verification remain pending. The four updated screenshots use underscore names; README and checker now reference them.
+We reported **33/33** functional validation on the accepted PEOC candidate, with runtime source unchanged at 4e6754931b190cb5963d703d80f6e7d47697dedc: 5/5 build and native settings; 8/8 rendering; 9/9 hover preview; 6/6 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/multiplayer compatibility and large modpack responsiveness; 5/5 repository and resource checks. New icons, base checker, HJSON, client.log and clean Git were confirmed by us. All feature work is frozen. This is our reported acceptance, not independently reproduced runtime or benchmark data. The final --final checker, exact artwork digest checks, final visual review and actual package verification remain pending. The four updated screenshots use underscore names; README and checker now reference them.
 
 ## Final source audit
 
@@ -66,4 +66,8 @@ Integration baseline `6d08acff9d3ba123384c5cea0e5567907eda406a`. All four C# fil
 
 ## Final individual RC closure
 
-The maintainer reported 33/33 final release checks on 745e04781ec957dbf91df679cc74e5d5cc2ae210: 8/8 repository and resources, 8/8 formal build/package, 17/17 final compatibility and functional regression. Both checker modes, exact icon digests, four screenshots, both MIT notices in the actual package, standalone client installation, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration including default restoration and rule-list retention, rendering, preview and clean logs passed. These are maintainer-reported results, not independently reproduced benchmarks. The final combined gate remains pending; see [joint release validation](joint-release-validation.md). Rebuild after packaged text changes. No runtime changes or publication.
+We reported 33/33 final release checks on 745e04781ec957dbf91df679cc74e5d5cc2ae210: 8/8 repository and resources, 8/8 formal build/package, 17/17 final compatibility and functional regression. Both checker modes, exact icon digests, four screenshots, both MIT notices in the actual package, standalone client installation, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration including default restoration and rule-list retention, rendering, preview and clean logs passed. These are our reported results, not independently reproduced benchmarks. The final combined gate remains pending; see [joint release validation](joint-release-validation.md). Rebuild after packaged text changes. No runtime changes or publication.
+
+## Final tooltip refinement
+
+The eight long native opacity tooltips use explicit multiline HJSON text in both languages, preserving their meaning. This is a localization-only change, not a new rendering hook. The static checker skips multiline contents while comparing key paths. No projectile or preview logic changes. Build and visual verification are pending.
