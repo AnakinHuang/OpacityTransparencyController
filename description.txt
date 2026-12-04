@@ -9,3 +9,6 @@ Adjust eight projectile categories independently with native integer sliders (0-
 有时候，少一点反而更好。
 
 八项独立相对绘制倍率调节（0-200%，步进 1%，100% 保留原样），支持手动分类、排除列表及可用时的放大纹理预览，可选通过 Live Mod Config 精确输入。纯客户端，中英双语，无额外前置依赖。
+
+Related mods / 相关模组 (optional / 可选):
+Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384

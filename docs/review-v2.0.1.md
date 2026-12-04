@@ -15,7 +15,7 @@ Baseline: published v1.0.1, main 4bdf9ebf5ba1ed7ecb069e908be537c98c4d9af1. Targe
 | License | Preserve original and Fargo MIT notices in LICENSE; THIRD-PARTY-NOTICES.md remains unchanged. |
 | Build | Normalize exclusions to series convention, including docs, IDE metadata and Workshop-only description. Verify actual tmod. |
 | Resources | Maintainer replaced all three icons and updated four screenshots; file references updated. Final icon hash and rendered README checks remain part of final gate. |
-| Compatibility | LMC can edit eight ordinary integer fields and Enabled in both filter modes; complex lists remain native-only. No compatibility registration needed. |
+| Compatibility | [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) can edit eight ordinary integer fields and Enabled in both filter modes; complex lists remain native-only. No compatibility registration needed. |
 
 References: [tML Projectile patch](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Projectile.cs.patch), [native projectile picker](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/UI/ProjectileDefinitionElement.cs), [native config UI](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/UI/UIModConfig.cs), [FNA Color](https://github.com/FNA-XNA/FNA/blob/master/src/Color.cs).
 
@@ -25,18 +25,18 @@ References: [tML Projectile patch](https://github.com/tModLoader/tModLoader/blob
 - [ ] Disabled/excluded/100 exact native appearance; 0/50 retain previous behavior. 101/150/200: check translucent, opaque, additive and custom-color projectiles; expect saturation rather than guaranteed amplification.
 - [ ] All eight categories, manual list precedence/conflict, missing types, hostile visibility, custom render bypass.
 - [ ] Native selector hover preview in all three lists, animation, different sprite sizes, unloaded/missing definitions, search, zoom, scroll, select, save/cancel, UI scale and main menu/in-game. Normal picker still usable if no preview. Verify logs and reload/unload.
-- [ ] LMC eight sliders and Enabled in both modes; exact 0/100/200, persistence; unsupported lists not shown.
-- [ ] Single-player, multiplayer (server without PEOC), independent client settings, Calamity/large modpack. Compare FPS/frame times under repeatable heavy projectile load with previous release; no claim of no overhead.
+- [ ] [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) eight sliders and Enabled in both modes; exact 0/100/200, persistence; unsupported lists not shown.
+- [ ] Single-player, multiplayer (server without PEOC), independent client settings, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)/large modpack. Compare FPS/frame times under repeatable heavy projectile load with previous release; no claim of no overhead.
 - [ ] Exact final icon blobs, final screenshots, static checker, actual package inspection, clean source, final release metadata.
 - [ ] Coordinate all three v2.0.1 tags, releases and Workshop updates only after acceptance; update collection last.
 
 No live effect simulation is attempted. Preview is only a texture sample, not an accurate representation of trails, shaders, dynamic lighting or particles. All changes remain on dev/v2.0.1; no public release yet.
 
-The final checker additionally compares SHA-256 digests of all three supplied icons, not just dimensions. Native integer [Slider] uses IntRangeElement; direct numeric typing is provided by the optional LMC editor, not by PEOC's native slider itself. Corrected prior public wording without altering controls. The candidate's previews are automatic where available (not a separate setting).
+The final checker additionally compares SHA-256 digests of all three supplied icons, not just dimensions. Native integer [Slider] uses IntRangeElement; direct numeric typing is provided by the optional [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) editor, not by PEOC's native slider itself. Corrected prior public wording without altering controls. The candidate's previews are automatic where available (not a separate setting).
 
 ## Feature freeze - 2026-12-04
 
-Maintainer reported **33/33** functional validation on the accepted PEOC candidate, with runtime source unchanged at 4e6754931b190cb5963d703d80f6e7d47697dedc: 5/5 build and native settings; 8/8 rendering; 9/9 hover preview; 6/6 LMC/multiplayer compatibility and large modpack responsiveness; 5/5 repository and resource checks. New icons, base checker, HJSON, client.log and clean Git were confirmed by the maintainer. All feature work is frozen. This is maintainer-reported acceptance, not independently reproduced runtime or benchmark data. The final --final checker, exact artwork digest checks, final visual review and actual package verification remain pending. The four updated screenshots use underscore names; README and checker now reference them.
+Maintainer reported **33/33** functional validation on the accepted PEOC candidate, with runtime source unchanged at 4e6754931b190cb5963d703d80f6e7d47697dedc: 5/5 build and native settings; 8/8 rendering; 9/9 hover preview; 6/6 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/multiplayer compatibility and large modpack responsiveness; 5/5 repository and resource checks. New icons, base checker, HJSON, client.log and clean Git were confirmed by the maintainer. All feature work is frozen. This is maintainer-reported acceptance, not independently reproduced runtime or benchmark data. The final --final checker, exact artwork digest checks, final visual review and actual package verification remain pending. The four updated screenshots use underscore names; README and checker now reference them.
 
 ## Final source audit
 
@@ -49,9 +49,9 @@ Integration baseline `6d08acff9d3ba123384c5cea0e5567907eda406a`. All four C# fil
 | Precedence | Exclusions > hostile > light pet > minion/sentry > ordinary pet > manual orbital > manual aura > valid-owner source and friendly checks. Matching manual rules cannot override higher-priority categories. Invalid IDs/null lists guarded, missing definitions retained. |
 | Cost | InstancePerEntity stores two source flags per projectile; ordinary color path uses scalar operations and linear scans of up to three optional lists. Definition.Type can resolve names, third-party GetAlpha can add cost. No benchmark or claim of zero allocations by all called code. Do not add a cache absent measurements. |
 | UI preview | Native On_UIElement.Draw detour invokes orig first on all UI draws, then checks exact UI type. Reflection resolved during Load, reads only own pending config and hovered picker branch. Scans immediate children at each visited level, not the whole hierarchy; may still iterate many visible grid children. Only loaded textures, no new textures/spawn/AI. Three additional sprite draws when preview appears. Exceptions disable preview until reload; internal tML UI changes may disable it. Unload detaches hook. |
-| Compatibility | First non-null GlobalProjectile.GetAlpha wins per tML ProjectileLoader. Other alpha mods may override or be overridden; direct ModProjectile.GetAlpha is deliberate. No custom gameplay packets; remote source metadata not guaranteed. LMC supports eight int values and Enabled without registration; complex lists remain native-only and survive eligible scalar restore. |
+| Compatibility | First non-null GlobalProjectile.GetAlpha wins per tML ProjectileLoader. Other alpha mods may override or be overridden; direct ModProjectile.GetAlpha is deliberate. No custom gameplay packets; remote source metadata not guaranteed. [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) supports eight int values and Enabled without registration; complex lists remain native-only and survive eligible scalar restore. |
 | Licensing | LICENSE contains both copyright/permission notices, THIRD-PARTY-NOTICES documents provenance. Keep packaged LICENSE despite markdown exclusion. |
-| Resources | Four unique screenshot blobs, three original icon blobs; exact PNG SHA-256 checks retained for final mode. Build Ignore and .gitignore already match LMC. No C#, HJSON, icon, screenshot, license or build metadata change. |
+| Resources | Four unique screenshot blobs, three original icon blobs; exact PNG SHA-256 checks retained for final mode. Build Ignore and .gitignore already match [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384). No C#, HJSON, icon, screenshot, license or build metadata change. |
 | Release | v2.0.1 already set in build.txt. README badge and publication text align with it; old published releases remain v1.0.x until coordinated publication. Historical note archive prepared, not public metadata edits. |
 
 ## Final RC acceptance (pending)
@@ -60,6 +60,10 @@ Integration baseline `6d08acff9d3ba123384c5cea0e5567907eda406a`. All four C# fil
 - [ ] Build + Reload v2.0.1; actual .tmod package includes both MIT notices, localization, runtime and icons, excludes docs/IDE/generated files.
 - [ ] All eight ranges/defaults, old config migration, neutral/disabled/zero, 50/150/200 and saturated colors, all category precedence and manual rules.
 - [ ] Preview on all three lists, loaded/unloaded and animated textures, native search/zoom/scroll/select, UI scaling, reload/unload.
-- [ ] LMC both modes, exact values and eligible defaults, rule lists preserved; MSL/LMC/PEOC together.
-- [ ] Independent client install, server without PEOC, Calamity and large modpack observations, no new exceptions. Measured benchmark only if explicitly making a measured performance claim.
+- [ ] [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) both modes, exact values and eligible defaults, rule lists preserved; [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/[LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/PEOC together.
+- [ ] Independent client install, server without PEOC, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack observations, no new exceptions. Measured benchmark only if explicitly making a measured performance claim.
 - [ ] Final exact source/package and joint series acceptance before merge/tag/release or Workshop update.
+
+## Final individual RC closure
+
+The maintainer reported 33/33 final release checks on 745e04781ec957dbf91df679cc74e5d5cc2ae210: 8/8 repository and resources, 8/8 formal build/package, 17/17 final compatibility and functional regression. Both checker modes, exact icon digests, four screenshots, both MIT notices in the actual package, standalone client installation, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration including default restoration and rule-list retention, rendering, preview and clean logs passed. These are maintainer-reported results, not independently reproduced benchmarks. The final combined gate remains pending; see [joint release validation](joint-release-validation.md). Rebuild after packaged text changes. No runtime changes or publication.

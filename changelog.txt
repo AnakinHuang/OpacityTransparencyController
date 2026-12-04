@@ -11,3 +11,6 @@ v2.0.1 - 系列整合
 - 三个原生类型选择器在可用时提供悬停动画纹理放大预览，不模拟真实弹幕、不执行 AI 或自定义绘制。
 - 保留配置字段、默认值、分类优先级、排除列表及纯客户端机制；可选通过 Live Mod Config 精确输入及恢复符合条件的标量默认值。
 - 统一系列图标、双语文档、发行检查及项目链接，保留 MIT 许可及 Fargo Team 署名，无额外前置依赖。
+
+Related mods / 相关模组 (optional / 可选):
+Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384

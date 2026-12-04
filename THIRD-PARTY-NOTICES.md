@@ -2,7 +2,7 @@
 
 The projectile color calculation is adapted from Fargo Team's `FargoGlobalProjectile.GetAlpha`, as preserved
 in [Midnight295/Fargowiltas](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs).
-No runtime dependency is required.
+Related mod: [Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073). No runtime dependency is required.
 
 ```
 MIT License
