@@ -4,71 +4,71 @@
 
 A lightweight, open-source quality-of-life mod for Terraria and tModLoader 1.4.4.
 
-[h2] Why I Made This Mod[/h2]
+[h2]💡 Why I Made This Mod[/h2]
 In heavily modded Terraria, especially in late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] playthroughs, minions, pets, projectiles, orbiting accessories and shields can fill the screen. It becomes difficult to see your character, enemies and incoming attacks.
 
 I didn't want to give up my equipment or summons just to make combat easier to read. I wanted to control how visible each kind of effect is, independently, without changing what it does.
 
 That's why I created Projectile & Effect Opacity Controller.
 
-[h2] What Makes It Different?[/h2]
+[h2]⚡ What Makes It Different?[/h2]
 Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url], this mod adjusts projectile drawing colors rather than removing projectiles or changing their gameplay behavior. Each category can be controlled independently.
 
-[h2] Features[/h2]
+[h2]✨ Features[/h2]
 [list]
 [*]Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
-[*]Native integer sliders, 0-200% in increments of 1%; optional precise input through [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url].
+[*]Native integer sliders, 0-200% in increments of 1%; optional precise input and eligible scalar default restoration through [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] (complex rule lists remain unchanged).
 [*]Immediate visual adjustment after saving configuration; no reload required.
 [*]Optional orbital/aura type lists and an exclusion list; enlarged native projectile texture preview on hover where available. Preview shows texture animation, not full effects.
 [*]Client-only multiplayer support; no server installation or custom network packets required.
-[*]English and Simplified Chinese configuration UI.
+[*]English and Simplified Chinese configuration UI with readable multiline tooltips.
 [*]No additional mod dependencies.
 [/list]
 
-[h2] Getting Started[/h2]
+[h2]🎮 Getting Started[/h2]
 Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier; 101-200% amplifies supported draw colors up to channel saturation. It cannot make already opaque pixels more opaque or guarantee a brighter result for every effect. Keep hostile projectiles at 100% for combat visibility.
 
 Use the optional type lists for effects that are difficult to classify automatically. Exclusions always take priority.
 
-[h2] Stability & Compatibility[/h2]
-We passed 33/33 v2.0.1 functional checks, including [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]LMC[/url] integration, multiplayer with a server without PEOC and large modpack observations. No measured performance benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+[h2]🛠️ Stability & Compatibility[/h2]
+We completed the v2.0.1 release, joint gameplay and multiplayer regression, and tooltip checks, including [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] integration, multiplayer with a server without Projectile & Effect Opacity Controller and large modpack observations. No measured performance benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
 [hr][/hr]
 [h1]弹幕与特效透明度控制器[/h1]
 [b]你的特效，由你掌控。[/b]
 [i]有时候，少一点反而更好。[/i]
 
-[h2] 开发初衷[/h2]
+[h2]💡 开发初衷[/h2]
 在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]等大型模组的后期，召唤物、宠物、攻击弹幕、饰品环绕物及光环护盾不断叠加，画面容易变得眼花缭乱，甚至难以看清角色、敌人和来袭弹幕。
 
 我不想为了看清画面而舍弃装备或召唤物，也不想改变它们原有的功能。我只是想独立调整不同特效的可见程度，让战斗画面更清晰。
 
 于是，Projectile & Effect Opacity Controller 诞生了。
 
-[h2] 它有什么不同？[/h2]
+[h2]⚡ 它有什么不同？[/h2]
 受到 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url] 的启发，本模组通过调整弹幕绘制颜色实现透明度控制，不移除弹幕，也不改变其游戏功能。各类弹幕可独立调节。
 
-[h2] 主要功能[/h2]
+[h2]✨ 主要功能[/h2]
 [list]
 [*]八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
-[*]原生整数滑块，范围 0-200%，步进 1%；可选通过 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 精确输入。
+[*]原生整数滑块，范围 0-200%，步进 1%；可选通过 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 精确输入及恢复符合条件的标量默认值（保留复杂规则列表）。
 [*]保存配置后即时生效，无需重新加载模组。
 [*]支持手动环绕物、光环分类及排除列表；悬停时尽可能显示放大弹幕纹理预览，仅展示纹理动画而非完整特效。
 [*]纯客户端联机支持，无需服务器安装，不发送自定义网络包。
-[*]简体中文与英文支持。
+[*]简体中文与英文支持，配置提示分行显示。
 [*]无额外前置模组依赖。
 [/list]
 
-[h2] 使用方式[/h2]
+[h2]🎮 使用方式[/h2]
 进入模组配置 -> 弹幕与特效透明度控制器 -> 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101-200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
 
 对于难以自动分类的特效，可通过手动类型列表辅助调整。排除列表始终优先。
 
-[h2] 稳定性与兼容性[/h2]
-我们已通过 v2.0.1 的 33/33 功能验收，包含 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]LMC[/url] 联动、未安装 PEOC 的服务器联机及大型整合包运行观察，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+[h2]🛠️ 稳定性与兼容性[/h2]
+我们已通过 v2.0.1 发行验收、联合游戏与联机回归及提示优化验收，包含 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 联动、未安装 Projectile & Effect Opacity Controller 的服务器联机及大型整合包运行观察，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 [hr][/hr]
-[h2] Feedback & Project Links / 反馈与项目链接[/h2]
+[h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity]GitHub / 开源项目主页[/url]
 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity/releases]Releases / 正式版本[/url]
 [url=https://github.com/AnakinHuang/ProjectileEffectOpacity/issues]Issues / 问题反馈[/url]

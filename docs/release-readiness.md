@@ -36,8 +36,8 @@ We reported all 19 v0.4.1 readiness checks completed, including compilation, mul
 - [x] Annotated v1.0.0 tag verified: db49d5df4dd54f270417929a36d9d8cb47254c04.
 - [x] Public, non-prerelease [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/tag/v1.0.0) verified.
 - [x] Compiled [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/download/v1.0.0/ProjectileEffectOpacity.tmod) asset verified in GitHub metadata (456,978 bytes).
-- [x] [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) published, including images (we report).
-- [x] Workshop subscription/download test passed (we report).
+- [x] [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) published, including images (our report).
+- [x] Workshop subscription/download test passed (our report).
 - [x] README and repository release notes synchronized with published links.
 
 All 32 release checklist items are complete. GitHub asset metadata was checked, not the binary contents; Workshop was not independently accessible during closure. This is a documentation-only update; the v1.0.0 tag, release asset, version and runtime files remain unchanged.

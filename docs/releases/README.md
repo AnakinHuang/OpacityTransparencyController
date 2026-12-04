@@ -1,6 +1,6 @@
 # Release metadata / 发行文档规范
 
-Use `Projectile & Effect Opacity Controller vX.Y.Z - Update theme` and the same bilingual sections as [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) and [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384). Historical notes retain version-specific behavior; the v1.0.0 native input wording is clarified to reflect its integer sliders, not a separate precision textbox.
+Use `Projectile & Effect Opacity Controller vX.Y.Z - Update theme` and the same bilingual sections as [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) and [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384). Historical notes retain version-specific behavior; the v1.0.0 native input wording is clarified to reflect its integer sliders, not a separate precision textbox.
 
 | Version | Title | Notes |
 | --- | --- | --- |

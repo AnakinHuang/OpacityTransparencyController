@@ -5,6 +5,7 @@
 - Extend all eight independent relative rendering multipliers to 0-200%, step 1%, with 100% preserving native drawing and RGBA channels saturating at 255.
 - Add enlarged animated projectile texture previews on hover in the three native definition pickers where available; no projectile simulation, AI or custom draw execution.
 - Preserve config fields, default values, category precedence, exclusion lists and client-only operation; optional precise input and eligible scalar default restoration through [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384).
+- Improve bilingual native configuration tooltips with readable line breaks.
 - Consolidate series artwork, bilingual documentation, release checks and project links. Preserve MIT licensing and Fargo Team attribution; no additional mod dependencies.
 
 ### 中文更新日志
@@ -12,6 +13,7 @@
 - 八项独立相对绘制倍率扩展至 0-200%，步进 1%，100% 保留原生绘制，RGBA 通道达到 255 后饱和。
 - 三个原生类型选择器在可用时提供悬停动画纹理放大预览，不模拟真实弹幕、不执行 AI 或自定义绘制。
 - 保留配置字段、默认值、分类优先级、排除列表及纯客户端机制；可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 精确输入及恢复符合条件的标量默认值。
+- 优化中英文原生配置提示的分行显示，提升可读性。
 - 统一系列图标、双语文档、发行检查及项目链接，保留 MIT 许可及 Fargo Team 署名，无额外前置依赖。
 
 ## 1.0.1 - Workshop Metadata & Visual Update
@@ -54,7 +56,7 @@
 - Return transparent directly at 0% without invoking custom color hooks.
 - Document multiplayer classification limits, precedence and vanilla color approximation.
 - Include Fargo MIT notice in packaged LICENSE; add root Git ignore rules.
-- Record v0.4.0 acceptance results; v0.4.1 regression gate subsequently passed (we report).
+- Record v0.4.0 acceptance results; v0.4.1 regression gate subsequently passed (our report).
 
 ## 0.4.0
 

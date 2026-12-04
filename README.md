@@ -26,17 +26,17 @@ I didn't want to give up my equipment or summons just to make combat easier to r
 
 That's why I created Projectile & Effect Opacity Controller.
 
-## Features
+## ✨ Features
 
 - Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
 - Native integer sliders, 0-200% in increments of 1%; optional precise input and eligible scalar default restoration through [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) (complex rule lists remain unchanged).
 - Immediate visual adjustment after saving configuration; no reload required.
 - Optional orbital/aura type lists and an exclusion list, with a best-effort enlarged animated texture preview when hovering a native picker entry.
 - Client-only multiplayer support; no server installation or custom network packets required.
-- English and Simplified Chinese configuration UI.
+- English and Simplified Chinese configuration UI with readable multiline tooltips.
 - No additional mod dependencies.
 
-## Screenshots / 游戏截图
+## 📸 Screenshots / 游戏截图
 
 <table>
 <tr><th>Opacity Settings</th><th>透明度设置</th></tr>
@@ -49,7 +49,7 @@ Both languages use the same native configuration controls. These are our screens
 
 中英文界面均使用相同的原生配置控件。
 
-## Configuration
+## 🎮 Configuration
 
 | Setting | Value |
 | --- | --- |
@@ -78,13 +78,13 @@ Optional lists: **Orbital projectile types**, **Aura projectile types**, and **E
 
 This is a client-only mod. Each player controls their own screen; neither the server nor other players need to install it. No custom packets or gameplay state synchronization are added. Remote spawn-source metadata may be unavailable; manual type lists can help with eligible projectiles.
 
-## How it works
+## ⚡ How it works
 
-Inspired by [Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073), the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks. The UIElement.Draw detour checks the UI type on each UI draw, but preview-specific work runs only in PEOC's native config chooser. The preview is a texture sample rather than a full effect simulation.
+Inspired by [Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073), the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks. The UIElement.Draw detour checks the UI type on each UI draw, but preview-specific work runs only in Projectile & Effect Opacity Controller's native config chooser. The preview is a texture sample rather than a full effect simulation.
 
-We passed 33/33 functional checks on the v2.0.1 implementation, including both [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes, multiplayer with a server without PEOC, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack responsiveness. We subsequently passed all 33 final release checks, including package and visual acceptance. No independent measured benchmark is claimed; the three-mod joint regression remains separate. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+We passed 33/33 functional checks on the v2.0.1 implementation, including both [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes, multiplayer with a server without Projectile & Effect Opacity Controller, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack responsiveness. We subsequently passed all 33 final release checks, including package and visual acceptance. We also completed the three-mod joint regression and tooltip validation. No independent measured benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
-## Installation
+## 📦 Installation
 
 - **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669), then enable the mod in tModLoader.
 - **Manual:** Download [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) from the [latest published release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest), place it in the tModLoader Mods directory and enable it.
@@ -109,7 +109,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 - 保存配置后即时生效，无需重新加载模组。
 - 支持手动环绕物、光环分类及排除列表；悬停原生选择器条目时尽可能显示放大动画纹理预览。
 - 纯客户端联机支持，无需服务器安装，不发送自定义网络包。
-- 简体中文与英文支持。
+- 简体中文与英文支持，配置提示分行显示。
 - 无额外前置模组依赖。
 
 ### 使用与安装
@@ -118,7 +118,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
 
-本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。我们已通过 v2.0.1 实现的 33/33 功能验收，包含 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 两种过滤模式、未安装 PEOC 的服务器联机、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)及大型整合包运行观察；随后我们通过最终发行验收 33/33，包含发行包与视觉验收；三模组联合回归仍需完成，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。我们已通过 v2.0.1 实现的 33/33 功能验收，包含 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 两种过滤模式、未安装 Projectile & Effect Opacity Controller 的服务器联机、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)及大型整合包运行观察；随后我们通过最终发行验收 33/33，包含发行包与视觉验收；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
 
@@ -133,9 +133,9 @@ v2.0.1 整合已验收的 0-200% 相对绘制倍率、原生纹理放大预览�
 - [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
 - [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
 
-All three mods work independently; [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
+All three mods work independently; [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
 
-## Feedback & credits / 反馈与致谢
+## 💬 Feedback & credits / 反馈与致谢
 
 Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues).
 
