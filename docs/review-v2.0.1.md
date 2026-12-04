@@ -14,7 +14,7 @@ Baseline: published v1.0.1, main 4bdf9ebf5ba1ed7ecb069e908be537c98c4d9af1. Targe
 | Multiplayer | Client-only, no custom packets; remote spawn sources may be unavailable. No server installation required. |
 | License | Preserve original and Fargo MIT notices in LICENSE; THIRD-PARTY-NOTICES.md remains unchanged. |
 | Build | Normalize exclusions to series convention, including docs, IDE metadata and Workshop-only description. Verify actual tmod. |
-| Resources | Existing icon blobs differ from supplied new artwork. Replace with exact provided 80/30/512 PNGs before final validation; screenshot update and rendered README review pending. |
+| Resources | Maintainer replaced all three icons and updated four screenshots; file references updated. Final icon hash and rendered README checks remain part of final gate. |
 | Compatibility | LMC can edit eight ordinary integer fields and Enabled in both filter modes; complex lists remain native-only. No compatibility registration needed. |
 
 References: [tML Projectile patch](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/Projectile.cs.patch), [native projectile picker](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/UI/ProjectileDefinitionElement.cs), [native config UI](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/UI/UIModConfig.cs), [FNA Color](https://github.com/FNA-XNA/FNA/blob/master/src/Color.cs).
@@ -33,3 +33,7 @@ References: [tML Projectile patch](https://github.com/tModLoader/tModLoader/blob
 No live effect simulation is attempted. Preview is only a texture sample, not an accurate representation of trails, shaders, dynamic lighting or particles. All changes remain on dev/v2.0.1; no public release yet.
 
 The final checker additionally compares SHA-256 digests of all three supplied icons, not just dimensions. Native integer [Slider] uses IntRangeElement; direct numeric typing is provided by the optional LMC editor, not by PEOC's native slider itself. Corrected prior public wording without altering controls. The candidate's previews are automatic where available (not a separate setting).
+
+## Feature freeze — 2026-12-04
+
+Maintainer reported **33/33** functional validation on the accepted PEOC candidate, with runtime source unchanged at 4e6754931b190cb5963d703d80f6e7d47697dedc: 5/5 build and native settings; 8/8 rendering; 9/9 hover preview; 6/6 LMC/multiplayer compatibility and large modpack responsiveness; 5/5 repository and resource checks. New icons, base checker, HJSON, client.log and clean Git were confirmed by the maintainer. All feature work is frozen. This is maintainer-reported acceptance, not independently reproduced runtime or benchmark data. The final --final checker, exact artwork digest checks, final visual review and actual package verification remain pending. The four updated screenshots use underscore names; README and checker now reference them.

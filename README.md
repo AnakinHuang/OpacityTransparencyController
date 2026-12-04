@@ -20,9 +20,9 @@
 
 ## Development branch
 
-This is an unverified v2.0.1 integration candidate, not the published release. The public release remains v1.0.1. The new 0–200% relative rendering multiplier and optional enlarged projectile texture preview require local validation. See [review and test gate](docs/review-v2.0.1.md). Existing artwork/screenshots and download links still refer to the published baseline until the final asset update.
+This v2.0.1 integration candidate passed the maintainer's 33/33 functional checks and is feature-frozen. The public release remains v1.0.1; download links still refer to that release until publication. Updated artwork and screenshots are supplied by the maintainer. See [review and test gate](docs/review-v2.0.1.md). Final cross-repository review and package acceptance are pending.
 
-本分支为 v2.0.1 整合候选版，公开版本仍为 v1.0.1。0–200% 相对绘制倍率与可选放大纹理预览尚需实机验收，正式视觉资源及发行文档待统一更新。
+本分支为 v2.0.1 整合候选版，已通过维护者 33/33 功能验收并冻结功能。公开版本仍为 v1.0.1。新版图标与截图已由维护者提供，最终联合审查与发行包验收待完成。
 
 ## Why this mod?
 
@@ -46,10 +46,12 @@ That's why I created Projectile & Effect Opacity Controller.
 
 <table>
 <tr><th>Opacity Settings</th><th>透明度设置</th></tr>
-<tr><td><img src="docs/screenshots/settings-en.png" width="400" alt="English opacity configuration"></td><td><img src="docs/screenshots/settings-zh.png" width="400" alt="简体中文透明度配置"></td></tr>
+<tr><td><img src="docs/screenshots/settings_en.png" width="400" alt="English opacity configuration"></td><td><img src="docs/screenshots/settings_zh.png" width="400" alt="简体中文透明度配置"></td></tr>
+<tr><th>In-game demonstration</th><th>实机演示</th></tr>
+<tr><td><img src="docs/screenshots/demo_en.png" width="400" alt="English demonstration"></td><td><img src="docs/screenshots/demo_zh.png" width="400" alt="中文实机演示"></td></tr>
 </table>
 
-Both languages use the same native configuration controls. The screenshots above show the previous published version.
+Both languages use the same native configuration controls. These are maintainer-supplied screenshots of the accepted v2.0.1 candidate.
 
 中英文界面均使用相同的原生配置控件。
 

@@ -58,9 +58,11 @@ if args.final:
         p = root / name
         require(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == digest,
                 "Final supplied artwork differs: " + name)
-    for name in ("docs/screenshots/settings-en.png","docs/screenshots/settings-zh.png"):
-        require(png_size(name) is not None, "Missing/invalid screenshot " + name)
     readme = read("README.md")
+    for name in ("docs/screenshots/settings_en.png", "docs/screenshots/settings_zh.png",
+                 "docs/screenshots/demo_en.png", "docs/screenshots/demo_zh.png"):
+        require(png_size(name) is not None, "Missing/invalid screenshot " + name)
+        require(name in readme, "Missing README screenshot reference " + name)
     require("version-2.0.1-" in readme and "## Development branch" not in readme, "README still describes a candidate")
     require("Development candidate only" not in read("RELEASE_NOTES.md"), "Release notes still describe a candidate")
 for error in errors:
