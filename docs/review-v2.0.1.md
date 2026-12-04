@@ -31,3 +31,5 @@ References: [tML Projectile patch](https://github.com/tModLoader/tModLoader/blob
 - [ ] Coordinate all three v2.0.1 tags, releases and Workshop updates only after acceptance; update collection last.
 
 No live effect simulation is attempted. Preview is only a texture sample, not an accurate representation of trails, shaders, dynamic lighting or particles. All changes remain on dev/v2.0.1; no public release yet.
+
+The final checker additionally compares SHA-256 digests of all three supplied icons, not just dimensions. Native integer [Slider] uses IntRangeElement; direct numeric typing is provided by the optional LMC editor, not by PEOC's native slider itself. Corrected prior public wording without altering controls. The candidate's previews are automatic where available (not a separate setting).

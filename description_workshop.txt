@@ -17,7 +17,7 @@ Inspired by Fargo's Mutant Mod, this mod adjusts projectile drawing colors rathe
 [h2]✨ Features[/h2]
 [list]
 [*]Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
-[*]Native slider and precise numeric input, 0–200%, in increments of 1%.
+[*]Native integer sliders, 0–200% in increments of 1%; optional precise input through Live Mod Config.
 [*]Immediate visual adjustment after saving configuration; no reload required.
 [*]Optional orbital/aura type lists and an exclusion list; enlarged native projectile texture preview on hover where available.
 [*]Client-only multiplayer support; no server installation or custom network packets required.
@@ -31,7 +31,7 @@ Open Mod Configuration → Projectile & Effect Opacity Controller → Opacity se
 Use the optional type lists for effects that are difficult to classify automatically. Exclusions always take priority.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Tested by the maintainer in single-player, multiplayer (including a server without this mod) and Calamity gameplay. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ below 100%; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+The previous public baseline was tested by the maintainer in single-player, multiplayer (including a server without this mod) and Calamity gameplay; new candidate behavior requires regression tests. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
 [hr][/hr]
 [h1]弹幕与特效透明度控制器[/h1]
@@ -51,7 +51,7 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 [h2]✨ 主要功能[/h2]
 [list]
 [*]八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
-[*]原生滑动条与精确数值输入，范围 0–200%，步进 1%。
+[*]原生整数滑块，范围 0–200%，步进 1%；可选通过 Live Mod Config 精确输入。
 [*]保存配置后即时生效，无需重新加载模组。
 [*]支持手动环绕物、光环分类及排除列表；悬停时尽可能显示放大弹幕纹理预览。
 [*]纯客户端联机支持，无需服务器安装，不发送自定义网络包。
@@ -65,7 +65,7 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 对于难以自动分类的特效，可通过手动类型列表辅助调整。排除列表始终优先。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；低于 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+此前公开版本已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试；新候选版需重新验收。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]

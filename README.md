@@ -35,7 +35,7 @@ That's why I created Projectile & Effect Opacity Controller.
 ## ✨ Features
 
 - Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
-- Native slider and precise numeric input, 0–200%, in increments of 1%.
+- Native integer sliders, 0–200% in increments of 1%; optional precise input through Live Mod Config.
 - Immediate visual adjustment after saving configuration; no reload required.
 - Optional orbital/aura type lists and an exclusion list, with a best-effort enlarged animated texture preview when hovering a native picker entry.
 - Client-only multiplayer support; no server installation or custom network packets required.
@@ -49,7 +49,7 @@ That's why I created Projectile & Effect Opacity Controller.
 <tr><td><img src="docs/screenshots/settings-en.png" width="400" alt="English opacity configuration"></td><td><img src="docs/screenshots/settings-zh.png" width="400" alt="简体中文透明度配置"></td></tr>
 </table>
 
-Both languages use the same native configuration controls. Screenshots below show the previous published version.
+Both languages use the same native configuration controls. The screenshots above show the previous published version.
 
 中英文界面均使用相同的原生配置控件。
 
@@ -86,7 +86,7 @@ This is a client-only mod. Each player controls their own screen; neither the se
 
 Inspired by Fargo's Mutant Mod, the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks.
 
-Tested by the maintainer in single-player, multiplayer (including a server without this mod) and Calamity gameplay. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ below 100%; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+The previous public baseline was tested by the maintainer in single-player, multiplayer (including a server without this mod) and Calamity gameplay; new candidate behavior requires regression tests. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
 ## 📦 Installation
 
@@ -109,7 +109,7 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 ### 主要功能
 
 - 八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
-- 原生滑动条与精确数值输入，范围 0–200%，步进 1%。
+- 原生整数滑块，范围 0–200%，步进 1%；可选通过 Live Mod Config 精确输入。
 - 保存配置后即时生效，无需重新加载模组。
 - 支持手动环绕物、光环分类及排除列表；悬停原生选择器条目时尽可能显示放大动画纹理预览。
 - 纯客户端联机支持，无需服务器安装，不发送自定义网络包。
@@ -122,7 +122,7 @@ Tested by the maintainer in single-player, multiplayer (including a server witho
 
 手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
 
-本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；低于 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。此前公开版本已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试；新候选版需重新验收。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
 

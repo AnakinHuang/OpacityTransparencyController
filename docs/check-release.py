@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """PEOC static release checks; does not compile or inspect tmod files."""
 import argparse
+import hashlib
 from pathlib import Path
 import re
 import struct
@@ -48,6 +49,15 @@ require("Fargo Team" in license_text and license_text.count("MIT License") >= 2,
 for name in ("README.md","description.txt","description_workshop.txt","CHANGELOG.md","changelog.txt","RELEASE_NOTES.md","docs/review-v2.0.1.md"):
     read(name)
 if args.final:
+    expected_icons = {
+        "icon.png": "24e5097d0cfd50a0c66ad74543c57e357f7009dfd1de863e2c0161098107322a",
+        "icon_small.png": "492a284d5be436b0c28ff4788b6aee0444ff5fc92deb3b001fc4359e2354cbec",
+        "icon_workshop.png": "3f0e42f9518ba90a4dfef70deca3b93391f5efc16935e4549ef424763cdf5256",
+    }
+    for name, digest in expected_icons.items():
+        p = root / name
+        require(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == digest,
+                "Final supplied artwork differs: " + name)
     for name in ("docs/screenshots/settings-en.png","docs/screenshots/settings-zh.png"):
         require(png_size(name) is not None, "Missing/invalid screenshot " + name)
     readme = read("README.md")
