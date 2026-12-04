@@ -1,0 +1,3 @@
+# Development and release
+
+Use tModLoader 1.4.4 ModSources and generated targets. Build + Reload locally. Keep accepted runtime code frozen unless a reproducible defect is found. Run `python docs/check-release.py` and `python docs/check-release.py --final`; inspect the actual .tmod separately. See [review](review-v2.0.1.md), [feature freeze](v2.0.1-feature-freeze.md), [historical review](release-readiness.md) and [publishing](publishing.md). Use the [release metadata archive](releases/README.md) for historical release text only; never move a published tag or replace its binary. Final publication follows series acceptance.

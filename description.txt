@@ -1,3 +1,11 @@
-Adjust eight categories of projectile opacity independently with native sliders (0–200%), with optional precise input through Live Mod Config. Client-side only, multiplayer friendly, English and Simplified Chinese. No additional dependencies. Gameplay is unchanged by the mod's visual adjustments.
+Projectile & Effect Opacity Controller
+Your effects. Your control.
+Sometimes, less is more.
 
-弹幕与特效透明度控制器：八项独立绘制倍率调节（0–200%，100% 保留原样），支持原生滑块及可选的 Live Mod Config 精确输入、纯客户端联机、中英文双语。无前置依赖，不修改游戏机制。
+Adjust eight projectile categories independently with native integer sliders (0-200%, step 1%; 100% preserves native drawing). Manual type lists, exclusions and enlarged texture previews where available. Optional precise input through Live Mod Config. Client-only, English and Simplified Chinese, no additional dependencies.
+
+弹幕与特效透明度控制器
+你的特效，由你掌控。
+有时候，少一点反而更好。
+
+八项独立相对绘制倍率调节（0-200%，步进 1%，100% 保留原样），支持手动分类、排除列表及可用时的放大纹理预览，可选通过 Live Mod Config 精确输入。纯客户端，中英双语，无额外前置依赖。

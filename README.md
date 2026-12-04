@@ -8,21 +8,15 @@
 
 *Sometimes, less is more.*
 
-![Version](https://img.shields.io/badge/version-1.0.1-dc2626)
+![Version](https://img.shields.io/badge/version-2.0.1-dc2626)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="./icon_workshop.png" width="480" alt="Projectile & Effect Opacity Controller artwork">
 
-[Steam Workshop — Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) · [Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
+[Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) · [Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
 
 </div>
-
-## Development branch
-
-This v2.0.1 integration candidate passed the maintainer's 33/33 functional checks and is feature-frozen. The public release remains v1.0.1; download links still refer to that release until publication. Updated artwork and screenshots are supplied by the maintainer. See [review and test gate](docs/review-v2.0.1.md). Final cross-repository review and package acceptance are pending.
-
-本分支为 v2.0.1 整合候选版，已通过维护者 33/33 功能验收并冻结功能。公开版本仍为 v1.0.1。新版图标与截图已由维护者提供，最终联合审查与发行包验收待完成。
 
 ## Why this mod?
 
@@ -35,7 +29,7 @@ That's why I created Projectile & Effect Opacity Controller.
 ## ✨ Features
 
 - Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
-- Native integer sliders, 0–200% in increments of 1%; optional precise input through Live Mod Config.
+- Native integer sliders, 0-200% in increments of 1%; optional precise input and eligible scalar default restoration through Live Mod Config (complex rule lists remain unchanged).
 - Immediate visual adjustment after saving configuration; no reload required.
 - Optional orbital/aura type lists and an exclusion list, with a best-effort enlarged animated texture preview when hovering a native picker entry.
 - Client-only multiplayer support; no server installation or custom network packets required.
@@ -65,7 +59,7 @@ Both languages use the same native configuration controls. These are maintainer-
 | Enabled | `true` |
 | Scope | Client-side |
 
-Open Mod Configuration → Projectile & Effect Opacity Controller → Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier; 101–200% amplifies supported draw colors up to channel saturation. It cannot make already opaque pixels more opaque or guarantee a brighter result for every effect. Keep hostile projectiles at 100% for combat visibility.
+Open Mod Configuration → Projectile & Effect Opacity Controller → Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier; 101-200% amplifies supported draw colors up to channel saturation. It cannot make already opaque pixels more opaque or guarantee a brighter result for every effect. Keep hostile projectiles at 100% for combat visibility.
 
 | Category | What it controls |
 | --- | --- |
@@ -86,9 +80,9 @@ This is a client-only mod. Each player controls their own screen; neither the se
 
 ## ⚡ How it works
 
-Inspired by Fargo's Mutant Mod, the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks.
+Inspired by Fargo's Mutant Mod, the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks. The UIElement.Draw detour checks the UI type on each UI draw, but preview-specific work runs only in PEOC's native config chooser. The preview is a texture sample rather than a full effect simulation.
 
-The previous public baseline was tested by the maintainer in single-player, multiplayer (including a server without this mod) and Calamity gameplay; new candidate behavior requires regression tests. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+The maintainer passed 33/33 functional checks on the v2.0.1 implementation, including both LMC filter modes, multiplayer with a server without PEOC, Calamity and large modpack responsiveness. No independent measured benchmark is claimed; final package and visual acceptance remain separate. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
 ## 📦 Installation
 
@@ -111,7 +105,7 @@ The previous public baseline was tested by the maintainer in single-player, mult
 ### 主要功能
 
 - 八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
-- 原生整数滑块，范围 0–200%，步进 1%；可选通过 Live Mod Config 精确输入。
+- 原生整数滑块，范围 0-200%，步进 1%；可选通过 Live Mod Config 精确输入及恢复符合条件的标量默认值（保留复杂规则列表）。
 - 保存配置后即时生效，无需重新加载模组。
 - 支持手动环绕物、光环分类及排除列表；悬停原生选择器条目时尽可能显示放大动画纹理预览。
 - 纯客户端联机支持，无需服务器安装，不发送自定义网络包。
@@ -120,30 +114,32 @@ The previous public baseline was tested by the maintainer in single-player, mult
 
 ### 使用与安装
 
-进入模组配置 → 弹幕与特效透明度控制器 → 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101–200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
+进入模组配置 → 弹幕与特效透明度控制器 → 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101-200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
 
 手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
 
-本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。此前公开版本已由维护者完成单人、多人联机（含未安装本模组的服务器）及灾厄环境测试；新候选版需重新验收。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。维护者已通过 v2.0.1 实现的 33/33 功能验收，包含 LMC 两种过滤模式、未安装 PEOC 的服务器联机、灾厄及大型整合包运行观察；未进行独立性能基准测量，最终发行包与视觉验收仍需单独完成。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
 
 ## Changelog / 更新日志
 
-Version 1.0.1 is a Workshop metadata and visual update to remove the incorrectly selected Translation category and add unified gold pixel-art borders to all three mod icons. English and Simplified Chinese localization, projectile rendering, configuration schema and client-only multiplayer behavior remain unchanged.
+v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review-v2.0.1.md).
 
-v1.0.1 修正创意工坊分类标签，移除误选的 Translation 标签，并为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。中英文支持、弹幕渲染、配置结构及纯客户端联机机制保持不变。 See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [release readiness review](docs/release-readiness.md).
+v2.0.1 整合已验收的 0-200% 相对绘制倍率、原生纹理放大预览及系列发行资源。
+
+## Anakin's QoL Collection / 同系列模组
+
+- Movement Speed Limiter - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- Live Mod Config - [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+
+All three mods work independently; LMC integration is optional. / 三个模组均可独立运行，LMC 联动为可选功能。
 
 ## 💬 Feedback & credits / 反馈与致谢
 
 Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues).
 
 Thanks to the tModLoader community and Fargo Team for inspiration. The rendering approach adapts [FargoGlobalProjectile.GetAlpha](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs) under MIT; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-Part of Anakin's QoL Collection:
-
-- Movement Speed Limiter — [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- Live Mod Config — [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
 
 ## License / 开源协议
 

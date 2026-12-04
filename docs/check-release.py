@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""PEOC static release checks; does not compile or inspect tmod files."""
+"""Static repository checks only; not a build, profiler or package inspector."""
 import argparse
 import hashlib
 from pathlib import Path
 import re
 import struct
-import sys
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--final", action="store_true")
 args = parser.parse_args()
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parents[1]
 errors = []
 
-def require(condition, message):
-    if not condition:
+def require(ok, message):
+    if not ok:
         errors.append(message)
 
 def read(name):
@@ -27,27 +26,83 @@ def png_size(name):
     if not p.is_file():
         return None
     with p.open("rb") as file:
-        header = file.read(24)
-    if len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+        h = file.read(24)
+    if len(h) != 24 or h[:8] != bytes.fromhex("89504e470d0a1a0a") or h[12:16] != b"IHDR":
         return None
-    return struct.unpack(">II", header[16:24])
+    return struct.unpack(">II", h[16:24])
 
-build = read("build.txt")
-require("version = 2.0.1" in build, "Expected v2.0.1")
-require("side = Client" in build, "Expected Client side")
-require("docs/*" in build and "description_workshop.txt" in build, "Incomplete build exclusions")
+build = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
+require(build.get("version") == "2.0.1", "Expected v2.0.1")
+require(build.get("side") == "Client", "Expected Client side")
+require(build.get("homepage") == "https://github.com/AnakinHuang/ProjectileEffectOpacity", "Source homepage")
+require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
+for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
+    require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
+# PEOC-specific configuration and localization contract.
 config = read("OpacityConfig.cs")
-require(config.count("Range(0, 200), Increment(1), Slider") == 8, "Expected 8 opacity ranges")
-for name, size in (("icon.png", (80,80)), ("icon_small.png",(30,30)), ("icon_workshop.png",(512,512))):
-    require(png_size(name) == size, "Wrong PNG dimensions: " + name)
-for language in ("en-US","zh-Hans"):
-    text = read(f"Localization/Config/{language}_Mods.ProjectileEffectOpacity.hjson")
-    for field in ("Enabled","Minions","Pets","LightPets","OwnProjectiles","OtherProjectiles","AccessoryOrbitals","AuraEffects","HostileProjectiles","OrbitalTypes","AuraTypes","ExcludedTypes"):
-        require(re.search(r"^\s*"+field+r":\s*\{", text, re.M), f"{language}: missing {field}")
+require("ConfigScope.ClientSide" in config, "Expected client config")
+require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in config, "Enabled default")
+fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
+          "AccessoryOrbitals", "AuraEffects", "HostileProjectiles")
+require(config.count("Range(0, 200), Increment(1), Slider") == 8, "Expected eight ranges")
+for field in fields:
+    require("[DefaultValue(100), Range(0, 200), Increment(1), Slider] public int " +
+            field + " { get; set; } = 100;" in config, "Range/default/step " + field)
+for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes"):
+    require("List<ProjectileDefinition> " + field in config, "Missing rule list " + field)
+
+def keys(lang):
+    data = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    require(data.endswith("\n"), lang + ": trailing newline")
+    result = []
+    stack = []
+    for line in data.splitlines():
+        if not line.strip():
+            continue
+        if line.strip() == "}":
+            if stack:
+                stack.pop()
+            else:
+                require(False, lang + ": unexpected closing group")
+            continue
+        key, sep, value = line.strip().partition(":")
+        require(bool(sep), lang + ": key syntax " + key)
+        full = ".".join(stack + [key])
+        result.append(full)
+        if value.strip() == "{":
+            stack.append(key)
+    require(not stack, lang + ": unclosed group")
+    require(len(set(result)) == len(result), lang + ": unique keys")
+    for field in ("Enabled",) + fields + ("OrbitalTypes", "AuraTypes", "ExcludedTypes"):
+        for suffix in ("Label", "Tooltip"):
+            require("Configs.OpacityConfig." + field + "." + suffix in result,
+                    lang + ": missing " + field + "." + suffix)
+    return result
+
+require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
 license_text = read("LICENSE")
-require("Fargo Team" in license_text and license_text.count("MIT License") >= 2, "Missing MIT attribution")
-for name in ("README.md","description.txt","description_workshop.txt","CHANGELOG.md","changelog.txt","RELEASE_NOTES.md","docs/review-v2.0.1.md"):
-    read(name)
+require("Fargo Team" in license_text and license_text.count("MIT License") >= 2,
+        "Missing packaged third-party MIT attribution")
+require("Fargo Team" in read("THIRD-PARTY-NOTICES.md"), "Missing third-party notice")
+for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
+    require(png_size(name) == (size, size), "Invalid icon " + name)
+readme = read("README.md")
+require("version-2.0.1-" in readme, "README version")
+require("MIT License" in read("LICENSE"), "Missing MIT license")
+require("## 2.0.1 " in read("CHANGELOG.md"), "Changelog version")
+for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review-v2.0.1.md"):
+    require(bool(read(name).strip()), "Empty " + name)
+for p in root.rglob("*.cs"):
+    if not any(x in (".git", "bin", "obj") for x in p.relative_to(root).parts):
+        require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8-sig"), re.M), "Merge markers " + str(p))
+# Reject long dash typography across tracked-style text resources; keep
+# mathematical minus glyphs and Chinese punctuation unchanged.
+for path in root.rglob("*"):
+    if not path.is_file() or any(part in {".git", ".idea", ".vs", ".vscode", "bin", "obj", "__pycache__"} for part in path.relative_to(root).parts):
+        continue
+    if path.suffix in {".cs", ".hjson", ".md", ".txt", ".py", ".json", ".csproj"} or path.name in {".gitignore", "LICENSE"}:
+        require(not any(chr(cp) in read(str(path.relative_to(root))) for cp in (0x2013, 0x2014)),
+                "Non-ASCII dash: " + str(path.relative_to(root)))
 if args.final:
     expected_icons = {
         "icon.png": "24e5097d0cfd50a0c66ad74543c57e357f7009dfd1de863e2c0161098107322a",
@@ -58,15 +113,22 @@ if args.final:
         p = root / name
         require(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == digest,
                 "Final supplied artwork differs: " + name)
-    readme = read("README.md")
-    for name in ("docs/screenshots/settings_en.png", "docs/screenshots/settings_zh.png",
-                 "docs/screenshots/demo_en.png", "docs/screenshots/demo_zh.png"):
-        require(png_size(name) is not None, "Missing/invalid screenshot " + name)
-        require(name in readme, "Missing README screenshot reference " + name)
-    require("version-2.0.1-" in readme and "## Development branch" not in readme, "README still describes a candidate")
-    require("Development candidate only" not in read("RELEASE_NOTES.md"), "Release notes still describe a candidate")
+    for name in ("icon.png", "icon_workshop.png"):
+        require(name in readme, "Missing README icon reference " + name)
+    for name in ("docs/releases/v1.0.0.md", "docs/releases/v1.0.1.md", "docs/releases/README.md"):
+        require(bool(read(name).strip()), "Empty " + name)
+    expected = ["demo_en.png", "demo_zh.png", "settings_en.png", "settings_zh.png"]
+    seen = {}
+    for name in expected:
+        rel = "docs/screenshots/" + name
+        require(png_size(rel) is not None and rel in readme, "Missing screenshot/reference " + rel)
+        if (root / rel).is_file():
+            digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+            if digest in seen:
+                require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
+            seen[digest] = name
 for error in errors:
     print("ERROR:", error)
 if errors:
-    sys.exit(1)
-print("Static checks passed; local compilation, visual review and package inspection remain separate.")
+    raise SystemExit(1)
+print("Static checks passed; compilation, visual review and package inspection remain separate.")
