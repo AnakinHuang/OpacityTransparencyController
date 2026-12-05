@@ -38,7 +38,7 @@ public sealed class ProjectilePickerPreview : ModSystem
             if (configUIType == null || optionType == null || pendingConfig == null ||
                 definition?.PropertyType != typeof(ProjectileDefinition))
             {
-                Mod.Logger.Warn("PEOC: native projectile preview UI unavailable; keeping normal picker.");
+                Mod.Logger.Warn("OTC: native projectile preview UI unavailable; keeping normal picker.");
                 return;
             }
 
@@ -48,7 +48,7 @@ public sealed class ProjectilePickerPreview : ModSystem
         catch (Exception ex)
         {
             failed = true;
-            Mod.Logger.Warn($"PEOC: optional preview unavailable: {ex.GetType().Name}");
+            Mod.Logger.Warn($"OTC: optional preview unavailable: {ex.GetType().Name}");
         }
     }
 
@@ -132,7 +132,7 @@ public sealed class ProjectilePickerPreview : ModSystem
         {
             // One failed optional preview must not break config rendering.
             failed = true;
-            Mod.Logger.Warn($"PEOC: optional projectile preview disabled: {ex.GetType().Name}");
+            Mod.Logger.Warn($"OTC: optional projectile preview disabled: {ex.GetType().Name}");
         }
     }
 

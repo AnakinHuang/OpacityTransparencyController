@@ -38,7 +38,7 @@ public sealed class AppearanceDrawHooks : ModSystem
         }
         catch (Exception ex)
         {
-            Mod.Logger.Warn("PEOC: attached-layer capture unavailable: " + ex.GetType().Name);
+            Mod.Logger.Warn("OTC: attached-layer capture unavailable: " + ex.GetType().Name);
         }
 
         try
@@ -49,7 +49,7 @@ public sealed class AppearanceDrawHooks : ModSystem
         }
         catch (Exception ex)
         {
-            Mod.Logger.Warn("PEOC: final player pass unavailable: " + ex.GetType().Name);
+            Mod.Logger.Warn("OTC: final player pass unavailable: " + ex.GetType().Name);
         }
 
         try
@@ -60,7 +60,7 @@ public sealed class AppearanceDrawHooks : ModSystem
         }
         catch (Exception ex)
         {
-            Mod.Logger.Warn("PEOC: final projectile color pass unavailable: " + ex.GetType().Name);
+            Mod.Logger.Warn("OTC: final projectile color pass unavailable: " + ex.GetType().Name);
         }
     }
 

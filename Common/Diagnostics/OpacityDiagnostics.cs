@@ -77,7 +77,7 @@ public sealed class OpacityDiagnostics : ModSystem
 
     private static void Header(string title)
     {
-        Main.NewText("[PEOC]", Accent);
+        Main.NewText("[OTC]", Accent);
         Main.NewText(title, Accent);
     }
 

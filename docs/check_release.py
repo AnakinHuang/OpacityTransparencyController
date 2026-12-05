@@ -32,17 +32,17 @@ def png_size(name):
     return struct.unpack(">II", h[16:24])
 
 build = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
-expected_title = "[c/BDA3F5:Projectile & Effect Opacity] [c/E3C989:Controller] [c/BDA3F5:弹幕召唤物与外观透明度][c/E3C989:控制器]"
+expected_title = "[c/BDA3F5:Opacity & Transparency] [c/E3C989:Controller] [c/BDA3F5:外观与特效透明度][c/E3C989:控制器]"
 require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
 clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
-require(clean_title == "Projectile & Effect Opacity Controller 弹幕召唤物与外观透明度控制器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
+require(clean_title == "Opacity & Transparency Controller 外观与特效透明度控制器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
 require(build.get("version") == "3.0.0", "Expected v3.0.0")
 require(build.get("side") == "Client", "Expected Client side")
 require(build.get("homepage") == "https://github.com/AnakinHuang/ProjectileEffectOpacity", "Source homepage")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
 for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", ".editorconfig", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
     require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
-# PEOC-specific configuration and localization contract.
+# OTC-specific configuration and localization contract.
 config = read("OpacityConfig.cs")
 require("ConfigScope.ClientSide" in config, "Expected client config")
 require("BackgroundColor(57, 45, 80, 216)" in config, "Native page theme")
@@ -71,7 +71,7 @@ require("opacity == 100" in equipment and "entry.color = Color.Transparent;" in 
 require("IsExcludedEquipment" in equipment and "preserved.Contains(entry.texture)" in equipment,
         "Equipment exclusion priority")
 diagnostics = read("Common/Diagnostics/OpacityDiagnostics.cs")
-require('Main.NewText("[PEOC]", Accent)' in diagnostics, "Standalone diagnostic header")
+require('Main.NewText("[OTC]", Accent)' in diagnostics, "Standalone diagnostic header")
 for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
     require("List<ProjectileDefinition> " + field in config, "Missing rule list " + field)
 

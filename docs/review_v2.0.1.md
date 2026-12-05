@@ -1,4 +1,4 @@
-# Projectile & Effect Opacity Controller v2.0.1 final source audit and release gate
+# Opacity & Transparency Controller v2.0.1 final source audit and release gate
 
 Baseline: published v1.0.1, main 4bdf9ebf5ba1ed7ecb069e908be537c98c4d9af1. Target v2.0.1 for coordinated series integration. The accepted runtime baseline was locally built and tested by us; this review independently inspects source, not the runtime or profiler.
 
@@ -26,17 +26,17 @@ References: [tML Projectile patch](https://github.com/tModLoader/tModLoader/blob
 - [ ] All eight categories, manual list precedence/conflict, missing types, hostile visibility, custom render bypass.
 - [ ] Native selector hover preview in all three lists, animation, different sprite sizes, unloaded/missing definitions, search, zoom, scroll, select, save/cancel, UI scale and main menu/in-game. Normal picker still usable if no preview. Verify logs and reload/unload.
 - [ ] [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) eight sliders and Enabled in both modes; exact 0/100/200, persistence; unsupported lists not shown.
-- [ ] Single-player, multiplayer (server without Projectile & Effect Opacity Controller), independent client settings, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)/large modpack. Compare FPS/frame times under repeatable heavy projectile load with previous release; no claim of no overhead.
+- [ ] Single-player, multiplayer (server without Opacity & Transparency Controller), independent client settings, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)/large modpack. Compare FPS/frame times under repeatable heavy projectile load with previous release; no claim of no overhead.
 - [ ] Exact final icon blobs, final screenshots, static checker, actual package inspection, clean source, final release metadata.
 - [ ] Coordinate all three v2.0.1 tags, releases and Workshop updates only after acceptance; update collection last.
 
 No live effect simulation is attempted. Preview is only a texture sample, not an accurate representation of trails, shaders, dynamic lighting or particles. All changes remain on dev/v2.0.1; no public release yet.
 
-The final checker additionally compares SHA-256 digests of all three supplied icons, not just dimensions. Native integer [Slider] uses IntRangeElement; direct numeric typing is provided by the optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) editor, not by Projectile & Effect Opacity Controller's native slider itself. Corrected prior public wording without altering controls. The candidate's previews are automatic where available (not a separate setting).
+The final checker additionally compares SHA-256 digests of all three supplied icons, not just dimensions. Native integer [Slider] uses IntRangeElement; direct numeric typing is provided by the optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) editor, not by Opacity & Transparency Controller's native slider itself. Corrected prior public wording without altering controls. The candidate's previews are automatic where available (not a separate setting).
 
 ## Feature freeze - 2026-12-04
 
-We reported **33/33** functional validation on the accepted Projectile & Effect Opacity Controller candidate, with runtime source unchanged at 4e6754931b190cb5963d703d80f6e7d47697dedc: 5/5 build and native settings; 8/8 rendering; 9/9 hover preview; 6/6 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/multiplayer compatibility and large modpack responsiveness; 5/5 repository and resource checks. New icons, base checker, HJSON, client.log and clean Git were confirmed by us. All feature work is frozen. This is our reported acceptance, not independently reproduced runtime or benchmark data. The final --final checker, exact artwork digest checks, final visual review and actual package verification remain pending. The four updated screenshots use underscore names; README and checker now reference them.
+We reported **33/33** functional validation on the accepted Opacity & Transparency Controller candidate, with runtime source unchanged at 4e6754931b190cb5963d703d80f6e7d47697dedc: 5/5 build and native settings; 8/8 rendering; 9/9 hover preview; 6/6 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/multiplayer compatibility and large modpack responsiveness; 5/5 repository and resource checks. New icons, base checker, HJSON, client.log and clean Git were confirmed by us. All feature work is frozen. This is our reported acceptance, not independently reproduced runtime or benchmark data. The final --final checker, exact artwork digest checks, final visual review and actual package verification remain pending. The four updated screenshots use underscore names; README and checker now reference them.
 
 ## Final source audit
 
@@ -60,8 +60,8 @@ Integration baseline `6d08acff9d3ba123384c5cea0e5567907eda406a`. All four C# fil
 - [ ] Build + Reload v2.0.1; actual .tmod package includes both MIT notices, localization, runtime and icons, excludes docs/IDE/generated files.
 - [ ] All eight ranges/defaults, old config migration, neutral/disabled/zero, 50/150/200 and saturated colors, all category precedence and manual rules.
 - [ ] Preview on all three lists, loaded/unloaded and animated textures, native search/zoom/scroll/select, UI scaling, reload/unload.
-- [ ] [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) both modes, exact values and eligible defaults, rule lists preserved; [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/Projectile & Effect Opacity Controller together.
-- [ ] Independent client install, server without Projectile & Effect Opacity Controller, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack observations, no new exceptions. Measured benchmark only if explicitly making a measured performance claim.
+- [ ] [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) both modes, exact values and eligible defaults, rule lists preserved; [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/Opacity & Transparency Controller together.
+- [ ] Independent client install, server without Opacity & Transparency Controller, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack observations, no new exceptions. Measured benchmark only if explicitly making a measured performance claim.
 - [ ] Final exact source/package and joint series acceptance before merge/tag/release or Workshop update.
 
 ## Final individual RC closure

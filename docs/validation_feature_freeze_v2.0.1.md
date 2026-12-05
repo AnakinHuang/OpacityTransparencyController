@@ -2,7 +2,7 @@
 
 2026-12-04. Accepted baseline: `4e6754931b190cb5963d703d80f6e7d47697dedc`.
 
-We reported Projectile & Effect Opacity Controller v2.0.1 functional validation **33/33**: 5 native settings/build, 8 rendering, 9 texture preview, 6 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/multiplayer and performance observations, 5 repository/resources. No new features or runtime changes planned. Projectile & Effect Opacity Controller is compatible with [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)'s accepted safe/relaxed modes. See [review](review_v2.0.1.md). This is our report, not an independent local build or measured performance benchmark. Final cross-repository static audit, resource/documentation alignment, combined regression and package acceptance are still required before publication. Main, tags and Workshop remain unchanged.
+We reported Opacity & Transparency Controller v2.0.1 functional validation **33/33**: 5 native settings/build, 8 rendering, 9 texture preview, 6 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)/multiplayer and performance observations, 5 repository/resources. No new features or runtime changes planned. Opacity & Transparency Controller is compatible with [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)'s accepted safe/relaxed modes. See [review](review_v2.0.1.md). This is our report, not an independent local build or measured performance benchmark. Final cross-repository static audit, resource/documentation alignment, combined regression and package acceptance are still required before publication. Main, tags and Workshop remain unchanged.
 
 ## Final integration
 

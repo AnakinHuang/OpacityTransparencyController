@@ -1,11 +1,11 @@
-# PEOC Opacity API v1
+# OTC Opacity API v1
 
-Optional client-side read-only integration via native Mod.Call for independent custom rendering that PEOC cannot identify automatically. Call on the game thread after content setup. Apply the returned percentage once; do not multiply draws already processed by PEOC.
+Optional client-side read-only integration via native Mod.Call for independent custom rendering that OTC cannot identify automatically. Call on the game thread after content setup. Apply the returned percentage once; do not multiply draws already processed by OTC.
 
 ```csharp
-if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod peoc) &&
-    peoc.Call("GetOpacityApiVersion") is int version && version == 1 &&
-    peoc.Call("GetEquipmentSlotOpacityV1", "Wings", player.wings) is int percent)
+if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod otc) &&
+    otc.Call("GetOpacityApiVersion") is int version && version == 1 &&
+    otc.Call("GetEquipmentSlotOpacityV1", "Wings", player.wings) is int percent)
 {
     // Only for your independent, otherwise unhandled custom draw.
     drawColor *= percent / 100f;
@@ -23,4 +23,4 @@ if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod peoc) &&
 
 Category identifiers: Minions, Pets, LightPets, OwnProjectiles, OtherProjectiles, AccessoryOrbitals, AuraEffects, HostileProjectiles, HeadAppearance, BodyAppearance, LegAppearance, EquipmentAppearance, WingAppearance, ShoeAppearance, WeaponAppearance, MountAppearance, GrapplingHooks. Exact case, nonlocalized. Disabled master switch returns neutral 100 for valid requests. Invalid argument shapes, unknown categories and out-of-range equipment slot/mount IDs return null. Slot bounds are validated against native texture-array lengths; a valid index is not proof that an asset has loaded or that an independent draw belongs to it. Dedicated server data queries return null. No guarantee of overriding other mods or shaders. Queries may lazily resolve rule caches but do not emit debug samples or change settings. No mandatory dependency, registration, callbacks, or packets. Native Mod.Call follows the tML ExampleMod/Boss Checklist integration pattern.
 
-The experimental ForceAbsoluteOpacity setting changes PEOC's own recognized final draw paths only. API v1 still returns requested percentages, not GPU alpha or a promise of absolute replacement. Consumers using their own drawing code remain responsible for its blend/shader behavior. At 100% force mode may change identified draw colors; ordinary relative mode remains neutral. Exclusions still return 100; do not use that result as an instruction to override another renderer's alpha.
+The experimental ForceAbsoluteOpacity setting changes OTC's own recognized final draw paths only. API v1 still returns requested percentages, not GPU alpha or a promise of absolute replacement. Consumers using their own drawing code remain responsible for its blend/shader behavior. At 100% force mode may change identified draw colors; ordinary relative mode remains neutral. Exclusions still return 100; do not use that result as an instruction to override another renderer's alpha.

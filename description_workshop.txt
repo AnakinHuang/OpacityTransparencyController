@@ -1,4 +1,4 @@
-[h1]Projectile & Effect Opacity Controller[/h1]
+[h1]Opacity & Transparency Controller[/h1]
 [b]Your effects. Your control.[/b]
 [i]Sometimes, less is more.[/i]
 
@@ -22,13 +22,13 @@ Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=25709310
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity settings. 100% preserves native drawing; 0% hides supported drawing; 50% halves the multiplier. 101-200% amplifies supported draw colors up to channel saturation, not absolute alpha above 100%. Keep hostile projectiles visible. Manual lists help classification; exclusions always take priority.
+Open Mod Configuration -> Opacity & Transparency Controller -> Opacity settings. 100% preserves native drawing; 0% hides supported drawing; 50% halves the multiplier. 101-200% amplifies supported draw colors up to channel saturation, not absolute alpha above 100%. Keep hostile projectiles visible. Manual lists help classification; exclusions always take priority.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Only your screen is affected. Damage, AI, collision, buffs and emitted light stay unchanged. Classification is heuristic; remote spawn sources may be missing. Particles, unsupported equipment layers and custom drawing bypassing GetAlpha or player draw data may remain visible; overlapping opacity mods can conflict. Some non-neutral vanilla colors may differ. We passed v2.0.1 release and joint regression checks, including servers without this mod; universal compatibility is not guaranteed.
 
 [hr][/hr]
-[h1]🇨🇳 弹幕召唤物与外观透明度控制器[/h1]
+[h1]🇨🇳 外观与特效透明度控制器[/h1]
 [b]你的特效，由你掌控。[/b]
 [i]有时候，少一点反而更好。[/i]
 
@@ -52,7 +52,7 @@ Only your screen is affected. Damage, AI, collision, buffs and emitted light sta
 [/list]
 
 [h2]🎮 使用方式[/h2]
-进入模组配置 -> 弹幕召唤物与外观透明度控制器 -> 透明度设置。100% 保留原样，0% 隐藏受支持绘制，50% 将倍率减半；101-200% 增强绘制颜色直至通道饱和，并非实际 Alpha 超过 100%。建议保留敌方弹幕可见性。手动列表辅助分类，排除列表始终优先。
+进入模组配置 -> 外观与特效透明度控制器 -> 透明度设置。100% 保留原样，0% 隐藏受支持绘制，50% 将倍率减半；101-200% 增强绘制颜色直至通道饱和，并非实际 Alpha 超过 100%。建议保留敌方弹幕可见性。手动列表辅助分类，排除列表始终优先。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 仅影响自己的画面，不修改伤害、AI、碰撞、Buff 或照明。分类为近似判断，远端生成来源可能缺失；独立粒子、不受支持的装备绘制层及绕过 GetAlpha 或玩家绘制数据的自定义绘制可能仍可见，同类透明度模组可能冲突，非 100% 时部分原版颜色可能不同。我们已通过 v2.0.1 发行及联合回归验收，包含未安装本模组的服务器联机，不保证兼容所有模组。

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./icon.png" width="80" alt="Projectile & Effect Opacity Controller icon">
+<img src="./icon.png" width="80" alt="Opacity & Transparency Controller icon">
 
-# Projectile & Effect Opacity Controller 弹幕召唤物与外观透明度控制器
+# Opacity & Transparency Controller 外观与特效透明度控制器
 
 **Your effects. Your control.**
 
@@ -12,7 +12,7 @@
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<img src="./icon_workshop.png" width="480" alt="Projectile & Effect Opacity Controller artwork">
+<img src="./icon_workshop.png" width="480" alt="Opacity & Transparency Controller artwork">
 
 [🎮 Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [🌐 English](#why-this-mod) / [🇨🇳 简体中文](#中文介绍) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975) / [📦 Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) / [💬 Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
 
@@ -26,7 +26,7 @@ In heavily modded Terraria, especially in late-game [Calamity](https://steamcomm
 
 I didn't want to give up my equipment or summons just to make combat easier to read. I wanted to control how visible each kind of effect is, independently, without changing what it does.
 
-That's why I created Projectile & Effect Opacity Controller.
+That's why I created Opacity & Transparency Controller.
 
 ## ✨ Features
 
@@ -63,7 +63,7 @@ Both languages use the same native configuration controls. These are our screens
 | Enabled | `true` |
 | Scope | Client-side |
 
-Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier; 101-200% amplifies supported draw colors up to channel saturation. It cannot make already opaque pixels more opaque or guarantee a brighter result for every effect. Keep hostile projectiles at 100% for combat visibility.
+Open Mod Configuration -> Opacity & Transparency Controller -> Opacity settings. Adjust each category and save. 100% leaves normal rendering unchanged; 0% makes supported projectile drawing transparent; 50% applies half the color/opacity multiplier; 101-200% amplifies supported draw colors up to channel saturation. It cannot make already opaque pixels more opaque or guarantee a brighter result for every effect. Keep hostile projectiles at 100% for combat visibility.
 
 | Category | What it controls |
 | --- | --- |
@@ -93,9 +93,9 @@ This is a client-only mod. Each player controls their own screen; neither the se
 
 ## ⚡ How it works
 
-Inspired by [Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073), the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks. The UIElement.Draw detour checks the UI type on each UI draw, but preview-specific work runs only in Projectile & Effect Opacity Controller's native config chooser. The preview is a texture sample rather than a full effect simulation.
+Inspired by [Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073), the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks. The UIElement.Draw detour checks the UI type on each UI draw, but preview-specific work runs only in Opacity & Transparency Controller's native config chooser. The preview is a texture sample rather than a full effect simulation.
 
-We passed 33/33 functional checks on the v2.0.1 implementation, including both [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes, multiplayer with a server without Projectile & Effect Opacity Controller, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack responsiveness. We subsequently passed all 33 final release checks, including package and visual acceptance. We also completed the three-mod joint regression and tooltip validation. No independent measured benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, unsupported equipment layers and custom rendering that bypasses GetAlpha or player draw data may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+We passed 33/33 functional checks on the v2.0.1 implementation, including both [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes, multiplayer with a server without Opacity & Transparency Controller, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack responsiveness. We subsequently passed all 33 final release checks, including package and visual acceptance. We also completed the three-mod joint regression and tooltip validation. No independent measured benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, unsupported equipment layers and custom rendering that bypasses GetAlpha or player draw data may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
 ## 📦 Installation
 
@@ -115,7 +115,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 我不想为了看清画面而舍弃装备或召唤物，也不想改变它们原有的功能。我只是想独立调整不同特效的可见程度，让战斗画面更清晰。
 
-于是，Projectile & Effect Opacity Controller 诞生了。
+于是，Opacity & Transparency Controller 诞生了。
 
 ### ✨ 主要功能
 
@@ -129,11 +129,11 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ### 📦 使用与安装
 
-进入模组配置 -> 弹幕召唤物与外观透明度控制器 -> 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101-200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
+进入模组配置 -> 外观与特效透明度控制器 -> 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101-200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
 
 手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
 
-本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。我们已通过 v2.0.1 实现的 33/33 功能验收，包含 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 两种过滤模式、未安装 Projectile & Effect Opacity Controller 的服务器联机、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)及大型整合包运行观察；随后我们通过最终发行验收 33/33，包含发行包与视觉验收；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、不受支持的装备绘制层及绕过 GetAlpha 或玩家绘制数据的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。我们已通过 v2.0.1 实现的 33/33 功能验收，包含 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 两种过滤模式、未安装 Opacity & Transparency Controller 的服务器联机、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)及大型整合包运行观察；随后我们通过最终发行验收 33/33，包含发行包与视觉验收；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、不受支持的装备绘制层及绕过 GetAlpha 或玩家绘制数据的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
 
@@ -177,13 +177,13 @@ Thanks to the tModLoader community and Fargo Team for inspiration. The rendering
 - Expand to seventeen independent opacity controls: the original eight projectile categories, accessories/wings/footwear, head/body/leg armor and vanity, held weapons, mounts and grappling hooks (0-200%, step 1%, default 100%).
 - Generic attached player draw-layer matching, including custom wings and held-item glow layers; optional final relative opacity pass (off by default).
 - Add item-based equipment, weapon and mount exclusions, plus manual weapon and hook projectile types. Shared visual slots are preserved; existing manual projectile rules retain precedence.
-- Add local Debug Mode (off by default), with muted rose, standalone [PEOC] headings and bounded first-observation reports.
+- Add local Debug Mode (off by default), with amethyst, standalone [OTC] headings and bounded first-observation reports.
 - Cache resolved definition rules on native config changes; keep the native projectile preview, client-only operation and optional Live Mod Config scalar editing.
 
 - 扩展至十七项独立不透明度控制：原八项弹幕分类、饰品、翅膀及鞋靴、头部/身体/腿部盔甲与时装、手持武器、坐骑及钩爪（0-200%，步进 1%，默认 100%）。
 - 通用附属玩家绘制层识别，支持自定义翅膀及手持发光层；可选最终相对倍率（默认关闭）。
 - 新增装备、武器及坐骑物品排除，以及武器、钩爪手动弹幕类型；共享外观槽一起保留，原有手动弹幕规则优先。
-- 新增本地调试模式（默认关闭），柔和玫瑰粉色独占首行 [PEOC] 标识及限频的首次采样报告。
+- 新增本地调试模式（默认关闭），紫水晶色独占首行 [OTC] 标识及限频的首次采样报告。
 - 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
 
 Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on active visual slots. Optional attached-layer capture covers the wings, held-item and mount subtrees. Only supported draw colors are multiplied; skin, hair, equipment stats, light and network state are not deliberately modified. Coverage is best-effort, not universal; shader output can differ, and native armor can hide underlying skin. Exclusion is visual-slot based, not a guarantee of item-specific custom-layer ownership. See [v3.0.0 review](docs/review_v3.0.0.md).
