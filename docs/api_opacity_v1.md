@@ -1,10 +1,9 @@
 # OTC Opacity API v1
 
-The published internal name remains `ProjectileEffectOpacity`. The renamed development candidate is `OpacityTransparencyController`; the fallback below is for testing only, not an approved identity migration. Do not apply both providers. Optional client-side read-only integration via native Mod.Call for independent custom rendering that OTC cannot identify automatically. Call on the game thread after content setup. Apply the returned percentage once; do not multiply draws already processed by OTC.
+The public name is Opacity & Transparency Controller and the GitHub repository is `OpacityTransparencyController`; the stable native lookup remains `ProjectileEffectOpacity`. Optional client-side read-only integration via native Mod.Call for independent custom rendering that OTC cannot identify automatically. Call on the game thread after content setup. Apply the returned percentage once; do not multiply draws already processed by OTC.
 
 ```csharp
-if ((ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod otc) ||
-     ModLoader.TryGetMod("OpacityTransparencyController", out otc)) &&
+if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod otc) &&
     otc.Call("GetOpacityApiVersion") is int version && version == 1 &&
     otc.Call("GetEquipmentSlotOpacityV1", "Wings", player.wings) is int percent)
 {

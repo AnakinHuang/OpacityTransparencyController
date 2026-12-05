@@ -1,12 +1,12 @@
 using System;
 using Microsoft.Xna.Framework;
 using MonoMod.RuntimeDetour;
-using OpacityTransparencyController.Common.Diagnostics;
+using ProjectileEffectOpacity.Common.Diagnostics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace OpacityTransparencyController.Common.Rendering;
+namespace ProjectileEffectOpacity.Common.Rendering;
 
 // Narrow public-method detours, not SpriteBatch or lighting detours.
 // Each optional hook can fail independently, leaving native hooks available.

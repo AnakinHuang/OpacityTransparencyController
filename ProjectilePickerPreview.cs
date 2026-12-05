@@ -9,7 +9,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using Terraria.UI;
 
-namespace OpacityTransparencyController;
+namespace ProjectileEffectOpacity;
 
 // Optional visual enhancement for this mod's own native config chooser.
 // tML's chooser and pending config are internal. Resolve only exact known

@@ -78,7 +78,7 @@ for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTyp
     require("List<ProjectileDefinition> " + field in config, "Missing rule list " + field)
 
 def keys(lang):
-    data = read("Localization/Config/" + lang + "_Mods.OpacityTransparencyController.hjson")
+    data = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
     require(data.splitlines()[0] == 'DisplayName: "' + expected_title + '"', lang + ": identical bilingual native title")
     result = []
@@ -119,6 +119,10 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+require({p.name for p in (root / "Localization").rglob("*.hjson")} == {"en-US_Mods.ProjectileEffectOpacity.hjson", "zh-Hans_Mods.ProjectileEffectOpacity.hjson"}, "Exact native localization file names; remove obsolete duplicates only after backup")
+require((root / "ProjectileEffectOpacity.csproj").is_file() and "class ProjectileEffectOpacity : Mod" in read("ProjectileEffectOpacity.cs"), "Published internal identity")
+require(not (root / "OpacityTransparencyController.csproj").exists() and not (root / "OpacityTransparencyController.cs").exists(), "No abandoned renamed identity")
+require(root.name == "ProjectileEffectOpacity", "Source folder must be ProjectileEffectOpacity (repository name is different)")
 license_text = read("LICENSE")
 require("Fargo Team" in license_text and license_text.count("MIT License") >= 2,
         "Missing packaged third-party MIT attribution")
@@ -155,9 +159,6 @@ for path in root.rglob("*"):
         require(chr(0xFFFD) not in content and not any(ord(c) < 32 and c not in "\t\n\r" for c in content),
                 "Corrupt text/control character: " + str(path.relative_to(root)))
 if args.final:
-    # The renamed source tree currently produces a different tML internal
-    # name. Never confuse a repository rename with a Workshop migration.
-    require(False, "OTC identity migration unresolved: published ProjectileEffectOpacity / Workshop 3850014669. Restore published identity or validate a supported migration before clearing this gate.")
     expected_icons = {
         "icon.png": "24e5097d0cfd50a0c66ad74543c57e357f7009dfd1de863e2c0161098107322a",
         "icon_small.png": "492a284d5be436b0c28ff4788b6aee0444ff5fc92deb3b001fc4359e2354cbec",

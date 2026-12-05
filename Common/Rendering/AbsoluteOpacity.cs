@@ -1,7 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 
-namespace OpacityTransparencyController.Common.Rendering;
+namespace ProjectileEffectOpacity.Common.Rendering;
 
 // Experimental replacement of the draw color's alpha, not GPU output alpha.
 // Terraria's normal AlphaBlend path expects premultiplied RGB. Recover an

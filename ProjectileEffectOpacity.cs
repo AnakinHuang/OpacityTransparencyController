@@ -1,11 +1,11 @@
 using System;
-using OpacityTransparencyController.Common.Rendering;
+using ProjectileEffectOpacity.Common.Rendering;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace OpacityTransparencyController;
+namespace ProjectileEffectOpacity;
 
-public sealed class OpacityTransparencyController : Mod
+public sealed class ProjectileEffectOpacity : Mod
 {
     public override object Call(params object[] args)
     {

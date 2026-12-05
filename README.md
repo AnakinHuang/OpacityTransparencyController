@@ -101,7 +101,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 - 🎮 **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669), then enable the mod in tModLoader.
 - 📦 **Manual:** Download [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/OpacityTransparencyController/releases/latest/download/ProjectileEffectOpacity.tmod) from the [latest published release](https://github.com/AnakinHuang/OpacityTransparencyController/releases/latest), place it in the tModLoader Mods directory and enable it.
-- 🛠️ **From source:** Place the source folder named `OpacityTransparencyController` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, select **Build + Reload**, then enable the mod. The renamed source folder is a development candidate only; the published mod still uses the internal name `ProjectileEffectOpacity`. Do not enable both packages or publish the candidate as an update until identity continuity is resolved.
+- 🛠️ **From source:** Place the source folder named `ProjectileEffectOpacity` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, select **Build + Reload**, then enable the mod. The GitHub repository is named `OpacityTransparencyController`, but the source folder and package must retain the published internal name `ProjectileEffectOpacity`. Clone with an explicit destination: `git clone https://github.com/AnakinHuang/OpacityTransparencyController.git ProjectileEffectOpacity`.
 
 <a name="中文介绍"></a>
 

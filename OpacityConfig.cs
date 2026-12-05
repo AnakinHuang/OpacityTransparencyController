@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.ComponentModel;
-using OpacityTransparencyController.Common.Diagnostics;
-using OpacityTransparencyController.Common.Rendering;
+using ProjectileEffectOpacity.Common.Diagnostics;
+using ProjectileEffectOpacity.Common.Rendering;
 using Terraria.ModLoader.Config;
 
-namespace OpacityTransparencyController;
+namespace ProjectileEffectOpacity;
 
 [BackgroundColor(57, 45, 80, 216)]
 public sealed class OpacityConfig : ModConfig

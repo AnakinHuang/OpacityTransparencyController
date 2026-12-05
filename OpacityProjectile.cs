@@ -1,13 +1,13 @@
 using System;
 using Microsoft.Xna.Framework;
-using OpacityTransparencyController.Common.Diagnostics;
-using OpacityTransparencyController.Common.Rendering;
+using ProjectileEffectOpacity.Common.Diagnostics;
+using ProjectileEffectOpacity.Common.Rendering;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace OpacityTransparencyController;
+namespace ProjectileEffectOpacity;
 
 public sealed class OpacityProjectile : GlobalProjectile
 {
