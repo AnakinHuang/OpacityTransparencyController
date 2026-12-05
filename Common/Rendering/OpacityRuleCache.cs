@@ -17,6 +17,7 @@ internal static class OpacityRuleCache
     private static readonly HashSet<int> WeaponProjectiles = new();
     private static readonly HashSet<int> HookProjectiles = new();
     private static readonly HashSet<int> ExcludedWeaponItems = new();
+    private static readonly HashSet<int> ExcludedMountTypes = new();
     private static readonly HashSet<(EquipType, int)> ExcludedSlots = new();
 
     internal static int IgnoredProjectileDefinitions { get; private set; }
@@ -31,6 +32,7 @@ internal static class OpacityRuleCache
         WeaponProjectiles.Clear();
         HookProjectiles.Clear();
         ExcludedWeaponItems.Clear();
+        ExcludedMountTypes.Clear();
         ExcludedSlots.Clear();
         IgnoredProjectileDefinitions = IgnoredEquipmentDefinitions = 0;
     }
@@ -72,6 +74,7 @@ internal static class OpacityRuleCache
     internal static bool IsWeaponProjectile(int type) => WeaponProjectiles.Contains(type);
     internal static bool IsHookProjectile(int type) => HookProjectiles.Contains(type);
     internal static bool IsExcludedWeapon(int type) => ExcludedWeaponItems.Contains(type);
+    internal static bool IsExcludedMount(int type) => ExcludedMountTypes.Contains(type);
 
     internal static bool IsOrbital(int type) => Orbitals.Contains(type);
     internal static bool IsAura(int type) => Auras.Contains(type);
@@ -85,13 +88,25 @@ internal static class OpacityRuleCache
         ExcludedSlots.Clear();
         IgnoredEquipmentDefinitions = 0;
         ExcludedWeaponItems.Clear();
+        ExcludedMountTypes.Clear();
         if (config.ExcludedWeapons != null)
         {
             foreach (var definition in config.ExcludedWeapons)
             {
                 int type = ResolveType(definition);
-                if (type > 0 && type < ItemLoader.ItemCount)
+                if (type > 0 && ContentSamples.ItemsByType.TryGetValue(type, out Item weapon) && weapon.damage > 0)
                     ExcludedWeaponItems.Add(type);
+                else
+                    IgnoredEquipmentDefinitions++;
+            }
+        }
+        if (config.ExcludedMounts != null)
+        {
+            foreach (var definition in config.ExcludedMounts)
+            {
+                int type = ResolveType(definition);
+                if (type > 0 && ContentSamples.ItemsByType.TryGetValue(type, out Item item) && item.mountType >= 0)
+                    ExcludedMountTypes.Add(item.mountType);
                 else
                     IgnoredEquipmentDefinitions++;
             }

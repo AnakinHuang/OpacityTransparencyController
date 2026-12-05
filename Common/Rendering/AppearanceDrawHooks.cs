@@ -77,8 +77,8 @@ public sealed class AppearanceDrawHooks : ModSystem
         AppearanceKind? kind = null;
         if (config.Enabled && config.IncludeAttachedDrawLayers && player != null)
         {
-            if (wings && player.wings > 0 && config.EquipmentAppearance != 100)
-                kind = AppearanceKind.Accessory;
+            if (wings && player.wings > 0 && config.WingAppearance != 100)
+                kind = AppearanceKind.Wings;
             else if (held && info.heldItem?.damage > 0 && config.WeaponAppearance != 100)
                 kind = AppearanceKind.Weapon;
             else if (mount && player.mount != null && player.mount.Active && config.MountAppearance != 100)

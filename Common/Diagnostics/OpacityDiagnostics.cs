@@ -130,6 +130,8 @@ public sealed class OpacityDiagnostics : ModSystem
             Line(Label(nameof(config.HeadAppearance)) + ": " + config.HeadAppearance + "% | " +
                 Label(nameof(config.BodyAppearance)) + ": " + config.BodyAppearance + "% | " +
                 Label(nameof(config.LegAppearance)) + ": " + config.LegAppearance + "%");
+            Line(Label(nameof(config.WingAppearance)) + ": " + config.WingAppearance + "% | " +
+                Label(nameof(config.ShoeAppearance)) + ": " + config.ShoeAppearance + "%");
             Line(Label(nameof(config.WeaponAppearance)) + ": " + config.WeaponAppearance + "% | " +
                 Label(nameof(config.MountAppearance)) + ": " + config.MountAppearance + "% | " +
                 Label(nameof(config.GrapplingHooks)) + ": " + config.GrapplingHooks + "%");
@@ -139,7 +141,7 @@ public sealed class OpacityDiagnostics : ModSystem
                 Line(L("FinalAvailability", L(AppearanceDrawHooks.FinalPlayerAvailable ? "Yes" : "No"),
                     L(AppearanceDrawHooks.FinalProjectileAvailable ? "Yes" : "No")));
             Line(L("ExtraLists", config.ExcludedWeapons?.Count ?? 0, config.WeaponProjectileTypes?.Count ?? 0,
-                config.GrapplingHookTypes?.Count ?? 0));
+                config.GrapplingHookTypes?.Count ?? 0, config.ExcludedMounts?.Count ?? 0));
             Line(L("Lists", config.OrbitalTypes?.Count ?? 0, config.AuraTypes?.Count ?? 0,
                 config.ExcludedTypes?.Count ?? 0, config.ExcludedEquipment?.Count ?? 0));
             if (OpacityRuleCache.IgnoredProjectileDefinitions > 0 || OpacityRuleCache.IgnoredEquipmentDefinitions > 0)

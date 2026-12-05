@@ -1,5 +1,83 @@
+using System;
+using ProjectileEffectOpacity.Common.Rendering;
+using Terraria;
 using Terraria.ModLoader;
 
 namespace ProjectileEffectOpacity;
 
-public sealed class ProjectileEffectOpacity : Mod { }
+public sealed class ProjectileEffectOpacity : Mod
+{
+    public override object Call(params object[] args)
+    {
+        if (args is { Length: 1 } && args[0] is "GetOpacityApiVersion")
+            return 1;
+        if (Main.dedServ || args == null || args.Length == 0)
+            return null;
+
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (args is { Length: 2 } && args[0] is "GetCategoryOpacityV1" && args[1] is string category)
+        {
+            int? value = category switch
+            {
+                "Minions" => config.Minions,
+                "Pets" => config.Pets,
+                "LightPets" => config.LightPets,
+                "OwnProjectiles" => config.OwnProjectiles,
+                "OtherProjectiles" => config.OtherProjectiles,
+                "AccessoryOrbitals" => config.AccessoryOrbitals,
+                "AuraEffects" => config.AuraEffects,
+                "HostileProjectiles" => config.HostileProjectiles,
+                "HeadAppearance" => config.HeadAppearance,
+                "BodyAppearance" => config.BodyAppearance,
+                "LegAppearance" => config.LegAppearance,
+                "EquipmentAppearance" => config.EquipmentAppearance,
+                "WingAppearance" => config.WingAppearance,
+                "ShoeAppearance" => config.ShoeAppearance,
+                "WeaponAppearance" => config.WeaponAppearance,
+                "MountAppearance" => config.MountAppearance,
+                "GrapplingHooks" => config.GrapplingHooks,
+                _ => null
+            };
+            if (!value.HasValue)
+                return null;
+            return config.Enabled ? Math.Clamp(value.Value, 0, 200) : 100;
+        }
+
+        if (args is { Length: 2 } && args[0] is "GetProjectileOpacityV1" &&
+            args[1] is Projectile projectile && projectile.active &&
+            projectile.TryGetGlobalProjectile<OpacityProjectile>(out var global))
+        {
+            int value = global.Resolve(projectile, config, out var resolved);
+            return new object[] { resolved.ToString(), Math.Clamp(value, 0, 200) };
+        }
+
+        if (args is { Length: 3 } && args[0] is "GetEquipmentSlotOpacityV1" &&
+            args[1] is string slotKind && args[2] is int slot && slot > 0 &&
+            Enum.TryParse(slotKind, out EquipType equip) && Enum.IsDefined(equip) &&
+            equip.ToString() == slotKind)
+        {
+            OpacityRuleCache.PrepareEquipment(config);
+            return !config.Enabled || OpacityRuleCache.IsExcludedEquipment(equip, slot)
+                ? 100 : EquipmentAppearancePlayer.Multiplier(config, EquipmentAppearancePlayer.Kind(equip));
+        }
+
+        if (args is { Length: 2 } && args[0] is "GetWeaponOpacityV1" && args[1] is int itemType &&
+            itemType > 0 && Terraria.ID.ContentSamples.ItemsByType.TryGetValue(itemType, out Item item) &&
+            item.damage > 0)
+        {
+            OpacityRuleCache.PrepareEquipment(config);
+            return !config.Enabled || OpacityRuleCache.IsExcludedWeapon(itemType)
+                ? 100 : Math.Clamp(config.WeaponAppearance, 0, 200);
+        }
+
+        if (args is { Length: 2 } && args[0] is "GetMountOpacityV1" && args[1] is int mountType &&
+            mountType >= 0)
+        {
+            OpacityRuleCache.PrepareEquipment(config);
+            return !config.Enabled || OpacityRuleCache.IsExcludedMount(mountType)
+                ? 100 : Math.Clamp(config.MountAppearance, 0, 200);
+        }
+
+        return null;
+    }
+}

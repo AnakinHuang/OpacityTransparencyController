@@ -14,6 +14,8 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 internal enum AppearanceKind
 {
     Accessory,
+    Wings,
+    Shoes,
     Head,
     Body,
     Legs,
@@ -89,7 +91,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             return;
         if (config.EquipmentAppearance == 100 && config.HeadAppearance == 100 &&
             config.BodyAppearance == 100 && config.LegAppearance == 100 &&
-            config.WeaponAppearance == 100 && config.MountAppearance == 100)
+            config.WeaponAppearance == 100 && config.MountAppearance == 100 &&
+            config.WingAppearance == 100 && config.ShoeAppearance == 100)
             return;
 
         var player = drawInfo.drawPlayer;
@@ -152,20 +155,23 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
 
         if (player.mount != null && player.mount.Active && player.mount._data is { } mount)
         {
-            AddMount(mount.backTexture);
-            AddMount(mount.backTextureGlow);
-            AddMount(mount.backTextureExtra);
-            AddMount(mount.backTextureExtraGlow);
-            AddMount(mount.frontTexture);
-            AddMount(mount.frontTextureGlow);
-            AddMount(mount.frontTextureExtra);
-            AddMount(mount.frontTextureExtraGlow);
+            bool mountExcluded = OpacityRuleCache.IsExcludedMount(player.mount.Type);
+            AddMount(mount.backTexture, mountExcluded);
+            AddMount(mount.backTextureGlow, mountExcluded);
+            AddMount(mount.backTextureExtra, mountExcluded);
+            AddMount(mount.backTextureExtraGlow, mountExcluded);
+            AddMount(mount.frontTexture, mountExcluded);
+            AddMount(mount.frontTextureGlow, mountExcluded);
+            AddMount(mount.frontTextureExtra, mountExcluded);
+            AddMount(mount.frontTextureExtraGlow, mountExcluded);
         }
 
         int adjusted = 0, excluded = 0;
         var data = drawInfo.DrawDataCache;
         bool useAttached = config.IncludeAttachedDrawLayers && ReferenceEquals(capturedList, data);
         bool wingExcluded = OpacityRuleCache.IsExcludedEquipment(EquipType.Wings, player.wings);
+        bool mountProtected = player.mount != null && player.mount.Active &&
+            OpacityRuleCache.IsExcludedMount(player.mount.Type);
         for (int i = 0; i < data.Count; i++)
         {
             DrawData entry = data[i];
@@ -175,7 +181,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             if (useAttached && attached.TryGetValue(i, out var origin) &&
                 ReferenceEquals(origin.Texture, entry.texture))
             {
-                if ((origin.Kind == AppearanceKind.Accessory && wingExcluded) ||
+                if ((origin.Kind == AppearanceKind.Wings && wingExcluded) ||
+                    (origin.Kind == AppearanceKind.Mount && mountProtected) ||
                     (origin.Kind == AppearanceKind.Weapon && !weapon))
                 {
                     excluded++;
@@ -221,6 +228,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
 
     internal static int Multiplier(OpacityConfig config, AppearanceKind kind) => Math.Clamp(kind switch
     {
+        AppearanceKind.Wings => config.WingAppearance,
+        AppearanceKind.Shoes => config.ShoeAppearance,
         AppearanceKind.Head => config.HeadAppearance,
         AppearanceKind.Body => config.BodyAppearance,
         AppearanceKind.Legs => config.LegAppearance,
@@ -235,8 +244,10 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
     private static Texture2D Loaded(Asset<Texture2D>[] assets, int index) =>
         assets != null && index >= 0 && index < assets.Length ? Loaded(assets[index]) : null;
 
-    private static AppearanceKind Kind(EquipType type) => type switch
+    internal static AppearanceKind Kind(EquipType type) => type switch
     {
+        EquipType.Wings => AppearanceKind.Wings,
+        EquipType.Shoes => AppearanceKind.Shoes,
         EquipType.Head => AppearanceKind.Head,
         EquipType.Body => AppearanceKind.Body,
         EquipType.Legs => AppearanceKind.Legs,
@@ -255,7 +266,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             AddTexture(Loaded(TextureAssets.GlowMask, glow), Kind(type), OpacityRuleCache.IsExcludedEquipment(type, slot));
     }
 
-    private void AddMount(Asset<Texture2D> asset) => AddTexture(Loaded(asset), AppearanceKind.Mount, false);
+    private void AddMount(Asset<Texture2D> asset, bool exclude) =>
+        AddTexture(Loaded(asset), AppearanceKind.Mount, exclude);
 
     private void AddTexture(Texture2D texture, AppearanceKind kind, bool exclude)
     {
