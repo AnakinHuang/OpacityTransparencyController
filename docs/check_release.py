@@ -42,6 +42,8 @@ require(build.get("homepage") == "https://github.com/AnakinHuang/ProjectileEffec
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
 for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", ".editorconfig", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
     require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
+require(".gitattributes" in build.get("buildIgnore", "").split(", "), "Exclude Git attributes")
+require((root / ".gitattributes").is_file() and "* text=auto eol=lf" in read(".gitattributes"), "LF checkout policy")
 # OTC-specific configuration and localization contract.
 config = read("OpacityConfig.cs")
 require("ConfigScope.ClientSide" in config, "Expected client config")
