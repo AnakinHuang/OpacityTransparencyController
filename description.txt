@@ -4,7 +4,7 @@ Sometimes, less is more.
 
 Adjust seventeen categories including projectiles, armor, accessories, wings, footwear, held weapons, mounts and hooks with native integer sliders (0-200%, step 1%; 100% preserves native drawing). Manual projectile rules, projectile/item exclusions, local debug mode and enlarged projectile texture previews where available. Optional precise input and eligible scalar default restoration through Live Mod Config. Client-only, English and Simplified Chinese, no additional dependencies.
 
-外观与特效透明度控制器
+透明度控制器
 你的特效，由你掌控。
 有时候，少一点反而更好。
 

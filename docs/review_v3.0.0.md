@@ -59,3 +59,7 @@ User-reported final feature-freeze baseline 60/60. Adopt Calamity-style native c
 ## Final visual refinement (pending in-game acceptance)
 
 The v3.0.0 feature freeze remains unchanged. The shared palette, localized titles and documentation asset names follow the [development standard](development_standard.md). Original PNG blobs are preserved; final icon replacement and target-build visual validation remain separate. Static checks do not establish compilation or runtime acceptance.
+
+## Final public title refinement (pending local acceptance)
+
+Use Opacity & Transparency Controller 透明度控制器, with the unchanged OTC abbreviation, English accent/suffix split, Chinese 透明度 / 控制器 split, internal name and Workshop identity. Verify the final display title, publication drafts and release checker locally.
