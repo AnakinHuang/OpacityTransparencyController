@@ -80,8 +80,8 @@ Configs: {
 			Label: Aura and shield projectiles
 			Tooltip:
 				'''
-				Zero-damage friendly projectiles, buff-sourced zero-damage
-				projectiles and optional selected types.
+				Zero-damage friendly projectiles,
+				buff-sourced zero-damage projectiles and optional selected types.
 				100% preserves normal drawing;
 				above 100% amplifies supported RGBA colors up to
 				saturation.
