@@ -139,7 +139,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ## 📋 Changelog / 更新日志
 
-v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [v2.0.1 release notes](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review-v2.0.1.md).
+v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [v2.0.1 release notes](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review_v2.0.1.md).
 
 v2.0.1 整合已验收的 0-200% 相对绘制倍率、原生纹理放大预览及系列发行资源。
 
@@ -156,7 +156,7 @@ All three mods work independently; [Live Mod Config](https://steamcommunity.com/
 
 Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues).
 
-Thanks to the tModLoader community and Fargo Team for inspiration. The rendering approach adapts [FargoGlobalProjectile.GetAlpha](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs) under MIT; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Thanks to the tModLoader community and Fargo Team for inspiration. The rendering approach adapts [FargoGlobalProjectile.GetAlpha](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs) under MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 📜 License / 开源协议
 
@@ -186,7 +186,7 @@ Thanks to the tModLoader community and Fargo Team for inspiration. The rendering
 - 新增本地调试模式（默认关闭），柔和玫瑰粉色独占首行 [PEOC] 标识及限频的首次采样报告。
 - 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
 
-Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on active visual slots. Optional attached-layer capture covers the wings, held-item and mount subtrees. Only supported draw colors are multiplied; skin, hair, equipment stats, light and network state are not deliberately modified. Coverage is best-effort, not universal; shader output can differ, and native armor can hide underlying skin. Exclusion is visual-slot based, not a guarantee of item-specific custom-layer ownership. See [v3.0.0 review](docs/review-v3.0.0.md).
+Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on active visual slots. Optional attached-layer capture covers the wings, held-item and mount subtrees. Only supported draw colors are multiplied; skin, hair, equipment stats, light and network state are not deliberately modified. Coverage is best-effort, not universal; shader output can differ, and native armor can hide underlying skin. Exclusion is visual-slot based, not a guarantee of item-specific custom-layer ownership. See [v3.0.0 review](docs/review_v3.0.0.md).
 
 装备外观通过原生玩家绘制数据 Hook 调整已知装备纹理及可选附属绘制层，不主动修改皮肤、头发、装备属性、照明或网络状态。独立自绘特效及特殊着色器可能不受影响，隐藏装备不会重新生成被原版省略的皮肤。装备排除基于外观槽，而非任意自定义绘制归属。开发分支需实机验收后发行。
 
@@ -204,7 +204,7 @@ Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on activ
 - Native localized sections, separate wing and footwear opacity, mount item exclusions and read-only Opacity API v1.
 - 原生双语分区、独立翅膀及鞋靴倍率、坐骑物品排除和只读 Opacity API v1。
 
-[Opacity API v1 / 透明度接口](docs/opacity-api-v1.md)
+[Opacity API v1 / 透明度接口](docs/api_opacity_v1.md)
 
 WingAppearance and ShoeAppearance now default to 100%; EquipmentAppearance controls remaining accessories. Mount exclusions use native item IDs and shared mount types. Manual projectile rules accept loaded positive IDs and follow runtime classification priority. All projectile categories can be excluded. Native pickers retain name/mod filters; unsupported rules are ignored at resolution without deleting saved definitions.
 

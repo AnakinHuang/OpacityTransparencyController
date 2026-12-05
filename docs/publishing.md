@@ -17,6 +17,6 @@ No server-side dependency or mod references should be declared. The mod is a cli
 - [Latest compiled package](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod)
 - Tagged source: `db49d5df4dd54f270417929a36d9d8cb47254c04`
 
-The v1.0.0 checklist was completed; see [release readiness review](release-readiness.md) for verification scope.
+The v1.0.0 checklist was completed; see [release readiness review](release_readiness.md) for verification scope.
 
-For v2.0.1, both static checks, final build/package validation and three-mod joint regression are required before Merge, Tag, GitHub Release and Workshop update. See [development](development.md) and [final review](review-v2.0.1.md).
+For v2.0.1, both static checks, final build/package validation and three-mod joint regression are required before Merge, Tag, GitHub Release and Workshop update. See [development](development.md) and [final review](review_v2.0.1.md).

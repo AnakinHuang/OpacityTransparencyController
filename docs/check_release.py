@@ -41,17 +41,17 @@ for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.m
 # PEOC-specific configuration and localization contract.
 config = read("OpacityConfig.cs")
 require("ConfigScope.ClientSide" in config, "Expected client config")
-require("BackgroundColor(69, 42, 54, 216)" in config, "Native page theme")
+require("BackgroundColor(57, 45, 80, 216)" in config, "Native page theme")
 require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in config, "Enabled default")
 fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
           "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance",
           "HeadAppearance", "BodyAppearance", "LegAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
 require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected seventeen ranges")
 for field in fields:
-    require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+\[BackgroundColor\(101, 62, 73, 224\)\]\s+\[SliderColor\(242, 154, 169\)\]\s+public int "
+    require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+\[SliderColor\(189, 163, 245\)\]\s+public int "
                       + field + r" \{ get; set; \} = 100;", config) is not None,
             "Range/default/step " + field)
-require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(101, 62, 73, 224\)\]\s+public bool DebugMode \{ get; set; \}", config)
+require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool DebugMode \{ get; set; \}", config)
         is not None, "Debug default off")
 for field in ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts"):
     require("List<ItemDefinition> " + field in config, "Missing item exclusion " + field)
@@ -74,6 +74,7 @@ for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTyp
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
+    require(any(line.startswith("DisplayName:") and "[c/BDA3F5:" in line for line in data.splitlines()), lang + ": localized mod title accent")
     result = []
     stack = []
     multiline = False
@@ -115,14 +116,14 @@ require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
 license_text = read("LICENSE")
 require("Fargo Team" in license_text and license_text.count("MIT License") >= 2,
         "Missing packaged third-party MIT attribution")
-require("Fargo Team" in read("THIRD-PARTY-NOTICES.md"), "Missing third-party notice")
+require("Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Missing third-party notice")
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
 require("version-3.0.0-" in readme, "README version")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
 require("## 3.0.0 " in read("CHANGELOG.md"), "Changelog version")
-for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review-v3.0.0.md", "docs/development-standard.md"):
+for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review_v3.0.0.md", "docs/development_standard.md"):
     require(bool(read(name).strip()), "Empty " + name)
 
 # Steam Workshop descriptions are limited to 8000 UTF-8 bytes, not characters.
@@ -171,6 +172,19 @@ if args.final:
             if digest in seen:
                 require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
             seen[digest] = name
+# Shared file naming; framework/culture/version exceptions are intentional.
+for path in (root / "docs").rglob("*"):
+    if not path.is_file() or "__pycache__" in path.parts:
+        continue
+    require("-" not in path.name, "Nonstandard hyphenated documentation/resource name: " + str(path.relative_to(root)))
+    if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
+        require(re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*\.[a-z0-9]+", path.name) is not None,
+                "Nonstandard visual asset name: " + str(path.relative_to(root)))
+        require(re.search(r"_\d+_(?:en|zh)(?:_|\.)", path.name) is None,
+                "Image sequence must follow language: " + str(path.relative_to(root)))
+for path in root.iterdir():
+    if path.is_file() and path.suffix in {".md", ".txt", ".py", ".png"}:
+        require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 for error in errors:
     print("ERROR:", error)
 if errors:

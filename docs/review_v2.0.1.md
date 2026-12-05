@@ -12,7 +12,7 @@ Baseline: published v1.0.1, main 4bdf9ebf5ba1ed7ecb069e908be537c98c4d9af1. Targe
 | Preview | Native ProjectileDefinitionOptionElement already draws animated thumbnails and supports zoom. Add best-effort enlarged animated texture only in this mod's config. One public UIElement.Draw detour, exact internal UI/field/property lookup during Load, no gameplay draw detours, no projectile instantiation, no new textures or synchronous load. Fall back on API mismatch or exception. Verify hook signature and clipping on installed tML. |
 | Performance | Existing classification is linear in optional lists, with no allocation on ordinary draw paths; no cache without profiling evidence. Preview performs a type check on UI draws, then scans only hovered branches in the exact config UI. No benchmarks yet; evaluate large modpacks, asset loading and UI responsiveness. |
 | Multiplayer | Client-only, no custom packets; remote spawn sources may be unavailable. No server installation required. |
-| License | Preserve original and Fargo MIT notices in LICENSE; THIRD-PARTY-NOTICES.md remains unchanged. |
+| License | Preserve original and Fargo MIT notices in LICENSE; THIRD_PARTY_NOTICES.md remains unchanged. |
 | Build | Normalize exclusions to series convention, including docs, IDE metadata and Workshop-only description. Verify actual tmod. |
 | Resources | We replaced all three icons and updated four screenshots; file references updated. Final icon hash and rendered README checks remain part of final gate. |
 | Compatibility | [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) can edit eight ordinary integer fields and Enabled in both filter modes; complex lists remain native-only. No compatibility registration needed. |
@@ -66,7 +66,7 @@ Integration baseline `6d08acff9d3ba123384c5cea0e5567907eda406a`. All four C# fil
 
 ## Final individual RC closure
 
-We reported 33/33 final release checks on 745e04781ec957dbf91df679cc74e5d5cc2ae210: 8/8 repository and resources, 8/8 formal build/package, 17/17 final compatibility and functional regression. Both checker modes, exact icon digests, four screenshots, both MIT notices in the actual package, standalone client installation, [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration including default restoration and rule-list retention, rendering, preview and clean logs passed. These are our reported results, not independently reproduced benchmarks. The final combined gate remains pending; see [joint release validation](joint-release-validation.md). Rebuild after packaged text changes. No runtime changes or publication.
+We reported 33/33 final release checks on 745e04781ec957dbf91df679cc74e5d5cc2ae210: 8/8 repository and resources, 8/8 formal build/package, 17/17 final compatibility and functional regression. Both checker modes, exact icon digests, four screenshots, both MIT notices in the actual package, standalone client installation, [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration including default restoration and rule-list retention, rendering, preview and clean logs passed. These are our reported results, not independently reproduced benchmarks. The final combined gate remains pending; see [joint release validation](validation_joint_release.md). Rebuild after packaged text changes. No runtime changes or publication.
 
 ## Final tooltip refinement
 
@@ -74,4 +74,4 @@ The eight long native opacity tooltips use explicit multiline HJSON text in both
 
 ## Final text and tooltip acceptance
 
-We completed 31/31 joint checks and 14/14 tooltip/publication checks at `5effa87f4cb409e850f1c2b4a564b57deaf3b2b7`. The subsequent document-only pass leaves all accepted C# and HJSON unchanged. See [joint release validation](joint-release-validation.md). Rebuild the package for final text and retain the tested runtime baseline.
+We completed 31/31 joint checks and 14/14 tooltip/publication checks at `5effa87f4cb409e850f1c2b4a564b57deaf3b2b7`. The subsequent document-only pass leaves all accepted C# and HJSON unchanged. See [joint release validation](validation_joint_release.md). Rebuild the package for final text and retain the tested runtime baseline.

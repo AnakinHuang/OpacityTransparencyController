@@ -28,7 +28,7 @@ internal enum OpacityCategory
 // The draw hooks record numbers only; local chat is emitted from update.
 public sealed class OpacityDiagnostics : ModSystem
 {
-    private static readonly Color Accent = new(242, 154, 169);
+    private static readonly Color Accent = new(189, 163, 245);
     private static readonly int[] Types = new int[(int)OpacityCategory.Count];
     private static readonly int[] Values = new int[(int)OpacityCategory.Count];
     private static int seen, pending;
