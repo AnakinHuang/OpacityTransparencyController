@@ -55,7 +55,9 @@ require("List<ItemDefinition> ExcludedEquipment" in config, "Equipment exclusion
 require("OpacityRuleCache.Invalidate()" in config, "Cache invalidation on native save")
 equipment = read("Common/Rendering/EquipmentAppearancePlayer.cs")
 require("override void TransformDrawData(ref PlayerDrawSet drawInfo)" in equipment, "Native equipment hook")
-require("opacity == 100" in equipment and "data.RemoveAt(i)" in equipment, "Neutral/zero path")
+require("opacity == 100" in equipment and "entry.color = Color.Transparent;" in equipment and
+        "entry.shader = 0;" in equipment and "data.RemoveAt(" not in equipment,
+        "Neutral/zero path and retained draw indices")
 require("IsExcludedEquipment" in equipment and "preserved.Contains(entry.texture)" in equipment,
         "Equipment exclusion priority")
 diagnostics = read("Common/Diagnostics/OpacityDiagnostics.cs")
@@ -97,7 +99,7 @@ def keys(lang):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
     for field in ("Settings", "Disabled", "Samples", "Yes", "No", "Lists",
-                  "Projectile", "Equipment", "Excluded", "Unclassified"):
+                  "Projectile", "Equipment", "IgnoredRules", "Excluded", "Unclassified"):
         require("Diagnostics." + field in result, lang + ": missing diagnostic " + field)
     return result
 

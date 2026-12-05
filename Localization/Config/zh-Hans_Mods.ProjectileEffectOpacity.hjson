@@ -152,8 +152,9 @@ Diagnostics: {
 	Yes: 是
 	No: 否
 	Lists: 规则列表数量（环绕 / 光环 / 弹幕排除 / 装备排除）：{0} / {1} / {2} / {3}
-	Projectile: {0}：{1}（ID {2}），倍率 {3}%
+	Projectile: "{0}：{1}（ID {2}），倍率 {3}%"
 	Equipment: 本地装备绘制样本：已调整 {0} 项，已保护 {1} 项；倍率 {2}%
+	IgnoredRules: 无法解析或不支持的规则：弹幕 {0} 项，装备 {1} 项。
 	Excluded: 已排除弹幕
 	Unclassified: 未分类弹幕
 }

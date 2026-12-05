@@ -28,7 +28,11 @@ Build + Reload and clean HJSON; native config old values/defaults; both language
 
 ## Follow-up source review
 
-- tML ModType.Clone and Cloning source inspected: scratch texture sets are now lazy, independently reset on clone, and not allocated for neutral/disabled players. Protect held-item texture and glow mask where shared; for zero opacity remove matched draw records in reverse order so a dye shader cannot render those records. At other values only the draw color is changed. Underlying hidden skin is still not reconstructed.
+- tML ModType.Clone and Cloning source inspected: scratch texture sets are now lazy, independently reset on clone, and not allocated for neutral/disabled players. Protect held-item texture and glow mask where shared; see the final renderer-index correction below for the zero-opacity path. At other values only the draw color is changed. Underlying hidden skin is still not reconstructed.
 - Local equipment debug observes the actual local player's non-shadow draw, including a zero-match sample. Projectile samples include the localized projectile name and ID. Use native Lang.GetProjectileName, not a custom lookup.
 - Update the static release checker to v3.0.0 (nine ranges, new fields/lists and diagnostics, shared EditorConfig packaging exclusion). Preserve final artwork digests and Workshop byte-limit check. Replace the old blanket typography restriction, which conflicts with the accepted shared Unicode standard, with invalid text/control-character checks. Historical release links are not repointed to the new notes.
 - Static source and remote file checks are distinct from executing the complete local checker or tML build. Final runtime tests remain pending.
+
+## Final renderer-index and diagnostics correction
+
+Native PlayerDrawLayers.DrawPlayer_27_HeldItem / DrawPlayer_31_ProjectileOverArm store projectileDrawPosition as the current DrawDataCache count; DrawPlayer_RenderAllLayers compares that index while rendering. Do not remove or reorder any records. At 0% set the matched record color to transparent and shader to 0 (the default shader), without modifying player dye state. Other values preserve the shader. This supersedes the intermediate remove-at-zero implementation. Debug reports now also show unresolved projectile rules and unsupported/unresolved equipment definitions; list entries remain serialized. Quote localized strings beginning with a placeholder brace so HJSON parses them as strings. No local build performed.

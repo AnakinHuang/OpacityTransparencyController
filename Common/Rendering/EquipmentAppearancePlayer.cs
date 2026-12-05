@@ -91,9 +91,9 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         int adjusted = 0, excluded = 0;
         float multiplier = opacity / 100f;
         var data = drawInfo.DrawDataCache;
-        // Walk backwards so a zero-opacity record can be removed without
-        // disturbing the relative order of the remaining draw records.
-        for (int i = data.Count - 1; i >= 0; i--)
+        // Vanilla records the held projectile's insertion index while
+        // building this list. Never remove, insert or reorder draw records.
+        for (int i = 0; i < data.Count; i++)
         {
             DrawData entry = data[i];
             if (entry.texture == null)
@@ -108,12 +108,16 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                 continue;
 
             if (opacity == 0)
-                data.RemoveAt(i); // A dye shader cannot revive a removed record.
-            else
             {
-                entry.color *= multiplier;
-                data[i] = entry;
+                entry.color = Color.Transparent;
+                // Use the normal transparent draw for this record only.
+                // A custom dye shader could otherwise ignore zero color.
+                entry.shader = 0;
             }
+            else
+                entry.color *= multiplier;
+
+            data[i] = entry;
             adjusted++;
         }
 

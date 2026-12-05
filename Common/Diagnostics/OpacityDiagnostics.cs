@@ -111,6 +111,10 @@ public sealed class OpacityDiagnostics : ModSystem
 
         if (dirty)
         {
+            // A debug report may be requested before either render hook has
+            // sampled a texture. Resolve the rule lists now, only in debug.
+            OpacityRuleCache.PrepareProjectiles(config);
+            OpacityRuleCache.PrepareEquipment(config);
             Header(L("Settings"));
             Line(Label(nameof(config.Enabled)) + ": " + L(config.Enabled ? "Yes" : "No"));
             Line(Label(nameof(config.Minions)) + ": " + config.Minions + "% | " +
@@ -124,6 +128,9 @@ public sealed class OpacityDiagnostics : ModSystem
                 Label(nameof(config.EquipmentAppearance)) + ": " + config.EquipmentAppearance + "%");
             Line(L("Lists", config.OrbitalTypes?.Count ?? 0, config.AuraTypes?.Count ?? 0,
                 config.ExcludedTypes?.Count ?? 0, config.ExcludedEquipment?.Count ?? 0));
+            if (OpacityRuleCache.IgnoredProjectileDefinitions > 0 || OpacityRuleCache.IgnoredEquipmentDefinitions > 0)
+                Line(L("IgnoredRules", OpacityRuleCache.IgnoredProjectileDefinitions,
+                    OpacityRuleCache.IgnoredEquipmentDefinitions));
             dirty = false;
             lastReport = now;
             reported = true;

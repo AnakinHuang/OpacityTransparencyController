@@ -16,6 +16,9 @@ internal static class OpacityRuleCache
     private static readonly HashSet<int> ExcludedProjectiles = new();
     private static readonly HashSet<(EquipType, int)> ExcludedSlots = new();
 
+    internal static int IgnoredProjectileDefinitions { get; private set; }
+    internal static int IgnoredEquipmentDefinitions { get; private set; }
+
     internal static void Invalidate()
     {
         projectileConfig = equipmentConfig = null;
@@ -23,6 +26,7 @@ internal static class OpacityRuleCache
         Auras.Clear();
         ExcludedProjectiles.Clear();
         ExcludedSlots.Clear();
+        IgnoredProjectileDefinitions = IgnoredEquipmentDefinitions = 0;
     }
 
     private static void Fill(HashSet<int> target, List<ProjectileDefinition> definitions)
@@ -36,6 +40,8 @@ internal static class OpacityRuleCache
             int type = definition?.Type ?? -1;
             if (type > 0 && type < ProjectileLoader.ProjectileCount)
                 target.Add(type);
+            else
+                IgnoredProjectileDefinitions++;
         }
     }
 
@@ -44,6 +50,7 @@ internal static class OpacityRuleCache
         if (ReferenceEquals(projectileConfig, config))
             return;
 
+        IgnoredProjectileDefinitions = 0;
         Fill(Orbitals, config.OrbitalTypes);
         Fill(Auras, config.AuraTypes);
         Fill(ExcludedProjectiles, config.ExcludedTypes);
@@ -60,13 +67,27 @@ internal static class OpacityRuleCache
             return;
 
         ExcludedSlots.Clear();
+        IgnoredEquipmentDefinitions = 0;
         if (config.ExcludedEquipment != null)
         {
             foreach (ItemDefinition definition in config.ExcludedEquipment)
             {
                 int type = definition?.Type ?? -1;
                 if (type <= 0 || !ContentSamples.ItemsByType.TryGetValue(type, out Item item))
+                {
+                    IgnoredEquipmentDefinitions++;
                     continue;
+                }
+
+                if (item.headSlot <= 0 && item.bodySlot <= 0 && item.legSlot <= 0 &&
+                    item.handOnSlot <= 0 && item.handOffSlot <= 0 && item.backSlot <= 0 &&
+                    item.frontSlot <= 0 && item.shoeSlot <= 0 && item.waistSlot <= 0 &&
+                    item.wingSlot <= 0 && item.shieldSlot <= 0 && item.neckSlot <= 0 &&
+                    item.faceSlot <= 0 && item.beardSlot <= 0 && item.balloonSlot <= 0)
+                {
+                    IgnoredEquipmentDefinitions++;
+                    continue;
+                }
 
                 Add(EquipType.Head, item.headSlot);
                 Add(EquipType.Body, item.bodySlot);
