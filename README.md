@@ -30,7 +30,7 @@ That's why I created Projectile & Effect Opacity Controller.
 
 ## ✨ Features
 
-- Fifteen independent opacity sliders, including armor, accessories, weapons, mounts and grappling hooks. Eight projectile categories: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
+- Seventeen independent opacity sliders, including armor, accessories, wings, footwear, weapons, mounts and grappling hooks. Eight projectile categories: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
 - Native integer sliders, 0-200% in increments of 1%; optional precise input and eligible scalar default restoration through [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) (complex rule lists remain unchanged).
 - Local Debug Mode, disabled by default; bounded classification and equipment draw samples.
 - Item-based equipment exclusion list; registered equipment textures are identified automatically.
@@ -57,7 +57,7 @@ Both languages use the same native configuration controls. These are our screens
 
 | Setting | Value |
 | --- | --- |
-| Default | `100%` for all fifteen categories |
+| Default | `100%` for all seventeen categories |
 | Range | `0%` to `200%` |
 | Increment | `1%` |
 | Enabled | `true` |
@@ -117,7 +117,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ### ✨ 主要功能
 
-- 十五项独立不透明度设置（含饰品、三部位盔甲、手持武器、坐骑及钩爪）；原有八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
+- 十七项独立不透明度设置（含饰品、翅膀、鞋靴、三部位盔甲、手持武器、坐骑及钩爪）；原有八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
 - 原生整数滑块，范围 0-200%，步进 1%；可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 精确输入及恢复符合条件的标量默认值（保留复杂规则列表）。
 - 保存配置后即时生效，无需重新加载模组。
 - 支持手动环绕物、光环分类及排除列表；悬停原生选择器条目时尽可能显示放大动画纹理预览。
@@ -172,15 +172,15 @@ Thanks to the tModLoader community and Fargo Team for inspiration. The rendering
 
 ## v3.0.0 — Equipment Appearance & Diagnostics / 装备外观与诊断
 
-- Expand to fifteen independent opacity controls: the original eight projectile categories, accessories/wings, head/body/leg armor and vanity, held weapons, mounts and grappling hooks (0-200%, step 1%, default 100%).
+- Expand to seventeen independent opacity controls: the original eight projectile categories, accessories/wings/footwear, head/body/leg armor and vanity, held weapons, mounts and grappling hooks (0-200%, step 1%, default 100%).
 - Generic attached player draw-layer matching, including custom wings and held-item glow layers; optional final relative opacity pass (off by default).
-- Add item-based equipment and weapon exclusions, plus manual weapon and hook projectile types. Shared visual slots are preserved; existing manual projectile rules retain precedence.
+- Add item-based equipment, weapon and mount exclusions, plus manual weapon and hook projectile types. Shared visual slots are preserved; existing manual projectile rules retain precedence.
 - Add local Debug Mode (off by default), with muted rose, standalone [PEOC] headings and bounded first-observation reports.
 - Cache resolved definition rules on native config changes; keep the native projectile preview, client-only operation and optional Live Mod Config scalar editing.
 
-- 扩展至十五项独立不透明度控制：原八项弹幕分类、饰品及翅膀、头部/身体/腿部盔甲与时装、手持武器、坐骑及钩爪（0-200%，步进 1%，默认 100%）。
+- 扩展至十七项独立不透明度控制：原八项弹幕分类、饰品、翅膀及鞋靴、头部/身体/腿部盔甲与时装、手持武器、坐骑及钩爪（0-200%，步进 1%，默认 100%）。
 - 通用附属玩家绘制层识别，支持自定义翅膀及手持发光层；可选最终相对倍率（默认关闭）。
-- 新增装备及武器物品排除，以及武器、钩爪手动弹幕类型；共享外观槽一起保留，原有手动弹幕规则优先。
+- 新增装备、武器及坐骑物品排除，以及武器、钩爪手动弹幕类型；共享外观槽一起保留，原有手动弹幕规则优先。
 - 新增本地调试模式（默认关闭），柔和玫瑰粉色独占首行 [PEOC] 标识及限频的首次采样报告。
 - 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
 
@@ -196,3 +196,14 @@ Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on activ
 - The accepted earlier v3 development candidate's EquipmentAppearance now controls accessories only. The three new armor sliders and weapon/mount/hook sliders start at 100%; set armor independently again if desired.
 
 附属绘制层默认开启，通用覆盖翅膀、手持物品及坐骑子层；最终倍率默认关闭，仅在可用时对原生 Hook 返回结果施加相对倍率，不保证覆盖其他模组所有自绘。武器支持物品排除，持握型弹幕和钩爪支持手动分类。钩爪 0% 隐藏原生链条，中间倍率不保证链条生效。之前开发版的综合装备设置现仅控制饰品，新增六个倍率默认 100%。
+
+### Final configuration layout / 最终配置布局
+
+- Native localized sections, separate wing and footwear opacity, mount item exclusions and read-only Opacity API v1.
+- 原生双语分区、独立翅膀及鞋靴倍率、坐骑物品排除和只读 Opacity API v1。
+
+[Opacity API v1 / 透明度接口](docs/opacity-api-v1.md)
+
+WingAppearance and ShoeAppearance now default to 100%; EquipmentAppearance controls remaining accessories. Mount exclusions use native item IDs and shared mount types. Manual projectile rules accept loaded positive IDs and follow runtime classification priority. All projectile categories can be excluded. Native pickers retain name/mod filters; unsupported rules are ignored at resolution without deleting saved definitions.
+
+翅膀及鞋靴新倍率默认 100%，原饰品倍率仅控制其他饰品。坐骑排除使用物品及共享坐骑类型。手动弹幕规则接受已加载的有效类型并遵循运行时优先级；全部弹幕分类均可排除。原生选择器保留名称及模组筛选，不支持的规则忽略但不删除。

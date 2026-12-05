@@ -28,8 +28,8 @@ public sealed class OpacityProjectile : GlobalProjectile
         buffSource = source is EntitySource_Buff;
     }
 
-    // Preserve the v2.0.1 priority exactly. The extra category output is for
-    // optional diagnostics and does not participate in the rendering decision.
+    // Exclusions first, protected automatic categories next, then manual
+    // orbital/aura/hook/holdout rules and source/ownership heuristics.
     internal int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category)
     {
         category = OpacityCategory.Unclassified;

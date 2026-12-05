@@ -12,8 +12,8 @@ Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=25709310
 
 [h2]✨ Features[/h2]
 [list]
-[*]Fifteen independent controls: accessories/wings, head/body/leg armor, weapons, mounts, grappling hooks and projectiles. Eight projectile categories: minions/sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, auras/shields and hostile projectiles.
-[*]Local debug mode (off by default) and native item-based equipment/weapon exclusions.
+[*]Seventeen independent controls: accessories/wings/footwear, head/body/leg armor, weapons, mounts, grappling hooks and projectiles. Eight projectile categories: minions/sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, auras/shields and hostile projectiles.
+[*]Local debug mode (off by default) and native item-based equipment/weapon/mount exclusions.
 [*]Native integer sliders: 0-200%, step 1%, default 100%. Saves apply immediately, no reload.
 [*]Optional precise input and eligible default restoration through [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url]; complex lists are preserved.
 [*]Manual orbital/aura rules and exclusions; enlarged animated texture previews on hover where available (not full effect simulation).
@@ -42,8 +42,8 @@ Only your screen is affected. Damage, AI, collision, buffs and emitted light sta
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*]十五项独立控制（饰品、翅膀、三部位盔甲、武器、坐骑、钩爪及弹幕），原八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自身友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕。
-[*]本地调试模式（默认关闭）及基于物品的原生装备及武器排除列表。
+[*]十七项独立控制（饰品、翅膀、鞋靴、三部位盔甲、武器、坐骑、钩爪及弹幕），原八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自身友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕。
+[*]本地调试模式（默认关闭）及基于物品的原生装备、武器及坐骑排除列表。
 [*]原生整数滑块：0-200%，步进 1%，默认 100%；保存即时生效，无需重载。
 [*]可选 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 精确输入及恢复符合条件的默认值，保留复杂列表。
 [*]手动环绕物、光环规则及排除列表；悬停时提供可用的放大动画纹理预览，并非完整特效模拟。
@@ -79,5 +79,5 @@ Thanks to the tModLoader community and Fargo Team ([url=https://steamcommunity.c
 [b]献给每一位希望拥有更清晰泰拉瑞亚战斗画面的玩家。[/b]
 
 [h2]v3.0.0 Equipment Appearance / 装备外观[/h2]
-Generic attached layers (on by default), manual holdout/hook types and optional final relative opacity (off by default). Hook chains hide at 0%; partial chain opacity may not work. Hidden skin and independent effects are not reconstructed or controlled universally.
-通用附属绘制层默认开启，支持持握弹幕及钩爪手动分类；最终相对倍率默认关闭。钩爪链条 0% 隐藏，中间倍率不保证；不重绘隐藏皮肤，不保证控制独立自绘。
+Localized sections, separate wings/footwear and read-only Opacity API v1. Generic attached layers (on by default), manual holdout/hook types and optional final relative opacity (off by default). Hook chains hide at 0%; partial chain opacity may not work. Hidden skin and independent effects are not reconstructed or controlled universally.
+独立翅膀与鞋靴、双语分区、只读 API v1。通用附属绘制层默认开启，支持持握弹幕及钩爪手动分类；最终相对倍率默认关闭。钩爪链条 0% 隐藏，中间倍率不保证；不重绘隐藏皮肤，不保证控制独立自绘。

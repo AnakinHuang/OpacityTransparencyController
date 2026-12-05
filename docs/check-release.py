@@ -52,7 +52,8 @@ for field in fields:
             "Range/default/step " + field)
 require(re.search(r"\[DefaultValue\(false\)\]\s+public bool DebugMode \{ get; set; \}", config)
         is not None, "Debug default off")
-require("List<ItemDefinition> ExcludedEquipment" in config and "List<ItemDefinition> ExcludedWeapons" in config, "Item exclusion lists")
+for field in ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts"):
+    require("List<ItemDefinition> " + field in config, "Missing item exclusion " + field)
 require("OpacityRuleCache.Invalidate()" in config, "Cache invalidation on native save")
 equipment = read("Common/Rendering/EquipmentAppearancePlayer.cs")
 require("override void TransformDrawData(ref PlayerDrawSet drawInfo)" in equipment, "Native equipment hook")
