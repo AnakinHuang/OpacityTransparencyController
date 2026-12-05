@@ -62,6 +62,16 @@ public sealed class OpacityProjectile : GlobalProjectile
             category = OpacityCategory.Pets;
             return c.Pets;
         }
+        if (OpacityRuleCache.IsOrbital(p.type))
+        {
+            category = OpacityCategory.AccessoryOrbitals;
+            return c.AccessoryOrbitals;
+        }
+        if (OpacityRuleCache.IsAura(p.type))
+        {
+            category = OpacityCategory.AuraEffects;
+            return c.AuraEffects;
+        }
         if (p.aiStyle == ProjAIStyleID.Hook || OpacityRuleCache.IsHookProjectile(p.type))
         {
             category = OpacityCategory.GrapplingHooks;
@@ -85,16 +95,6 @@ public sealed class OpacityProjectile : GlobalProjectile
                 category = OpacityCategory.WeaponAppearance;
                 return c.WeaponAppearance;
             }
-        }
-        if (OpacityRuleCache.IsOrbital(p.type))
-        {
-            category = OpacityCategory.AccessoryOrbitals;
-            return c.AccessoryOrbitals;
-        }
-        if (OpacityRuleCache.IsAura(p.type))
-        {
-            category = OpacityCategory.AuraEffects;
-            return c.AuraEffects;
         }
         if (p.owner >= 0 && p.owner < Main.maxPlayers)
         {
@@ -147,7 +147,10 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (!config.Enabled || (config.GrapplingHooks > 0 && config.WeaponAppearance > 0))
             return true;
         int opacity = Resolve(projectile, config, out var category);
-        return opacity > 0 || category is not (OpacityCategory.GrapplingHooks or OpacityCategory.WeaponAppearance);
+        bool draw = opacity > 0 || category is not (OpacityCategory.GrapplingHooks or OpacityCategory.WeaponAppearance);
+        if (!draw && config.DebugMode)
+            OpacityDiagnostics.ObserveProjectile(category, projectile.type, 0);
+        return draw;
     }
 
     // Rendering approach adapted from FargoGlobalProjectile.GetAlpha (MIT).

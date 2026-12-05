@@ -173,13 +173,22 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                 continue;
             bool known = textures.TryGetValue(entry.texture, out var kind);
             if (useAttached && attached.TryGetValue(i, out var origin) &&
-                ReferenceEquals(origin.Texture, entry.texture) && !known)
+                ReferenceEquals(origin.Texture, entry.texture))
             {
-                kind = origin.Kind;
-                known = true;
-                if ((kind == AppearanceKind.Accessory && wingExcluded) ||
-                    (kind == AppearanceKind.Weapon && !weapon))
+                if ((origin.Kind == AppearanceKind.Accessory && wingExcluded) ||
+                    (origin.Kind == AppearanceKind.Weapon && !weapon))
                 {
+                    excluded++;
+                    continue;
+                }
+                if (!known)
+                {
+                    kind = origin.Kind;
+                    known = true;
+                }
+                else if (kind != origin.Kind)
+                {
+                    // Different texture and layer ownership: preserve it.
                     excluded++;
                     continue;
                 }

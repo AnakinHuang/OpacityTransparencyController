@@ -30,7 +30,7 @@ That's why I created Projectile & Effect Opacity Controller.
 
 ## ✨ Features
 
-- Nine independent opacity sliders, including equipment appearance. Eight projectile categories: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
+- Fifteen independent opacity sliders, including armor, accessories, weapons, mounts and grappling hooks. Eight projectile categories: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
 - Native integer sliders, 0-200% in increments of 1%; optional precise input and eligible scalar default restoration through [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) (complex rule lists remain unchanged).
 - Local Debug Mode, disabled by default; bounded classification and equipment draw samples.
 - Item-based equipment exclusion list; registered equipment textures are identified automatically.
@@ -57,7 +57,7 @@ Both languages use the same native configuration controls. These are our screens
 
 | Setting | Value |
 | --- | --- |
-| Default | `100%` for all nine categories |
+| Default | `100%` for all fifteen categories |
 | Range | `0%` to `200%` |
 | Increment | `1%` |
 | Enabled | `true` |
@@ -75,7 +75,11 @@ Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity sett
 | Accessory orbitals | Accessory item-use sources and manual orbital types |
 | Aura and shield projectiles | Zero-damage friendly/buff projectiles and manual aura types |
 | Hostile projectiles | Hostile projectile appearance |
-| Equipment and accessory appearance | Registered armor, vanity, wings and accessory textures in player draw data |
+| Accessory appearance | Visible registered accessories and wings |
+| Head / body / leg armor and vanity | Three independent registered armor texture controls |
+| Held weapons | Damaging held items and recognized holdouts |
+| Mount appearance | Registered mount textures and supported layers |
+| Grappling hooks | Hook projectile bodies; native chains hidden at zero |
 
 The separate **Excluded equipment and accessories** list uses native item definitions. Shared registered visual slots are protected together. No manual inclusion is needed for standard registered equip textures. Custom independent layers, particles, shaders and some special vanilla effects may remain; hiding armor does not reconstruct skin layers that vanilla omitted.
 
@@ -113,7 +117,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ### ✨ 主要功能
 
-- 九项独立不透明度设置（新增装备、盔甲与饰品外观）；原有八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
+- 十五项独立不透明度设置（含饰品、三部位盔甲、手持武器、坐骑及钩爪）；原有八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
 - 原生整数滑块，范围 0-200%，步进 1%；可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 精确输入及恢复符合条件的标量默认值（保留复杂规则列表）。
 - 保存配置后即时生效，无需重新加载模组。
 - 支持手动环绕物、光环分类及排除列表；悬停原生选择器条目时尽可能显示放大动画纹理预览。
@@ -168,16 +172,27 @@ Thanks to the tModLoader community and Fargo Team for inspiration. The rendering
 
 ## v3.0.0 — Equipment Appearance & Diagnostics / 装备外观与诊断
 
-- Add a ninth opacity control for registered armor, vanity and accessory appearances, including wings and standard armor glow masks (0–200%, step 1%, default 100%).
-- Add an item-based equipment exclusion list; shared visual slots are preserved together. Existing projectile lists and priority remain separate.
-- Add local Debug Mode (off by default), with violet, standalone [PEOC] headings and bounded first-observation reports.
+- Expand to fifteen independent opacity controls: the original eight projectile categories, accessories/wings, head/body/leg armor and vanity, held weapons, mounts and grappling hooks (0-200%, step 1%, default 100%).
+- Generic attached player draw-layer matching, including custom wings and held-item glow layers; optional final relative opacity pass (off by default).
+- Add item-based equipment and weapon exclusions, plus manual weapon and hook projectile types. Shared visual slots are preserved; existing manual projectile rules retain precedence.
+- Add local Debug Mode (off by default), with muted rose, standalone [PEOC] headings and bounded first-observation reports.
 - Cache resolved definition rules on native config changes; keep the native projectile preview, client-only operation and optional Live Mod Config scalar editing.
 
-- 新增第九项不透明度控制：已注册的装备、盔甲、时装与饰品外观，包括翅膀及标准盔甲发光层（0–200%，步进 1%，默认 100%）。
-- 新增基于物品的装备排除列表，共享外观槽一起保留；原弹幕列表及分类优先级保持独立。
-- 新增本地调试模式（默认关闭），紫色独占首行 [PEOC] 标识及限频的首次采样报告。
+- 扩展至十五项独立不透明度控制：原八项弹幕分类、饰品及翅膀、头部/身体/腿部盔甲与时装、手持武器、坐骑及钩爪（0-200%，步进 1%，默认 100%）。
+- 通用附属玩家绘制层识别，支持自定义翅膀及手持发光层；可选最终相对倍率（默认关闭）。
+- 新增装备及武器物品排除，以及武器、钩爪手动弹幕类型；共享外观槽一起保留，原有手动弹幕规则优先。
+- 新增本地调试模式（默认关闭），柔和玫瑰粉色独占首行 [PEOC] 标识及限频的首次采样报告。
 - 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
 
-Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on active visual slots. Only supported draw colors are multiplied; skin, hair, held weapons, mounts, equipment stats, light, dye identifiers and network state are not deliberately modified. Coverage is best-effort, not universal; shader output can differ, and native armor can hide underlying skin. Exclusion is visual-slot based, not a guarantee of item-specific custom-layer ownership. See [v3.0.0 review](docs/review-v3.0.0.md).
+Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on active visual slots. Optional attached-layer capture covers the wings, held-item and mount subtrees. Only supported draw colors are multiplied; skin, hair, equipment stats, light and network state are not deliberately modified. Coverage is best-effort, not universal; shader output can differ, and native armor can hide underlying skin. Exclusion is visual-slot based, not a guarantee of item-specific custom-layer ownership. See [v3.0.0 review](docs/review-v3.0.0.md).
 
-装备外观通过原生玩家绘制数据 Hook 调整已知装备纹理颜色，不主动修改皮肤、头发、手持武器、坐骑、装备属性、照明、染料标识或网络状态。独立自绘特效及特殊着色器可能不受影响，隐藏装备不会重新生成被原版省略的皮肤。装备排除基于外观槽，而非任意自定义绘制归属。开发分支需实机验收后发行。
+装备外观通过原生玩家绘制数据 Hook 调整已知装备纹理及可选附属绘制层，不主动修改皮肤、头发、装备属性、照明或网络状态。独立自绘特效及特殊着色器可能不受影响，隐藏装备不会重新生成被原版省略的皮肤。装备排除基于外观槽，而非任意自定义绘制归属。开发分支需实机验收后发行。
+
+### Additional compatibility controls / 兼容性设置
+
+- `IncludeAttachedDrawLayers` (default on) captures the public wing, held-item and mount layer subtrees, not arbitrary independent draw code. This includes Calamity's custom Wings of Rebirth layer without a mod-specific dependency. Disable to use registered textures only.
+- `PreferFinalOpacity` (default off) applies a relative multiplier after native player/projectile hook dispatch when the optional detour is available. Cannot restore hidden draws or override all other detours/shaders.
+- Weapon exclusions use item IDs; custom holdouts and grappling hooks can be explicitly classified by projectile type. Existing projectile exclusions and manual orbital/aura rules retain priority. Hooks at 0% suppress native extras; intermediate chain opacity and independent custom draws may remain unchanged.
+- The accepted earlier v3 development candidate's EquipmentAppearance now controls accessories only. The three new armor sliders and weapon/mount/hook sliders start at 100%; set armor independently again if desired.
+
+附属绘制层默认开启，通用覆盖翅膀、手持物品及坐骑子层；最终倍率默认关闭，仅在可用时对原生 Hook 返回结果施加相对倍率，不保证覆盖其他模组所有自绘。武器支持物品排除，持握型弹幕和钩爪支持手动分类。钩爪 0% 隐藏原生链条，中间倍率不保证链条生效。之前开发版的综合装备设置现仅控制饰品，新增六个倍率默认 100%。

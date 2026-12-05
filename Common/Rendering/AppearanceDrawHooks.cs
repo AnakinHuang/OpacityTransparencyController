@@ -62,17 +62,26 @@ public sealed class AppearanceDrawHooks : ModSystem
 
     private static void CaptureLayer(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info)
     {
+        bool wings = ReferenceEquals(layer, PlayerDrawLayers.Wings);
+        bool held = ReferenceEquals(layer, PlayerDrawLayers.HeldItem);
+        bool mount = ReferenceEquals(layer, PlayerDrawLayers.MountBack) ||
+            ReferenceEquals(layer, PlayerDrawLayers.MountFront);
+        if (Main.gameMenu || (!wings && !held && !mount))
+        {
+            orig(layer, ref info);
+            return;
+        }
+
         var config = ModContent.GetInstance<OpacityConfig>();
         var player = info.drawPlayer;
         AppearanceKind? kind = null;
-        if (!Main.gameMenu && config.Enabled && config.IncludeAttachedDrawLayers && player != null)
+        if (config.Enabled && config.IncludeAttachedDrawLayers && player != null)
         {
-            if (ReferenceEquals(layer, PlayerDrawLayers.Wings) && player.wings > 0 && config.EquipmentAppearance != 100)
+            if (wings && player.wings > 0 && config.EquipmentAppearance != 100)
                 kind = AppearanceKind.Accessory;
-            else if (ReferenceEquals(layer, PlayerDrawLayers.HeldItem) && info.heldItem?.damage > 0 && config.WeaponAppearance != 100)
+            else if (held && info.heldItem?.damage > 0 && config.WeaponAppearance != 100)
                 kind = AppearanceKind.Weapon;
-            else if ((ReferenceEquals(layer, PlayerDrawLayers.MountBack) || ReferenceEquals(layer, PlayerDrawLayers.MountFront)) &&
-                player.mount.Active && config.MountAppearance != 100)
+            else if (mount && player.mount != null && player.mount.Active && config.MountAppearance != 100)
                 kind = AppearanceKind.Mount;
         }
 

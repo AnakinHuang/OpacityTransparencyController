@@ -2,16 +2,18 @@
 
 ## 3.0.0 - Equipment Appearance & Diagnostics
 
-- Add a ninth opacity control for registered armor, vanity and accessory appearances, including wings and standard armor glow masks (0–200%, step 1%, default 100%).
-- Add an item-based equipment exclusion list; shared visual slots are preserved together. Existing projectile lists and priority remain separate.
-- Add local Debug Mode (off by default), with violet, standalone [PEOC] headings and bounded first-observation reports.
+- Expand to fifteen independent opacity controls: the original eight projectile categories, accessories/wings, head/body/leg armor and vanity, held weapons, mounts and grappling hooks (0-200%, step 1%, default 100%).
+- Generic attached player draw-layer matching, including custom wings and held-item glow layers; optional final relative opacity pass (off by default).
+- Add item-based equipment and weapon exclusions, plus manual weapon and hook projectile types. Shared visual slots are preserved; existing manual projectile rules retain precedence.
+- Add local Debug Mode (off by default), with muted rose, standalone [PEOC] headings and bounded first-observation reports.
 - Cache resolved definition rules on native config changes; keep the native projectile preview, client-only operation and optional Live Mod Config scalar editing.
 
 ### 🇨🇳 中文更新日志
 
-- 新增第九项不透明度控制：已注册的装备、盔甲、时装与饰品外观，包括翅膀及标准盔甲发光层（0–200%，步进 1%，默认 100%）。
-- 新增基于物品的装备排除列表，共享外观槽一起保留；原弹幕列表及分类优先级保持独立。
-- 新增本地调试模式（默认关闭），紫色独占首行 [PEOC] 标识及限频的首次采样报告。
+- 扩展至十五项独立不透明度控制：原八项弹幕分类、饰品及翅膀、头部/身体/腿部盔甲与时装、手持武器、坐骑及钩爪（0-200%，步进 1%，默认 100%）。
+- 通用附属玩家绘制层识别，支持自定义翅膀及手持发光层；可选最终相对倍率（默认关闭）。
+- 新增装备及武器物品排除，以及武器、钩爪手动弹幕类型；共享外观槽一起保留，原有手动弹幕规则优先。
+- 新增本地调试模式（默认关闭），柔和玫瑰粉色独占首行 [PEOC] 标识及限频的首次采样报告。
 - 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
 
 ## 2.0.1 - Series Integration
