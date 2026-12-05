@@ -152,10 +152,10 @@ Diagnostics: {
 	Samples: First observed rendering samples
 	Yes: Yes
 	No: No
-	Lists: "Rule list counts (orbital / aura / projectile exclusion / equipment exclusion): {0} / {1} / {2} / {3}"
+	Lists: Rule list counts (orbital / aura / projectile exclusion / equipment exclusion): {0} / {1} / {2} / {3}
 	Projectile: "{0}: {1} (ID {2}), multiplier {3}%"
-	Equipment: "Local equipment draw sample: {0} adjusted, {1} protected; multiplier {2}%"
-	IgnoredRules: "Unresolved or unsupported rules: {0} projectile, {1} equipment."
+	Equipment: Local equipment draw sample: {0} adjusted, {1} protected; multiplier {2}%
+	IgnoredRules: Unresolved or unsupported rules: {0} projectile, {1} equipment.
 	Excluded: Excluded projectile
 	Unclassified: Unclassified projectile
 }

@@ -29,6 +29,10 @@ internal static class OpacityRuleCache
         IgnoredProjectileDefinitions = IgnoredEquipmentDefinitions = 0;
     }
 
+    private static int ResolveType(EntityDefinition definition) =>
+        definition == null || string.IsNullOrWhiteSpace(definition.Mod) ||
+        string.IsNullOrWhiteSpace(definition.Name) ? -1 : definition.Type;
+
     private static void Fill(HashSet<int> target, List<ProjectileDefinition> definitions)
     {
         target.Clear();
@@ -37,7 +41,7 @@ internal static class OpacityRuleCache
 
         foreach (var definition in definitions)
         {
-            int type = definition?.Type ?? -1;
+            int type = ResolveType(definition);
             if (type > 0 && type < ProjectileLoader.ProjectileCount)
                 target.Add(type);
             else
@@ -72,7 +76,7 @@ internal static class OpacityRuleCache
         {
             foreach (ItemDefinition definition in config.ExcludedEquipment)
             {
-                int type = definition?.Type ?? -1;
+                int type = ResolveType(definition);
                 if (type <= 0 || !ContentSamples.ItemsByType.TryGetValue(type, out Item item))
                 {
                     IgnoredEquipmentDefinitions++;
