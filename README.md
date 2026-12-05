@@ -2,13 +2,13 @@
 
 <img src="./icon.png" width="80" alt="Projectile & Effect Opacity Controller icon">
 
-# Projectile & Effect Opacity Controller
+# Projectile & Effect Opacity Controller 弹幕召唤物与外观透明度控制器
 
 **Your effects. Your control.**
 
 *Sometimes, less is more.*
 
-![Version](https://img.shields.io/badge/version-3.0.0-dc2626)
+![Version](https://img.shields.io/badge/version-3.0.0-BDA3F5)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -129,7 +129,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ### 📦 使用与安装
 
-进入模组配置 -> 弹幕与特效透明度控制器 -> 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101-200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
+进入模组配置 -> 弹幕召唤物与外观透明度控制器 -> 透明度设置，分别调整各项数值并保存。100% 保留原有绘制，0% 使支持的弹幕绘制完全透明，50% 将颜色/不透明度系数减半；101-200% 增强受支持的绘制颜色，达到通道饱和后不再增长，不代表实际 Alpha 超过 100%。建议敌方弹幕保持 100%，以便躲避攻击。
 
 手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
 

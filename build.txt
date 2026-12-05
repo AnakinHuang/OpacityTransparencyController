@@ -1,4 +1,4 @@
-displayName = Projectile & Effect Opacity Controller
+displayName = [c/BDA3F5:Projectile & Effect Opacity] [c/E3C989:Controller] [c/BDA3F5:弹幕召唤物与外观透明度][c/E3C989:控制器]
 author = Yuesong Huang
 version = 3.0.0
 homepage = https://github.com/AnakinHuang/ProjectileEffectOpacity
