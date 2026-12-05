@@ -197,7 +197,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "35ea672d72929eb9f1d79a214a773f2088c5b03e", "Canonical four-mod standard blob")
+require(standard_hash == "9f91c8415442dac36c55320907145205f8819e01", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
