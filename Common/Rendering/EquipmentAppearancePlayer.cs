@@ -66,15 +66,15 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
     public override void TransformDrawData(ref PlayerDrawSet drawInfo)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (!config.PreferFinalOpacity || !AppearanceDrawHooks.FinalPlayerAvailable)
+        if (!AppearanceDrawHooks.WantsFinalPass(config) || !AppearanceDrawHooks.FinalPlayerAvailable)
             Apply(ref drawInfo, config);
     }
 
-    internal void Apply(ref PlayerDrawSet drawInfo, OpacityConfig config)
+    internal void Apply(ref PlayerDrawSet drawInfo, OpacityConfig config, bool forceAbsolute = false)
     {
         try
         {
-            ApplyCore(ref drawInfo, config);
+            ApplyCore(ref drawInfo, config, forceAbsolute);
         }
         finally
         {
@@ -85,11 +85,11 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         }
     }
 
-    private void ApplyCore(ref PlayerDrawSet drawInfo, OpacityConfig config)
+    private void ApplyCore(ref PlayerDrawSet drawInfo, OpacityConfig config, bool forceAbsolute)
     {
         if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null)
             return;
-        if (config.EquipmentAppearance == 100 && config.HeadAppearance == 100 &&
+        if (!forceAbsolute && config.EquipmentAppearance == 100 && config.HeadAppearance == 100 &&
             config.BodyAppearance == 100 && config.LegAppearance == 100 &&
             config.WeaponAppearance == 100 && config.MountAppearance == 100 &&
             config.WingAppearance == 100 && config.ShoeAppearance == 100)
@@ -209,9 +209,16 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             }
 
             int opacity = Multiplier(config, kind);
-            if (opacity == 100)
+            if (!forceAbsolute && opacity == 100)
                 continue;
-            if (opacity == 0)
+            if (forceAbsolute)
+            {
+                // Bypass only the dye shader of this identified draw record.
+                // Preserve geometry, draw indices, player state and exclusions.
+                entry.color = AbsoluteOpacity.Replace(entry.color, opacity);
+                entry.shader = 0;
+            }
+            else if (opacity == 0)
             {
                 entry.color = Color.Transparent;
                 entry.shader = 0;

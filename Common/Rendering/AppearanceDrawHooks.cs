@@ -1,6 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 using MonoMod.RuntimeDetour;
+using ProjectileEffectOpacity.Common.Diagnostics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
@@ -14,6 +15,9 @@ public sealed class AppearanceDrawHooks : ModSystem
     private Hook layerHook, finalPlayerHook, finalProjectileHook;
     internal static bool FinalPlayerAvailable { get; private set; }
     internal static bool FinalProjectileAvailable { get; private set; }
+
+    internal static bool WantsFinalPass(OpacityConfig config) =>
+        config.PreferFinalOpacity || config.ForceAbsoluteOpacity;
 
     private delegate void LayerOrig(PlayerDrawLayer layer, ref PlayerDrawSet info);
     private delegate void LayerDetour(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info);
@@ -77,11 +81,12 @@ public sealed class AppearanceDrawHooks : ModSystem
         AppearanceKind? kind = null;
         if (config.Enabled && config.IncludeAttachedDrawLayers && player != null)
         {
-            if (wings && player.wings > 0 && config.WingAppearance != 100)
+            bool force = config.ForceAbsoluteOpacity && FinalPlayerAvailable && info.shadow == 0f;
+            if (wings && player.wings > 0 && (config.WingAppearance != 100 || force))
                 kind = AppearanceKind.Wings;
-            else if (held && info.heldItem?.damage > 0 && config.WeaponAppearance != 100)
+            else if (held && info.heldItem?.damage > 0 && (config.WeaponAppearance != 100 || force))
                 kind = AppearanceKind.Weapon;
-            else if (mount && player.mount != null && player.mount.Active && config.MountAppearance != 100)
+            else if (mount && player.mount != null && player.mount.Active && (config.MountAppearance != 100 || force))
                 kind = AppearanceKind.Mount;
         }
 
@@ -97,19 +102,21 @@ public sealed class AppearanceDrawHooks : ModSystem
     {
         orig(ref info);
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (config.PreferFinalOpacity && config.Enabled && !Main.gameMenu && info.drawPlayer != null &&
+        if (WantsFinalPass(config) && config.Enabled && !Main.gameMenu && info.drawPlayer != null &&
             info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var modPlayer))
-            modPlayer.Apply(ref info, config);
+            modPlayer.Apply(ref info, config, forceAbsolute: config.ForceAbsoluteOpacity && info.shadow == 0f);
     }
 
     private static Color FinalProjectile(ProjectileOrig orig, Projectile projectile, Color color)
     {
         Color result = orig(projectile, color);
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (!config.PreferFinalOpacity || !config.Enabled ||
+        if (!WantsFinalPass(config) || !config.Enabled ||
             !projectile.TryGetGlobalProjectile<OpacityProjectile>(out var global))
             return result;
-        int opacity = global.ResolveForDraw(projectile, config);
+        int opacity = global.ResolveForDraw(projectile, config, out var category);
+        if (config.ForceAbsoluteOpacity && category is not (OpacityCategory.Excluded or OpacityCategory.Unclassified))
+            return AbsoluteOpacity.Replace(result, opacity);
         return opacity == 100 ? result : opacity == 0 ? Color.Transparent : result * (opacity / 100f);
     }
 

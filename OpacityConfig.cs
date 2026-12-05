@@ -23,6 +23,10 @@ public sealed class OpacityConfig : ModConfig
     [DefaultValue(false)]
     public bool PreferFinalOpacity { get; set; }
 
+    [DefaultValue(false)]
+    [BackgroundColor(116, 46, 53)]
+    public bool ForceAbsoluteOpacity { get; set; }
+
     [Header("Projectiles")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     public int Minions { get; set; } = 100;

@@ -123,9 +123,12 @@ public sealed class OpacityProjectile : GlobalProjectile
         return 100;
     }
 
-    internal int ResolveForDraw(Projectile projectile, OpacityConfig config)
+    internal int ResolveForDraw(Projectile projectile, OpacityConfig config) =>
+        ResolveForDraw(projectile, config, out _);
+
+    internal int ResolveForDraw(Projectile projectile, OpacityConfig config, out OpacityCategory category)
     {
-        int opacity = Math.Clamp(Resolve(projectile, config, out var category), 0, 200);
+        int opacity = Math.Clamp(Resolve(projectile, config, out category), 0, 200);
         if (config.DebugMode)
             OpacityDiagnostics.ObserveProjectile(category, projectile.type, opacity);
         return opacity;
@@ -161,7 +164,7 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (Main.dedServ || !config.Enabled)
             return null;
 
-        if (config.PreferFinalOpacity && AppearanceDrawHooks.FinalProjectileAvailable)
+        if (AppearanceDrawHooks.WantsFinalPass(config) && AppearanceDrawHooks.FinalProjectileAvailable)
             return null;
 
         int opacity = ResolveForDraw(projectile, config);

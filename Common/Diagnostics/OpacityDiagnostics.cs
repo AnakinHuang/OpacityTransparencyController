@@ -137,7 +137,8 @@ public sealed class OpacityDiagnostics : ModSystem
                 Label(nameof(config.GrapplingHooks)) + ": " + config.GrapplingHooks + "%");
             Line(Label(nameof(config.IncludeAttachedDrawLayers)) + ": " + L(config.IncludeAttachedDrawLayers ? "Yes" : "No") +
                 " | " + Label(nameof(config.PreferFinalOpacity)) + ": " + L(config.PreferFinalOpacity ? "Yes" : "No"));
-            if (config.PreferFinalOpacity)
+            Line(Label(nameof(config.ForceAbsoluteOpacity)) + ": " + L(config.ForceAbsoluteOpacity ? "Yes" : "No"));
+            if (AppearanceDrawHooks.WantsFinalPass(config))
                 Line(L("FinalAvailability", L(AppearanceDrawHooks.FinalPlayerAvailable ? "Yes" : "No"),
                     L(AppearanceDrawHooks.FinalProjectileAvailable ? "Yes" : "No")));
             Line(L("ExtraLists", config.ExcludedWeapons?.Count ?? 0, config.WeaponProjectileTypes?.Count ?? 0,
