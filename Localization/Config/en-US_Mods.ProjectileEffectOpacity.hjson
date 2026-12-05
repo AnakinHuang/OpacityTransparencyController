@@ -9,6 +9,15 @@ Configs: {
 			Tooltip: Enable local rendering changes.
 		}
 
+		DebugMode: {
+			Label: Debug Mode
+			Tooltip:
+				'''
+				Print local configuration and classification diagnostics.
+				Off by default; no per-projectile chat spam.
+				'''
+		}
+
 		Minions: {
 			Label: Minions and sentries
 			Tooltip:
@@ -99,6 +108,27 @@ Configs: {
 				'''
 		}
 
+		EquipmentAppearance: {
+			Label: Equipment and accessory appearance
+			Tooltip:
+				'''
+				Scale visible armor, vanity and accessory textures.
+				100% preserves native drawing; 0% hides supported layers.
+				Above 100% amplifies supported colors up to saturation.
+				Hidden skin may not be redrawn; custom effects may remain.
+				'''
+		}
+
+		ExcludedEquipment: {
+			Label: Excluded equipment and accessories
+			Tooltip:
+				'''
+				Keep the selected items' registered equipment textures unchanged.
+				Items sharing a visual slot are protected together.
+				Projectile effects use the separate projectile exclusion list.
+				'''
+		}
+
 		OrbitalTypes: {
 			Label: Orbital projectile types
 			Tooltip: Select accessory orbital projectile types.
@@ -114,4 +144,17 @@ Configs: {
 			Tooltip: Always keep these projectile types unchanged.
 		}
 	}
+}
+
+Diagnostics: {
+	Settings: Opacity settings
+	Disabled: Debug mode disabled.
+	Samples: First observed rendering samples
+	Yes: Yes
+	No: No
+	Lists: "Rule list counts (orbital / aura / projectile exclusion / equipment exclusion): {0} / {1} / {2} / {3}"
+	Projectile: "{0}: projectile type {1}, multiplier {2}%"
+	Equipment: "Local equipment draw sample: {0} adjusted, {1} protected; multiplier {2}%"
+	Excluded: Excluded projectile
+	Unclassified: Unclassified projectile
 }

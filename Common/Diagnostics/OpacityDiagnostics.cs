@@ -1,0 +1,158 @@
+using System;
+using Microsoft.Xna.Framework;
+using ProjectileEffectOpacity.Common.Rendering;
+using Terraria;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace ProjectileEffectOpacity.Common.Diagnostics;
+
+internal enum OpacityCategory
+{
+    Minions, Pets, LightPets, OwnProjectiles, OtherProjectiles,
+    AccessoryOrbitals, AuraEffects, HostileProjectiles, Excluded, Unclassified
+}
+
+// First observation per category per config revision, never one log per draw.
+// The draw hooks record numbers only; local chat is emitted from update.
+public sealed class OpacityDiagnostics : ModSystem
+{
+    private static readonly Color Accent = new(182, 154, 229);
+    private static readonly int[] Types = new int[10];
+    private static readonly int[] Values = new int[10];
+    private static int seen, pending;
+    private static bool dirty = true, wasEnabled, equipmentSeen, equipmentPending;
+    private static int equipmentAdjusted, equipmentExcluded, equipmentOpacity;
+    private static ulong lastReport;
+    private static bool reported;
+
+    internal static void SettingsChanged()
+    {
+        dirty = true;
+        seen = pending = 0;
+        equipmentSeen = equipmentPending = false;
+    }
+
+    internal static void ObserveProjectile(OpacityCategory category, int type, int opacity)
+    {
+        if (Main.gameMenu || type <= 0)
+            return;
+        int index = (int)category;
+        int bit = 1 << index;
+        if ((seen & bit) != 0)
+            return;
+
+        seen |= bit;
+        pending |= bit;
+        Types[index] = type;
+        Values[index] = opacity;
+    }
+
+    internal static void ObserveEquipment(int adjusted, int excluded, int opacity)
+    {
+        if (equipmentSeen || adjusted + excluded == 0)
+            return;
+
+        equipmentSeen = equipmentPending = true;
+        equipmentAdjusted = adjusted;
+        equipmentExcluded = excluded;
+        equipmentOpacity = opacity;
+    }
+
+    private static string L(string key, params object[] args) =>
+        Language.GetTextValue("Mods.ProjectileEffectOpacity.Diagnostics." + key, args);
+
+    private static string Label(string field) =>
+        Language.GetTextValue("Mods.ProjectileEffectOpacity.Configs.OpacityConfig." + field + ".Label");
+
+    private static void Header(string title)
+    {
+        Main.NewText("[PEOC]", Accent);
+        Main.NewText(title, Accent);
+    }
+
+    private static void Line(string text) => Main.NewText(text, Accent);
+
+    public override void PostUpdateEverything()
+    {
+        if (Main.dedServ || Main.gameMenu)
+            return;
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (!config.DebugMode)
+        {
+            if (wasEnabled)
+                Header(L("Disabled"));
+            wasEnabled = false;
+            pending = seen = 0;
+            equipmentPending = equipmentSeen = false;
+            return;
+        }
+
+        ulong now = Main.GameUpdateCount;
+        if (!wasEnabled)
+        {
+            wasEnabled = true;
+            dirty = true;
+            reported = false;
+        }
+        if (now < lastReport)
+            lastReport = 0;
+        if (reported && now - lastReport < 120)
+            return;
+
+        if (dirty)
+        {
+            Header(L("Settings"));
+            Line(Label(nameof(config.Enabled)) + ": " + L(config.Enabled ? "Yes" : "No"));
+            Line(Label(nameof(config.Minions)) + ": " + config.Minions + "% | " +
+                Label(nameof(config.Pets)) + ": " + config.Pets + "% | " +
+                Label(nameof(config.LightPets)) + ": " + config.LightPets + "%");
+            Line(Label(nameof(config.OwnProjectiles)) + ": " + config.OwnProjectiles + "% | " +
+                Label(nameof(config.OtherProjectiles)) + ": " + config.OtherProjectiles + "%");
+            Line(Label(nameof(config.AccessoryOrbitals)) + ": " + config.AccessoryOrbitals + "% | " +
+                Label(nameof(config.AuraEffects)) + ": " + config.AuraEffects + "%");
+            Line(Label(nameof(config.HostileProjectiles)) + ": " + config.HostileProjectiles + "% | " +
+                Label(nameof(config.EquipmentAppearance)) + ": " + config.EquipmentAppearance + "%");
+            Line(L("Lists", config.OrbitalTypes?.Count ?? 0, config.AuraTypes?.Count ?? 0,
+                config.ExcludedTypes?.Count ?? 0, config.ExcludedEquipment?.Count ?? 0));
+            dirty = false;
+            lastReport = now;
+            reported = true;
+            return;
+        }
+
+        if (pending == 0 && !equipmentPending)
+            return;
+
+        Header(L("Samples"));
+        for (int i = 0; i < Types.Length; i++)
+        {
+            if ((pending & (1 << i)) == 0)
+                continue;
+            var category = (OpacityCategory)i;
+            string label = category is OpacityCategory.Excluded or OpacityCategory.Unclassified
+                ? L(category.ToString()) : Label(category.ToString());
+            Line(L("Projectile", label, Types[i], Values[i]));
+        }
+        if (equipmentPending)
+            Line(L("Equipment", equipmentAdjusted, equipmentExcluded, equipmentOpacity));
+
+        pending = 0;
+        equipmentPending = false;
+        lastReport = now;
+        reported = true;
+    }
+
+    private static void Reset()
+    {
+        SettingsChanged();
+        wasEnabled = false;
+        lastReport = 0;
+        reported = false;
+        OpacityRuleCache.Invalidate();
+    }
+
+    public override void OnWorldLoad() => Reset();
+    public override void OnWorldUnload() => Reset();
+    public override void Unload() => Reset();
+}

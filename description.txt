@@ -2,13 +2,13 @@ Projectile & Effect Opacity Controller
 Your effects. Your control.
 Sometimes, less is more.
 
-Adjust eight projectile categories independently with native integer sliders (0-200%, step 1%; 100% preserves native drawing). Manual type lists, exclusions and enlarged texture previews where available. Optional precise input and eligible scalar default restoration through Live Mod Config. Client-only, English and Simplified Chinese, no additional dependencies.
+Adjust eight projectile categories and registered equipment appearances independently with native integer sliders (0-200%, step 1%; 100% preserves native drawing). Manual projectile rules, projectile/item exclusions, local debug mode and enlarged projectile texture previews where available. Optional precise input and eligible scalar default restoration through Live Mod Config. Client-only, English and Simplified Chinese, no additional dependencies.
 
 弹幕与特效透明度控制器
 你的特效，由你掌控。
 有时候，少一点反而更好。
 
-八项独立相对绘制倍率调节（0-200%，步进 1%，100% 保留原样），支持手动分类、排除列表及可用时的放大纹理预览，可选通过 Live Mod Config 精确输入及恢复符合条件的标量默认值。纯客户端，中英双语，无额外前置依赖。
+九项独立相对绘制倍率调节（含装备、盔甲与饰品外观）（0-200%，步进 1%，100% 保留原样），支持手动分类、弹幕和装备排除列表、本地调试模式及可用时的弹幕放大纹理预览，可选通过 Live Mod Config 精确输入及恢复符合条件的标量默认值。纯客户端，中英双语，无额外前置依赖。
 
 Related mods / 相关模组 (optional / 可选):
 Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384

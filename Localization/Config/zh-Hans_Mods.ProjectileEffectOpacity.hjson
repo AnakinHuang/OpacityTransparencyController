@@ -9,6 +9,15 @@ Configs: {
 			Tooltip: 启用本地渲染调整。
 		}
 
+		DebugMode: {
+			Label: 调试模式
+			Tooltip:
+				'''
+				在本地聊天栏输出配置及分类诊断。
+				默认关闭，不会逐个弹幕刷屏。
+				'''
+		}
+
 		Minions: {
 			Label: 召唤物与哨兵
 			Tooltip:
@@ -98,6 +107,27 @@ Configs: {
 				'''
 		}
 
+		EquipmentAppearance: {
+			Label: 装备、盔甲与饰品外观
+			Tooltip:
+				'''
+				调整可见盔甲、时装和饰品的注册纹理。
+				100% 保留原始绘制；0% 隐藏受支持的绘制层。
+				高于 100% 时增强受支持的颜色，达到饱和为止。
+				被装备遮蔽的皮肤不一定重绘，自绘特效可能保留。
+				'''
+		}
+
+		ExcludedEquipment: {
+			Label: 排除装备与饰品列表
+			Tooltip:
+				'''
+				保留选中物品的注册装备纹理。
+				共享同一外观槽的物品将一起受到保护。
+				弹幕特效使用独立的弹幕排除列表。
+				'''
+		}
+
 		OrbitalTypes: {
 			Label: 环绕物类型列表
 			Tooltip: 选择饰品环绕物弹幕类型。
@@ -113,4 +143,17 @@ Configs: {
 			Tooltip: 这些类型始终保持原样。
 		}
 	}
+}
+
+Diagnostics: {
+	Settings: 不透明度设置
+	Disabled: 调试模式已关闭。
+	Samples: 首次观测到的绘制样本
+	Yes: 是
+	No: 否
+	Lists: 规则列表数量（环绕 / 光环 / 弹幕排除 / 装备排除）：{0} / {1} / {2} / {3}
+	Projectile: {0}：弹幕类型 {1}，倍率 {2}%
+	Equipment: 本地装备绘制样本：已调整 {0} 项，已保护 {1} 项；倍率 {2}%
+	Excluded: 已排除弹幕
+	Unclassified: 未分类弹幕
 }

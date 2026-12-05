@@ -12,7 +12,8 @@ Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=25709310
 
 [h2]✨ Features[/h2]
 [list]
-[*]Eight independent categories: minions/sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, auras/shields and hostile projectiles.
+[*]Nine independent controls, including registered armor, vanity and accessory appearance. Eight projectile categories: minions/sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, auras/shields and hostile projectiles.
+[*]Local debug mode (off by default) and native item-based equipment exclusions.
 [*]Native integer sliders: 0-200%, step 1%, default 100%. Saves apply immediately, no reload.
 [*]Optional precise input and eligible default restoration through [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url]; complex lists are preserved.
 [*]Manual orbital/aura rules and exclusions; enlarged animated texture previews on hover where available (not full effect simulation).
@@ -24,7 +25,7 @@ Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=25709310
 Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity settings. 100% preserves native drawing; 0% hides supported drawing; 50% halves the multiplier. 101-200% amplifies supported draw colors up to channel saturation, not absolute alpha above 100%. Keep hostile projectiles visible. Manual lists help classification; exclusions always take priority.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Only your screen is affected. Damage, AI, collision, buffs and emitted light stay unchanged. Classification is heuristic; remote spawn sources may be missing. Particles, equipment layers and custom drawing bypassing GetAlpha may remain visible; overlapping opacity mods can conflict. Some non-neutral vanilla colors may differ. We passed v2.0.1 release and joint regression checks, including servers without this mod; universal compatibility is not guaranteed.
+Only your screen is affected. Damage, AI, collision, buffs and emitted light stay unchanged. Classification is heuristic; remote spawn sources may be missing. Particles, unsupported equipment layers and custom drawing bypassing GetAlpha or player draw data may remain visible; overlapping opacity mods can conflict. Some non-neutral vanilla colors may differ. We passed v2.0.1 release and joint regression checks, including servers without this mod; universal compatibility is not guaranteed.
 
 [hr][/hr]
 [h1]🇨🇳 弹幕与特效透明度控制器[/h1]
@@ -41,7 +42,8 @@ Only your screen is affected. Damage, AI, collision, buffs and emitted light sta
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*]八项独立分类：召唤物与哨兵、普通宠物、光照宠物、自身友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕。
+[*]九项独立控制（含已注册装备、盔甲、时装与饰品外观），原八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自身友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕。
+[*]本地调试模式（默认关闭）及基于物品的原生装备排除列表。
 [*]原生整数滑块：0-200%，步进 1%，默认 100%；保存即时生效，无需重载。
 [*]可选 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 精确输入及恢复符合条件的默认值，保留复杂列表。
 [*]手动环绕物、光环规则及排除列表；悬停时提供可用的放大动画纹理预览，并非完整特效模拟。
@@ -53,7 +55,7 @@ Only your screen is affected. Damage, AI, collision, buffs and emitted light sta
 进入模组配置 -> 弹幕与特效透明度控制器 -> 透明度设置。100% 保留原样，0% 隐藏受支持绘制，50% 将倍率减半；101-200% 增强绘制颜色直至通道饱和，并非实际 Alpha 超过 100%。建议保留敌方弹幕可见性。手动列表辅助分类，排除列表始终优先。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-仅影响自己的画面，不修改伤害、AI、碰撞、Buff 或照明。分类为近似判断，远端生成来源可能缺失；独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍可见，同类透明度模组可能冲突，非 100% 时部分原版颜色可能不同。我们已通过 v2.0.1 发行及联合回归验收，包含未安装本模组的服务器联机，不保证兼容所有模组。
+仅影响自己的画面，不修改伤害、AI、碰撞、Buff 或照明。分类为近似判断，远端生成来源可能缺失；独立粒子、不受支持的装备绘制层及绕过 GetAlpha 或玩家绘制数据的自定义绘制可能仍可见，同类透明度模组可能冲突，非 100% 时部分原版颜色可能不同。我们已通过 v2.0.1 发行及联合回归验收，包含未安装本模组的服务器联机，不保证兼容所有模组。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
@@ -75,3 +77,6 @@ Thanks to the tModLoader community and Fargo Team ([url=https://steamcommunity.c
 
 [b]Made for players who want to enjoy Terraria with a clearer view.[/b]
 [b]献给每一位希望拥有更清晰泰拉瑞亚战斗画面的玩家。[/b]
+
+[h2]v3.0.0 Equipment Appearance / 装备外观[/h2]
+Registered armor, vanity and accessories (including wings) use the separate equipment multiplier. Item exclusions preserve shared visual slots. Hidden skin is not reconstructed, and custom independent effects may remain. / 注册装备、时装与饰品（含翅膀）使用独立倍率，排除共享外观槽；不会重绘隐藏皮肤，独立自绘特效可能保留。

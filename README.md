@@ -8,7 +8,7 @@
 
 *Sometimes, less is more.*
 
-![Version](https://img.shields.io/badge/version-2.0.1-dc2626)
+![Version](https://img.shields.io/badge/version-3.0.0-dc2626)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -30,8 +30,10 @@ That's why I created Projectile & Effect Opacity Controller.
 
 ## ✨ Features
 
-- Eight independent opacity sliders: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
+- Nine independent opacity sliders, including equipment appearance. Eight projectile categories: minions and sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura and shield projectiles, and hostile projectiles.
 - Native integer sliders, 0-200% in increments of 1%; optional precise input and eligible scalar default restoration through [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) (complex rule lists remain unchanged).
+- Local Debug Mode, disabled by default; bounded classification and equipment draw samples.
+- Item-based equipment exclusion list; registered equipment textures are identified automatically.
 - Immediate visual adjustment after saving configuration; no reload required.
 - Optional orbital/aura type lists and an exclusion list, with a best-effort enlarged animated texture preview when hovering a native picker entry.
 - Client-only multiplayer support; no server installation or custom network packets required.
@@ -55,7 +57,7 @@ Both languages use the same native configuration controls. These are our screens
 
 | Setting | Value |
 | --- | --- |
-| Default | `100%` for all eight categories |
+| Default | `100%` for all nine categories |
 | Range | `0%` to `200%` |
 | Increment | `1%` |
 | Enabled | `true` |
@@ -73,6 +75,9 @@ Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity sett
 | Accessory orbitals | Accessory item-use sources and manual orbital types |
 | Aura and shield projectiles | Zero-damage friendly/buff projectiles and manual aura types |
 | Hostile projectiles | Hostile projectile appearance |
+| Equipment and accessory appearance | Registered armor, vanity, wings and accessory textures in player draw data |
+
+The separate **Excluded equipment and accessories** list uses native item definitions. Shared registered visual slots are protected together. No manual inclusion is needed for standard registered equip textures. Custom independent layers, particles, shaders and some special vanilla effects may remain; hiding armor does not reconstruct skin layers that vanilla omitted.
 
 Optional lists: **Orbital projectile types**, **Aura projectile types**, and **Excluded projectile types**. Exclusions win over every category. Priority is hostile -> light pet -> minion/sentry -> ordinary pet -> manual orbital -> manual aura -> zero-damage buff source -> accessory source -> zero-damage friendly -> remaining friendly by owner. Automatic owner-based classification requires a valid player owner. If both manual lists match, orbital wins. Unloaded types are ignored until available again.
 
@@ -84,7 +89,7 @@ This is a client-only mod. Each player controls their own screen; neither the se
 
 Inspired by [Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073), the mod uses `GlobalProjectile.GetAlpha`. At 100% or when disabled, it returns null to defer to normal rendering; at 0% it returns transparent. Non-neutral values scale a custom `ModProjectile.GetAlpha` color when available, otherwise scale lighting by the projectile's existing opacity and the selected multiplier. No direct writes to projectile alpha, damage, AI or lighting state. Above 100%, RGBA channels saturate at 255; texture alpha, additive blending, shaders and custom rendering can limit or alter the result. The optional picker preview uses a narrow native UI draw detour, reads only loaded projectile textures and never executes a projectile's AI or custom drawing. If the internal UI changes, it falls back to the native picker. No gameplay SpriteBatch hooks. The UIElement.Draw detour checks the UI type on each UI draw, but preview-specific work runs only in Projectile & Effect Opacity Controller's native config chooser. The preview is a texture sample rather than a full effect simulation.
 
-We passed 33/33 functional checks on the v2.0.1 implementation, including both [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes, multiplayer with a server without Projectile & Effect Opacity Controller, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack responsiveness. We subsequently passed all 33 final release checks, including package and visual acceptance. We also completed the three-mod joint regression and tooltip validation. No independent measured benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, equipment draw layers and custom rendering that bypasses GetAlpha may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
+We passed 33/33 functional checks on the v2.0.1 implementation, including both [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes, multiplayer with a server without Projectile & Effect Opacity Controller, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and large modpack responsiveness. We subsequently passed all 33 final release checks, including package and visual acceptance. We also completed the three-mod joint regression and tooltip validation. No independent measured benchmark is claimed. Only your own screen is affected; other players do not need the mod. Damage, AI, collision, buffs and emitted light are not modified. Classification is heuristic: remote spawn sources may be missing, damaging accessory projectiles can count as orbitals, and zero-damage friendly tools can count as auras. Independent particles, unsupported equipment layers and custom rendering that bypasses GetAlpha or player draw data may remain visible. Some special vanilla colors may differ at non-neutral values; overlapping opacity mods can conflict. Universal compatibility is not guaranteed.
 
 ## 📦 Installation
 
@@ -108,7 +113,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ### ✨ 主要功能
 
-- 八项独立不透明度设置：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
+- 九项独立不透明度设置（新增装备、盔甲与饰品外观）；原有八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。
 - 原生整数滑块，范围 0-200%，步进 1%；可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 精确输入及恢复符合条件的标量默认值（保留复杂规则列表）。
 - 保存配置后即时生效，无需重新加载模组。
 - 支持手动环绕物、光环分类及排除列表；悬停原生选择器条目时尽可能显示放大动画纹理预览。
@@ -122,7 +127,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 手动列表：环绕物类型列表、光环类型列表、排除类型列表。排除始终优先；敌方、光宠、召唤物与普通宠物优先于手动分类；同时匹配两个手动列表时环绕物优先。缺失模组的类型暂不参与匹配。关闭启用开关即可恢复正常绘制。
 
-本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。我们已通过 v2.0.1 实现的 33/33 功能验收，包含 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 两种过滤模式、未安装 Projectile & Effect Opacity Controller 的服务器联机、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)及大型整合包运行观察；随后我们通过最终发行验收 33/33，包含发行包与视觉验收；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
+本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。我们已通过 v2.0.1 实现的 33/33 功能验收，包含 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 两种过滤模式、未安装 Projectile & Effect Opacity Controller 的服务器联机、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)及大型整合包运行观察；随后我们通过最终发行验收 33/33，包含发行包与视觉验收；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、不受支持的装备绘制层及绕过 GetAlpha 或玩家绘制数据的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
 
@@ -160,3 +165,19 @@ Thanks to the tModLoader community and Fargo Team for inspiration. The rendering
 献给每一位希望拥有更清晰泰拉瑞亚战斗画面的玩家。
 
 </div>
+
+## v3.0.0 — Equipment Appearance & Diagnostics / 装备外观与诊断
+
+- Add a ninth opacity control for registered armor, vanity and accessory appearances, including wings and standard armor glow masks (0–200%, step 1%, default 100%).
+- Add an item-based equipment exclusion list; shared visual slots are preserved together. Existing projectile lists and priority remain separate.
+- Add local Debug Mode (off by default), with violet, standalone [PEOC] headings and bounded first-observation reports.
+- Cache resolved definition rules on native config changes; keep the native projectile preview, client-only operation and optional Live Mod Config scalar editing.
+
+- 新增第九项不透明度控制：已注册的装备、盔甲、时装与饰品外观，包括翅膀及标准盔甲发光层（0–200%，步进 1%，默认 100%）。
+- 新增基于物品的装备排除列表，共享外观槽一起保留；原弹幕列表及分类优先级保持独立。
+- 新增本地调试模式（默认关闭），紫色独占首行 [PEOC] 标识及限频的首次采样报告。
+- 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
+
+Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on active visual slots. Only supported draw colors are multiplied; skin, hair, held weapons, mounts, equipment stats, light, dye identifiers and network state are not deliberately modified. Coverage is best-effort, not universal; shader output can differ, and native armor can hide underlying skin. Exclusion is visual-slot based, not a guarantee of item-specific custom-layer ownership. See [v3.0.0 review](docs/review-v3.0.0.md).
+
+装备外观通过原生玩家绘制数据 Hook 调整已知装备纹理颜色，不主动修改皮肤、头发、手持武器、坐骑、装备属性、照明、染料标识或网络状态。独立自绘特效及特殊着色器可能不受影响，隐藏装备不会重新生成被原版省略的皮肤。装备排除基于外观槽，而非任意自定义绘制归属。开发分支需实机验收后发行。

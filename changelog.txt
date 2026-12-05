@@ -1,3 +1,17 @@
+v3.0.0 - Equipment Appearance & Diagnostics
+
+- Add a ninth opacity control for registered armor, vanity and accessory appearances, including wings and standard armor glow masks (0–200%, step 1%, default 100%).
+- Add an item-based equipment exclusion list; shared visual slots are preserved together. Existing projectile lists and priority remain separate.
+- Add local Debug Mode (off by default), with violet, standalone [PEOC] headings and bounded first-observation reports.
+- Cache resolved definition rules on native config changes; keep the native projectile preview, client-only operation and optional Live Mod Config scalar editing.
+
+v3.0.0 - 装备外观与诊断
+
+- 新增第九项不透明度控制：已注册的装备、盔甲、时装与饰品外观，包括翅膀及标准盔甲发光层（0–200%，步进 1%，默认 100%）。
+- 新增基于物品的装备排除列表，共享外观槽一起保留；原弹幕列表及分类优先级保持独立。
+- 新增本地调试模式（默认关闭），紫色独占首行 [PEOC] 标识及限频的首次采样报告。
+- 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
+
 v2.0.1 - Series Integration
 
 - Extend all eight independent relative rendering multipliers to 0-200%, step 1%, with 100% preserving native drawing and RGBA channels saturating at 255.

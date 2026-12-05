@@ -1,16 +1,18 @@
-using System.Collections.Generic;
+using System;
 using Microsoft.Xna.Framework;
+using ProjectileEffectOpacity.Common.Diagnostics;
+using ProjectileEffectOpacity.Common.Rendering;
 using Terraria;
-using Terraria.ID;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.Config;
 
 namespace ProjectileEffectOpacity;
 
 public sealed class OpacityProjectile : GlobalProjectile
 {
     public override bool InstancePerEntity => true;
+
     private bool accessorySource;
     private bool buffSource;
 
@@ -26,34 +28,73 @@ public sealed class OpacityProjectile : GlobalProjectile
         buffSource = source is EntitySource_Buff;
     }
 
-    private static bool Contains(List<ProjectileDefinition> definitions, int type)
+    // Preserve the v2.0.1 priority exactly. The extra category output is for
+    // optional diagnostics and does not participate in the rendering decision.
+    private int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category)
     {
-        if (definitions == null || type <= 0)
-            return false;
-
-        foreach (var definition in definitions)
-            if (definition != null && definition.Type == type)
-                return true;
-        return false;
-    }
-
-    internal int Resolve(Projectile p, OpacityConfig c)
-    {
+        category = OpacityCategory.Unclassified;
         if (!c.Enabled || p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount)
             return 100;
-        if (Contains(c.ExcludedTypes, p.type)) return 100;
-        if (p.hostile) return c.HostileProjectiles;
-        if (ProjectileID.Sets.LightPet[p.type]) return c.LightPets;
-        if (p.minion || p.sentry || p.minionSlots > 0f) return c.Minions;
-        if (Main.projPet[p.type]) return c.Pets;
-        if (Contains(c.OrbitalTypes, p.type)) return c.AccessoryOrbitals;
-        if (Contains(c.AuraTypes, p.type)) return c.AuraEffects;
+
+        OpacityRuleCache.PrepareProjectiles(c);
+        if (OpacityRuleCache.IsExcludedProjectile(p.type))
+        {
+            category = OpacityCategory.Excluded;
+            return 100;
+        }
+        if (p.hostile)
+        {
+            category = OpacityCategory.HostileProjectiles;
+            return c.HostileProjectiles;
+        }
+        if (p.type < ProjectileID.Sets.LightPet.Length && ProjectileID.Sets.LightPet[p.type])
+        {
+            category = OpacityCategory.LightPets;
+            return c.LightPets;
+        }
+        if (p.minion || p.sentry || p.minionSlots > 0f)
+        {
+            category = OpacityCategory.Minions;
+            return c.Minions;
+        }
+        if (p.type < Main.projPet.Length && Main.projPet[p.type])
+        {
+            category = OpacityCategory.Pets;
+            return c.Pets;
+        }
+        if (OpacityRuleCache.IsOrbital(p.type))
+        {
+            category = OpacityCategory.AccessoryOrbitals;
+            return c.AccessoryOrbitals;
+        }
+        if (OpacityRuleCache.IsAura(p.type))
+        {
+            category = OpacityCategory.AuraEffects;
+            return c.AuraEffects;
+        }
         if (p.owner >= 0 && p.owner < Main.maxPlayers)
         {
-            if (buffSource && p.damage == 0) return c.AuraEffects;
-            if (accessorySource) return c.AccessoryOrbitals;
-            if (p.friendly && p.damage == 0) return c.AuraEffects;
-            if (p.friendly) return p.owner == Main.myPlayer ? c.OwnProjectiles : c.OtherProjectiles;
+            if (buffSource && p.damage == 0)
+            {
+                category = OpacityCategory.AuraEffects;
+                return c.AuraEffects;
+            }
+            if (accessorySource)
+            {
+                category = OpacityCategory.AccessoryOrbitals;
+                return c.AccessoryOrbitals;
+            }
+            if (p.friendly && p.damage == 0)
+            {
+                category = OpacityCategory.AuraEffects;
+                return c.AuraEffects;
+            }
+            if (p.friendly)
+            {
+                bool own = p.owner == Main.myPlayer;
+                category = own ? OpacityCategory.OwnProjectiles : OpacityCategory.OtherProjectiles;
+                return own ? c.OwnProjectiles : c.OtherProjectiles;
+            }
         }
         return 100;
     }
@@ -63,18 +104,21 @@ public sealed class OpacityProjectile : GlobalProjectile
     public override Color? GetAlpha(Projectile projectile, Color lightColor)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
-        int opacity = Resolve(projectile, config);
-        // 100 means native drawing, not fully opaque pixels. Preserve the
-        // exact existing path for disabled, excluded and neutral settings.
+        if (Main.dedServ || !config.Enabled)
+            return null;
+
+        int opacity = Math.Clamp(Resolve(projectile, config, out var category), 0, 200);
+        if (config.DebugMode)
+            OpacityDiagnostics.ObserveProjectile(category, projectile.type, opacity);
+
+        // Preserve the exact native path for excluded and neutral settings.
         if (opacity == 100)
             return null;
-        if (opacity <= 0)
+        if (opacity == 0)
             return Color.Transparent;
 
-        float multiplier = MathHelper.Clamp(opacity / 100f, 0f, 2f);
+        float multiplier = opacity / 100f;
         Color? customColor = projectile.ModProjectile?.GetAlpha(lightColor);
-        // FNA Color multiplication saturates each RGBA channel at 255.
-        // Above 100 is relative amplification, not alpha greater than one.
         return customColor.HasValue
             ? customColor.Value * multiplier
             : lightColor * projectile.Opacity * multiplier;
