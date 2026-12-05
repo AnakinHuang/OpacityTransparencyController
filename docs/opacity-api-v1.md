@@ -1,0 +1,24 @@
+# PEOC Opacity API v1
+
+Optional client-side read-only integration via native Mod.Call for independent custom rendering that PEOC cannot identify automatically. Call on the game thread after content setup. Apply the returned percentage once; do not multiply draws already processed by PEOC.
+
+```csharp
+if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod peoc) &&
+    peoc.Call("GetOpacityApiVersion") is int version && version == 1 &&
+    peoc.Call("GetEquipmentSlotOpacityV1", "Wings", player.wings) is int percent)
+{
+    // Only for your independent, otherwise unhandled custom draw.
+    drawColor *= percent / 100f;
+}
+```
+
+| Call | Result |
+|---|---|
+| GetOpacityApiVersion | int 1 |
+| GetCategoryOpacityV1, string config field | int 0-200; category only, no per-entity exclusions |
+| GetProjectileOpacityV1, active Projectile | object[] { category string, int percent }; actual classification and exclusions, not final rendered alpha |
+| GetEquipmentSlotOpacityV1, string EquipType name, int slot | int percent, including shared slot exclusions |
+| GetWeaponOpacityV1, int damaging item type | int percent, including item exclusion |
+| GetMountOpacityV1, int registered mount type | int percent, including shared mount-type exclusion |
+
+Category identifiers: Minions, Pets, LightPets, OwnProjectiles, OtherProjectiles, AccessoryOrbitals, AuraEffects, HostileProjectiles, HeadAppearance, BodyAppearance, LegAppearance, EquipmentAppearance, WingAppearance, ShoeAppearance, WeaponAppearance, MountAppearance, GrapplingHooks. Exact case, nonlocalized. Disabled master switch returns neutral 100 for valid requests. Invalid argument shapes/unknown categories return null; slot/mount callers must pass registered IDs (not a registry validation API). Dedicated server data queries return null. No guarantee of overriding other mods or shaders. Queries may lazily resolve rule caches but do not emit debug samples or change settings. No mandatory dependency, registration, callbacks, or packets. Native Mod.Call follows the tML ExampleMod/Boss Checklist integration pattern.

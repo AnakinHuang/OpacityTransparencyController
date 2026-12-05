@@ -44,8 +44,8 @@ require("ConfigScope.ClientSide" in config, "Expected client config")
 require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in config, "Enabled default")
 fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
           "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance",
-          "HeadAppearance", "BodyAppearance", "LegAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks")
-require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected fifteen ranges")
+          "HeadAppearance", "BodyAppearance", "LegAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
+require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected seventeen ranges")
 for field in fields:
     require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+public int "
                       + field + r" \{ get; set; \} = 100;", config) is not None,
@@ -95,10 +95,12 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity") + fields + ("ExcludedEquipment", "ExcludedWeapons", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
+    for header in ("General", "Projectiles", "Armor", "Accessories", "WeaponsAndTravel", "ManualClassification", "Exclusions"):
+        require("Configs.OpacityConfig.Headers." + header in result, lang + ": missing section " + header)
     for field in ("Settings", "Disabled", "Samples", "Yes", "No", "Lists",
                   "Projectile", "Equipment", "IgnoredRules", "Excluded", "Unclassified", "FinalAvailability", "ExtraLists"):
         require("Diagnostics." + field in result, lang + ": missing diagnostic " + field)
