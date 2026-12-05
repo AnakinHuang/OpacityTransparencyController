@@ -11,40 +11,93 @@ using Terraria.ModLoader;
 
 namespace ProjectileEffectOpacity.Common.Rendering;
 
-// Use tML's final draw-data hook, not equipment state or global color changes.
-// Only match the actual active visual slots against already loaded textures.
+internal enum AppearanceKind
+{
+    Accessory,
+    Head,
+    Body,
+    Legs,
+    Weapon,
+    Mount
+}
+
+// The native draw-data hook is the baseline; optional narrow detours only
+// record attached-layer provenance or move our pass after loader dispatch.
 public sealed class EquipmentAppearancePlayer : ModPlayer
 {
-    // Reused by this player across draws; exclusion wins if textures overlap.
-    private HashSet<Texture2D> affected;
+    private Dictionary<Texture2D, AppearanceKind> textures;
     private HashSet<Texture2D> preserved;
+    private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> attached;
+    private List<DrawData> capturedList;
 
     public override ModPlayer Clone(Player newEntity)
     {
         var clone = (EquipmentAppearancePlayer)base.Clone(newEntity);
-        // Scratch sets are not persistent player state and must not be shared.
-        clone.affected = null;
+        clone.textures = null;
         clone.preserved = null;
+        clone.attached = null;
+        clone.capturedList = null;
         return clone;
+    }
+
+    public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
+    {
+        attached?.Clear();
+        capturedList = null;
+    }
+
+    internal void RecordAttached(List<DrawData> data, int start, AppearanceKind kind)
+    {
+        if (data == null || start < 0 || start >= data.Count)
+            return;
+        attached ??= new();
+        if (!ReferenceEquals(capturedList, data))
+        {
+            attached.Clear();
+            capturedList = data;
+        }
+        for (int i = start; i < data.Count; i++)
+            if (data[i].texture != null)
+                attached[i] = (data[i].texture, kind);
     }
 
     public override void TransformDrawData(ref PlayerDrawSet drawInfo)
     {
-        if (Main.dedServ || Main.gameMenu || drawInfo.DrawDataCache == null)
-            return;
-
         var config = ModContent.GetInstance<OpacityConfig>();
-        int opacity = Math.Clamp(config.EquipmentAppearance, 0, 200);
-        if (!config.Enabled || opacity == 100)
+        if (!config.PreferFinalOpacity || !AppearanceDrawHooks.FinalPlayerAvailable)
+            Apply(ref drawInfo, config);
+    }
+
+    internal void Apply(ref PlayerDrawSet drawInfo, OpacityConfig config)
+    {
+        try
+        {
+            ApplyCore(ref drawInfo, config);
+        }
+        finally
+        {
+            textures?.Clear();
+            preserved?.Clear();
+            attached?.Clear();
+            capturedList = null;
+        }
+    }
+
+    private void ApplyCore(ref PlayerDrawSet drawInfo, OpacityConfig config)
+    {
+        if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null)
+            return;
+        if (config.EquipmentAppearance == 100 && config.HeadAppearance == 100 &&
+            config.BodyAppearance == 100 && config.LegAppearance == 100 &&
+            config.WeaponAppearance == 100 && config.MountAppearance == 100)
             return;
 
         var player = drawInfo.drawPlayer;
         if (player == null)
             return;
-
-        affected ??= new HashSet<Texture2D>(ReferenceEqualityComparer.Instance);
-        preserved ??= new HashSet<Texture2D>(ReferenceEqualityComparer.Instance);
-        affected.Clear();
+        textures ??= new(ReferenceEqualityComparer.Instance);
+        preserved ??= new(ReferenceEqualityComparer.Instance);
+        textures.Clear();
         preserved.Clear();
         OpacityRuleCache.PrepareEquipment(config);
 
@@ -73,96 +126,143 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         Add(EquipType.Beard, player.beard, TextureAssets.AccBeard);
         Add(EquipType.Balloon, player.balloon, TextureAssets.AccBalloon);
         Add(EquipType.Balloon, player.balloonFront, TextureAssets.AccBalloon);
-
-        // Known armor glow-mask slots. If also used by the held item, protect
-        // that texture rather than applying an ambiguous ownership decision.
         AddGlow(EquipType.Head, player.head, drawInfo.headGlowMask);
         AddGlow(EquipType.Body, player.body, drawInfo.bodyGlowMask);
         AddGlow(EquipType.Body, player.body, drawInfo.armGlowMask);
         AddGlow(EquipType.Legs, player.legs, drawInfo.legsGlowMask);
-        var held = player.HeldItem;
-        if (held != null)
+
+        var held = drawInfo.heldItem;
+        bool weapon = held != null && held.type > 0 && held.damage > 0 &&
+            !OpacityRuleCache.IsExcludedWeapon(held.type);
+        if (held != null && held.type > 0)
         {
-            Protect(TextureAssets.GlowMask, held.glowMask);
-            if (held.type > 0)
-                Protect(TextureAssets.Item, held.type);
+            var itemTexture = Loaded(TextureAssets.Item, held.type);
+            var glowTexture = Loaded(TextureAssets.GlowMask, held.glowMask);
+            if (weapon)
+            {
+                AddTexture(itemTexture, AppearanceKind.Weapon, false);
+                AddTexture(glowTexture, AppearanceKind.Weapon, false);
+            }
+            else
+            {
+                Protect(itemTexture);
+                Protect(glowTexture);
+            }
+        }
+
+        if (player.mount != null && player.mount.Active && player.mount._data is { } mount)
+        {
+            AddMount(mount.backTexture);
+            AddMount(mount.backTextureGlow);
+            AddMount(mount.backTextureExtra);
+            AddMount(mount.backTextureExtraGlow);
+            AddMount(mount.frontTexture);
+            AddMount(mount.frontTextureGlow);
+            AddMount(mount.frontTextureExtra);
+            AddMount(mount.frontTextureExtraGlow);
         }
 
         int adjusted = 0, excluded = 0;
-        float multiplier = opacity / 100f;
         var data = drawInfo.DrawDataCache;
-        // Vanilla records the held projectile's insertion index while
-        // building this list. Never remove, insert or reorder draw records.
+        bool useAttached = config.IncludeAttachedDrawLayers && ReferenceEquals(capturedList, data);
+        bool wingExcluded = OpacityRuleCache.IsExcludedEquipment(EquipType.Wings, player.wings);
         for (int i = 0; i < data.Count; i++)
         {
             DrawData entry = data[i];
             if (entry.texture == null)
                 continue;
+            bool known = textures.TryGetValue(entry.texture, out var kind);
+            if (useAttached && attached.TryGetValue(i, out var origin) &&
+                ReferenceEquals(origin.Texture, entry.texture) && !known)
+            {
+                kind = origin.Kind;
+                known = true;
+                if ((kind == AppearanceKind.Accessory && wingExcluded) ||
+                    (kind == AppearanceKind.Weapon && !weapon))
+                {
+                    excluded++;
+                    continue;
+                }
+            }
+            if (!known)
+                continue;
             if (preserved.Contains(entry.texture))
             {
-                if (affected.Contains(entry.texture))
-                    excluded++;
+                excluded++;
                 continue;
             }
-            if (!affected.Contains(entry.texture))
-                continue;
 
+            int opacity = Multiplier(config, kind);
+            if (opacity == 100)
+                continue;
             if (opacity == 0)
             {
                 entry.color = Color.Transparent;
-                // Use the normal transparent draw for this record only.
-                // A custom dye shader could otherwise ignore zero color.
                 entry.shader = 0;
             }
             else
-                entry.color *= multiplier;
-
+                entry.color *= opacity / 100f;
             data[i] = entry;
             adjusted++;
         }
 
         if (config.DebugMode && ReferenceEquals(player, Main.LocalPlayer) && drawInfo.shadow == 0f)
-            OpacityDiagnostics.ObserveEquipment(adjusted, excluded, opacity);
-
-        affected.Clear();
-        preserved.Clear();
+            OpacityDiagnostics.ObserveEquipment(adjusted, excluded);
     }
 
-    private static Texture2D Loaded(Asset<Texture2D>[] assets, int index)
+    internal static int Multiplier(OpacityConfig config, AppearanceKind kind) => Math.Clamp(kind switch
     {
-        if (assets == null || index < 0 || index >= assets.Length)
-            return null;
+        AppearanceKind.Head => config.HeadAppearance,
+        AppearanceKind.Body => config.BodyAppearance,
+        AppearanceKind.Legs => config.LegAppearance,
+        AppearanceKind.Weapon => config.WeaponAppearance,
+        AppearanceKind.Mount => config.MountAppearance,
+        _ => config.EquipmentAppearance
+    }, 0, 200);
 
-        var asset = assets[index];
-        return asset != null && asset.State == AssetState.Loaded ? asset.Value : null;
-    }
+    private static Texture2D Loaded(Asset<Texture2D> asset) =>
+        asset != null && asset.State == AssetState.Loaded ? asset.Value : null;
+
+    private static Texture2D Loaded(Asset<Texture2D>[] assets, int index) =>
+        assets != null && index >= 0 && index < assets.Length ? Loaded(assets[index]) : null;
+
+    private static AppearanceKind Kind(EquipType type) => type switch
+    {
+        EquipType.Head => AppearanceKind.Head,
+        EquipType.Body => AppearanceKind.Body,
+        EquipType.Legs => AppearanceKind.Legs,
+        _ => AppearanceKind.Accessory
+    };
 
     private void Add(EquipType type, int slot, Asset<Texture2D>[] assets)
     {
-        if (slot <= 0)
-            return;
-        AddTexture(type, slot, Loaded(assets, slot));
+        if (slot > 0)
+            AddTexture(Loaded(assets, slot), Kind(type), OpacityRuleCache.IsExcludedEquipment(type, slot));
     }
 
     private void AddGlow(EquipType type, int slot, int glow)
     {
-        if (slot <= 0 || glow < 0)
-            return;
-        AddTexture(type, slot, Loaded(TextureAssets.GlowMask, glow));
+        if (slot > 0 && glow >= 0)
+            AddTexture(Loaded(TextureAssets.GlowMask, glow), Kind(type), OpacityRuleCache.IsExcludedEquipment(type, slot));
     }
 
-    private void AddTexture(EquipType type, int slot, Texture2D texture)
+    private void AddMount(Asset<Texture2D> asset) => AddTexture(Loaded(asset), AppearanceKind.Mount, false);
+
+    private void AddTexture(Texture2D texture, AppearanceKind kind, bool exclude)
     {
         if (texture == null)
             return;
-        affected.Add(texture);
-        if (OpacityRuleCache.IsExcludedEquipment(type, slot))
+        // Ambiguous sharing between categories is preserved, not multiplied twice.
+        if (textures.TryGetValue(texture, out var previous) && previous != kind)
+            exclude = true;
+        else
+            textures[texture] = kind;
+        if (exclude)
             preserved.Add(texture);
     }
 
-    private void Protect(Asset<Texture2D>[] assets, int index)
+    private void Protect(Texture2D texture)
     {
-        var texture = Loaded(assets, index);
         if (texture != null)
             preserved.Add(texture);
     }

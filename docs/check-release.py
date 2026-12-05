@@ -43,15 +43,16 @@ config = read("OpacityConfig.cs")
 require("ConfigScope.ClientSide" in config, "Expected client config")
 require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in config, "Enabled default")
 fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
-          "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance")
-require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected nine ranges")
+          "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance",
+          "HeadAppearance", "BodyAppearance", "LegAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks")
+require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected fifteen ranges")
 for field in fields:
     require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+public int "
                       + field + r" \{ get; set; \} = 100;", config) is not None,
             "Range/default/step " + field)
 require(re.search(r"\[DefaultValue\(false\)\]\s+public bool DebugMode \{ get; set; \}", config)
         is not None, "Debug default off")
-require("List<ItemDefinition> ExcludedEquipment" in config, "Equipment exclusion list")
+require("List<ItemDefinition> ExcludedEquipment" in config and "List<ItemDefinition> ExcludedWeapons" in config, "Item exclusion lists")
 require("OpacityRuleCache.Invalidate()" in config, "Cache invalidation on native save")
 equipment = read("Common/Rendering/EquipmentAppearancePlayer.cs")
 require("override void TransformDrawData(ref PlayerDrawSet drawInfo)" in equipment, "Native equipment hook")
@@ -62,7 +63,7 @@ require("IsExcludedEquipment" in equipment and "preserved.Contains(entry.texture
         "Equipment exclusion priority")
 diagnostics = read("Common/Diagnostics/OpacityDiagnostics.cs")
 require('Main.NewText("[PEOC]", Accent)' in diagnostics, "Standalone diagnostic header")
-for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes"):
+for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
     require("List<ProjectileDefinition> " + field in config, "Missing rule list " + field)
 
 def keys(lang):
@@ -94,12 +95,12 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode") + fields + ("ExcludedEquipment", "OrbitalTypes", "AuraTypes", "ExcludedTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity") + fields + ("ExcludedEquipment", "ExcludedWeapons", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
     for field in ("Settings", "Disabled", "Samples", "Yes", "No", "Lists",
-                  "Projectile", "Equipment", "IgnoredRules", "Excluded", "Unclassified"):
+                  "Projectile", "Equipment", "IgnoredRules", "Excluded", "Unclassified", "FinalAvailability", "ExtraLists"):
         require("Diagnostics." + field in result, lang + ": missing diagnostic " + field)
     return result
 

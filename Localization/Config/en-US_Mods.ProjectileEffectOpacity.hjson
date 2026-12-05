@@ -109,13 +109,115 @@ Configs: {
 		}
 
 		EquipmentAppearance: {
-			Label: Equipment and accessory appearance
+			Label: Accessory appearance
 			Tooltip:
 				'''
-				Scale visible armor, vanity and accessory textures.
-				100% preserves native drawing; 0% hides supported layers.
-				Above 100% amplifies supported colors up to saturation.
-				Hidden skin may not be redrawn; custom effects may remain.
+				Visible registered accessories, including wings.
+				Armor head, body and legs have separate controls.
+				100% preserves native drawing.
+				'''
+		}
+
+		HeadAppearance: {
+			Label: Head armor and vanity
+			Tooltip:
+				'''
+				Opacity of registered head armor and vanity textures.
+				Hidden skin or hair is not reconstructed.
+				'''
+		}
+
+		BodyAppearance: {
+			Label: Body armor and vanity
+			Tooltip:
+				'''
+				Opacity of registered torso and arm armor textures.
+				Hidden skin is not reconstructed.
+				'''
+		}
+
+		LegAppearance: {
+			Label: Leg armor and vanity
+			Tooltip:
+				'''
+				Opacity of registered leg armor and vanity textures.
+				Hidden skin is not reconstructed.
+				'''
+		}
+
+		WeaponAppearance: {
+			Label: Held weapons
+			Tooltip:
+				'''
+				Damaging held items and recognized weapon holdouts.
+				Tools with damage can also count as held weapons.
+				Independent effects and projectiles may remain.
+				'''
+		}
+
+		MountAppearance: {
+			Label: Mount appearance
+			Tooltip:
+				'''
+				Opacity of registered mount textures and supported layers.
+				Does not change mount movement or stats.
+				'''
+		}
+
+		GrapplingHooks: {
+			Label: Grappling hooks
+			Tooltip:
+				'''
+				Opacity of hook projectile bodies and manual hook types.
+				Native chains are hidden at 0%; partial chain opacity
+				is not guaranteed.
+				'''
+		}
+
+		IncludeAttachedDrawLayers: {
+			Label: Include attached draw layers
+			Tooltip:
+				'''
+				Include child layers of wings, held items and mounts.
+				May include related effects attached to those layers.
+				Turn off to use registered texture matching only.
+				'''
+		}
+
+		PreferFinalOpacity: {
+			Label: Prefer final opacity pass
+			Tooltip:
+				'''
+				Apply our relative multiplier after native hook dispatch
+				where available. Off uses normal hook ordering.
+				Cannot restore effects hidden by another mod or control
+				independent drawing.
+				'''
+		}
+
+		ExcludedWeapons: {
+			Label: Excluded held weapons
+			Tooltip:
+				'''
+				Keep selected held item textures and recognized holdouts.
+				Other custom weapon projectiles use projectile exclusions.
+				'''
+		}
+
+		WeaponProjectileTypes: {
+			Label: Weapon projectile types
+			Tooltip:
+				'''
+				Manually classify weapon holdout projectiles.
+				Do not add ordinary attacks unless desired.
+				'''
+		}
+
+		GrapplingHookTypes: {
+			Label: Grappling hook types
+			Tooltip:
+				'''
+				Manually classify custom grappling projectile types.
 				'''
 		}
 
@@ -154,7 +256,9 @@ Diagnostics: {
 	No: No
 	Lists: Rule list counts (orbital / aura / projectile exclusion / equipment exclusion): {0} / {1} / {2} / {3}
 	Projectile: "{0}: {1} (ID {2}), multiplier {3}%"
-	Equipment: Local equipment draw sample: {0} adjusted, {1} protected; multiplier {2}%
+	Equipment: Local appearance draw sample: {0} adjusted, {1} protected.
+	FinalAvailability: Final pass available (player / projectile): {0} / {1}.
+	ExtraLists: Additional rules (weapon exclusion / weapon projectile / hook): {0} / {1} / {2}
 	IgnoredRules: Unresolved or unsupported rules: {0} projectile, {1} equipment.
 	Excluded: Excluded projectile
 	Unclassified: Unclassified projectile

@@ -17,6 +17,8 @@ internal enum OpacityCategory
     AccessoryOrbitals,
     AuraEffects,
     HostileProjectiles,
+    GrapplingHooks,
+    WeaponAppearance,
     Excluded,
     Unclassified,
     Count
@@ -26,12 +28,12 @@ internal enum OpacityCategory
 // The draw hooks record numbers only; local chat is emitted from update.
 public sealed class OpacityDiagnostics : ModSystem
 {
-    private static readonly Color Accent = new(182, 154, 229);
+    private static readonly Color Accent = new(242, 154, 169);
     private static readonly int[] Types = new int[(int)OpacityCategory.Count];
     private static readonly int[] Values = new int[(int)OpacityCategory.Count];
     private static int seen, pending;
     private static bool dirty = true, wasEnabled, equipmentSeen, equipmentPending;
-    private static int equipmentAdjusted, equipmentExcluded, equipmentOpacity;
+    private static int equipmentAdjusted, equipmentExcluded;
     private static ulong lastReport;
     private static bool reported;
 
@@ -57,7 +59,7 @@ public sealed class OpacityDiagnostics : ModSystem
         Values[index] = opacity;
     }
 
-    internal static void ObserveEquipment(int adjusted, int excluded, int opacity)
+    internal static void ObserveEquipment(int adjusted, int excluded)
     {
         if (equipmentSeen)
             return;
@@ -65,7 +67,6 @@ public sealed class OpacityDiagnostics : ModSystem
         equipmentSeen = equipmentPending = true;
         equipmentAdjusted = adjusted;
         equipmentExcluded = excluded;
-        equipmentOpacity = opacity;
     }
 
     private static string L(string key, params object[] args) =>
@@ -126,6 +127,19 @@ public sealed class OpacityDiagnostics : ModSystem
                 Label(nameof(config.AuraEffects)) + ": " + config.AuraEffects + "%");
             Line(Label(nameof(config.HostileProjectiles)) + ": " + config.HostileProjectiles + "% | " +
                 Label(nameof(config.EquipmentAppearance)) + ": " + config.EquipmentAppearance + "%");
+            Line(Label(nameof(config.HeadAppearance)) + ": " + config.HeadAppearance + "% | " +
+                Label(nameof(config.BodyAppearance)) + ": " + config.BodyAppearance + "% | " +
+                Label(nameof(config.LegAppearance)) + ": " + config.LegAppearance + "%");
+            Line(Label(nameof(config.WeaponAppearance)) + ": " + config.WeaponAppearance + "% | " +
+                Label(nameof(config.MountAppearance)) + ": " + config.MountAppearance + "% | " +
+                Label(nameof(config.GrapplingHooks)) + ": " + config.GrapplingHooks + "%");
+            Line(Label(nameof(config.IncludeAttachedDrawLayers)) + ": " + L(config.IncludeAttachedDrawLayers ? "Yes" : "No") +
+                " | " + Label(nameof(config.PreferFinalOpacity)) + ": " + L(config.PreferFinalOpacity ? "Yes" : "No"));
+            if (config.PreferFinalOpacity)
+                Line(L("FinalAvailability", L(AppearanceDrawHooks.FinalPlayerAvailable ? "Yes" : "No"),
+                    L(AppearanceDrawHooks.FinalProjectileAvailable ? "Yes" : "No")));
+            Line(L("ExtraLists", config.ExcludedWeapons?.Count ?? 0, config.WeaponProjectileTypes?.Count ?? 0,
+                config.GrapplingHookTypes?.Count ?? 0));
             Line(L("Lists", config.OrbitalTypes?.Count ?? 0, config.AuraTypes?.Count ?? 0,
                 config.ExcludedTypes?.Count ?? 0, config.ExcludedEquipment?.Count ?? 0));
             if (OpacityRuleCache.IgnoredProjectileDefinitions > 0 || OpacityRuleCache.IgnoredEquipmentDefinitions > 0)
@@ -151,7 +165,7 @@ public sealed class OpacityDiagnostics : ModSystem
             Line(L("Projectile", label, Lang.GetProjectileName(Types[i]).Value, Types[i], Values[i]));
         }
         if (equipmentPending)
-            Line(L("Equipment", equipmentAdjusted, equipmentExcluded, equipmentOpacity));
+            Line(L("Equipment", equipmentAdjusted, equipmentExcluded));
 
         pending = 0;
         equipmentPending = false;

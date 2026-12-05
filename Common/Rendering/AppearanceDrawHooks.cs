@@ -1,0 +1,115 @@
+using System;
+using Microsoft.Xna.Framework;
+using MonoMod.RuntimeDetour;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ModLoader;
+
+namespace ProjectileEffectOpacity.Common.Rendering;
+
+// Narrow public-method detours, not SpriteBatch or lighting detours.
+// Each optional hook can fail independently, leaving native hooks available.
+public sealed class AppearanceDrawHooks : ModSystem
+{
+    private Hook layerHook, finalPlayerHook, finalProjectileHook;
+    internal static bool FinalPlayerAvailable { get; private set; }
+    internal static bool FinalProjectileAvailable { get; private set; }
+
+    private delegate void LayerOrig(PlayerDrawLayer layer, ref PlayerDrawSet info);
+    private delegate void LayerDetour(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info);
+    private delegate void PlayerOrig(ref PlayerDrawSet info);
+    private delegate void PlayerDetour(PlayerOrig orig, ref PlayerDrawSet info);
+    private delegate Color ProjectileOrig(Projectile projectile, Color color);
+    private delegate Color ProjectileDetour(ProjectileOrig orig, Projectile projectile, Color color);
+
+    public override void Load()
+    {
+        if (Main.dedServ)
+            return;
+
+        try
+        {
+            layerHook = new Hook(typeof(PlayerDrawLayer).GetMethod(nameof(PlayerDrawLayer.DrawWithTransformationAndChildren)),
+                (LayerDetour)CaptureLayer);
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warn("PEOC: attached-layer capture unavailable: " + ex.GetType().Name);
+        }
+
+        try
+        {
+            finalPlayerHook = new Hook(typeof(PlayerLoader).GetMethod(nameof(PlayerLoader.TransformDrawData)),
+                (PlayerDetour)FinalPlayer);
+            FinalPlayerAvailable = true;
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warn("PEOC: final player pass unavailable: " + ex.GetType().Name);
+        }
+
+        try
+        {
+            finalProjectileHook = new Hook(typeof(Projectile).GetMethod(nameof(Projectile.GetAlpha), new[] { typeof(Color) }),
+                (ProjectileDetour)FinalProjectile);
+            FinalProjectileAvailable = true;
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warn("PEOC: final projectile color pass unavailable: " + ex.GetType().Name);
+        }
+    }
+
+    private static void CaptureLayer(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info)
+    {
+        var config = ModContent.GetInstance<OpacityConfig>();
+        var player = info.drawPlayer;
+        AppearanceKind? kind = null;
+        if (!Main.gameMenu && config.Enabled && config.IncludeAttachedDrawLayers && player != null)
+        {
+            if (ReferenceEquals(layer, PlayerDrawLayers.Wings) && player.wings > 0 && config.EquipmentAppearance != 100)
+                kind = AppearanceKind.Accessory;
+            else if (ReferenceEquals(layer, PlayerDrawLayers.HeldItem) && info.heldItem?.damage > 0 && config.WeaponAppearance != 100)
+                kind = AppearanceKind.Weapon;
+            else if ((ReferenceEquals(layer, PlayerDrawLayers.MountBack) || ReferenceEquals(layer, PlayerDrawLayers.MountFront)) &&
+                player.mount.Active && config.MountAppearance != 100)
+                kind = AppearanceKind.Mount;
+        }
+
+        var data = info.DrawDataCache;
+        int start = data?.Count ?? 0;
+        orig(layer, ref info);
+        if (kind.HasValue && ReferenceEquals(data, info.DrawDataCache) &&
+            player.TryGetModPlayer<EquipmentAppearancePlayer>(out var modPlayer))
+            modPlayer.RecordAttached(data, start, kind.Value);
+    }
+
+    private static void FinalPlayer(PlayerOrig orig, ref PlayerDrawSet info)
+    {
+        orig(ref info);
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (config.PreferFinalOpacity && config.Enabled && !Main.gameMenu && info.drawPlayer != null &&
+            info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var modPlayer))
+            modPlayer.Apply(ref info, config);
+    }
+
+    private static Color FinalProjectile(ProjectileOrig orig, Projectile projectile, Color color)
+    {
+        Color result = orig(projectile, color);
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (!config.PreferFinalOpacity || !config.Enabled ||
+            !projectile.TryGetGlobalProjectile<OpacityProjectile>(out var global))
+            return result;
+        int opacity = global.ResolveForDraw(projectile, config);
+        return opacity == 100 ? result : opacity == 0 ? Color.Transparent : result * (opacity / 100f);
+    }
+
+    public override void Unload()
+    {
+        FinalPlayerAvailable = FinalProjectileAvailable = false;
+        finalProjectileHook?.Dispose();
+        finalPlayerHook?.Dispose();
+        layerHook?.Dispose();
+        finalProjectileHook = finalPlayerHook = layerHook = null;
+    }
+}

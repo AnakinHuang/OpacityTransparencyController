@@ -108,13 +108,113 @@ Configs: {
 		}
 
 		EquipmentAppearance: {
-			Label: 装备、盔甲与饰品外观
+			Label: 饰品外观
 			Tooltip:
 				'''
-				调整可见盔甲、时装和饰品的注册纹理。
-				100% 保留原始绘制；0% 隐藏受支持的绘制层。
-				高于 100% 时增强受支持的颜色，达到饱和为止。
-				被装备遮蔽的皮肤不一定重绘，自绘特效可能保留。
+				调整已注册的可见饰品，包括翅膀。
+				头部、身体及腿部盔甲分别独立调整。
+				100% 保留原始绘制。
+				'''
+		}
+
+		HeadAppearance: {
+			Label: 头部盔甲与时装
+			Tooltip:
+				'''
+				调整头部装备及头部时装的注册纹理。
+				不会重绘被遮蔽的皮肤或头发。
+				'''
+		}
+
+		BodyAppearance: {
+			Label: 身体盔甲与时装
+			Tooltip:
+				'''
+				调整胸甲、衣服及手臂装备纹理。
+				不会重绘被遮蔽的皮肤。
+				'''
+		}
+
+		LegAppearance: {
+			Label: 腿部盔甲与时装
+			Tooltip:
+				'''
+				调整护腿及腿部时装的注册纹理。
+				不会重绘被遮蔽的皮肤。
+				'''
+		}
+
+		WeaponAppearance: {
+			Label: 手持武器
+			Tooltip:
+				'''
+				调整有伤害的手持物品及可识别的持握弹幕。
+				带伤害的工具也可能归入手持武器。
+				独立特效及弹幕可能保留。
+				'''
+		}
+
+		MountAppearance: {
+			Label: 坐骑外观
+			Tooltip:
+				'''
+				调整注册坐骑纹理及受支持的绘制层。
+				不改变坐骑移动或属性。
+				'''
+		}
+
+		GrapplingHooks: {
+			Label: 钩爪
+			Tooltip:
+				'''
+				调整钩爪弹幕本体及手动指定的钩爪类型。
+				0% 隐藏原生链条；不保证链条支持中间倍率。
+				'''
+		}
+
+		IncludeAttachedDrawLayers: {
+			Label: 包含附属绘制层
+			Tooltip:
+				'''
+				包含翅膀、手持物品与坐骑的子绘制层。
+				可能包含附属于这些绘制层的特效。
+				关闭后仅匹配注册纹理。
+				'''
+		}
+
+		PreferFinalOpacity: {
+			Label: 优先应用最终倍率
+			Tooltip:
+				'''
+				在可用时于原生 Hook 调度之后应用相对倍率。
+				关闭时沿用普通 Hook 顺序。
+				无法恢复其他模组隐藏的绘制或控制独立自绘。
+				'''
+		}
+
+		ExcludedWeapons: {
+			Label: 排除手持武器列表
+			Tooltip:
+				'''
+				保留指定手持物品纹理及可识别的持握弹幕。
+				其他自定义武器弹幕使用弹幕排除列表。
+				'''
+		}
+
+		WeaponProjectileTypes: {
+			Label: 武器弹幕类型列表
+			Tooltip:
+				'''
+				手动指定持握型武器弹幕。
+				普通攻击弹幕按需要添加。
+				'''
+		}
+
+		GrapplingHookTypes: {
+			Label: 钩爪类型列表
+			Tooltip:
+				'''
+				手动指定自定义钩爪弹幕类型。
 				'''
 		}
 
@@ -153,7 +253,9 @@ Diagnostics: {
 	No: 否
 	Lists: 规则列表数量（环绕 / 光环 / 弹幕排除 / 装备排除）：{0} / {1} / {2} / {3}
 	Projectile: "{0}：{1}（ID {2}），倍率 {3}%"
-	Equipment: 本地装备绘制样本：已调整 {0} 项，已保护 {1} 项；倍率 {2}%
+	Equipment: 本地外观绘制样本：已调整 {0} 项，已保护 {1} 项。
+	FinalAvailability: 最终倍率可用性：玩家 {0}，弹幕 {1}。
+	ExtraLists: 额外规则（武器排除 / 武器弹幕 / 钩爪）：{0} / {1} / {2}
 	IgnoredRules: 无法解析或不支持的规则：弹幕 {0} 项，装备 {1} 项。
 	Excluded: 已排除弹幕
 	Unclassified: 未分类弹幕

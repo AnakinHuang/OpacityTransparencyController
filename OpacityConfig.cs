@@ -43,6 +43,36 @@ public sealed class OpacityConfig : ModConfig
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     public int EquipmentAppearance { get; set; } = 100;
 
+    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    public int HeadAppearance { get; set; } = 100;
+
+    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    public int BodyAppearance { get; set; } = 100;
+
+    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    public int LegAppearance { get; set; } = 100;
+
+    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    public int WeaponAppearance { get; set; } = 100;
+
+    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    public int MountAppearance { get; set; } = 100;
+
+    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    public int GrapplingHooks { get; set; } = 100;
+
+    [DefaultValue(true)]
+    public bool IncludeAttachedDrawLayers { get; set; } = true;
+
+    [DefaultValue(false)]
+    public bool PreferFinalOpacity { get; set; }
+
+    public List<ItemDefinition> ExcludedWeapons { get; set; } = new();
+
+    public List<ProjectileDefinition> WeaponProjectileTypes { get; set; } = new();
+
+    public List<ProjectileDefinition> GrapplingHookTypes { get; set; } = new();
+
     public List<ItemDefinition> ExcludedEquipment { get; set; } = new();
 
     public List<ProjectileDefinition> OrbitalTypes { get; set; } = new();

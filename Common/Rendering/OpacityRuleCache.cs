@@ -14,6 +14,9 @@ internal static class OpacityRuleCache
     private static readonly HashSet<int> Orbitals = new();
     private static readonly HashSet<int> Auras = new();
     private static readonly HashSet<int> ExcludedProjectiles = new();
+    private static readonly HashSet<int> WeaponProjectiles = new();
+    private static readonly HashSet<int> HookProjectiles = new();
+    private static readonly HashSet<int> ExcludedWeaponItems = new();
     private static readonly HashSet<(EquipType, int)> ExcludedSlots = new();
 
     internal static int IgnoredProjectileDefinitions { get; private set; }
@@ -25,6 +28,9 @@ internal static class OpacityRuleCache
         Orbitals.Clear();
         Auras.Clear();
         ExcludedProjectiles.Clear();
+        WeaponProjectiles.Clear();
+        HookProjectiles.Clear();
+        ExcludedWeaponItems.Clear();
         ExcludedSlots.Clear();
         IgnoredProjectileDefinitions = IgnoredEquipmentDefinitions = 0;
     }
@@ -58,8 +64,14 @@ internal static class OpacityRuleCache
         Fill(Orbitals, config.OrbitalTypes);
         Fill(Auras, config.AuraTypes);
         Fill(ExcludedProjectiles, config.ExcludedTypes);
+        Fill(WeaponProjectiles, config.WeaponProjectileTypes);
+        Fill(HookProjectiles, config.GrapplingHookTypes);
         projectileConfig = config;
     }
+
+    internal static bool IsWeaponProjectile(int type) => WeaponProjectiles.Contains(type);
+    internal static bool IsHookProjectile(int type) => HookProjectiles.Contains(type);
+    internal static bool IsExcludedWeapon(int type) => ExcludedWeaponItems.Contains(type);
 
     internal static bool IsOrbital(int type) => Orbitals.Contains(type);
     internal static bool IsAura(int type) => Auras.Contains(type);
@@ -72,6 +84,18 @@ internal static class OpacityRuleCache
 
         ExcludedSlots.Clear();
         IgnoredEquipmentDefinitions = 0;
+        ExcludedWeaponItems.Clear();
+        if (config.ExcludedWeapons != null)
+        {
+            foreach (var definition in config.ExcludedWeapons)
+            {
+                int type = ResolveType(definition);
+                if (type > 0 && type < ItemLoader.ItemCount)
+                    ExcludedWeaponItems.Add(type);
+                else
+                    IgnoredEquipmentDefinitions++;
+            }
+        }
         if (config.ExcludedEquipment != null)
         {
             foreach (ItemDefinition definition in config.ExcludedEquipment)

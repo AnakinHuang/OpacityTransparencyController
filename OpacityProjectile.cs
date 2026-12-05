@@ -30,7 +30,7 @@ public sealed class OpacityProjectile : GlobalProjectile
 
     // Preserve the v2.0.1 priority exactly. The extra category output is for
     // optional diagnostics and does not participate in the rendering decision.
-    private int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category)
+    internal int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category)
     {
         category = OpacityCategory.Unclassified;
         if (!c.Enabled || p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount)
@@ -61,6 +61,30 @@ public sealed class OpacityProjectile : GlobalProjectile
         {
             category = OpacityCategory.Pets;
             return c.Pets;
+        }
+        if (p.aiStyle == ProjAIStyleID.Hook || OpacityRuleCache.IsHookProjectile(p.type))
+        {
+            category = OpacityCategory.GrapplingHooks;
+            return c.GrapplingHooks;
+        }
+        bool held = p.owner >= 0 && p.owner < Main.maxPlayers &&
+            Main.player[p.owner].active && Main.player[p.owner].heldProj == p.whoAmI;
+        if (held || OpacityRuleCache.IsWeaponProjectile(p.type))
+        {
+            // Automatic holdouts belong to a damaging held item. Manual types
+            // cover custom weapons not using Player.heldProj.
+            var item = held ? Main.player[p.owner].HeldItem : null;
+            if (OpacityRuleCache.IsWeaponProjectile(p.type) || item?.damage > 0)
+            {
+                OpacityRuleCache.PrepareEquipment(c);
+                if (item != null && OpacityRuleCache.IsExcludedWeapon(item.type))
+                {
+                    category = OpacityCategory.Excluded;
+                    return 100;
+                }
+                category = OpacityCategory.WeaponAppearance;
+                return c.WeaponAppearance;
+            }
         }
         if (OpacityRuleCache.IsOrbital(p.type))
         {
@@ -99,6 +123,33 @@ public sealed class OpacityProjectile : GlobalProjectile
         return 100;
     }
 
+    internal int ResolveForDraw(Projectile projectile, OpacityConfig config)
+    {
+        int opacity = Math.Clamp(Resolve(projectile, config, out var category), 0, 200);
+        if (config.DebugMode)
+            OpacityDiagnostics.ObserveProjectile(category, projectile.type, opacity);
+        return opacity;
+    }
+
+    public override bool PreDrawExtras(Projectile projectile)
+    {
+        var config = ModContent.GetInstance<OpacityConfig>();
+        // Native chains bypass GetAlpha. Zero can suppress their native extras
+        // without replacing chain geometry or mutating lighting.
+        return !config.Enabled || config.GrapplingHooks > 0 ||
+            Resolve(projectile, config, out var category) > 0 ||
+            category != OpacityCategory.GrapplingHooks;
+    }
+
+    public override bool PreDraw(Projectile projectile, ref Color lightColor)
+    {
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (!config.Enabled || (config.GrapplingHooks > 0 && config.WeaponAppearance > 0))
+            return true;
+        int opacity = Resolve(projectile, config, out var category);
+        return opacity > 0 || category is not (OpacityCategory.GrapplingHooks or OpacityCategory.WeaponAppearance);
+    }
+
     // Rendering approach adapted from FargoGlobalProjectile.GetAlpha (MIT).
     // See THIRD-PARTY-NOTICES.md for attribution.
     public override Color? GetAlpha(Projectile projectile, Color lightColor)
@@ -107,10 +158,10 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (Main.dedServ || !config.Enabled)
             return null;
 
-        int opacity = Math.Clamp(Resolve(projectile, config, out var category), 0, 200);
-        if (config.DebugMode)
-            OpacityDiagnostics.ObserveProjectile(category, projectile.type, opacity);
+        if (config.PreferFinalOpacity && AppearanceDrawHooks.FinalProjectileAvailable)
+            return null;
 
+        int opacity = ResolveForDraw(projectile, config);
         // Preserve the exact native path for excluded and neutral settings.
         if (opacity == 100)
             return null;
