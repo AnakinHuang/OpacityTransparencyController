@@ -1,5 +1,6 @@
 v3.0.0 - Equipment Appearance & Diagnostics
 
+- Experimental absolute draw alpha override (default off) automatically selects the final pass and bypasses dyes on matched primary player records. Exclusions win; arbitrary shaders and independent draws are not universally controlled.
 - Native localized sections, separate wing and footwear opacity, mount item exclusions and read-only Opacity API v1.
 - Expand to seventeen independent opacity controls: the original eight projectile categories, accessories/wings/footwear, head/body/leg armor and vanity, held weapons, mounts and grappling hooks (0-200%, step 1%, default 100%).
 - Generic attached player draw-layer matching, including custom wings and held-item glow layers; optional final relative opacity pass (off by default).
@@ -9,6 +10,7 @@ v3.0.0 - Equipment Appearance & Diagnostics
 
 v3.0.0 - 装备外观与诊断
 
+- 实验性绝对绘制 Alpha 覆盖（默认关闭）自动采用最终路径，并绕过匹配的玩家本体记录染料。排除优先；不保证控制任意 Shader 及独立绘制。
 - 原生双语分区、独立翅膀及鞋靴倍率、坐骑物品排除和只读 Opacity API v1。
 - 扩展至十七项独立不透明度控制：原八项弹幕分类、饰品、翅膀及鞋靴、头部/身体/腿部盔甲与时装、手持武器、坐骑及钩爪（0-200%，步进 1%，默认 100%）。
 - 通用附属玩家绘制层识别，支持自定义翅膀及手持发光层；可选最终相对倍率（默认关闭）。

@@ -209,3 +209,11 @@ Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on activ
 WingAppearance and ShoeAppearance now default to 100%; EquipmentAppearance controls remaining accessories. Mount exclusions use native item IDs and shared mount types. Manual projectile rules accept loaded positive IDs and follow runtime classification priority. All projectile categories can be excluded. Native pickers retain name/mod filters; unsupported rules are ignored at resolution without deleting saved definitions.
 
 翅膀及鞋靴新倍率默认 100%，原饰品倍率仅控制其他饰品。坐骑排除使用物品及共享坐骑类型。手动弹幕规则接受已加载的有效类型并遵循运行时优先级；全部弹幕分类均可排除。原生选择器保留名称及模组筛选，不支持的规则忽略但不删除。
+
+### Experimental absolute opacity / 实验性绝对不透明度
+
+Experimental absolute draw alpha override (default off) automatically selects the final pass and bypasses dyes on matched primary player records. Exclusions win; arbitrary shaders and independent draws are not universally controlled.
+
+实验性绝对绘制 Alpha 覆盖（默认关闭）自动采用最终路径，并绕过匹配的玩家本体记录染料。排除优先；不保证控制任意 Shader 及独立绘制。
+
+100% is no longer neutral for identified draws in force mode; >100% amplifies RGB only. Unavailable final hooks fall back to the relative path. Fully transparent black, skipped drawing, texture alpha and custom GPU blend/effect output are not reconstructible by this color pass. / 强制模式下 100% 不再保证原样，高于 100% 只增强 RGB；最终 Hook 不可用时回退相对倍率。不恢复完全透明黑色、被跳过的绘制、纹理自身 Alpha 或任意 GPU 着色输出。

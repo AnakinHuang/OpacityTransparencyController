@@ -37,3 +37,11 @@ Development candidate; final build, game tests, package and publication pending.
 Custom layer coverage is limited to recognized subtrees and textures. Hook chains are hidden at 0%, but partial chain opacity is not guaranteed. Final relative opacity is optional, off by default, and cannot resurrect hidden draws. Earlier candidate's combined equipment value now applies to accessories only; new armor/weapon/mount/hook controls default to 100%.
 
 自绘层仅覆盖可识别子树和纹理。钩爪链条 0% 隐藏，中间倍率不保证；最终相对倍率默认关闭，不恢复已隐藏的绘制。旧候选版综合装备倍率现用于饰品，新倍率默认 100%。
+
+### Experimental absolute opacity / 实验性绝对不透明度
+
+Experimental absolute draw alpha override (default off) automatically selects the final pass and bypasses dyes on matched primary player records. Exclusions win; arbitrary shaders and independent draws are not universally controlled.
+
+实验性绝对绘制 Alpha 覆盖（默认关闭）自动采用最终路径，并绕过匹配的玩家本体记录染料。排除优先；不保证控制任意 Shader 及独立绘制。
+
+100% is no longer neutral for identified draws in force mode; >100% amplifies RGB only. Unavailable final hooks fall back to the relative path. Fully transparent black, skipped drawing, texture alpha and custom GPU blend/effect output are not reconstructible by this color pass. / 强制模式下 100% 不再保证原样，高于 100% 只增强 RGB；最终 Hook 不可用时回退相对倍率。不恢复完全透明黑色、被跳过的绘制、纹理自身 Alpha 或任意 GPU 着色输出。

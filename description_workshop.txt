@@ -81,3 +81,4 @@ Thanks to the tModLoader community and Fargo Team ([url=https://steamcommunity.c
 [h2]v3.0.0 Equipment Appearance / 装备外观[/h2]
 Localized sections, separate wings/footwear and read-only Opacity API v1. Generic attached layers (on by default), manual holdout/hook types and optional final relative opacity (off by default). Hook chains hide at 0%; partial chain opacity may not work. Hidden skin and independent effects are not reconstructed or controlled universally.
 独立翅膀与鞋靴、双语分区、只读 API v1。通用附属绘制层默认开启，支持持握弹幕及钩爪手动分类；最终相对倍率默认关闭。钩爪链条 0% 隐藏，中间倍率不保证；不重绘隐藏皮肤，不保证控制独立自绘。
+Optional force alpha (off): overrides recognized draw colors and player dyes, not arbitrary shaders. / 强制 Alpha 默认关闭：覆盖已识别颜色及玩家染料，不保证任意 Shader。
