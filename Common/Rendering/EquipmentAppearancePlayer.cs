@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ProjectileEffectOpacity.Common.Diagnostics;
+using OpacityTransparencyController.Common.Diagnostics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace ProjectileEffectOpacity.Common.Rendering;
+namespace OpacityTransparencyController.Common.Rendering;
 
 internal enum AppearanceKind
 {

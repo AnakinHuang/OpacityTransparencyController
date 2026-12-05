@@ -3,7 +3,7 @@
 Optional client-side read-only integration via native Mod.Call for independent custom rendering that OTC cannot identify automatically. Call on the game thread after content setup. Apply the returned percentage once; do not multiply draws already processed by OTC.
 
 ```csharp
-if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod otc) &&
+if (ModLoader.TryGetMod("OpacityTransparencyController", out Mod otc) &&
     otc.Call("GetOpacityApiVersion") is int version && version == 1 &&
     otc.Call("GetEquipmentSlotOpacityV1", "Wings", player.wings) is int percent)
 {

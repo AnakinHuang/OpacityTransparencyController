@@ -28,17 +28,17 @@ Client-only; neither other players nor servers need Opacity & Transparency Contr
 
 纯客户端，其他玩家及服务器无需安装 Opacity & Transparency Controller。不修改游戏状态或照明。分类为近似判断，远端生成来源可能缺失；独立粒子、装备绘制层及绕过 GetAlpha 的自定义绘制可能仍可见，同类透明度 Hook 可能冲突。建议保留敌方弹幕可见性。不保证兼容所有模组。 200% 为相对绘制颜色倍率，并非绝对 Alpha 超过 100%；预览不是完整特效模拟。
 
-[Technical review / 技术审查](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/docs/review-v2.0.1.md) / [Third-party notices / 第三方署名](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/THIRD-PARTY-NOTICES.md)
+[Technical review / 技术审查](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/docs/review-v2.0.1.md) / [Third-party notices / 第三方署名](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/THIRD-PARTY-NOTICES.md)
 
 ## 📦 Installation / 安装
 
 - 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - subscribe and enable the mod / 订阅后启用模组。
-- 📦 [ProjectileEffectOpacity.tmod / 编译包](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/download/v2.0.1/ProjectileEffectOpacity.tmod) - install the matching version manually / 手动安装对应版本。
-- 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/ProjectileEffectOpacity/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
+- 📦 [OpacityTransparencyController.tmod / 编译包](https://github.com/AnakinHuang/OpacityTransparencyController/releases/download/v2.0.1/OpacityTransparencyController.tmod) - install the matching version manually / 手动安装对应版本。
+- 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/OpacityTransparencyController/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
 
 ## 🔗 Project links / 项目链接
 
-[💻 GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues) / [📋 Changelog / 更新日志](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/CHANGELOG.md) / [📜 MIT License / 开源协议](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/LICENSE)
+[💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/OpacityTransparencyController/issues) / [📋 Changelog / 更新日志](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/CHANGELOG.md) / [📜 MIT License / 开源协议](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/LICENSE)
 
 [🧩 Anakin's QoL Collection / 同系列模组合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 

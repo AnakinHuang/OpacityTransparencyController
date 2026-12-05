@@ -5,7 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
-namespace ProjectileEffectOpacity.Common.Rendering;
+namespace OpacityTransparencyController.Common.Rendering;
 
 // Native config saves call OnChanged. Resolve stable definitions lazily after
 // content setup; never mutate serialized lists or discard unloaded identities.

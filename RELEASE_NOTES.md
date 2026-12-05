@@ -32,7 +32,7 @@ Client-only. Seventeen relative multipliers, 100% neutral. Standard registered e
 
 Development candidate; final build, game tests, package and publication pending. / 开发候选版，待实机验证及发行。
 
-[GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 Custom layer coverage is limited to recognized subtrees and textures. Hook chains are hidden at 0%, but partial chain opacity is not guaranteed. Final relative opacity is optional, off by default, and cannot resurrect hidden draws. Earlier candidate's combined equipment value now applies to accessories only; new armor/weapon/mount/hook controls default to 100%.
 

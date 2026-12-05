@@ -29,11 +29,11 @@ Metadata and artwork update only. The v1.0.0 visual and multiplayer behavior rem
 ## 📦 Installation / 安装
 
 - 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - subscribe and enable the mod / 订阅后启用模组。
-- 📦 [ProjectileEffectOpacity.tmod / 编译包](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/download/v1.0.1/ProjectileEffectOpacity.tmod) - install the matching version manually / 手动安装对应版本。
-- 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/ProjectileEffectOpacity/tree/v1.0.1) - build from the matching source tag / 从对应源码标签构建。
+- 📦 [OpacityTransparencyController.tmod / 编译包](https://github.com/AnakinHuang/OpacityTransparencyController/releases/download/v1.0.1/OpacityTransparencyController.tmod) - install the matching version manually / 手动安装对应版本。
+- 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/OpacityTransparencyController/tree/v1.0.1) - build from the matching source tag / 从对应源码标签构建。
 
 ## 🔗 Project links / 项目链接
 
-[💻 GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues) / [📋 Changelog / 更新日志](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v1.0.1/CHANGELOG.md) / [📜 MIT License / 开源协议](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v1.0.1/LICENSE)
+[💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/OpacityTransparencyController/issues) / [📋 Changelog / 更新日志](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v1.0.1/CHANGELOG.md) / [📜 MIT License / 开源协议](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v1.0.1/LICENSE)
 
 Thanks to the tModLoader community and Fargo Team for inspiration and the MIT-licensed rendering approach. / 感谢 tModLoader 社区与 Fargo Team 带来的启发及 MIT 开源渲染实现。

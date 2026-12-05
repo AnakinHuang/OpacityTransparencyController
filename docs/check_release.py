@@ -38,7 +38,7 @@ clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("display
 require(clean_title == "Opacity & Transparency Controller 透明度控制器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
 require(build.get("version") == "3.0.0", "Expected v3.0.0")
 require(build.get("side") == "Client", "Expected Client side")
-require(build.get("homepage") == "https://github.com/AnakinHuang/ProjectileEffectOpacity", "Source homepage")
+require(build.get("homepage") == "https://github.com/AnakinHuang/OpacityTransparencyController", "Source homepage")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
 for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", ".editorconfig", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
     require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
@@ -78,7 +78,7 @@ for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTyp
     require("List<ProjectileDefinition> " + field in config, "Missing rule list " + field)
 
 def keys(lang):
-    data = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    data = read("Localization/Config/" + lang + "_Mods.OpacityTransparencyController.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
     require(data.splitlines()[0] == 'DisplayName: "' + expected_title + '"', lang + ": identical bilingual native title")
     result = []

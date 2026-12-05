@@ -1,11 +1,11 @@
 using System;
 using Microsoft.Xna.Framework;
-using ProjectileEffectOpacity.Common.Rendering;
+using OpacityTransparencyController.Common.Rendering;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace ProjectileEffectOpacity.Common.Diagnostics;
+namespace OpacityTransparencyController.Common.Diagnostics;
 
 internal enum OpacityCategory
 {
@@ -70,10 +70,10 @@ public sealed class OpacityDiagnostics : ModSystem
     }
 
     private static string L(string key, params object[] args) =>
-        Language.GetTextValue("Mods.ProjectileEffectOpacity.Diagnostics." + key, args);
+        Language.GetTextValue("Mods.OpacityTransparencyController.Diagnostics." + key, args);
 
     private static string Label(string field) =>
-        Language.GetTextValue("Mods.ProjectileEffectOpacity.Configs.OpacityConfig." + field + ".Label");
+        Language.GetTextValue("Mods.OpacityTransparencyController.Configs.OpacityConfig." + field + ".Label");
 
     private static void Header(string title)
     {

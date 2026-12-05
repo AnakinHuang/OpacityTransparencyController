@@ -14,7 +14,7 @@
 
 <img src="./icon_workshop.png" width="480" alt="Opacity & Transparency Controller artwork">
 
-[🎮 Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [🌐 English](#why-this-mod) / [🇨🇳 简体中文](#中文介绍) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975) / [📦 Releases](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases) / [💬 Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues)
+[🎮 Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [🌐 English](#why-this-mod) / [🇨🇳 简体中文](#中文介绍) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975) / [📦 Releases](https://github.com/AnakinHuang/OpacityTransparencyController/releases) / [💬 Issues](https://github.com/AnakinHuang/OpacityTransparencyController/issues)
 
 </div>
 
@@ -100,8 +100,8 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 ## 📦 Installation
 
 - 🎮 **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669), then enable the mod in tModLoader.
-- 📦 **Manual:** Download [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) from the [latest published release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest), place it in the tModLoader Mods directory and enable it.
-- 🛠️ **From source:** Place the source folder named `ProjectileEffectOpacity` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, select **Build + Reload**, then enable the mod.
+- 📦 **Manual:** Download [OpacityTransparencyController.tmod](https://github.com/AnakinHuang/OpacityTransparencyController/releases/latest/download/OpacityTransparencyController.tmod) from the [latest published release](https://github.com/AnakinHuang/OpacityTransparencyController/releases/latest), place it in the tModLoader Mods directory and enable it.
+- 🛠️ **From source:** Place the source folder named `OpacityTransparencyController` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, select **Build + Reload**, then enable the mod.
 
 <a name="中文介绍"></a>
 
@@ -135,11 +135,11 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 本模组通过 `GlobalProjectile.GetAlpha` 调整绘制颜色，保留原有游戏功能。我们已通过 v2.0.1 实现的 33/33 功能验收，包含 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 两种过滤模式、未安装 Opacity & Transparency Controller 的服务器联机、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)及大型整合包运行观察；随后我们通过最终发行验收 33/33，包含发行包与视觉验收；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。仅影响自己的画面，其他玩家无需安装。不修改伤害、AI、碰撞、Buff 或照明。分类采用近似判断：远端生成来源可能缺失，带伤害的饰品弹幕可能归入环绕物，无伤害友方工具可能归入光环。独立粒子、不受支持的装备绘制层及绕过 GetAlpha 或玩家绘制数据的自定义绘制可能仍然可见；非 100% 时部分原版特殊颜色可能有所差异，同类透明度模组可能冲突。不保证兼容所有模组。
 
-可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest) 下载 [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/ProjectileEffectOpacity/releases/latest/download/ProjectileEffectOpacity.tmod) 编译文件。源码编译方式见上方 Installation。
+可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)，或从 [GitHub Release](https://github.com/AnakinHuang/OpacityTransparencyController/releases/latest) 下载 [OpacityTransparencyController.tmod](https://github.com/AnakinHuang/OpacityTransparencyController/releases/latest/download/OpacityTransparencyController.tmod) 编译文件。源码编译方式见上方 Installation。
 
 ## 📋 Changelog / 更新日志
 
-v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [v2.0.1 release notes](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review_v2.0.1.md).
+v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [v2.0.1 release notes](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review_v2.0.1.md).
 
 v2.0.1 整合已验收的 0-200% 相对绘制倍率、原生纹理放大预览及系列发行资源。
 
@@ -154,7 +154,7 @@ All three mods work independently; [Live Mod Config](https://steamcommunity.com/
 
 ## 💬 Feedback & credits / 反馈与致谢
 
-Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/ProjectileEffectOpacity/issues).
+Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/OpacityTransparencyController/issues).
 
 Thanks to the tModLoader community and Fargo Team for inspiration. The rendering approach adapts [FargoGlobalProjectile.GetAlpha](https://github.com/Midnight295/Fargowiltas/blob/master/Projectiles/FargoGlobalProjectile.cs) under MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

@@ -6,7 +6,7 @@ Use `Opacity & Transparency Controller vX.Y.Z - Update theme` and the same bilin
 | --- | --- | --- |
 | v1.0.0 | Opacity & Transparency Controller v1.0.0 - Initial Stable Release | [Notes](v1.0.0.md) |
 | v1.0.1 | Opacity & Transparency Controller v1.0.1 - Workshop Metadata & Visual Update | [Notes](v1.0.1.md) |
-| v2.0.1 | Opacity & Transparency Controller v2.0.1 - Series Integration | [Notes](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/RELEASE_NOTES.md) |
+| v2.0.1 | Opacity & Transparency Controller v2.0.1 - Series Integration | [Notes](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/RELEASE_NOTES.md) |
 | v3.0.0 | Opacity & Transparency Controller v3.0.0 - Equipment Appearance & Diagnostics | [Candidate notes](../../RELEASE_NOTES.md) |
 
 ## Repository About description
@@ -17,9 +17,9 @@ Version-neutral description for both published and candidate versions. The GitHu
 
 ```powershell
 gh auth status
-gh repo edit AnakinHuang/ProjectileEffectOpacity --description "Opacity & Transparency Controller - independent projectile visibility controls for Terraria and tModLoader 1.4.4. Manual classification and exclusions, English and Simplified Chinese. Client-only, no additional mod dependencies."
-gh release edit v1.0.0 --repo AnakinHuang/ProjectileEffectOpacity --title "Opacity & Transparency Controller v1.0.0 - Initial Stable Release" --notes-file docs/releases/v1.0.0.md
-gh release edit v1.0.1 --repo AnakinHuang/ProjectileEffectOpacity --title "Opacity & Transparency Controller v1.0.1 - Workshop Metadata & Visual Update" --notes-file docs/releases/v1.0.1.md
+gh repo edit AnakinHuang/OpacityTransparencyController --description "Opacity & Transparency Controller - independent projectile visibility controls for Terraria and tModLoader 1.4.4. Manual classification and exclusions, English and Simplified Chinese. Client-only, no additional mod dependencies."
+gh release edit v1.0.0 --repo AnakinHuang/OpacityTransparencyController --title "Opacity & Transparency Controller v1.0.0 - Initial Stable Release" --notes-file docs/releases/v1.0.0.md
+gh release edit v1.0.1 --repo AnakinHuang/OpacityTransparencyController --title "Opacity & Transparency Controller v1.0.1 - Workshop Metadata & Visual Update" --notes-file docs/releases/v1.0.1.md
 ```
 
 Do not change historical tags or binaries. The v2.0.1 tag and asset links in prepared notes become valid at publication. Publish only after the coordinated series gate.
