@@ -41,16 +41,17 @@ for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.m
 # PEOC-specific configuration and localization contract.
 config = read("OpacityConfig.cs")
 require("ConfigScope.ClientSide" in config, "Expected client config")
+require("BackgroundColor(69, 42, 54, 216)" in config, "Native page theme")
 require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in config, "Enabled default")
 fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
           "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance",
           "HeadAppearance", "BodyAppearance", "LegAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
 require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected seventeen ranges")
 for field in fields:
-    require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+public int "
+    require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+\[BackgroundColor\(101, 62, 73, 224\)\]\s+\[SliderColor\(242, 154, 169\)\]\s+public int "
                       + field + r" \{ get; set; \} = 100;", config) is not None,
             "Range/default/step " + field)
-require(re.search(r"\[DefaultValue\(false\)\]\s+public bool DebugMode \{ get; set; \}", config)
+require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(101, 62, 73, 224\)\]\s+public bool DebugMode \{ get; set; \}", config)
         is not None, "Debug default off")
 for field in ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts"):
     require("List<ItemDefinition> " + field in config, "Missing item exclusion " + field)
