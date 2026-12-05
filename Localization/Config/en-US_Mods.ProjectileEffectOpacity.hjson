@@ -153,7 +153,7 @@ Diagnostics: {
 	Yes: Yes
 	No: No
 	Lists: "Rule list counts (orbital / aura / projectile exclusion / equipment exclusion): {0} / {1} / {2} / {3}"
-	Projectile: "{0}: projectile type {1}, multiplier {2}%"
+	Projectile: "{0}: {1} (ID {2}), multiplier {3}%"
 	Equipment: "Local equipment draw sample: {0} adjusted, {1} protected; multiplier {2}%"
 	Excluded: Excluded projectile
 	Unclassified: Unclassified projectile

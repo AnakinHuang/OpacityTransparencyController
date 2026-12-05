@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -15,8 +16,17 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 public sealed class EquipmentAppearancePlayer : ModPlayer
 {
     // Reused by this player across draws; exclusion wins if textures overlap.
-    private readonly HashSet<Texture2D> affected = new(ReferenceEqualityComparer.Instance);
-    private readonly HashSet<Texture2D> preserved = new(ReferenceEqualityComparer.Instance);
+    private HashSet<Texture2D> affected;
+    private HashSet<Texture2D> preserved;
+
+    public override ModPlayer Clone(Player newEntity)
+    {
+        var clone = (EquipmentAppearancePlayer)base.Clone(newEntity);
+        // Scratch sets are not persistent player state and must not be shared.
+        clone.affected = null;
+        clone.preserved = null;
+        return clone;
+    }
 
     public override void TransformDrawData(ref PlayerDrawSet drawInfo)
     {
@@ -24,7 +34,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             return;
 
         var config = ModContent.GetInstance<OpacityConfig>();
-        int opacity = System.Math.Clamp(config.EquipmentAppearance, 0, 200);
+        int opacity = Math.Clamp(config.EquipmentAppearance, 0, 200);
         if (!config.Enabled || opacity == 100)
             return;
 
@@ -32,6 +42,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         if (player == null)
             return;
 
+        affected ??= new HashSet<Texture2D>(ReferenceEqualityComparer.Instance);
+        preserved ??= new HashSet<Texture2D>(ReferenceEqualityComparer.Instance);
         affected.Clear();
         preserved.Clear();
         OpacityRuleCache.PrepareEquipment(config);
@@ -68,12 +80,20 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         AddGlow(EquipType.Body, player.body, drawInfo.bodyGlowMask);
         AddGlow(EquipType.Body, player.body, drawInfo.armGlowMask);
         AddGlow(EquipType.Legs, player.legs, drawInfo.legsGlowMask);
-        Protect(TextureAssets.GlowMask, player.HeldItem.glowMask);
+        var held = player.HeldItem;
+        if (held != null)
+        {
+            Protect(TextureAssets.GlowMask, held.glowMask);
+            if (held.type > 0)
+                Protect(TextureAssets.Item, held.type);
+        }
 
         int adjusted = 0, excluded = 0;
         float multiplier = opacity / 100f;
         var data = drawInfo.DrawDataCache;
-        for (int i = 0; i < data.Count; i++)
+        // Walk backwards so a zero-opacity record can be removed without
+        // disturbing the relative order of the remaining draw records.
+        for (int i = data.Count - 1; i >= 0; i--)
         {
             DrawData entry = data[i];
             if (entry.texture == null)
@@ -87,12 +107,17 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             if (!affected.Contains(entry.texture))
                 continue;
 
-            entry.color = opacity == 0 ? Color.Transparent : entry.color * multiplier;
-            data[i] = entry;
+            if (opacity == 0)
+                data.RemoveAt(i); // A dye shader cannot revive a removed record.
+            else
+            {
+                entry.color *= multiplier;
+                data[i] = entry;
+            }
             adjusted++;
         }
 
-        if (config.DebugMode && player.whoAmI == Main.myPlayer)
+        if (config.DebugMode && ReferenceEquals(player, Main.LocalPlayer) && drawInfo.shadow == 0f)
             OpacityDiagnostics.ObserveEquipment(adjusted, excluded, opacity);
 
         affected.Clear();

@@ -6,7 +6,8 @@ Use `Projectile & Effect Opacity Controller vX.Y.Z - Update theme` and the same 
 | --- | --- | --- |
 | v1.0.0 | Projectile & Effect Opacity Controller v1.0.0 - Initial Stable Release | [Notes](v1.0.0.md) |
 | v1.0.1 | Projectile & Effect Opacity Controller v1.0.1 - Workshop Metadata & Visual Update | [Notes](v1.0.1.md) |
-| v2.0.1 | Projectile & Effect Opacity Controller v2.0.1 - Series Integration | [Notes](../../RELEASE_NOTES.md) |
+| v2.0.1 | Projectile & Effect Opacity Controller v2.0.1 - Series Integration | [Notes](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/RELEASE_NOTES.md) |
+| v3.0.0 | Projectile & Effect Opacity Controller v3.0.0 - Equipment Appearance & Diagnostics | [Candidate notes](../../RELEASE_NOTES.md) |
 
 ## Repository About description
 

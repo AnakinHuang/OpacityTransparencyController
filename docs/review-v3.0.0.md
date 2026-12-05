@@ -25,3 +25,10 @@ Baseline 6143ce0ad58c191bc7dcdd72f30794e3b020c3fa (v2.0.1 plus shared standards 
 ## Runtime gates (NOT RUN)
 
 Build + Reload and clean HJSON; native config old values/defaults; both languages; all eight previous categories and exclusion precedence; 0/50/100/150/200; neutral exact appearance; native projectile preview; new armor and vanity head/body/legs, functional/vanity accessories, wings, composite textures, standard glow masks, dyes, remote players and afterimages; exclusion and shared slot behavior, removed mod definitions, native item picker, no effect on held weapon/skin/mount/attributes/network, special custom effects and limitations; debug default, standalone heading, throttling and reconfiguration, world transitions; LMC safe mode and defaults, PEOC without LMC; Calamity/large modpack multiplayer; performance observation. No claim of compilation, runtime success or measured performance.
+
+## Follow-up source review
+
+- tML ModType.Clone and Cloning source inspected: scratch texture sets are now lazy, independently reset on clone, and not allocated for neutral/disabled players. Protect held-item texture and glow mask where shared; for zero opacity remove matched draw records in reverse order so a dye shader cannot render those records. At other values only the draw color is changed. Underlying hidden skin is still not reconstructed.
+- Local equipment debug observes the actual local player's non-shadow draw, including a zero-match sample. Projectile samples include the localized projectile name and ID. Use native Lang.GetProjectileName, not a custom lookup.
+- Update the static release checker to v3.0.0 (nine ranges, new fields/lists and diagnostics, shared EditorConfig packaging exclusion). Preserve final artwork digests and Workshop byte-limit check. Replace the old blanket typography restriction, which conflicts with the accepted shared Unicode standard, with invalid text/control-character checks. Historical release links are not repointed to the new notes.
+- Static source and remote file checks are distinct from executing the complete local checker or tML build. Final runtime tests remain pending.

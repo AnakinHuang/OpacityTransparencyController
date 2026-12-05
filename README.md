@@ -133,7 +133,7 @@ We passed 33/33 functional checks on the v2.0.1 implementation, including both [
 
 ## 📋 Changelog / 更新日志
 
-v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review-v2.0.1.md).
+v2.0.1 consolidates the accepted 0-200% relative rendering multipliers, enlarged native texture previews and series release resources. See [CHANGELOG.md](CHANGELOG.md), [v2.0.1 release notes](https://github.com/AnakinHuang/ProjectileEffectOpacity/blob/v2.0.1/RELEASE_NOTES.md), [historical release notes](docs/releases/README.md) and [technical review](docs/review-v2.0.1.md).
 
 v2.0.1 整合已验收的 0-200% 相对绘制倍率、原生纹理放大预览及系列发行资源。
 

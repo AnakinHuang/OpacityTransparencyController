@@ -9,8 +9,17 @@ namespace ProjectileEffectOpacity.Common.Diagnostics;
 
 internal enum OpacityCategory
 {
-    Minions, Pets, LightPets, OwnProjectiles, OtherProjectiles,
-    AccessoryOrbitals, AuraEffects, HostileProjectiles, Excluded, Unclassified
+    Minions,
+    Pets,
+    LightPets,
+    OwnProjectiles,
+    OtherProjectiles,
+    AccessoryOrbitals,
+    AuraEffects,
+    HostileProjectiles,
+    Excluded,
+    Unclassified,
+    Count
 }
 
 // First observation per category per config revision, never one log per draw.
@@ -18,8 +27,8 @@ internal enum OpacityCategory
 public sealed class OpacityDiagnostics : ModSystem
 {
     private static readonly Color Accent = new(182, 154, 229);
-    private static readonly int[] Types = new int[10];
-    private static readonly int[] Values = new int[10];
+    private static readonly int[] Types = new int[(int)OpacityCategory.Count];
+    private static readonly int[] Values = new int[(int)OpacityCategory.Count];
     private static int seen, pending;
     private static bool dirty = true, wasEnabled, equipmentSeen, equipmentPending;
     private static int equipmentAdjusted, equipmentExcluded, equipmentOpacity;
@@ -50,7 +59,7 @@ public sealed class OpacityDiagnostics : ModSystem
 
     internal static void ObserveEquipment(int adjusted, int excluded, int opacity)
     {
-        if (equipmentSeen || adjusted + excluded == 0)
+        if (equipmentSeen)
             return;
 
         equipmentSeen = equipmentPending = true;
@@ -132,7 +141,7 @@ public sealed class OpacityDiagnostics : ModSystem
             var category = (OpacityCategory)i;
             string label = category is OpacityCategory.Excluded or OpacityCategory.Unclassified
                 ? L(category.ToString()) : Label(category.ToString());
-            Line(L("Projectile", label, Types[i], Values[i]));
+            Line(L("Projectile", label, Lang.GetProjectileName(Types[i]).Value, Types[i], Values[i]));
         }
         if (equipmentPending)
             Line(L("Equipment", equipmentAdjusted, equipmentExcluded, equipmentOpacity));
