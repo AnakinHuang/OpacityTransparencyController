@@ -119,7 +119,7 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
-require({p.name for p in (root / "Localization").rglob("*.hjson")} == {"en-US_Mods.ProjectileEffectOpacity.hjson", "zh-Hans_Mods.ProjectileEffectOpacity.hjson"}, "Exact native localization file names; remove obsolete duplicates only after backup")
+require({p.relative_to(root).as_posix() for p in (root / "Localization").rglob("*.hjson")} == {"Localization/Config/en-US_Mods.ProjectileEffectOpacity.hjson", "Localization/Config/zh-Hans_Mods.ProjectileEffectOpacity.hjson"}, "Exact native localization paths; review and back up obsolete duplicates")
 require((root / "ProjectileEffectOpacity.csproj").is_file() and "class ProjectileEffectOpacity : Mod" in read("ProjectileEffectOpacity.cs"), "Published internal identity")
 require(not (root / "OpacityTransparencyController.csproj").exists() and not (root / "OpacityTransparencyController.cs").exists(), "No abandoned renamed identity")
 require(root.name == "ProjectileEffectOpacity", "Source folder must be ProjectileEffectOpacity (repository name is different)")
@@ -195,6 +195,9 @@ for path in (root / "docs").rglob("*"):
 for path in root.iterdir():
     if path.is_file() and path.suffix in {".md", ".txt", ".py", ".png"}:
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
+standard_bytes = (root / "docs/development_standard.md").read_bytes()
+standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
+require(standard_hash == "5a2a41d26092d5ce31eb79520d2de456ce9835b0", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
