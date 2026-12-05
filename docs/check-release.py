@@ -55,6 +55,9 @@ require(re.search(r"\[DefaultValue\(false\)\]\s+public bool DebugMode \{ get; se
 for field in ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts"):
     require("List<ItemDefinition> " + field in config, "Missing item exclusion " + field)
 require("OpacityRuleCache.Invalidate()" in config, "Cache invalidation on native save")
+require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(116, 46, 53\)\]\s+public bool ForceAbsoluteOpacity", config) is not None, "Force absolute default off and risk style")
+require("config.PreferFinalOpacity || config.ForceAbsoluteOpacity" in read("Common/Rendering/AppearanceDrawHooks.cs"), "Force implies final pass")
+require("AbsoluteOpacity.Replace" in read("Common/Rendering/EquipmentAppearancePlayer.cs"), "Scoped absolute color path")
 equipment = read("Common/Rendering/EquipmentAppearancePlayer.cs")
 require("override void TransformDrawData(ref PlayerDrawSet drawInfo)" in equipment, "Native equipment hook")
 require("opacity == 100" in equipment and "entry.color = Color.Transparent;" in equipment and
@@ -96,7 +99,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity", "ForceAbsoluteOpacity") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)

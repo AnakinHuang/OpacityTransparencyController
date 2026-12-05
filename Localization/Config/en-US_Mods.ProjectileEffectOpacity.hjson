@@ -43,9 +43,25 @@ Configs: {
 			Tooltip:
 				'''
 				Apply our relative multiplier after native hook dispatch
-				where available. Off uses normal hook ordering.
+				where available. Off uses normal ordering unless force is on.
 				Cannot restore effects hidden by another mod or control
 				independent drawing.
+				'''
+		}
+
+		ForceAbsoluteOpacity: {
+			Label: "[c/FF9696:Force absolute opacity]"
+			Tooltip:
+				'''
+				[c/FF6E6E:［Use at your own risk］]
+				Replace alpha of recognized draw colors, even at 100%.
+				Above 100% only amplifies RGB; alpha stays capped.
+				Automatically uses the final pass, when available.
+				Bypasses dye shaders on recognized primary player draws.
+				May break glow, dye, invisibility and fade effects.
+				Cannot recover missing draws or override arbitrary shaders.
+				Falls back to relative opacity if the final hook is unavailable.
+				Exclusions win; off by default.
 				'''
 		}
 
