@@ -155,6 +155,9 @@ for path in root.rglob("*"):
         require(chr(0xFFFD) not in content and not any(ord(c) < 32 and c not in "\t\n\r" for c in content),
                 "Corrupt text/control character: " + str(path.relative_to(root)))
 if args.final:
+    # The renamed source tree currently produces a different tML internal
+    # name. Never confuse a repository rename with a Workshop migration.
+    require(False, "OTC identity migration unresolved: published ProjectileEffectOpacity / Workshop 3850014669. Restore published identity or validate a supported migration before clearing this gate.")
     expected_icons = {
         "icon.png": "24e5097d0cfd50a0c66ad74543c57e357f7009dfd1de863e2c0161098107322a",
         "icon_small.png": "492a284d5be436b0c28ff4788b6aee0444ff5fc92deb3b001fc4359e2354cbec",

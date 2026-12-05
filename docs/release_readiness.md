@@ -35,7 +35,7 @@ We reported all 19 v0.4.1 readiness checks completed, including compilation, mul
 - [x] We confirmed final Build + Reload and package inspection.
 - [x] Annotated v1.0.0 tag verified: db49d5df4dd54f270417929a36d9d8cb47254c04.
 - [x] Public, non-prerelease [GitHub Release](https://github.com/AnakinHuang/OpacityTransparencyController/releases/tag/v1.0.0) verified.
-- [x] Compiled [OpacityTransparencyController.tmod](https://github.com/AnakinHuang/OpacityTransparencyController/releases/download/v1.0.0/OpacityTransparencyController.tmod) asset verified in GitHub metadata (456,978 bytes).
+- [x] Compiled [ProjectileEffectOpacity.tmod](https://github.com/AnakinHuang/OpacityTransparencyController/releases/download/v1.0.0/ProjectileEffectOpacity.tmod) asset verified in GitHub metadata (456,978 bytes).
 - [x] [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) published, including images (our report).
 - [x] Workshop subscription/download test passed (our report).
 - [x] README and repository release notes synchronized with published links.

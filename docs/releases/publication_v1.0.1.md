@@ -29,7 +29,7 @@ Metadata and artwork update only. The v1.0.0 visual and multiplayer behavior rem
 ## 📦 Installation / 安装
 
 - 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - subscribe and enable the mod / 订阅后启用模组。
-- 📦 [OpacityTransparencyController.tmod / 编译包](https://github.com/AnakinHuang/OpacityTransparencyController/releases/download/v1.0.1/OpacityTransparencyController.tmod) - install the matching version manually / 手动安装对应版本。
+- 📦 [ProjectileEffectOpacity.tmod / 编译包](https://github.com/AnakinHuang/OpacityTransparencyController/releases/download/v1.0.1/ProjectileEffectOpacity.tmod) - install the matching version manually / 手动安装对应版本。
 - 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/OpacityTransparencyController/tree/v1.0.1) - build from the matching source tag / 从对应源码标签构建。
 
 ## 🔗 Project links / 项目链接
