@@ -6,21 +6,26 @@ using Terraria.ModLoader.Config;
 
 namespace ProjectileEffectOpacity;
 
+[BackgroundColor(69, 42, 54, 216)]
 public sealed class OpacityConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
     [Header("General")]
     [DefaultValue(true)]
+    [BackgroundColor(101, 62, 73, 224)]
     public bool Enabled { get; set; } = true;
 
     [DefaultValue(false)]
+    [BackgroundColor(101, 62, 73, 224)]
     public bool DebugMode { get; set; }
 
     [DefaultValue(true)]
+    [BackgroundColor(101, 62, 73, 224)]
     public bool IncludeAttachedDrawLayers { get; set; } = true;
 
     [DefaultValue(false)]
+    [BackgroundColor(101, 62, 73, 224)]
     public bool PreferFinalOpacity { get; set; }
 
     [DefaultValue(false)]
@@ -29,75 +34,117 @@ public sealed class OpacityConfig : ModConfig
 
     [Header("Projectiles")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int Minions { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int Pets { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int LightPets { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int OwnProjectiles { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int OtherProjectiles { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int AccessoryOrbitals { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int AuraEffects { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int HostileProjectiles { get; set; } = 100;
 
     [Header("Armor")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int HeadAppearance { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int BodyAppearance { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int LegAppearance { get; set; } = 100;
 
     [Header("Accessories")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int EquipmentAppearance { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int WingAppearance { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int ShoeAppearance { get; set; } = 100;
 
     [Header("WeaponsAndTravel")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int WeaponAppearance { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int MountAppearance { get; set; } = 100;
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [BackgroundColor(101, 62, 73, 224)]
+    [SliderColor(242, 154, 169)]
     public int GrapplingHooks { get; set; } = 100;
 
     [Header("ManualClassification")]
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ProjectileDefinition> OrbitalTypes { get; set; } = new();
 
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ProjectileDefinition> AuraTypes { get; set; } = new();
 
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ProjectileDefinition> WeaponProjectileTypes { get; set; } = new();
 
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ProjectileDefinition> GrapplingHookTypes { get; set; } = new();
 
     [Header("Exclusions")]
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ItemDefinition> ExcludedEquipment { get; set; } = new();
 
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ItemDefinition> ExcludedWeapons { get; set; } = new();
 
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ItemDefinition> ExcludedMounts { get; set; } = new();
 
+    [BackgroundColor(101, 62, 73, 224)]
     public List<ProjectileDefinition> ExcludedTypes { get; set; } = new();
 
     public override void OnChanged()

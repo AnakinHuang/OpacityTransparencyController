@@ -5,13 +5,13 @@ Configs: {
 		DisplayName: Opacity settings
 
 		Headers: {
-			General: General
-			Projectiles: Projectile effects
-			Armor: Armor and vanity
-			Accessories: Accessories, wings and footwear
-			WeaponsAndTravel: Weapons, mounts and grappling hooks
-			ManualClassification: Manual projectile classification
-			Exclusions: Appearance and projectile exclusions
+			General: "[i:509] General"
+			Projectiles: "[i:184] Projectile effects"
+			Armor: "[i:90] Armor and vanity"
+			Accessories: "[i:493] Accessories, wings and footwear"
+			WeaponsAndTravel: "[i:24] Weapons, mounts and grappling hooks"
+			ManualClassification: "[i:149] Manual projectile classification"
+			Exclusions: "[i:156] Appearance and projectile exclusions"
 		}
 
 		Enabled: {
