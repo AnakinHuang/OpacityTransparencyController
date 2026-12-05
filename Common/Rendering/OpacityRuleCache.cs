@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
@@ -105,7 +106,7 @@ internal static class OpacityRuleCache
             foreach (var definition in config.ExcludedMounts)
             {
                 int type = ResolveType(definition);
-                if (type > 0 && ContentSamples.ItemsByType.TryGetValue(type, out Item item) && item.mountType >= 0)
+                if (type > 0 && ContentSamples.ItemsByType.TryGetValue(type, out Item item) && item.mountType >= 0 && item.mountType < MountLoader.MountCount)
                     ExcludedMountTypes.Add(item.mountType);
                 else
                     IgnoredEquipmentDefinitions++;
@@ -152,6 +153,30 @@ internal static class OpacityRuleCache
             }
         }
         equipmentConfig = config;
+    }
+
+    internal static bool IsValidEquipmentSlot(EquipType type, int slot)
+    {
+        int length = type switch
+        {
+            EquipType.Head => TextureAssets.ArmorHead?.Length ?? 0,
+            EquipType.Body => TextureAssets.ArmorBodyComposite?.Length ?? 0,
+            EquipType.Legs => TextureAssets.ArmorLeg?.Length ?? 0,
+            EquipType.HandsOn => TextureAssets.AccHandsOn?.Length ?? 0,
+            EquipType.HandsOff => TextureAssets.AccHandsOff?.Length ?? 0,
+            EquipType.Back => TextureAssets.AccBack?.Length ?? 0,
+            EquipType.Front => TextureAssets.AccFront?.Length ?? 0,
+            EquipType.Shoes => TextureAssets.AccShoes?.Length ?? 0,
+            EquipType.Waist => TextureAssets.AccWaist?.Length ?? 0,
+            EquipType.Wings => TextureAssets.Wings?.Length ?? 0,
+            EquipType.Shield => TextureAssets.AccShield?.Length ?? 0,
+            EquipType.Neck => TextureAssets.AccNeck?.Length ?? 0,
+            EquipType.Face => TextureAssets.AccFace?.Length ?? 0,
+            EquipType.Beard => TextureAssets.AccBeard?.Length ?? 0,
+            EquipType.Balloon => TextureAssets.AccBalloon?.Length ?? 0,
+            _ => 0
+        };
+        return slot > 0 && slot < length;
     }
 
     private static void Add(EquipType type, int slot)

@@ -75,7 +75,9 @@ Open Mod Configuration -> Projectile & Effect Opacity Controller -> Opacity sett
 | Accessory orbitals | Accessory item-use sources and manual orbital types |
 | Aura and shield projectiles | Zero-damage friendly/buff projectiles and manual aura types |
 | Hostile projectiles | Hostile projectile appearance |
-| Accessory appearance | Visible registered accessories and wings |
+| Accessory appearance | Remaining visible registered accessories |
+| Wing appearance | Registered wings and supported attached layers |
+| Footwear appearance | Registered shoe and boot accessory textures (not leg armor) |
 | Head / body / leg armor and vanity | Three independent registered armor texture controls |
 | Held weapons | Damaging held items and recognized holdouts |
 | Mount appearance | Registered mount textures and supported layers |
@@ -193,7 +195,7 @@ Equipment appearance uses the public `ModPlayer.TransformDrawData` hook on activ
 - `IncludeAttachedDrawLayers` (default on) captures the public wing, held-item and mount layer subtrees, not arbitrary independent draw code. This includes Calamity's custom Wings of Rebirth layer without a mod-specific dependency. Disable to use registered textures only.
 - `PreferFinalOpacity` (default off) applies a relative multiplier after native player/projectile hook dispatch when the optional detour is available. Cannot restore hidden draws or override all other detours/shaders.
 - Weapon exclusions use item IDs; custom holdouts and grappling hooks can be explicitly classified by projectile type. Existing projectile exclusions and manual orbital/aura rules retain priority. Hooks at 0% suppress native extras; intermediate chain opacity and independent custom draws may remain unchanged.
-- The accepted earlier v3 development candidate's EquipmentAppearance now controls accessories only. The three new armor sliders and weapon/mount/hook sliders start at 100%; set armor independently again if desired.
+- The accepted earlier v3 development candidate's EquipmentAppearance now controls remaining accessories only. Independent armor, wing, footwear, weapon, mount and hook controls default to 100%; existing saved values for those fields are retained.
 
 附属绘制层默认开启，通用覆盖翅膀、手持物品及坐骑子层；最终倍率默认关闭，仅在可用时对原生 Hook 返回结果施加相对倍率，不保证覆盖其他模组所有自绘。武器支持物品排除，持握型弹幕和钩爪支持手动分类。钩爪 0% 隐藏原生链条，中间倍率不保证链条生效。之前开发版的综合装备设置现仅控制饰品，新增六个倍率默认 100%。
 

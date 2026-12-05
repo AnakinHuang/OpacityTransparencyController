@@ -54,7 +54,7 @@ public sealed class ProjectileEffectOpacity : Mod
         if (args is { Length: 3 } && args[0] is "GetEquipmentSlotOpacityV1" &&
             args[1] is string slotKind && args[2] is int slot && slot > 0 &&
             Enum.TryParse(slotKind, out EquipType equip) && Enum.IsDefined(equip) &&
-            equip.ToString() == slotKind)
+            equip.ToString() == slotKind && OpacityRuleCache.IsValidEquipmentSlot(equip, slot))
         {
             OpacityRuleCache.PrepareEquipment(config);
             return !config.Enabled || OpacityRuleCache.IsExcludedEquipment(equip, slot)
@@ -71,7 +71,7 @@ public sealed class ProjectileEffectOpacity : Mod
         }
 
         if (args is { Length: 2 } && args[0] is "GetMountOpacityV1" && args[1] is int mountType &&
-            mountType >= 0)
+            mountType >= 0 && mountType < MountLoader.MountCount)
         {
             OpacityRuleCache.PrepareEquipment(config);
             return !config.Enabled || OpacityRuleCache.IsExcludedMount(mountType)
