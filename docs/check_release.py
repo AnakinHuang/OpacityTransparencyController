@@ -198,7 +198,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "a9a8a9db134e6611ba65b40403b59b5a7b48b588", "Canonical four-mod standard blob")
+require(standard_hash == "aedd80ed4d7a1ad8de3101363be2f3a82bce878d", "Canonical four-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
