@@ -151,5 +151,6 @@ public sealed class OpacityConfig : ModConfig
     {
         OpacityRuleCache.Invalidate();
         OpacityDiagnostics.SettingsChanged();
+        OpacityStatistics.Invalidate();
     }
 }

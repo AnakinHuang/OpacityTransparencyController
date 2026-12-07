@@ -120,6 +120,17 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+# Phase VI-B: common read-only statistics and independent HUD.
+statistics = read("Common/Diagnostics/OpacityStatistics.cs")
+public_api = read("ProjectileEffectOpacity.cs")
+require(all(token in public_api for token in ("GetStatisticsApiVersion", "GetStatisticsRowsV1", "GetHudApiVersion", "GetHudSurfaceIdsV1", "GetHudStateV1")), "Common V1 API")
+require(statistics.count('Multiplier("') == 17 and statistics.count('Rule("') == 8 and statistics.count("Flag(") == 9 and statistics.count('Row("Mode",') == 3 and statistics.count('Row("Rules",') == 2, "37 statistics rows")
+require("OpacityRuleCache.Prepare" not in statistics and "Main.projectile" not in statistics and "CopyRows(cached)" in statistics, "Observational statistics, independent row copies")
+require("OpacityStatistics.Invalidate()" in config and "ProjectilesPrepared(c)" in statistics and "EquipmentPrepared(c)" in statistics, "Cache validity")
+require("RegisterReadOnlyPanel" in read("Common/LiveConfigCompatibility.cs"), "Optional LMC statistics")
+require("committed = true" in read("Common/Diagnostics/OpacityStatisticsUISystem.cs") and "OpacityStatisticsPolicy.Recent" in read("Common/Diagnostics/OpacityStatisticsUISystem.cs"), "Committed statistics HUD state")
+require((root / "docs/test_statistics_policy.py").is_file() and "Unexpected OTC policy cases" in read("docs/statistics_policy_tests.cs.txt"), "Pure statistics policies")
+
 require({p.relative_to(root).as_posix() for p in (root / "Localization").rglob("*.hjson")} == {"Localization/Config/en-US_Mods.ProjectileEffectOpacity.hjson", "Localization/Config/zh-Hans_Mods.ProjectileEffectOpacity.hjson"}, "Exact native localization paths; review and back up obsolete duplicates")
 require((root / "ProjectileEffectOpacity.csproj").is_file() and "class ProjectileEffectOpacity : Mod" in read("ProjectileEffectOpacity.cs"), "Published internal identity")
 require(not (root / "OpacityTransparencyController.csproj").exists() and not (root / "OpacityTransparencyController.cs").exists(), "No abandoned renamed identity")

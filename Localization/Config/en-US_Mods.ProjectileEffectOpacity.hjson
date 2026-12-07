@@ -331,3 +331,54 @@ Diagnostics: {
 	Excluded: Excluded projectile
 	Unclassified: Unclassified projectile
 }
+
+Keybinds: {
+	PrintOpacityStatistics.DisplayName: Print Opacity Statistics
+	ToggleOpacityStatistics.DisplayName: Toggle Opacity Statistics
+}
+
+Statistics: {
+	Title: Opacity Statistics
+	Unavailable: N/A
+	Yes: Yes
+	No: No
+	Reset: Reset
+	Lock: Lock
+	Unlock: Unlock
+	SourceMod: "Source Mod:"
+	Configured: Configured
+	AbsoluteLabel: Force absolute opacity
+	AttachedAvailable: Attached-layer hook available
+	FinalPlayerAvailable: Final player hook available
+	FinalProjectileAvailable: Final projectile hook available
+	PlayerMode: Effective player mode
+	ProjectileMode: Effective projectile mode
+	Disabled: Disabled
+	Relative: Relative
+	RelativeFallback: Relative fallback
+	Absolute: Absolute (recognized draws)
+	FinalRelative: Final relative
+	IgnoredProjectiles: Ignored projectile definitions
+	IgnoredEquipment: Ignored item definitions
+	EnabledTip: Master switch. Disabled returns neutral category multipliers.
+	DebugTip: Existing optional diagnostic reporting preference.
+	AttachedTip: Requests supported attached-layer capture; availability is separate.
+	FinalTip: Requests the final relative pass; each hook can fall back independently.
+	AbsoluteTip: Experimental vertex-color override; may affect dyes even at 100%. Does not control arbitrary shaders.
+	HookTip: Installed hook availability, not a guarantee that an individual draw is handled.
+	PlayerModeTip: Effective policy for recognized primary player draw records. Shadows remain relative.
+	ProjectileModeTip: Effective policy for recognized projectile color paths. Excluded and unclassified draws are not forced.
+	MultiplierTip: Requested category percentage, not final alpha. Exclusions and unsupported draws may differ; above 100% boosts RGB.
+	RuleTip: Serialized list entry count, including duplicates and unresolved definitions; not matched entities.
+	IgnoredTip: Ignored definitions from the existing prepared cache; unavailable before preparation. Statistics never forces a rebuild.
+	Sections: {
+		Mode: Rendering policy
+		Projectiles: Projectile multipliers
+		Armor: Armor and vanity
+		Accessories: Accessories
+		WeaponsAndTravel: Weapons and travel
+		Classification: Manual classification
+		Exclusions: Exclusions
+		Rules: Rule resolution
+	}
+}

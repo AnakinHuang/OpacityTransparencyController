@@ -13,6 +13,7 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 public sealed class AppearanceDrawHooks : ModSystem
 {
     private Hook layerHook, finalPlayerHook, finalProjectileHook;
+    internal bool AttachedAvailable => layerHook != null;
     internal static bool FinalPlayerAvailable { get; private set; }
     internal static bool FinalProjectileAvailable { get; private set; }
 

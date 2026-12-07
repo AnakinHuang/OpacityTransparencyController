@@ -1,5 +1,6 @@
 using System;
 using ProjectileEffectOpacity.Common.Rendering;
+using ProjectileEffectOpacity.Common.Diagnostics;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -11,6 +12,15 @@ public sealed class ProjectileEffectOpacity : Mod
     {
         if (args is { Length: 1 } && args[0] is "GetOpacityApiVersion")
             return 1;
+        if (args is { Length: 1 } && args[0] is "GetStatisticsApiVersion" or "GetHudApiVersion")
+            return 1;
+        if (args is { Length: 1 } && args[0] is "GetStatisticsRowsV1")
+            return OpacityStatistics.GetRows();
+        if (args is { Length: 1 } && args[0] is "GetHudSurfaceIdsV1")
+            return new[] { "Statistics" };
+        if (args is { Length: 2 } && args[0] is "GetHudStateV1" && args[1] is string surface)
+            return surface == "Statistics" ? Main.dedServ ? "Unavailable" :
+                ModContent.GetInstance<OpacityStatisticsUISystem>().PublicState : null;
         if (Main.dedServ || args == null || args.Length == 0)
             return null;
 

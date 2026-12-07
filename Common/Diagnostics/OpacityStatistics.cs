@@ -1,0 +1,138 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using Microsoft.Xna.Framework;
+using ProjectileEffectOpacity.Common.Rendering;
+using ProjectileEffectOpacity.Common.UI;
+using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace ProjectileEffectOpacity.Common.Diagnostics;
+
+// Read-only policy facts, not GPU alpha or entity/draw census.
+// No cache preparation, projectile traversal or foreign API calls.
+internal sealed class OpacityStatistics : ModSystem
+{
+    private static string[][] cached;
+    private static ulong lastTick;
+    private static string culture;
+    private static OpacityConfig cachedConfig;
+    internal static string L(string key) =>
+        Language.GetTextValue("Mods.ProjectileEffectOpacity.Statistics." + key);
+
+    internal static bool TryLocalPlayer(out Player player)
+    {
+        player = null;
+        if (Main.dedServ || Main.gameMenu || Main.netMode == NetmodeID.Server ||
+            Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers) return false;
+        player = Main.LocalPlayer;
+        return player != null && player.active && player.whoAmI == Main.myPlayer;
+    }
+
+    internal static void Invalidate()
+    {
+        cached = null;
+        cachedConfig = null;
+        culture = null;
+        lastTick = 0;
+    }
+
+    public override void OnWorldLoad() => Invalidate();
+    public override void OnWorldUnload() => Invalidate();
+    public override void Unload() => Invalidate();
+
+    private static string Label(string field) =>
+        Language.GetTextValue("Mods.ProjectileEffectOpacity.Configs.OpacityConfig." + field + ".Label");
+    private static string Bool(bool value) => L(value ? "Yes" : "No");
+    private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
+    private static string Percent(int value) => Number(value) + "%";
+
+    internal static string[][] GetRows()
+    {
+        if (!TryLocalPlayer(out _)) return Array.Empty<string[]>();
+        var c = ModContent.GetInstance<OpacityConfig>();
+        ulong now = Main.GameUpdateCount;
+        string currentCulture = Language.ActiveCulture.Name;
+        if (cached == null || !ReferenceEquals(cachedConfig, c) ||
+            culture != currentCulture || OpacityStatisticsPolicy.RefreshDue(lastTick, now))
+        {
+            cached = Build(c);
+            cachedConfig = c;
+            lastTick = now;
+            culture = currentCulture;
+        }
+        return OpacityStatisticsPolicy.CopyRows(cached);
+    }
+
+    private static string[][] Build(OpacityConfig c)
+    {
+        var rows = new List<string[]>(37);
+        void Row(string section, string key, string label, string value, string tip) =>
+            rows.Add(new[] { section + "." + key, L("Sections." + section), label, value, tip });
+        void Flag(string key, bool value, string tip, string label = null) =>
+            Row("Mode", key, label ?? Label(key), Bool(value), L(tip));
+        void Multiplier(string section, string key, int value) =>
+            Row(section, key, Label(key), Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, value)),
+                L("Configured") + ": " + Percent(Math.Clamp(value, 0, 200)) + "\n" + L("MultiplierTip"));
+        void Rule(string section, string key, int count) =>
+            Row(section, key, Label(key), Number(count), L("RuleTip"));
+
+        Flag(nameof(c.Enabled), c.Enabled, "EnabledTip");
+        Flag(nameof(c.DebugMode), c.DebugMode, "DebugTip");
+        Flag(nameof(c.IncludeAttachedDrawLayers), c.IncludeAttachedDrawLayers, "AttachedTip");
+        Flag(nameof(c.PreferFinalOpacity), c.PreferFinalOpacity, "FinalTip");
+        Flag(nameof(c.ForceAbsoluteOpacity), c.ForceAbsoluteOpacity, "AbsoluteTip", L("AbsoluteLabel"));
+        bool attached = ModContent.GetInstance<AppearanceDrawHooks>().AttachedAvailable;
+        Flag("AttachedAvailable", attached, "HookTip", L("AttachedAvailable"));
+        Flag("FinalPlayerAvailable", AppearanceDrawHooks.FinalPlayerAvailable, "HookTip", L("FinalPlayerAvailable"));
+        Flag("FinalProjectileAvailable", AppearanceDrawHooks.FinalProjectileAvailable, "HookTip", L("FinalProjectileAvailable"));
+        Row("Mode", "PlayerMode", L("PlayerMode"), L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
+            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalPlayerAvailable)), L("PlayerModeTip"));
+        Row("Mode", "ProjectileMode", L("ProjectileMode"), L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
+            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalProjectileAvailable)), L("ProjectileModeTip"));
+
+        Multiplier("Projectiles", nameof(c.Minions), c.Minions);
+        Multiplier("Projectiles", nameof(c.Pets), c.Pets);
+        Multiplier("Projectiles", nameof(c.LightPets), c.LightPets);
+        Multiplier("Projectiles", nameof(c.OwnProjectiles), c.OwnProjectiles);
+        Multiplier("Projectiles", nameof(c.OtherProjectiles), c.OtherProjectiles);
+        Multiplier("Projectiles", nameof(c.AccessoryOrbitals), c.AccessoryOrbitals);
+        Multiplier("Projectiles", nameof(c.AuraEffects), c.AuraEffects);
+        Multiplier("Projectiles", nameof(c.HostileProjectiles), c.HostileProjectiles);
+        Multiplier("Armor", nameof(c.HeadAppearance), c.HeadAppearance);
+        Multiplier("Armor", nameof(c.BodyAppearance), c.BodyAppearance);
+        Multiplier("Armor", nameof(c.LegAppearance), c.LegAppearance);
+        Multiplier("Accessories", nameof(c.EquipmentAppearance), c.EquipmentAppearance);
+        Multiplier("Accessories", nameof(c.WingAppearance), c.WingAppearance);
+        Multiplier("Accessories", nameof(c.ShoeAppearance), c.ShoeAppearance);
+        Multiplier("WeaponsAndTravel", nameof(c.WeaponAppearance), c.WeaponAppearance);
+        Multiplier("WeaponsAndTravel", nameof(c.MountAppearance), c.MountAppearance);
+        Multiplier("WeaponsAndTravel", nameof(c.GrapplingHooks), c.GrapplingHooks);
+
+        Rule("Classification", nameof(c.OrbitalTypes), c.OrbitalTypes?.Count ?? 0);
+        Rule("Classification", nameof(c.AuraTypes), c.AuraTypes?.Count ?? 0);
+        Rule("Classification", nameof(c.WeaponProjectileTypes), c.WeaponProjectileTypes?.Count ?? 0);
+        Rule("Classification", nameof(c.GrapplingHookTypes), c.GrapplingHookTypes?.Count ?? 0);
+        Rule("Exclusions", nameof(c.ExcludedEquipment), c.ExcludedEquipment?.Count ?? 0);
+        Rule("Exclusions", nameof(c.ExcludedWeapons), c.ExcludedWeapons?.Count ?? 0);
+        Rule("Exclusions", nameof(c.ExcludedMounts), c.ExcludedMounts?.Count ?? 0);
+        Rule("Exclusions", nameof(c.ExcludedTypes), c.ExcludedTypes?.Count ?? 0);
+        Row("Rules", "IgnoredProjectiles", L("IgnoredProjectiles"), OpacityRuleCache.ProjectilesPrepared(c)
+            ? Number(OpacityRuleCache.IgnoredProjectileDefinitions) : L("Unavailable"), L("IgnoredTip"));
+        Row("Rules", "IgnoredEquipment", L("IgnoredEquipment"), OpacityRuleCache.EquipmentPrepared(c)
+            ? Number(OpacityRuleCache.IgnoredEquipmentDefinitions) : L("Unavailable"), L("IgnoredTip"));
+        return rows.ToArray();
+    }
+
+    internal static void Print()
+    {
+        if (!TryLocalPlayer(out _)) return;
+        var accent = new Color(189, 163, 245);
+        Main.NewText("[OTC]", accent);
+        Main.NewText(L("Title"), accent);
+        foreach (var row in GetRows())
+            Main.NewText(row[2] + ": " + row[3], accent);
+    }
+}

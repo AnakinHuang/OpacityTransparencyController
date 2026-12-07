@@ -23,6 +23,9 @@ internal static class OpacityRuleCache
 
     internal static int IgnoredProjectileDefinitions { get; private set; }
     internal static int IgnoredEquipmentDefinitions { get; private set; }
+    // Observational only: never trigger a rule rebuild for statistics.
+    internal static bool ProjectilesPrepared(OpacityConfig config) => ReferenceEquals(projectileConfig, config);
+    internal static bool EquipmentPrepared(OpacityConfig config) => ReferenceEquals(equipmentConfig, config);
 
     internal static void Invalidate()
     {
