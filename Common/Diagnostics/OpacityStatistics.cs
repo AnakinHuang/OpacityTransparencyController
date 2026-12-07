@@ -126,6 +126,27 @@ internal sealed class OpacityStatistics : ModSystem
         return rows.ToArray();
     }
 
+    // Compact hover directly reads seven small policy facts; no expanded rows
+    // or cache preparation. Distinguish independent player/projectile paths.
+    internal static string StatusSummary()
+    {
+        var c = ModContent.GetInstance<OpacityConfig>();
+        string Line(string label, string value) => label + ": [c/BDA3F5:" + value + "]";
+        string P(int value) => Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, value));
+        string player = L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
+            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalPlayerAvailable));
+        string projectile = L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
+            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalProjectileAvailable));
+        return string.Join("\n",
+            Line(Label(nameof(c.Enabled)), Bool(c.Enabled)),
+            Line(L("PlayerMode"), player),
+            Line(L("ProjectileMode"), projectile),
+            Line(Label(nameof(c.Minions)), P(c.Minions)),
+            Line(Label(nameof(c.OwnProjectiles)), P(c.OwnProjectiles)),
+            Line(Label(nameof(c.OtherProjectiles)), P(c.OtherProjectiles)),
+            Line(Label(nameof(c.HostileProjectiles)), P(c.HostileProjectiles)));
+    }
+
     internal static void Print()
     {
         if (!TryLocalPlayer(out _)) return;

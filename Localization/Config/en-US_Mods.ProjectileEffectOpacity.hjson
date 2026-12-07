@@ -6,6 +6,7 @@ Configs: {
 
 		Headers: {
 			General: "[i:509] General"
+			StatusDisplay: "[i:395] Status display"
 			Projectiles: "[i:184] Projectile effects"
 			Armor: "[i:90] Armor and vanity"
 			Accessories: "[i:493] Accessories, wings and footwear"
@@ -62,6 +63,16 @@ Configs: {
 				Cannot recover missing draws or override arbitrary shaders.
 				Falls back to relative opacity if the final hook is unavailable.
 				Exclusions win; off by default.
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: Show Status Buff
+			Tooltip:
+				'''
+				Show the native status Buff shortcut to opacity statistics.
+				Uses one native slot; waits for a free slot when full.
+				Independent of the opacity master switch.
 				'''
 		}
 
@@ -380,5 +391,12 @@ Statistics: {
 		Classification: Manual classification
 		Exclusions: Exclusions
 		Rules: Rule resolution
+	}
+}
+
+Buffs: {
+	OpacityStatusBuff: {
+		DisplayName: "[c/BDA3F5:Opacity & Transparency] [c/E3C989:Controller] [c/BDA3F5:透明度][c/E3C989:控制器]"
+		Description: Right-click to open or close opacity statistics.
 	}
 }

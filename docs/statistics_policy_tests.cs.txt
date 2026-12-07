@@ -1,5 +1,6 @@
 using System;
 using ProjectileEffectOpacity.Common.UI;
+using ProjectileEffectOpacity.Common.Status;
 int passed = 0;
 void Check(string name, bool ok) { if (!ok) throw new Exception(name); passed++; }
 Check("disabled neutral", OpacityStatisticsPolicy.EffectivePercent(false, 0) == 100);
@@ -33,5 +34,17 @@ Check("fit empty", OpacityStatisticsPolicy.FitText("abcdef", 2, x => x.Length) =
 var rows = new[] { new[] { "id", "section", "label", "value", "tip" } };
 var copy = OpacityStatisticsPolicy.CopyRows(rows); copy[0][3] = "changed";
 Check("deep copy", rows[0][3] == "value" && !ReferenceEquals(rows, copy));
-if (passed != 28) throw new Exception($"Unexpected OTC policy cases: {passed}/28");
-Console.WriteLine($"OTC statistics policy: {passed}/28 PASS");
+Check("status last free slot", StatusBuffPolicy.Decide(true, true, -1, 1, 0, true) == StatusBuffAction.Add);
+Check("status full absent", StatusBuffPolicy.Decide(true, true, -1, 0, 0, true) == StatusBuffAction.None);
+Check("status full retained", StatusBuffPolicy.Decide(true, true, 2, 0, 61, true) == StatusBuffAction.None);
+Check("status refresh boundary", StatusBuffPolicy.Decide(true, true, 2, 0, 60, true) == StatusBuffAction.Refresh);
+Check("status disabled removes own", StatusBuffPolicy.Decide(false, true, 2, 0, 180, true) == StatusBuffAction.Remove);
+Check("status dead removes own", StatusBuffPolicy.Decide(true, false, 2, 0, 180, true) == StatusBuffAction.Remove);
+Check("status disabled never adds", StatusBuffPolicy.Decide(false, true, -1, 1, 0, true) == StatusBuffAction.None);
+Check("status dead never adds", StatusBuffPolicy.Decide(true, false, -1, 1, 0, true) == StatusBuffAction.None);
+Check("status retry throttled", StatusBuffPolicy.Decide(true, true, -1, 1, 0, false) == StatusBuffAction.None);
+Check("first publish", StatusBuffPolicy.Due(false, 0, 0, StatusBuffPolicy.PublishTicks));
+Check("publish boundary", StatusBuffPolicy.Due(true, 10, 16, StatusBuffPolicy.PublishTicks) && !StatusBuffPolicy.Due(true, 10, 15, StatusBuffPolicy.PublishTicks));
+Check("retry boundary and rewind", StatusBuffPolicy.Due(true, 10, 40, StatusBuffPolicy.RetryTicks) && !StatusBuffPolicy.Due(true, 10, 39, StatusBuffPolicy.RetryTicks) && StatusBuffPolicy.Due(true, 10, 9, StatusBuffPolicy.RetryTicks));
+if (passed != 40) throw new Exception($"Unexpected OTC policy cases: {passed}/40");
+Console.WriteLine($"OTC statistics and status policy: {passed}/40 PASS");

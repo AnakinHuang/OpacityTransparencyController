@@ -108,7 +108,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity", "ForceAbsoluteOpacity") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity", "ForceAbsoluteOpacity", "ShowStatusBuff") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -120,6 +120,17 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+# Phase VI-C: native status with legacy Panel Mode, exact icon and bounded publisher.
+status = read("Common/Status/OpacityStatusSystem.cs")
+status_buff = read("Common/Status/OpacityStatusBuff.cs")
+require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowStatusBuff \{ get; set; \} = true;", config) is not None, "Status default on")
+require(all(token in status for token in ('"RegisterStatusBuffV1", Mod, buffType, true, 3, true', "IsStatusBuffPanelOpenV1", "PublishStatusBuffRowsV1", "UnregisterStatusBuffV1", "Player.MaxBuffs", "drawObservation=not-instrumented")), "Optional SBM Panel Mode and native lifetime")
+require("StatusBuffPolicy.Decide" in status and "StatusBuffPolicy.PublishTicks" in status and "OpacityStatistics.GetRows()" in status, "Bounded open-only statistics publication")
+require("public override bool RightClick" in status_buff and "return false;" in status_buff and "OpacityStatisticsUISystem" in status_buff and not re.search(r"\boverride\s+\w+\s+(?:PreDraw|PostDraw)\s*\(", status_buff), "Native status input and inherited drawing")
+require((root / "Common/Status/OpacityStatusBuff.png").read_bytes() == (root / "icon_small.png").read_bytes(), "Exact native small icon")
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    require("StatusDisplay:" in loc and "OpacityStatusBuff:" in loc, lang + ": status localization")
 # Phase VI-B: common read-only statistics and independent HUD.
 statistics = read("Common/Diagnostics/OpacityStatistics.cs")
 public_api = read("ProjectileEffectOpacity.cs")

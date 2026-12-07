@@ -32,6 +32,11 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(116, 46, 53)]
     public bool ForceAbsoluteOpacity { get; set; }
 
+    [Header("StatusDisplay")]
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ShowStatusBuff { get; set; } = true;
+
     [Header("Projectiles")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]

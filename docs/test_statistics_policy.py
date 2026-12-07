@@ -22,6 +22,7 @@ with tempfile.TemporaryDirectory(prefix="otc_statistics_tests_") as directory:
         '<RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>'
         '</PropertyGroup></Project>\n', encoding="utf-8")
     shutil.copyfile(root / "Common/UI/OpacityStatisticsPolicy.cs", p / "Policy.cs")
+    shutil.copyfile(root / "Common/Status/StatusBuffPolicy.cs", p / "StatusPolicy.cs")
     shutil.copyfile(root / "docs/statistics_policy_tests.cs.txt", p / "Program.cs")
     subprocess.run([dotnet, "run", "--project", str(p / "Tests.csproj"),
                     "--configuration", "Release"], check=True, cwd=p)
