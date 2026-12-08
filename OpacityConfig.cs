@@ -16,6 +16,10 @@ public sealed class OpacityConfig : ModConfig
     [Header("General")]
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
+    public bool ShowWelcomeMessage { get; set; } = true;
+
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
     public bool Enabled { get; set; } = true;
 
     [DefaultValue(true)]

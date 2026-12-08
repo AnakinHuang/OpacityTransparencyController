@@ -18,6 +18,11 @@ Configs: {
 			Diagnostics: "[i:3099] Diagnostics"
 		}
 
+		ShowWelcomeMessage: {
+			Label: Show welcome message
+			Tooltip: Default on. Show a short entry guide on entering a world, independently of Debug Mode.
+		}
+
 		Enabled: {
 			Label: Enabled
 			Tooltip: Enable local opacity adjustments. Status Buff and map positioning use separate switches.
@@ -481,3 +486,14 @@ Buffs: {
 }
 
 MapVisibility.SelfMarker: Self (Invisible)
+
+Welcome: {
+	Title: "[c/BDA3F5:［OTC］ Opacity & Transparency] [c/E3C989:Controller]"
+	Greeting: "Welcome! "
+	Separator: "; "
+	End: "."
+	Status: "Right-click the Status Buff to toggle statistics"
+	Toggle: "Press {0} to toggle statistics"
+	Print: "Press {0} to print statistics"
+	Settings: "adjust opacity and map appearance in Mod Configuration"
+}
