@@ -142,6 +142,11 @@ public sealed class OpacityDiagnostics : ModSystem
                 " | " + Label(nameof(config.InvisibleMapOpacity)) + ": " + Math.Clamp(config.InvisibleMapOpacity, 20, 100) + "%");
             Line(Label(nameof(config.InvisibleMapBorder)) + ": " + L(config.InvisibleMapBorder ? "Yes" : "No") +
                 " | " + Label(nameof(config.InvisibleMapPulse)) + ": " + L(config.InvisibleMapPulse ? "Yes" : "No"));
+            var invisibleBorder = config.InvisibleMapBorderColor;
+            var visibleBorder = config.VisibleMapBorderColor;
+            Line(Label(nameof(config.InvisibleMapBorderColor)) + $": #{invisibleBorder.R:X2}{invisibleBorder.G:X2}{invisibleBorder.B:X2}");
+            Line(Label(nameof(config.OverrideVisibleMapIcon)) + ": " + L(config.OverrideVisibleMapIcon ? "Yes" : "No") +
+                " | " + Label(nameof(config.VisibleMapBorderColor)) + $": #{visibleBorder.R:X2}{visibleBorder.G:X2}{visibleBorder.B:X2}");
             if (AppearanceDrawHooks.WantsFinalPass(config))
                 Line(L("FinalAvailability", L(AppearanceDrawHooks.FinalPlayerAvailable ? "Yes" : "No"),
                     L(AppearanceDrawHooks.FinalProjectileAvailable ? "Yes" : "No")));
