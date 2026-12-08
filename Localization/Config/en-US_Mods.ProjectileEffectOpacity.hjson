@@ -391,7 +391,7 @@ Statistics: {
 	Reset: Reset
 	Lock: Lock
 	Unlock: Unlock
-	SourceMod: "Source Mod:"
+	SourceMod: Source Mod:
 	Configured: Configured
 	AbsoluteLabel: Force absolute opacity
 	AttachedAvailable: Attached-layer hook available
@@ -417,6 +417,7 @@ Statistics: {
 	MultiplierTip: Requested category percentage, not final alpha. Exclusions and unsupported draws may differ; above 100% boosts RGB.
 	RuleTip: Serialized list entry count, including duplicates and unresolved definitions; not matched entities.
 	IgnoredTip: Ignored definitions from the existing prepared cache; unavailable before preparation. Statistics never forces a rebuild.
+
 	Sections: {
 		Mode: Rendering policy
 		Projectiles: Projectile multipliers
@@ -436,6 +437,4 @@ Buffs: {
 	}
 }
 
-MapVisibility: {
-	SelfMarker: Self (Invisible)
-}
+MapVisibility.SelfMarker: Self (Invisible)

@@ -416,6 +416,7 @@ Statistics: {
 	MultiplierTip: 类别请求倍率，而非最终 Alpha。排除项和未支持绘制可能不同；超过 100% 提升 RGB。
 	RuleTip: 已保存列表条目数，包含重复与未解析定义；不是匹配实体数。
 	IgnoredTip: 现有已准备缓存中的忽略定义数；准备前不可用。统计不会强制重建缓存。
+
 	Sections: {
 		Mode: 绘制策略
 		Projectiles: 弹幕倍率
@@ -435,6 +436,4 @@ Buffs: {
 	}
 }
 
-MapVisibility: {
-	SelfMarker: 自己（隐身）
-}
+MapVisibility.SelfMarker: 自己（隐身）
