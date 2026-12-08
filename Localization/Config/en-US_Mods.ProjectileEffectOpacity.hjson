@@ -492,8 +492,8 @@ Welcome: {
 	Greeting: "Welcome! "
 	Separator: "; "
 	End: "."
-	Status: "Right-click the Status Buff to toggle statistics"
-	Toggle: "Press {0} to toggle statistics"
-	Print: "Press {0} to print statistics"
-	Settings: "adjust opacity and map appearance in Mod Configuration"
+	Status: Right-click the Status Buff to toggle statistics
+	Toggle: Press {0} to toggle statistics
+	Print: Press {0} to print statistics
+	Settings: adjust opacity and map appearance in Mod Configuration
 }

@@ -491,8 +491,8 @@ Welcome: {
 	Greeting: "欢迎使用！"
 	Separator: "；"
 	End: "。"
-	Status: "右键状态 Buff 开关统计窗口"
-	Toggle: "按 {0} 开关统计窗口"
-	Print: "按 {0} 打印统计"
-	Settings: "在模组设置中调整透明度与地图外观"
+	Status: 右键状态 Buff 开关统计窗口
+	Toggle: 按 {0} 开关统计窗口
+	Print: 按 {0} 打印统计
+	Settings: 在模组设置中调整透明度与地图外观
 }
