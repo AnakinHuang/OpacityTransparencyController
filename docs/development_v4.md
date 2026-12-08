@@ -93,3 +93,7 @@ Maintainer reported r2c 40/40, including 158/158 automation, four builds, native
 ## VI-D2-r2e debug and shared adoption review (2026-12-08)
 
 Four-provider debug review and scoped diagnostic refinements; see configuration_audit_2026_12_08.md. Shared DS updated for controlled core-freeze acceptance and new-provider adoption. No changes to OTC native portrait runtime or palettes, public schemas, config IDs/defaults, or release metadata. r2d and r2e combined runtime acceptance pending. No new release authorization.
+
+## VI-D2-r2f tooltip consistency and DS reconciliation (2026-12-08)
+
+Maintainer approved the presentation-only changes and waived a separate manual round. r2e Sync evidence 688/688, four checkers; Export blocked while tML remained running, so post-build HJSON and final debug log evidence not independently verified. Keep prior r2c 40/40 maintainer acceptance. Provider hover removes redundant statistics subtitle and self footer; OTC Buff title is culture-specific. SBM reuses only exact reviewed series status overrides with live slot/ownership/mode checks and empty hint; unknown registrations retain generic text. SBM and LMC own optional default-on external Source Mod footer; warnings and identity unaffected. LMC launcher shares existing status summary. No changes to map rendering, right-click dispatch, public V1, debug or release metadata. Target build and presentation regression deferred to joint gate, not a PASS; proceed to VI-E review without separate maintainer manual round. DS reconciled in §§1,4,5,6,9. No release authorization.

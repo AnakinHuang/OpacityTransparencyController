@@ -474,7 +474,7 @@ Statistics: {
 
 Buffs: {
 	OpacityStatusBuff: {
-		DisplayName: "[c/BDA3F5:Opacity & Transparency] [c/E3C989:Controller] [c/BDA3F5:透明度][c/E3C989:控制器]"
+		DisplayName: "[c/BDA3F5:透明度][c/E3C989:控制器]"
 		Description: 右键打开或关闭透明度统计。
 	}
 }

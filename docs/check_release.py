@@ -248,7 +248,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "92167d690ae9726e42bf0260192a7da316955f47", "Canonical four-mod standard blob")
+require(standard_hash == "cb56f90391bb53d6355fdde5333693bc04f42e16", "Canonical four-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -261,6 +261,8 @@ for lang in ("en-US", "zh-Hans"):
     require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc and "Configs.OpacityConfig.Headers.Diagnostics" in keys(lang), lang + ": shared icons and diagnostics header")
 
 require(all(t in diagnostics for t in ('[OTC][DEBUG] report=', 'Header("Settings")', 'Header("Samples")', "now - lastReport < 120", "(seen & bit) != 0", "nameof(config.ShowStatusBuff)")), "Bounded OTC debug chat and file evidence")
+require("StatusSummary()" in status_buff and "Mod.DisplayName" not in status_buff and 'L("Title")' not in status_buff, "Compact status summary without redundant subtitle or self footer")
+require("internal const int SeriesTooltipContract = 1;" in status_buff, "Reviewed local tooltip presentation capability")
 for error in errors:
     print("ERROR:", error)
 if errors:
