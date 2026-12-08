@@ -396,8 +396,10 @@ Configs: {
 			Label: Debug Mode
 			Tooltip:
 				'''
-				Print local configuration and classification diagnostics.
-				Off by default; no per-projectile chat spam.
+				Default off. Report local settings and first observed
+				rendering samples per config revision in chat and client.log.
+				Reports are rate-limited; no per-projectile logging.
+				Does not change opacity or map behavior.
 				'''
 		}
 	}

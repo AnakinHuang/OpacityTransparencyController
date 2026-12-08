@@ -75,13 +75,18 @@ public sealed class OpacityDiagnostics : ModSystem
     private static string Label(string field) =>
         Language.GetTextValue("Mods.ProjectileEffectOpacity.Configs.OpacityConfig." + field + ".Label");
 
-    private static void Header(string title)
+    private void Header(string key)
     {
         Main.NewText("[OTC]", Accent);
-        Main.NewText(title, Accent);
+        Main.NewText(L(key), Accent);
+        Mod.Logger.Info("[OTC][DEBUG] report=" + key);
     }
 
-    private static void Line(string text) => Main.NewText(text, Accent);
+    private void Line(string text)
+    {
+        Main.NewText(text, Accent);
+        Mod.Logger.Info("[OTC][DEBUG] " + text.Replace('\r', ' ').Replace('\n', ' '));
+    }
 
     public override void PostUpdateEverything()
     {
@@ -91,7 +96,7 @@ public sealed class OpacityDiagnostics : ModSystem
         if (!config.DebugMode)
         {
             if (wasEnabled)
-                Header(L("Disabled"));
+                Header("Disabled");
             wasEnabled = false;
             pending = seen = 0;
             equipmentPending = equipmentSeen = false;
@@ -116,8 +121,9 @@ public sealed class OpacityDiagnostics : ModSystem
             // sampled a texture. Resolve the rule lists now, only in debug.
             OpacityRuleCache.PrepareProjectiles(config);
             OpacityRuleCache.PrepareEquipment(config);
-            Header(L("Settings"));
+            Header("Settings");
             Line(Label(nameof(config.Enabled)) + ": " + L(config.Enabled ? "Yes" : "No"));
+            Line(Label(nameof(config.ShowStatusBuff)) + ": " + L(config.ShowStatusBuff ? "Yes" : "No"));
             Line(Label(nameof(config.Minions)) + ": " + config.Minions + "% | " +
                 Label(nameof(config.Pets)) + ": " + config.Pets + "% | " +
                 Label(nameof(config.LightPets)) + ": " + config.LightPets + "%");
@@ -166,7 +172,7 @@ public sealed class OpacityDiagnostics : ModSystem
         if (pending == 0 && !equipmentPending)
             return;
 
-        Header(L("Samples"));
+        Header("Samples");
         for (int i = 0; i < Types.Length; i++)
         {
             if ((pending & (1 << i)) == 0)

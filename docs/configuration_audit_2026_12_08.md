@@ -44,3 +44,17 @@ Counts reflect public config declarations of the current simple scalar, enum, st
 Use OTC's latest General/Status icons and SBM's existing diagnostic reference. SBM does not currently have its own series status toggle; do not add it in this polish. Preserve other feature-specific grouping/order and native scope/risk/default/reset semantics. Updated SBM catalog tooltip explicitly distinguishes adaptive hover (1–4 entries) from fixed 12-entry chat command, with range/total and page/page count; native-action/panel-mode explanation corrected. MSL/LMC Debug tooltip default-off clarified, status wording aligned. Existing OTC independent map settings and all map render code remain byte-identical to r2c.
 
 LMC read-only rows resolve value color from selected config's Mod.Name, which registry attachment requires to be the same owner. SBM Status Panel resolves value color from actual registered status owner by type. Both use byte-identical local SeriesValueColor.cs: SBM #F0A66E, MSL #6ED7B4, LMC #83B9F5, OTC #BDA3F5. Foreign/unknown owners preserve old host fallback. Only value glyph paint color changes; no new rich-tag injection, API row changes, layout, heading, tooltip, search, or input changes. Independent statistics windows unchanged. Checkers guard common order/icons and provider palette; full checkers, build, rendering and localization evidence pending target run.
+
+## r2e Debug Mode and new-provider adoption review
+
+Reviewed all five Debug Mode switches on the eight native config pages, their local guards, automatic triggers, rate/identity limits, explicit requests, lifecycle resets and bilingual tooltips. No settings IDs/defaults/section order or public API changes.
+
+| Scope | Automatic debug output | Explicit/operational paths |
+| --- | --- | --- |
+| SBM HUD | Preview classification snapshot and changed native context, client.log; preview no longer arms separate 45s/24-entry tooltip trace | /sbmhud dump and other explicit diagnostics retain existing behavior; native warning/fallback independent |
+| SBM priority | Actual local removal plan, victim/outcome and fallback, client.log, only on applicable transaction | No planner/authority changes; independent switch |
+| MSL | Mode and six adjustments on change, 30-tick minimum; chat plus new invariant structured file record; enabled/disabled records | Existing two statistics keys, sample pipeline and network unchanged |
+| LMC | Discovery skip and edit/request metadata, 3s duplicate window, 256 recent keys, 12 chat examples and 256 file details per scan; new event and scan summary file records | Native replies and operational warnings independent; no config value dumps or forced scan |
+| OTC | Settings and first category/equipment samples per config revision, 120-tick report interval; chat plus file records, adds status-switch value to settings summary | No draw-hook, classification, map, resource or API changes |
+
+The accepted r2c visual report and r2d source candidate are unchanged historical records; neither r2d nor r2e has independent target evidence yet. DS adoption review covers intersecting HUD/UI, settings, tooltips, diagnostics, content truthfulness, palette/section icons, Status Buff and pinned runner/acceptance workflow, not full v4.1.1 publication consolidation. Core freeze needs explicit controlled cases with observable results and actual logs; ordinary play is not the gate. Target Build + Reload of all four and combined r2d/r2e acceptance pending.
