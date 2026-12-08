@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
+using Microsoft.Xna.Framework;
+using ProjectileEffectOpacity.Common.UI;
 using ProjectileEffectOpacity.Common.Diagnostics;
 using ProjectileEffectOpacity.Common.Rendering;
 using Terraria.ModLoader.Config;
@@ -51,9 +53,26 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool InvisibleMapBorder { get; set; } = true;
 
+    [DefaultValue(typeof(Color), "189, 163, 245, 255")]
+    [BackgroundColor(81, 65, 111, 224)]
+    [ColorNoAlpha]
+    [CustomModConfigItem(typeof(MapBorderColorElement))]
+    public Color InvisibleMapBorderColor { get; set; } = new(189, 163, 245);
+
     [DefaultValue(false)]
     [BackgroundColor(81, 65, 111, 224)]
     public bool InvisibleMapPulse { get; set; }
+
+    [Header("VisibleMapAppearance")]
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool OverrideVisibleMapIcon { get; set; }
+
+    [DefaultValue(typeof(Color), "255, 255, 255, 255")]
+    [BackgroundColor(81, 65, 111, 224)]
+    [ColorNoAlpha]
+    [CustomModConfigItem(typeof(MapBorderColorElement))]
+    public Color VisibleMapBorderColor { get; set; } = Color.White;
 
     [Header("Projectiles")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]

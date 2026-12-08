@@ -8,6 +8,13 @@ internal static class InvisibleMapPolicy
     internal static bool ShouldDraw(bool enabled, bool mapEnabled, bool localActive, bool alive, bool invisible) =>
         enabled && mapEnabled && localActive && alive && invisible;
 
+    internal static bool UseCustomPortrait(bool mapEnabled, bool localActive, bool alive,
+        bool invisible, bool showInvisible, bool overrideVisible) =>
+        mapEnabled && localActive && alive && (invisible ? showInvisible : overrideVisible);
+
+    internal static float PortraitAlpha(bool invisible, int percent, bool pulse, ulong tick) =>
+        invisible ? Alpha(percent, pulse, tick) : 1f;
+
     internal static bool ValidPosition(float x, float y, int width, int height) =>
         float.IsFinite(x) && float.IsFinite(y) && x >= 0f && y >= 0f && x < width && y < height;
 

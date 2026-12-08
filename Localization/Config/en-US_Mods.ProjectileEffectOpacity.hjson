@@ -7,7 +7,8 @@ Configs: {
 		Headers: {
 			General: "[i:509] General"
 			StatusDisplay: "[i:395] Status display"
-			MapVisibility: "[i:3099] Map visibility"
+			MapVisibility: "[i:3099] Invisible map portrait"
+			VisibleMapAppearance: "[i:3099] Visible map portrait"
 			Projectiles: "[i:184] Projectile effects"
 			Armor: "[i:90] Armor and vanity"
 			Accessories: "[i:493] Accessories, wings and footwear"
@@ -73,6 +74,7 @@ Configs: {
 				'''
 				Show the native status Buff shortcut to opacity statistics.
 				Uses one native slot; waits for a free slot when full.
+				Right-click to open or close the statistics window.
 				Independent of the opacity master switch.
 				'''
 		}
@@ -81,33 +83,71 @@ Configs: {
 			Label: Show Self on Map While Invisible
 			Tooltip:
 				'''
-				Show your native equipment and head portrait during invisibility.
-				Visible players retain native map behavior; requires a supported tML build.
-				Local map display only; independent of the opacity master switch.
+				Show your native head portrait while actually invisible.
+				Applies to minimap, overlay and fullscreen map.
+				Independent of the opacity master and visible-map override.
+				Requires a supported tML build; off by default.
 				Does not cancel invisibility or reveal other players.
 				'''
 		}
 
 		InvisibleMapOpacity: {
-			Label: Invisible Map Icon Opacity
+			Label: Invisible Portrait Opacity (%)
 			Tooltip:
 				'''
-				Set the portrait interior opacity (20–100%).
-				Does not affect the solid outline; pulsing never exceeds this limit.
+				Set the portrait interior opacity (20–100%, default 55%).
+				Does not affect the outline or the visible-state portrait.
+				Pulsing never exceeds this limit.
 				'''
 		}
 
 		InvisibleMapBorder: {
-			Label: Invisible Map Icon Solid Outline
-			Tooltip: Mark your invisible state with a black and amethyst outline.
+			Label: Show Invisible Portrait Outline
+			Tooltip:
+				'''
+				Show a solid black outer and custom-color inner outline.
+				Turning off retains the selected color. Default on.
+				'''
+		}
+
+		InvisibleMapBorderColor: {
+			Label: Invisible Portrait Outline Color
+			Tooltip:
+				'''
+				Default: [c/BDA3F5:#BDA3F5].
+				Set the inner outline RGB; outer outline stays black.
+				Always opaque; active only with the invisible outline enabled.
+				'''
 		}
 
 		InvisibleMapPulse: {
-			Label: Invisible Map Icon Pulse
+			Label: Invisible Portrait Pulse
 			Tooltip:
 				'''
-				Slowly vary interior opacity while keeping the outline solid.
-				Off by default; changes only the prepared portrait's interior opacity.
+				Slowly vary only the invisible portrait's interior opacity.
+				The outline stays solid. Off by default.
+				'''
+		}
+
+		OverrideVisibleMapIcon: {
+			Label: Override Visible Map Portrait
+			Tooltip:
+				'''
+				Off: retain native map behavior while not invisible.
+				On: show your native head portrait at full opacity with
+				a custom outline, including on the overlay map.
+				Independent of invisible-map settings and the opacity master.
+				Local only; requires a supported tML build.
+				'''
+		}
+
+		VisibleMapBorderColor: {
+			Label: Visible Portrait Outline Color
+			Tooltip:
+				'''
+				Default: [c/FFFFFF:#FFFFFF].
+				Set the visible-state inner outline RGB; outer stays black.
+				Always opaque; requires the visible-map override.
 				'''
 		}
 

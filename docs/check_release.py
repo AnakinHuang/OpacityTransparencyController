@@ -124,23 +124,29 @@ require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
 map_layer = read("Common/Map/InvisiblePortraitSystem.cs")
 map_policy = read("Common/Map/InvisibleMapPolicy.cs")
 require(all(t in map_layer for t in ("8805824b-0d0b-4ae4-a8c3-1512ad3fe91c", "0x060005a4", "0x060037bb", "0x06004bb0", "0x06004bb5", "calls.Length != 4", "skips.Length != 1", "reads.Length != expected", "EditHeadVisibility(il, 6)", "EditHeadVisibility(il, 1)")), "Reviewed target and guarded native map/head anchors")
-require("OpacityStatistics.TryLocalPlayer" in map_layer and "!player.invis" in map_layer and "!player.dead" in map_layer and "Main.mapEnabled" in map_layer and "InvisibleMapPolicy.ValidPosition" in map_layer and "InvisibleMapPolicy.ValidScale" in map_layer and "ReferenceEquals(local, player)" in map_layer, "Map local alive, invisible and coordinate guards")
+require("OpacityStatistics.TryLocalPlayer" in map_layer and "player.invis != invisible" in map_layer and "!player.dead" in map_layer and "Main.mapEnabled" in map_layer and "InvisibleMapPolicy.ValidPosition" in map_layer and "InvisibleMapPolicy.ValidScale" in map_layer and "ReferenceEquals(local, player)" in map_layer, "Map local alive, invisible and coordinate guards")
 require("renderer.DrawPlayerHead(camera, player, position, alpha, scale, borderColor);" in map_layer and "SkipOverlaySelf" in map_policy and "index == local && !customEligible" in map_policy, "Visible/remote native passthrough and overlay local-only inclusion")
-require("config.Enabled" not in map_layer and "Color.White * interior" in map_layer and "Math.Clamp(percent, 20, 100)" in map_policy and "new(189, 163, 245)" in map_layer, "Independent map opacity, bounded pulse, amethyst border")
+require("config.Enabled" not in map_layer and "Color.White * interior" in map_layer and "Math.Clamp(percent, 20, 100)" in map_policy and "PortraitAlpha(invisible" in map_layer and "invisible ? Alpha(percent, pulse, tick) : 1f" in map_policy, "Independent map opacity and bounded pulse")
 require("capturePlayer = previous" in map_layer and "info.headOnlyRender" in map_layer and "original && !IsCapture" in map_layer and "InvisiblePortraitSystem.IsCapture(ref drawInfo)" in read("Common/Rendering/EquipmentAppearancePlayer.cs"), "Scoped head-only invisibility reads and independent equipment alpha")
-require("Size = 84" in map_layer and "DrawOutline(batch, 4, Color.Black)" in map_layer and "DrawOutline(batch, 2, Accent)" in map_layer and "Blend.InverseSourceAlpha" in map_layer and "Blend.Zero" in map_layer and 'Passes["ColorOnly"]' in map_layer and "IsOutlineOffset" in map_policy, "Native target geometry and destination-out outline ring")
+require("Size = 84" in map_layer and "DrawOutline(batch, 4, Color.Black)" in map_layer and "DrawOutline(batch, 2, color)" in map_layer and "Blend.InverseSourceAlpha" in map_layer and "Blend.Zero" in map_layer and 'Passes["ColorOnly"]' in map_layer and "IsOutlineOffset" in map_policy, "Native target geometry and destination-out outline ring")
 require("INeedRenderTargetContent" in map_layer and "ContentThatNeedsRenderTargets.Add(content)" in map_layer and "ContentThatNeedsRenderTargets.Remove(old)" in map_layer and "portrait?.Dispose()" in map_layer and "border?.Dispose()" in map_layer and "erase?.Dispose()" in map_layer and "hooks[i].Dispose()" in map_layer and "OnWorldUnload" in map_layer, "Owned target scheduler and resource/hook cleanup")
 require(not re.search(r"\.invis\s*=(?!=)", map_layer) and not any(t in map_layer for t in ("NetMessage", "GetData<", "SetData<", "Main.player[", "MapSelfMarker", "MapSelfBorder", "new Player(", "new Hook(")), "No actual invisibility mutation, networking, CPU readback, generic marker or global detour")
 require(not (root / "Common/Map/InvisibleSelfMapLayer.cs").exists() and not (root / "Common/Map/MapSelfMarker.png").exists() and not (root / "Common/Map/MapSelfBorder.png").exists(), "Retired generic marker implementation and assets")
-require("Unexpected OTC policy cases: {passed}/62" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
+require("Unexpected OTC policy cases: {passed}/71" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
 require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap", config) is not None and re.search(r"\[DefaultValue\(55\), Range\(20, 100\), Increment\(1\), Slider\]", config) is not None, "Map opt-in and alpha default")
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
 for lang in ("en-US", "zh-Hans"):
     loc = keys(lang)
-    for field in ("ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapPulse"):
+    for field in ("ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapBorderColor", "InvisibleMapPulse", "OverrideVisibleMapIcon", "VisibleMapBorderColor"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in loc, lang + ": map setting " + field)
-    require("Configs.OpacityConfig.Headers.MapVisibility" in loc and "MapVisibility.SelfMarker" in loc, lang + ": map title and hover")
+    require("Configs.OpacityConfig.Headers.MapVisibility" in loc and "Configs.OpacityConfig.Headers.VisibleMapAppearance" in loc and "MapVisibility.SelfMarker" in loc, lang + ": map title and hover")
+require("invisible ? showInvisible : overrideVisible" in map_policy and "config.OverrideVisibleMapIcon" in map_layer and "ownerInvisible == invisible" in map_layer and "player.invis != invisible" in map_layer, "Independent state selection and no stale portrait across visibility transition")
+require("invisible ? config.InvisibleMapBorderColor : config.VisibleMapBorderColor" in map_layer and "new Color(rgb.R, rgb.G, rgb.B, (byte)255)" in map_layer and "preparedBorderColor == color" in map_layer and "TargetContentLost" in map_layer, "Opaque independent RGB and safe target/color readiness")
+require('public Color InvisibleMapBorderColor { get; set; } = new(189, 163, 245);' in config and 'public Color VisibleMapBorderColor { get; set; } = Color.White;' in config and config.count("[ColorNoAlpha]") == 2 and config.count("[CustomModConfigItem(typeof(MapBorderColorElement))]") == 2 and re.search(r"\[Header\(\"VisibleMapAppearance\"\)\]\s+\[DefaultValue\(false\)\]", config) is not None, "Independent palettes and opt-in visible override")
+for rel, digest in (("Common/UI/ConfigControlFrame.cs", "ea65c7825bf33eaa88058eee18afa5888f1109b8"), ("Common/UI/RoundedIconGeometry.cs", "b51802a587a97bd3bd576927d7fc5a72fcd07aaf"), ("Common/UI/MapBorderColorElement.cs", "76c3a77e376b1fcc210694b2870f3d9bff93a887"), ("Common/UI/NativeCustomEditorLayout.cs", "34db7f0673c5432570cbee01ec6c58027029d579")):
+    raw = (root / rel).read_bytes()
+    require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "SBM reference opaque RGB geometry " + rel)
 # Phase VI-C: native status with legacy Panel Mode, exact icon and bounded publisher.
 status = read("Common/Status/OpacityStatusSystem.cs")
 status_buff = read("Common/Status/OpacityStatusBuff.cs")
@@ -241,7 +247,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "a4c8fe5a1e3d77f656947d5a35fc134fa0eb5e6f", "Canonical four-mod standard blob")
+require(standard_hash == "2a48fc4d06ebd98b18cbcf121b23286369e75ffc", "Canonical four-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):

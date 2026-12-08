@@ -183,16 +183,22 @@ public sealed class InvisiblePortraitSystem : ModSystem
     private bool Eligible(Player player)
     {
         if (!installed || content == null || content.Faulted || player == null ||
-            player.whoAmI != Main.myPlayer || !player.invis || player.ghost ||
+            player.whoAmI != Main.myPlayer || player.ghost ||
             Main.PlayerRenderer is not LegacyPlayerRenderer ||
             !OpacityStatistics.TryLocalPlayer(out var local) || !ReferenceEquals(local, player))
             return false;
 
         var config = ModContent.GetInstance<OpacityConfig>();
         Vector2 tile = player.Center / 16f;
-        return config != null && InvisibleMapPolicy.ShouldDraw(config.ShowInvisibleSelfOnMap,
-            Main.mapEnabled, player.active, !player.dead, player.invis) &&
+        return config != null && InvisibleMapPolicy.UseCustomPortrait(Main.mapEnabled,
+            player.active, !player.dead, player.invis, config.ShowInvisibleSelfOnMap, config.OverrideVisibleMapIcon) &&
             InvisibleMapPolicy.ValidPosition(tile.X, tile.Y, Main.maxTilesX, Main.maxTilesY);
+    }
+
+    private static Color BorderColor(OpacityConfig config, bool invisible)
+    {
+        Color rgb = invisible ? config.InvisibleMapBorderColor : config.VisibleMapBorderColor;
+        return new Color(rgb.R, rgb.G, rgb.B, (byte)255);
     }
 
     private void DrawMapHead(MapHeadRenderer renderer, Camera camera, Player player,
@@ -211,15 +217,18 @@ public sealed class InvisiblePortraitSystem : ModSystem
         var config = ModContent.GetInstance<OpacityConfig>();
         // Native rendering is request-based; the first eligible frame may have
         // no ready texture. Never replace it with a generic pixel character.
-        content.Request(player);
-        if (!content.ReadyFor(player)) return;
+        bool invisible = player.invis;
+        bool outline = !invisible || config.InvisibleMapBorder;
+        Color color = BorderColor(config, invisible);
+        content.Request(player, invisible);
+        if (!content.ReadyFor(player, invisible)) return;
 
         Main.pixelShader.CurrentTechnique.Passes[0].Apply();
         Vector2 origin = new(PortraitContent.Size / 2f);
-        if (config.InvisibleMapBorder && content.BorderReady && content.Border != null && !content.Border.IsDisposed)
+        if (outline && content.BorderReadyFor(color))
             Main.spriteBatch.Draw(content.Border, position, null, Color.White,
                 0f, origin, scale, SpriteEffects.None, 0f);
-        float interior = InvisibleMapPolicy.Alpha(config.InvisibleMapOpacity, config.InvisibleMapPulse, Main.GameUpdateCount);
+        float interior = InvisibleMapPolicy.PortraitAlpha(invisible, config.InvisibleMapOpacity, config.InvisibleMapPulse, Main.GameUpdateCount);
         Main.spriteBatch.Draw(content.Portrait, position, null, Color.White * interior,
             0f, origin, scale, SpriteEffects.None, 0f);
 
@@ -229,7 +238,7 @@ public sealed class InvisiblePortraitSystem : ModSystem
         float x = position.X + 4f - 14f * scale, y = position.Y + 2f - 14f * scale;
         if (string.IsNullOrEmpty(hoverText) && Main.mouseX >= x && Main.mouseX <= x + 28f * scale &&
             Main.mouseY >= y && Main.mouseY <= y + 28f * scale)
-            hoverText = Language.GetTextValue("Mods.ProjectileEffectOpacity.MapVisibility.SelfMarker");
+            hoverText = invisible ? Language.GetTextValue("Mods.ProjectileEffectOpacity.MapVisibility.SelfMarker") : player.name;
     }
 
     public override void OnWorldLoad() => content?.Reset();
@@ -259,9 +268,10 @@ public sealed class InvisiblePortraitSystem : ModSystem
     private sealed class PortraitContent : INeedRenderTargetContent, IDisposable
     {
         internal const int Size = 84;
-        private static readonly Color Accent = new(189, 163, 245);
         private readonly Action<string> warn;
         private Player requested, owner;
+        private bool requestedInvisible, ownerInvisible;
+        private Color preparedBorderColor;
         private RenderTarget2D portrait, border;
         private BlendState erase;
         internal bool Faulted { get; private set; }
@@ -271,8 +281,17 @@ public sealed class InvisiblePortraitSystem : ModSystem
         internal RenderTarget2D Border => border;
 
         internal PortraitContent(Action<string> warning) => warn = warning;
-        internal void Request(Player player) => requested = player;
-        internal bool ReadyFor(Player player) => IsReady && ReferenceEquals(owner, player);
+        internal void Request(Player player, bool invisible)
+        {
+            requested = player;
+            requestedInvisible = invisible;
+        }
+
+        internal bool ReadyFor(Player player, bool invisible) =>
+            IsReady && ReferenceEquals(owner, player) && ownerInvisible == invisible;
+
+        internal bool BorderReadyFor(Color color) =>
+            BorderReady && border != null && !border.IsDisposed && preparedBorderColor == color;
 
         public void Reset()
         {
@@ -283,13 +302,15 @@ public sealed class InvisiblePortraitSystem : ModSystem
         public void PrepareRenderTarget(GraphicsDevice device, SpriteBatch spriteBatch)
         {
             var player = requested;
+            bool invisible = requestedInvisible;
             Reset();
             if (Faulted || player == null || !OpacityStatistics.TryLocalPlayer(out var local) ||
-                !ReferenceEquals(local, player) || !player.invis || player.dead || player.ghost ||
+                !ReferenceEquals(local, player) || player.invis != invisible || player.dead || player.ghost ||
                 !Main.mapEnabled || Main.PlayerRenderer is not LegacyPlayerRenderer)
                 return;
             var config = ModContent.GetInstance<OpacityConfig>();
-            if (config == null || !config.ShowInvisibleSelfOnMap) return;
+            if (config == null || !InvisibleMapPolicy.UseCustomPortrait(Main.mapEnabled,
+                player.active, !player.dead, invisible, config.ShowInvisibleSelfOnMap, config.OverrideVisibleMapIcon)) return;
 
             try
             {
@@ -297,7 +318,10 @@ public sealed class InvisiblePortraitSystem : ModSystem
                 // Never switch away from an unrelated mod's active target.
                 if (device.GetRenderTargets().Length != 0)
                     throw new InvalidOperationException("unexpected active render target");
-                Prepare(device, spriteBatch, player, config.InvisibleMapBorder);
+                Color color = BorderColor(config, invisible);
+                Prepare(device, spriteBatch, player, !invisible || config.InvisibleMapBorder, color);
+                ownerInvisible = invisible;
+                preparedBorderColor = color;
                 owner = player;
             }
             catch (Exception ex)
@@ -308,7 +332,7 @@ public sealed class InvisiblePortraitSystem : ModSystem
             }
         }
 
-        private void Prepare(GraphicsDevice device, SpriteBatch batch, Player player, bool outline)
+        private void Prepare(GraphicsDevice device, SpriteBatch batch, Player player, bool outline, Color color)
         {
             var viewport = device.Viewport;
             var scissor = device.ScissorRectangle;
@@ -356,7 +380,7 @@ public sealed class InvisiblePortraitSystem : ModSystem
                 {
                     Main.pixelShader.CurrentTechnique.Passes["ColorOnly"].Apply();
                     DrawOutline(batch, 4, Color.Black);
-                    DrawOutline(batch, 2, Accent);
+                    DrawOutline(batch, 2, color);
                     Main.pixelShader.CurrentTechnique.Passes[0].Apply();
                 }
                 finally { batch.End(); }
@@ -392,18 +416,23 @@ public sealed class InvisiblePortraitSystem : ModSystem
                         batch.Draw(portrait, new Vector2(x, y), color);
         }
 
-        private static void EnsureTarget(ref RenderTarget2D target, GraphicsDevice device)
+        private void EnsureTarget(ref RenderTarget2D target, GraphicsDevice device)
         {
             if (target != null && !target.IsDisposed && ReferenceEquals(target.GraphicsDevice, device))
                 return;
-            target?.Dispose();
+            if (target != null) { target.ContentLost -= TargetContentLost; target.Dispose(); }
             target = new RenderTarget2D(device, Size, Size, false, SurfaceFormat.Color,
                 DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
+            target.ContentLost += TargetContentLost;
         }
+
+        private void TargetContentLost(object sender, EventArgs args) => Reset();
 
         public void Dispose()
         {
             Reset();
+            if (portrait != null) portrait.ContentLost -= TargetContentLost;
+            if (border != null) border.ContentLost -= TargetContentLost;
             portrait?.Dispose();
             border?.Dispose();
             erase?.Dispose();

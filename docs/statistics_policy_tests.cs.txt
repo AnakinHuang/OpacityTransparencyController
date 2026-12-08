@@ -78,5 +78,14 @@ int OffsetCount(int r) {
 }
 Check("native outline geometry", OffsetCount(4) == 8 && OffsetCount(2) == 4 &&
     !InvisibleMapPolicy.IsOutlineOffset(1, 3, 4) && !InvisibleMapPolicy.IsOutlineOffset(0, 0, 0));
-if (passed != 62) throw new Exception($"Unexpected OTC policy cases: {passed}/62");
-Console.WriteLine($"OTC statistics, status and map policy: {passed}/62 PASS");
+Check("visible native by default", !InvisibleMapPolicy.UseCustomPortrait(true, true, true, false, true, false));
+Check("visible override independent", InvisibleMapPolicy.UseCustomPortrait(true, true, true, false, false, true));
+Check("visible toggle never reveals invisible", !InvisibleMapPolicy.UseCustomPortrait(true, true, true, true, false, true));
+Check("invisible toggle independent", InvisibleMapPolicy.UseCustomPortrait(true, true, true, true, true, false));
+Check("both off", !InvisibleMapPolicy.UseCustomPortrait(true, true, true, true, false, false) && !InvisibleMapPolicy.UseCustomPortrait(true, true, true, false, false, false));
+Check("both modes require living local", !InvisibleMapPolicy.UseCustomPortrait(true, false, true, false, true, true) && !InvisibleMapPolicy.UseCustomPortrait(true, true, false, true, true, true));
+Check("map disabled both modes", !InvisibleMapPolicy.UseCustomPortrait(false, true, true, false, true, true) && !InvisibleMapPolicy.UseCustomPortrait(false, true, true, true, true, true));
+Check("visible alpha independent", Near(InvisibleMapPolicy.PortraitAlpha(false, 20, true, 90), 1f));
+Check("invisible alpha unchanged", Near(InvisibleMapPolicy.PortraitAlpha(true, 55, true, 90), .385f));
+if (passed != 71) throw new Exception($"Unexpected OTC policy cases: {passed}/71");
+Console.WriteLine($"OTC statistics, status and map policy: {passed}/71 PASS");
