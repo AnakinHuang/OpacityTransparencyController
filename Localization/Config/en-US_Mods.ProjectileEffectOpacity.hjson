@@ -81,8 +81,8 @@ Configs: {
 			Label: Show Self on Map While Invisible
 			Tooltip:
 				'''
-				Show a separate self-position marker during native invisibility.
-				Uses a generic pixel character icon, not an equipment portrait.
+				Show your native equipment and head portrait during invisibility.
+				Visible players retain native map behavior; requires a supported tML build.
 				Local map display only; independent of the opacity master switch.
 				Does not cancel invisibility or reveal other players.
 				'''
@@ -92,14 +92,14 @@ Configs: {
 			Label: Invisible Map Icon Opacity
 			Tooltip:
 				'''
-				Set the interior icon opacity (20–100%).
+				Set the portrait interior opacity (20–100%).
 				Does not affect the solid outline; pulsing never exceeds this limit.
 				'''
 		}
 
 		InvisibleMapBorder: {
 			Label: Invisible Map Icon Solid Outline
-			Tooltip: Mark your invisible state with the series amethyst solid outline.
+			Tooltip: Mark your invisible state with a black and amethyst outline.
 		}
 
 		InvisibleMapPulse: {
@@ -107,7 +107,7 @@ Configs: {
 			Tooltip:
 				'''
 				Slowly vary interior opacity while keeping the outline solid.
-				Off by default; does not generate extra player portraits or render targets.
+				Off by default; changes only the prepared portrait's interior opacity.
 				'''
 		}
 

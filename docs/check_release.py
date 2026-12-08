@@ -120,19 +120,21 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
-# VI-D2: public map layer, independent local setting, no avatar render or state mutation.
-map_layer = read("Common/Map/InvisibleSelfMapLayer.cs")
+# VI-D2-r2b: target-reviewed native portrait, local invisible self only.
+map_layer = read("Common/Map/InvisiblePortraitSystem.cs")
 map_policy = read("Common/Map/InvisibleMapPolicy.cs")
-require("class InvisibleSelfMapLayer : ModMapLayer" in map_layer and "context.Draw(" in map_layer and "player.Center / 16f" in map_layer and "player.invis" in map_layer, "Native public map overlay for local invisible self")
-require("OpacityStatistics.TryLocalPlayer" in map_layer and "!player.dead" in map_layer and "Main.mapEnabled" in map_layer and "InvisibleMapPolicy.ValidPosition" in map_layer and "InvisibleMapPolicy.ValidScale" in map_layer, "Map local alive and coordinate guards")
-require(not any(t in map_layer for t in ("On_", "IL_", "SpriteBatch.Begin", "SpriteBatch.End", "player.invis =", "Main.player[", "NetMessage", "RenderTarget2D", "DrawPlayerHead")), "Map layer has no gameplay mutation or head rendering")
-require("config.Enabled" not in map_layer and "Color.White * alpha" in map_layer and "tile, Accent" in map_layer and "Math.Clamp(percent, 20, 100)" in map_policy, "Independent map opacity, bounded pulse and solid border")
+require(all(t in map_layer for t in ("8805824b-0d0b-4ae4-a8c3-1512ad3fe91c", "0x060005a4", "0x060037bb", "0x06004bb0", "0x06004bb5", "calls.Length != 4", "skips.Length != 1", "reads.Length != expected", "EditHeadVisibility(il, 6)", "EditHeadVisibility(il, 1)")), "Reviewed target and guarded native map/head anchors")
+require("OpacityStatistics.TryLocalPlayer" in map_layer and "!player.invis" in map_layer and "!player.dead" in map_layer and "Main.mapEnabled" in map_layer and "InvisibleMapPolicy.ValidPosition" in map_layer and "InvisibleMapPolicy.ValidScale" in map_layer and "ReferenceEquals(local, player)" in map_layer, "Map local alive, invisible and coordinate guards")
+require("renderer.DrawPlayerHead(camera, player, position, alpha, scale, borderColor);" in map_layer and "SkipOverlaySelf" in map_policy and "index == local && !customEligible" in map_policy, "Visible/remote native passthrough and overlay local-only inclusion")
+require("config.Enabled" not in map_layer and "Color.White * interior" in map_layer and "Math.Clamp(percent, 20, 100)" in map_policy and "new(189, 163, 245)" in map_layer, "Independent map opacity, bounded pulse, amethyst border")
+require("capturePlayer = previous" in map_layer and "info.headOnlyRender" in map_layer and "original && !IsCapture" in map_layer and "InvisiblePortraitSystem.IsCapture(ref drawInfo)" in read("Common/Rendering/EquipmentAppearancePlayer.cs"), "Scoped head-only invisibility reads and independent equipment alpha")
+require("Size = 84" in map_layer and "DrawOutline(batch, 4, Color.Black)" in map_layer and "DrawOutline(batch, 2, Accent)" in map_layer and "Blend.InverseSourceAlpha" in map_layer and "Blend.Zero" in map_layer and 'Passes["ColorOnly"]' in map_layer and "IsOutlineOffset" in map_policy, "Native target geometry and destination-out outline ring")
+require("INeedRenderTargetContent" in map_layer and "ContentThatNeedsRenderTargets.Add(content)" in map_layer and "ContentThatNeedsRenderTargets.Remove(old)" in map_layer and "portrait?.Dispose()" in map_layer and "border?.Dispose()" in map_layer and "erase?.Dispose()" in map_layer and "hooks[i].Dispose()" in map_layer and "OnWorldUnload" in map_layer, "Owned target scheduler and resource/hook cleanup")
+require(not re.search(r"\.invis\s*=(?!=)", map_layer) and not any(t in map_layer for t in ("NetMessage", "GetData<", "SetData<", "Main.player[", "MapSelfMarker", "MapSelfBorder", "new Player(", "new Hook(")), "No actual invisibility mutation, networking, CPU readback, generic marker or global detour")
+require(not (root / "Common/Map/InvisibleSelfMapLayer.cs").exists() and not (root / "Common/Map/MapSelfMarker.png").exists() and not (root / "Common/Map/MapSelfBorder.png").exists(), "Retired generic marker implementation and assets")
+require("Unexpected OTC policy cases: {passed}/62" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
 require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap", config) is not None and re.search(r"\[DefaultValue\(55\), Range\(20, 100\), Increment\(1\), Slider\]", config) is not None, "Map opt-in and alpha default")
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
-for name, digest in (("MapSelfMarker.png", "2bffc63eb38489ff4018b4c925b8804f5eebc960"), ("MapSelfBorder.png", "fadce081826f84c93e4b0167df5ccf91311685af")):
-    rel = "Common/Map/" + name
-    raw = (root / rel).read_bytes()
-    require(png_size(rel) == (20, 20) and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Fixed map marker asset " + name)
 for lang in ("en-US", "zh-Hans"):
     loc = keys(lang)
     for field in ("ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapPulse"):

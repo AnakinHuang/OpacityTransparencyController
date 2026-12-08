@@ -14,6 +14,19 @@ internal static class InvisibleMapPolicy
     internal static bool ValidScale(float mapScale, float drawScale) =>
         float.IsFinite(mapScale) && float.IsFinite(drawScale) && mapScale > 0f && drawScale > 0f;
 
+    // Preserve original native behavior except inside our own local head-only capture.
+    internal static bool CaptureScope(bool active, bool samePlayer, bool headOnly) =>
+        active && samePlayer && headOnly;
+
+    internal static bool SkipOverlaySelf(int index, int local, bool customEligible) =>
+        index == local && !customEligible;
+
+    // Native two-pixel step Manhattan outline, outer radius four / inner two.
+    internal static bool IsOutlineOffset(int x, int y, int radius) =>
+        (radius == 2 || radius == 4) && x >= -radius && x <= radius &&
+        y >= -radius && y <= radius && x % 2 == 0 && y % 2 == 0 &&
+        Math.Abs(x) + Math.Abs(y) == radius;
+
     internal static float Alpha(int percent, bool pulse, ulong tick)
     {
         float high = Math.Clamp(percent, 20, 100) / 100f;

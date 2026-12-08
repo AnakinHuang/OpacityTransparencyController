@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ProjectileEffectOpacity.Common.Diagnostics;
+using ProjectileEffectOpacity.Common.Map;
 using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
@@ -87,7 +88,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
 
     private void ApplyCore(ref PlayerDrawSet drawInfo, OpacityConfig config, bool forceAbsolute)
     {
-        if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null)
+        if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null ||
+            InvisiblePortraitSystem.IsCapture(ref drawInfo))
             return;
         if (!forceAbsolute && config.EquipmentAppearance == 100 && config.HeadAppearance == 100 &&
             config.BodyAppearance == 100 && config.LegAppearance == 100 &&

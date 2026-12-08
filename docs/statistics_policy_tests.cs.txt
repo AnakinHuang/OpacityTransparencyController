@@ -62,5 +62,21 @@ Check("map clamps opacity", Near(InvisibleMapPolicy.Alpha(-1, false, 0), .2f) &&
 Check("map pulse endpoints", Near(InvisibleMapPolicy.Alpha(55, true, 0), .55f) && Near(InvisibleMapPolicy.Alpha(55, true, 90), .385f) && Near(InvisibleMapPolicy.Alpha(55, true, 180), .55f));
 Check("map pulse never vanishes", Near(InvisibleMapPolicy.Alpha(20, true, 90), .2f));
 Check("map pulse bounded and periodic", Near(InvisibleMapPolicy.Alpha(80, true, 45), .68f) && Near(InvisibleMapPolicy.Alpha(80, true, 225), .68f));
-if (passed != 54) throw new Exception($"Unexpected OTC policy cases: {passed}/54");
-Console.WriteLine($"OTC statistics, status and map policy: {passed}/54 PASS");
+Check("portrait capture local head only", InvisibleMapPolicy.CaptureScope(true, true, true));
+Check("portrait no active scope", !InvisibleMapPolicy.CaptureScope(false, true, true));
+Check("portrait no remote scope", !InvisibleMapPolicy.CaptureScope(true, false, true));
+Check("portrait no world draw scope", !InvisibleMapPolicy.CaptureScope(true, true, false));
+Check("overlay native self excluded", InvisibleMapPolicy.SkipOverlaySelf(1, 1, false));
+Check("overlay eligible self included", !InvisibleMapPolicy.SkipOverlaySelf(1, 1, true));
+Check("overlay other unchanged", !InvisibleMapPolicy.SkipOverlaySelf(2, 1, false) && !InvisibleMapPolicy.SkipOverlaySelf(2, 1, true));
+int OffsetCount(int r) {
+    int count = 0;
+    for (int x = -5; x <= 5; x++)
+        for (int y = -5; y <= 5; y++)
+            if (InvisibleMapPolicy.IsOutlineOffset(x, y, r)) count++;
+    return count;
+}
+Check("native outline geometry", OffsetCount(4) == 8 && OffsetCount(2) == 4 &&
+    !InvisibleMapPolicy.IsOutlineOffset(1, 3, 4) && !InvisibleMapPolicy.IsOutlineOffset(0, 0, 0));
+if (passed != 62) throw new Exception($"Unexpected OTC policy cases: {passed}/62");
+Console.WriteLine($"OTC statistics, status and map policy: {passed}/62 PASS");
