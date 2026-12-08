@@ -17,3 +17,7 @@ Restore owned render state, refuse unrelated active render targets, reset readin
 ## Acceptance
 
 r2a 8/8 and supplemental native IL 10/10 are previously accepted evidence, not this candidate's runtime acceptance. r2b never had target Build + Reload. r2c adds nine policy tests (71 total), two RGB pickers and visible opt-in; full new test execution pending. Validate both colors at defaults and changed RGB, save/reset/cancel, independent states/parent toggles, visible 100% vs invisible 20/55/100 and pulse, all map modes, native fallback, appearance/dyes, independent opacity master, zoom/pan/UI scale, remote privacy, life/world/reload, hook/log evidence. Inspect all eight native config pages and LMC eligible controls in EN/ZH, preserve previous accepted layout and no unverified colors trusted. All four HJSON candidates now intentionally changed; Build + Reload all four once for translation/package validation, accept only reviewed native HJSON changes using Localization Integrity V2. No release/version/API/schema change.
+
+## VI-E disposition (2026-12-08)
+
+Maintainer r2c 40/40 accepted, including map appearance and both independent palettes; r2e historical 71/71 OTC policy verified. Map implementation unchanged through r2f. See final_global_audit.md for historical versus current evidence, exact supported assembly and joint verification requirements. No new target execution or universal compatibility claim.
