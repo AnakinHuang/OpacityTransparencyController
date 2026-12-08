@@ -7,6 +7,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] General"
 			StatusDisplay: "[i:395] Status display"
+			MapVisibility: "[i:3099] Map visibility"
 			Projectiles: "[i:184] Projectile effects"
 			Armor: "[i:90] Armor and vanity"
 			Accessories: "[i:493] Accessories, wings and footwear"
@@ -17,7 +18,7 @@ Configs: {
 
 		Enabled: {
 			Label: Enabled
-			Tooltip: Enable local rendering changes.
+			Tooltip: Enable local opacity adjustments. Status Buff and map positioning use separate switches.
 		}
 
 		DebugMode: {
@@ -73,6 +74,40 @@ Configs: {
 				Show the native status Buff shortcut to opacity statistics.
 				Uses one native slot; waits for a free slot when full.
 				Independent of the opacity master switch.
+				'''
+		}
+
+		ShowInvisibleSelfOnMap: {
+			Label: Show Self on Map While Invisible
+			Tooltip:
+				'''
+				Show a separate self-position marker during native invisibility.
+				Uses a generic pixel character icon, not an equipment portrait.
+				Local map display only; independent of the opacity master switch.
+				Does not cancel invisibility or reveal other players.
+				'''
+		}
+
+		InvisibleMapOpacity: {
+			Label: Invisible Map Icon Opacity
+			Tooltip:
+				'''
+				Set the interior icon opacity (20–100%).
+				Does not affect the solid outline; pulsing never exceeds this limit.
+				'''
+		}
+
+		InvisibleMapBorder: {
+			Label: Invisible Map Icon Solid Outline
+			Tooltip: Mark your invisible state with the series amethyst solid outline.
+		}
+
+		InvisibleMapPulse: {
+			Label: Invisible Map Icon Pulse
+			Tooltip:
+				'''
+				Slowly vary interior opacity while keeping the outline solid.
+				Off by default; does not generate extra player portraits or render targets.
 				'''
 		}
 
@@ -399,4 +434,8 @@ Buffs: {
 		DisplayName: "[c/BDA3F5:Opacity & Transparency] [c/E3C989:Controller] [c/BDA3F5:透明度][c/E3C989:控制器]"
 		Description: Right-click to open or close opacity statistics.
 	}
+}
+
+MapVisibility: {
+	SelfMarker: Self (Invisible)
 }

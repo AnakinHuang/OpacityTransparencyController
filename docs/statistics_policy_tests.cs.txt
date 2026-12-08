@@ -1,6 +1,7 @@
 using System;
 using ProjectileEffectOpacity.Common.UI;
 using ProjectileEffectOpacity.Common.Status;
+using ProjectileEffectOpacity.Common.Map;
 int passed = 0;
 void Check(string name, bool ok) { if (!ok) throw new Exception(name); passed++; }
 Check("disabled neutral", OpacityStatisticsPolicy.EffectivePercent(false, 0) == 100);
@@ -46,5 +47,20 @@ Check("status retry throttled", StatusBuffPolicy.Decide(true, true, -1, 1, 0, fa
 Check("first publish", StatusBuffPolicy.Due(false, 0, 0, StatusBuffPolicy.PublishTicks));
 Check("publish boundary", StatusBuffPolicy.Due(true, 10, 16, StatusBuffPolicy.PublishTicks) && !StatusBuffPolicy.Due(true, 10, 15, StatusBuffPolicy.PublishTicks));
 Check("retry boundary and rewind", StatusBuffPolicy.Due(true, 10, 40, StatusBuffPolicy.RetryTicks) && !StatusBuffPolicy.Due(true, 10, 39, StatusBuffPolicy.RetryTicks) && StatusBuffPolicy.Due(true, 10, 9, StatusBuffPolicy.RetryTicks));
-if (passed != 40) throw new Exception($"Unexpected OTC policy cases: {passed}/40");
-Console.WriteLine($"OTC statistics and status policy: {passed}/40 PASS");
+Check("map local alive invisible", InvisibleMapPolicy.ShouldDraw(true, true, true, true, true));
+Check("map default disabled", !InvisibleMapPolicy.ShouldDraw(false, true, true, true, true));
+Check("map disabled", !InvisibleMapPolicy.ShouldDraw(true, false, true, true, true));
+Check("map not local active", !InvisibleMapPolicy.ShouldDraw(true, true, false, true, true));
+Check("map dead", !InvisibleMapPolicy.ShouldDraw(true, true, true, false, true));
+Check("map normal visible", !InvisibleMapPolicy.ShouldDraw(true, true, true, true, false));
+Check("map valid tile", InvisibleMapPolicy.ValidPosition(1.5f, 2.5f, 100, 100));
+Check("map invalid tile", !InvisibleMapPolicy.ValidPosition(-1, 2, 100, 100) && !InvisibleMapPolicy.ValidPosition(100, 2, 100, 100) && !InvisibleMapPolicy.ValidPosition(2, 100, 100, 100) && !InvisibleMapPolicy.ValidPosition(float.NaN, 2, 100, 100));
+Check("map valid scale", InvisibleMapPolicy.ValidScale(.5f, 2f) && !InvisibleMapPolicy.ValidScale(0f, 1f) && !InvisibleMapPolicy.ValidScale(1f, float.PositiveInfinity));
+bool Near(float a, float b) => Math.Abs(a - b) < .0001f;
+Check("map static alpha", Near(InvisibleMapPolicy.Alpha(55, false, 90), .55f));
+Check("map clamps opacity", Near(InvisibleMapPolicy.Alpha(-1, false, 0), .2f) && Near(InvisibleMapPolicy.Alpha(101, false, 0), 1f));
+Check("map pulse endpoints", Near(InvisibleMapPolicy.Alpha(55, true, 0), .55f) && Near(InvisibleMapPolicy.Alpha(55, true, 90), .385f) && Near(InvisibleMapPolicy.Alpha(55, true, 180), .55f));
+Check("map pulse never vanishes", Near(InvisibleMapPolicy.Alpha(20, true, 90), .2f));
+Check("map pulse bounded and periodic", Near(InvisibleMapPolicy.Alpha(80, true, 45), .68f) && Near(InvisibleMapPolicy.Alpha(80, true, 225), .68f));
+if (passed != 54) throw new Exception($"Unexpected OTC policy cases: {passed}/54");
+Console.WriteLine($"OTC statistics, status and map policy: {passed}/54 PASS");

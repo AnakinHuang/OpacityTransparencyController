@@ -7,6 +7,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] 常规设置"
 			StatusDisplay: "[i:395] 状态显示"
+			MapVisibility: "[i:3099] 地图可见性"
 			Projectiles: "[i:184] 弹幕与特效"
 			Armor: "[i:90] 盔甲与时装"
 			Accessories: "[i:493] 饰品、翅膀与鞋靴"
@@ -17,7 +18,7 @@ Configs: {
 
 		Enabled: {
 			Label: 启用
-			Tooltip: 启用本地渲染调整。
+			Tooltip: 启用本地透明度调整。状态 Buff 与地图定位使用独立开关。
 		}
 
 		DebugMode: {
@@ -72,6 +73,40 @@ Configs: {
 				显示用于打开透明度统计的原生状态 Buff。
 				占用一个原生栏位；满栏时等待空位。
 				独立于透明度总开关。
+				'''
+		}
+
+		ShowInvisibleSelfOnMap: {
+			Label: 隐身时显示自身地图图标
+			Tooltip:
+				'''
+				在原生隐身状态下显示独立的自身位置标记。
+				使用通用像素人物图标，并非装备头像。
+				仅影响本地地图显示，独立于透明度总开关。
+				不会解除隐身或揭示其他玩家。
+				'''
+		}
+
+		InvisibleMapOpacity: {
+			Label: 隐身地图图标不透明度
+			Tooltip:
+				'''
+				设置人物图标本体的不透明度（20–100%）。
+				不影响实心描边；呼吸效果不会超过此上限。
+				'''
+		}
+
+		InvisibleMapBorder: {
+			Label: 隐身地图图标实心描边
+			Tooltip: 使用系列紫色实心描边标记自身隐身状态。
+		}
+
+		InvisibleMapPulse: {
+			Label: 隐身地图图标呼吸效果
+			Tooltip:
+				'''
+				缓慢改变图标本体的不透明度，描边保持实心。
+				默认关闭，不会生成额外人物头像或渲染目标。
 				'''
 		}
 
@@ -398,4 +433,8 @@ Buffs: {
 		DisplayName: "[c/BDA3F5:Opacity & Transparency] [c/E3C989:Controller] [c/BDA3F5:透明度][c/E3C989:控制器]"
 		Description: 右键打开或关闭透明度统计。
 	}
+}
+
+MapVisibility: {
+	SelfMarker: 自己（隐身）
 }

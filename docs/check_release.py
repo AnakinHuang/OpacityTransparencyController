@@ -120,6 +120,25 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+# VI-D2: public map layer, independent local setting, no avatar render or state mutation.
+map_layer = read("Common/Map/InvisibleSelfMapLayer.cs")
+map_policy = read("Common/Map/InvisibleMapPolicy.cs")
+require("class InvisibleSelfMapLayer : ModMapLayer" in map_layer and "context.Draw(" in map_layer and "player.Center / 16f" in map_layer and "player.invis" in map_layer, "Native public map overlay for local invisible self")
+require("OpacityStatistics.TryLocalPlayer" in map_layer and "!player.dead" in map_layer and "Main.mapEnabled" in map_layer and "InvisibleMapPolicy.ValidPosition" in map_layer and "InvisibleMapPolicy.ValidScale" in map_layer, "Map local alive and coordinate guards")
+require(not any(t in map_layer for t in ("On_", "IL_", "SpriteBatch.Begin", "SpriteBatch.End", "player.invis =", "Main.player[", "NetMessage", "RenderTarget2D", "DrawPlayerHead")), "Map layer has no gameplay mutation or head rendering")
+require("config.Enabled" not in map_layer and "Color.White * alpha" in map_layer and "tile, Accent" in map_layer and "Math.Clamp(percent, 20, 100)" in map_policy, "Independent map opacity, bounded pulse and solid border")
+require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap", config) is not None and re.search(r"\[DefaultValue\(55\), Range\(20, 100\), Increment\(1\), Slider\]", config) is not None, "Map opt-in and alpha default")
+require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
+for name, digest in (("MapSelfMarker.png", "2bffc63eb38489ff4018b4c925b8804f5eebc960"), ("MapSelfBorder.png", "fadce081826f84c93e4b0167df5ccf91311685af")):
+    rel = "Common/Map/" + name
+    raw = (root / rel).read_bytes()
+    require(png_size(rel) == (20, 20) and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Fixed map marker asset " + name)
+for lang in ("en-US", "zh-Hans"):
+    loc = keys(lang)
+    for field in ("ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapPulse"):
+        for suffix in ("Label", "Tooltip"):
+            require("Configs.OpacityConfig." + field + "." + suffix in loc, lang + ": map setting " + field)
+    require("Configs.OpacityConfig.Headers.MapVisibility" in loc and "MapVisibility.SelfMarker" in loc, lang + ": map title and hover")
 # Phase VI-C: native status with legacy Panel Mode, exact icon and bounded publisher.
 status = read("Common/Status/OpacityStatusSystem.cs")
 status_buff = read("Common/Status/OpacityStatusBuff.cs")

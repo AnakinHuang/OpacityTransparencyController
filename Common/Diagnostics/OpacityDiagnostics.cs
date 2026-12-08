@@ -138,6 +138,10 @@ public sealed class OpacityDiagnostics : ModSystem
             Line(Label(nameof(config.IncludeAttachedDrawLayers)) + ": " + L(config.IncludeAttachedDrawLayers ? "Yes" : "No") +
                 " | " + Label(nameof(config.PreferFinalOpacity)) + ": " + L(config.PreferFinalOpacity ? "Yes" : "No"));
             Line(Label(nameof(config.ForceAbsoluteOpacity)) + ": " + L(config.ForceAbsoluteOpacity ? "Yes" : "No"));
+            Line(Label(nameof(config.ShowInvisibleSelfOnMap)) + ": " + L(config.ShowInvisibleSelfOnMap ? "Yes" : "No") +
+                " | " + Label(nameof(config.InvisibleMapOpacity)) + ": " + Math.Clamp(config.InvisibleMapOpacity, 20, 100) + "%");
+            Line(Label(nameof(config.InvisibleMapBorder)) + ": " + L(config.InvisibleMapBorder ? "Yes" : "No") +
+                " | " + Label(nameof(config.InvisibleMapPulse)) + ": " + L(config.InvisibleMapPulse ? "Yes" : "No"));
             if (AppearanceDrawHooks.WantsFinalPass(config))
                 Line(L("FinalAvailability", L(AppearanceDrawHooks.FinalPlayerAvailable ? "Yes" : "No"),
                     L(AppearanceDrawHooks.FinalProjectileAvailable ? "Yes" : "No")));

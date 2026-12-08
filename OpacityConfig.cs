@@ -37,6 +37,24 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool ShowStatusBuff { get; set; } = true;
 
+    [Header("MapVisibility")]
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ShowInvisibleSelfOnMap { get; set; }
+
+    [DefaultValue(55), Range(20, 100), Increment(1), Slider]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    public int InvisibleMapOpacity { get; set; } = 55;
+
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool InvisibleMapBorder { get; set; } = true;
+
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool InvisibleMapPulse { get; set; }
+
     [Header("Projectiles")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
