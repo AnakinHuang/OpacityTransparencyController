@@ -14,3 +14,33 @@ Scope: eight native ModConfig pages and EN/ZH Configs entries, native public fie
 | OTC OpacityConfig | General → status → map → projectile/armor/accessory/weapon-travel → manual classification/exclusions; ordinary accent and risk row; 17 0–200 sliders | Add separate visible map section following invisible section, parent switches before dependent palettes, explicit default/independence/fallback, status right-click tooltip |
 
 Shared page/row/slider palettes already match canonical DS on these declarations; no global native editor or color redesign. Risk rows remain red, approved defaults unchanged. Native pickers/lists and internal IDs preserved. Do not reorder otherwise accepted page/member order merely to impose identical page order on different feature sets. MSL HJSON source order is not necessarily actual tML UI order. Native and LMC presentations are separate: existing LMC custom-editor admission remains, no new trusted color registration. Native color editors reuse exact SBM swatch/slider helper geometry. No runtime changes outside OTC; three providers' core behavior remains frozen. Full target screenshots/layout, tooltip wrap/overflow, color swatch, save/reset/cancel and native/LMC behavior remain manual gates. DS §4 adds explicit complete config audit, dependent controls, field-before-property caveat, status tooltip conventions and native RGB reference. Localization Integrity V2 is unchanged; semantic comparator not implemented. Do not claim new static checker execution or target build until actual evidence.
+
+## r2d cross-series follow-up
+
+Maintainer reported r2c 40/40, including all 158 automation cases and four runtime builds. The three new screenshots support the catalog explanation and current cross-provider value color problem. No r2c raw export archive was supplied in this turn; record maintainer result separately from raw evidence.
+
+Actual config declaration and localization leaf-path review:
+
+| Native config | Public settings | Headers | Missing EN/ZH labels/tooltips/header titles |
+| --- | ---: | ---: | ---: |
+| BuffCapacityConfig | 2 | 1 | 0 |
+| MinionAuthorityConfig | 1 | 1 | 0 |
+| MinionPriorityConfig | 8 | 4 | 0 |
+| BuffHudConfig | 51 | 6 | 0 |
+| MovementSpeedClientConfig | 8 | 5 | 0 |
+| MovementSpeedServerConfig | 7 | 4 | 0 |
+| LiveModConfigClientConfig | 11 | 6 | 0 |
+| OpacityConfig | 38 | 11 | 0 |
+| Total | 126 | 38 | 0 |
+
+Counts reflect public config declarations of the current simple scalar, enum, string, color, definition and list types, not all localization leaves or rendered rows. Compared all four EN/ZH leaf lists in order with no mismatch (SBM 286, MSL 175, LMC 177, OTC 148). This source-level path check is not a target-compatible full HJSON semantic comparator. Compared member/attribute declaration line multisets excluding Header for MSL/LMC/OTC against r2c; unchanged. Actual tML/LMC rendering order must be confirmed: LMC discovery enumerates ConfigManager.GetFieldsAndProperties. SBM keeps its existing field/property order. No new settings.
+
+| Common section | Canonical icon | Placement |
+| --- | --- | --- |
+| General / 常规设置 | [i:509] | First when applicable |
+| Status display / 状态显示 | [i:395] | Immediately before final Diagnostics |
+| Diagnostics / 调试诊断 | [i:3099] | Final dedicated section |
+
+Use OTC's latest General/Status icons and SBM's existing diagnostic reference. SBM does not currently have its own series status toggle; do not add it in this polish. Preserve other feature-specific grouping/order and native scope/risk/default/reset semantics. Updated SBM catalog tooltip explicitly distinguishes adaptive hover (1–4 entries) from fixed 12-entry chat command, with range/total and page/page count; native-action/panel-mode explanation corrected. MSL/LMC Debug tooltip default-off clarified, status wording aligned. Existing OTC independent map settings and all map render code remain byte-identical to r2c.
+
+LMC read-only rows resolve value color from selected config's Mod.Name, which registry attachment requires to be the same owner. SBM Status Panel resolves value color from actual registered status owner by type. Both use byte-identical local SeriesValueColor.cs: SBM #F0A66E, MSL #6ED7B4, LMC #83B9F5, OTC #BDA3F5. Foreign/unknown owners preserve old host fallback. Only value glyph paint color changes; no new rich-tag injection, API row changes, layout, heading, tooltip, search, or input changes. Independent statistics windows unchanged. Checkers guard common order/icons and provider palette; full checkers, build, rendering and localization evidence pending target run.

@@ -18,10 +18,6 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool Enabled { get; set; } = true;
 
-    [DefaultValue(false)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public bool DebugMode { get; set; }
-
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
     public bool IncludeAttachedDrawLayers { get; set; } = true;
@@ -33,11 +29,6 @@ public sealed class OpacityConfig : ModConfig
     [DefaultValue(false)]
     [BackgroundColor(116, 46, 53)]
     public bool ForceAbsoluteOpacity { get; set; }
-
-    [Header("StatusDisplay")]
-    [DefaultValue(true)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public bool ShowStatusBuff { get; set; } = true;
 
     [Header("MapVisibility")]
     [DefaultValue(false)]
@@ -188,6 +179,16 @@ public sealed class OpacityConfig : ModConfig
 
     [BackgroundColor(81, 65, 111, 224)]
     public List<ProjectileDefinition> ExcludedTypes { get; set; } = new();
+
+    [Header("StatusDisplay")]
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ShowStatusBuff { get; set; } = true;
+
+    [Header("Diagnostics")]
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool DebugMode { get; set; }
 
     public override void OnChanged()
     {

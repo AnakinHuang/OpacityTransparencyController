@@ -6,7 +6,6 @@ Configs: {
 
 		Headers: {
 			General: "[i:509] 常规设置"
-			StatusDisplay: "[i:395] 状态显示"
 			MapVisibility: "[i:3099] 隐身地图头像"
 			VisibleMapAppearance: "[i:3099] 非隐身地图头像"
 			Projectiles: "[i:184] 弹幕与特效"
@@ -15,20 +14,13 @@ Configs: {
 			WeaponsAndTravel: "[i:24] 武器、坐骑与钩爪"
 			ManualClassification: "[i:149] 手动弹幕分类"
 			Exclusions: "[i:156] 外观与弹幕排除"
+			StatusDisplay: "[i:395] 状态显示"
+			Diagnostics: "[i:3099] 调试诊断"
 		}
 
 		Enabled: {
 			Label: 启用
 			Tooltip: 启用本地透明度调整。状态 Buff 与地图定位使用独立开关。
-		}
-
-		DebugMode: {
-			Label: 调试模式
-			Tooltip:
-				'''
-				在本地聊天栏输出配置及分类诊断。
-				默认关闭，不会逐个弹幕刷屏。
-				'''
 		}
 
 		IncludeAttachedDrawLayers: {
@@ -64,17 +56,6 @@ Configs: {
 				无法恢复已删除的绘制或控制任意独立 Shader。
 				最终 Hook 不可用时回退为普通相对倍率。
 				排除规则优先；默认关闭。
-				'''
-		}
-
-		ShowStatusBuff: {
-			Label: 显示状态 Buff
-			Tooltip:
-				'''
-				显示用于打开透明度统计的原生状态 Buff。
-				占用一个原生栏位；满栏时等待空位。
-				右键打开或关闭统计窗口。
-				独立于透明度总开关。
 				'''
 		}
 
@@ -396,6 +377,26 @@ Configs: {
 				保留所有分类中选定的已加载弹幕，
 				包括敌方、宠物、召唤物、钩爪及持握弹幕。
 				并非仅限未分类弹幕。
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: 显示状态 Buff
+			Tooltip:
+				'''
+				显示用于打开透明度统计的原生状态 Buff。
+				占用一个原生栏位；满栏时等待空位。
+				右键打开或关闭统计窗口。
+				独立于透明度总开关。
+				'''
+		}
+
+		DebugMode: {
+			Label: 调试模式
+			Tooltip:
+				'''
+				在本地聊天栏输出配置及分类诊断。
+				默认关闭，不会逐个弹幕刷屏。
 				'''
 		}
 	}

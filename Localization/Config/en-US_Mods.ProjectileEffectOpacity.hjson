@@ -6,7 +6,6 @@ Configs: {
 
 		Headers: {
 			General: "[i:509] General"
-			StatusDisplay: "[i:395] Status display"
 			MapVisibility: "[i:3099] Invisible map portrait"
 			VisibleMapAppearance: "[i:3099] Visible map portrait"
 			Projectiles: "[i:184] Projectile effects"
@@ -15,20 +14,13 @@ Configs: {
 			WeaponsAndTravel: "[i:24] Weapons, mounts and grappling hooks"
 			ManualClassification: "[i:149] Manual projectile classification"
 			Exclusions: "[i:156] Appearance and projectile exclusions"
+			StatusDisplay: "[i:395] Status display"
+			Diagnostics: "[i:3099] Diagnostics"
 		}
 
 		Enabled: {
 			Label: Enabled
 			Tooltip: Enable local opacity adjustments. Status Buff and map positioning use separate switches.
-		}
-
-		DebugMode: {
-			Label: Debug Mode
-			Tooltip:
-				'''
-				Print local configuration and classification diagnostics.
-				Off by default; no per-projectile chat spam.
-				'''
 		}
 
 		IncludeAttachedDrawLayers: {
@@ -65,17 +57,6 @@ Configs: {
 				Cannot recover missing draws or override arbitrary shaders.
 				Falls back to relative opacity if the final hook is unavailable.
 				Exclusions win; off by default.
-				'''
-		}
-
-		ShowStatusBuff: {
-			Label: Show Status Buff
-			Tooltip:
-				'''
-				Show the native status Buff shortcut to opacity statistics.
-				Uses one native slot; waits for a free slot when full.
-				Right-click to open or close the statistics window.
-				Independent of the opacity master switch.
 				'''
 		}
 
@@ -397,6 +378,26 @@ Configs: {
 				Preserve selected projectile types in every category,
 				including hostile, pets, minions, hooks and holdouts.
 				This is not limited to unclassified types.
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: Show Status Buff
+			Tooltip:
+				'''
+				Show the native status Buff shortcut to opacity statistics.
+				Uses one native slot; waits for a free slot when full.
+				Right-click to open or close the statistics window.
+				Independent of the opacity master switch.
+				'''
+		}
+
+		DebugMode: {
+			Label: Debug Mode
+			Tooltip:
+				'''
+				Print local configuration and classification diagnostics.
+				Off by default; no per-projectile chat spam.
 				'''
 		}
 	}

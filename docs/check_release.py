@@ -248,11 +248,18 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "2a48fc4d06ebd98b18cbcf121b23286369e75ffc", "Canonical four-mod standard blob")
+require(standard_hash == "58e8e6e658c69a4e2d82419b106b98eab56a2ebc", "Canonical four-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
         require(False, f"{loc.relative_to(root)}: {issue}")
+# Shared configuration order and icons.
+ordered_config = read("OpacityConfig.cs")
+require(ordered_config.rfind('[Header("StatusDisplay")]') < ordered_config.rfind('[Header("Diagnostics")]') and ordered_config.rfind('[Header("Diagnostics")]') == ordered_config.rfind("[Header(") and ordered_config.index("public bool DebugMode") > ordered_config.index("public bool ShowStatusBuff"), "Shared final status and diagnostics sections")
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc and "Configs.OpacityConfig.Headers.Diagnostics" in keys(lang), lang + ": shared icons and diagnostics header")
+
 for error in errors:
     print("ERROR:", error)
 if errors:
