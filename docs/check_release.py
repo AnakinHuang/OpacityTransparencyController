@@ -37,7 +37,7 @@ expected_title = "[c/BDA3F5:Opacity & Transparency] [c/E3C989:Controller] [c/BDA
 require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
 clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
 require(clean_title == "Opacity & Transparency Controller 透明度控制器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
-require(build.get("version") == "3.0.0", "Expected v3.0.0")
+require(build.get("version") == "4.1.0", "Joint validation candidate version")
 require(build.get("side") == "Client", "Expected Client side")
 require(build.get("homepage") == "https://github.com/AnakinHuang/OpacityTransparencyController", "Source homepage")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
@@ -181,9 +181,12 @@ require("Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Missing third-party not
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
-require("version-3.0.0-" in readme, "README version")
+require("version-3.0.0-" in readme, "Historical released README badge retained until final publication")
+require("v4.1.0 Joint Validation Candidate" in readme, "Candidate notice (not a published version)")
+if args.final:
+    require(False, "Joint III acceptance, final assets and v4.1.1 publication metadata are pending")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
-require("## 3.0.0 " in read("CHANGELOG.md"), "Changelog version")
+require("## 3.0.0 " in read("CHANGELOG.md"), "Historical release changelog retained")
 for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review_v3.0.0.md", "docs/development_standard.md"):
     require(bool(read(name).strip()), "Empty " + name)
 
@@ -248,7 +251,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "9b04ee5357c17ba90be7881c15654f7d9a916af5", "Canonical five-mod standard blob")
+require(standard_hash == "8eb7a5eec70315ac6f9ec4126f240651ed5c018e", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
