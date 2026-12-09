@@ -74,7 +74,7 @@ require("opacity == 100" in equipment and "entry.color = Color.Transparent;" in 
 require("IsExcludedEquipment" in equipment and "preserved.Contains(entry.texture)" in equipment,
         "Equipment exclusion priority")
 diagnostics = read("Common/Diagnostics/OpacityDiagnostics.cs")
-require('Main.NewText("[OTC]", Accent)' in diagnostics, "Standalone diagnostic header")
+require('Main.NewText("[OTC]", accent)' in read("Common/Diagnostics/OpacityStatistics.cs"), "Standalone explicit statistics header")
 for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
     require("List<ProjectileDefinition> " + field in config, "Missing rule list " + field)
 
@@ -260,7 +260,10 @@ for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
     require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc and "Configs.OpacityConfig.Headers.Diagnostics" in keys(lang), lang + ": shared icons and diagnostics header")
 
-require(all(t in diagnostics for t in ('[OTC][DEBUG] report=', 'Header("Settings")', 'Header("Samples")', "now - lastReport < 120", "(seen & bit) != 0", "nameof(config.ShowStatusBuff)")), "Bounded OTC debug chat and file evidence")
+require(all(t in diagnostics for t in ('[OTC][DEBUG] report=', 'Header("Settings")', 'Header("Samples")', "now - lastReport < 120", "(seen & bit) != 0", "nameof(config.ShowStatusBuff)", "OpacityRuleCache.ProjectilesPrepared(config)", "OpacityRuleCache.EquipmentPrepared(config)", '"N/A"')) and
+        "Main.NewText" not in diagnostics and "OpacityRuleCache.PrepareProjectiles(" not in diagnostics and
+        "OpacityRuleCache.PrepareEquipment(" not in diagnostics and diagnostics.count("reported = false;") == 1,
+        "Bounded OTC log-only observed diagnostics without forced preparation or re-enable bypass")
 require("StatusSummary()" in status_buff and "Mod.DisplayName" not in status_buff and 'L("Title")' not in status_buff, "Compact status summary without redundant subtitle or self footer")
 require("SeriesTooltipContract" not in status_buff and "override void ModifyBuffText" in status_buff and "[c/AAAAAA:" in status_buff,
         "Ordinary native status tooltip, no provider admission marker")
@@ -301,8 +304,9 @@ require("config.EffectiveOpacity(config.GrapplingHooks)" in projectile and "conf
         "Effective percentage used by native draw and early exits, map and statistics")
 welcome = read("Common/WelcomePlayer.cs")
 require(all(t in welcome for t in ("WelcomeDelayTicks = 30", "PlayerDisconnect()", "OnWorldUnload()", "Unload()", "Main.LocalPlayer", "FindBuffIndex",
-        "GetAssignedKeys(InputMode.XBoxGamepad)", "[c/AAAAAA:- v{Mod.Version}]", 'string.Join("\\n", hints)', "new Color(189, 163, 245)")),
+        "binding.GetAssignedKeys()", "[c/AAAAAA:- v{Mod.Version}]", 'string.Join("\\n", hints)', "new Color(189, 163, 245)")),
         "EVS-style delayed local welcome, live keys and status")
+require("InputMode.XBoxGamepad" not in welcome and "!PlayerInput.UsingGamepad" in read("Common/Diagnostics/OpacityStatisticsUISystem.cs"), "Advertise supported keyboard bindings only")
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
     heading = "[c/F0A66E:［性能警告］]" if lang == "zh-Hans" else "[c/F0A66E:［Performance warning］]"
@@ -314,6 +318,30 @@ for lang in ("en-US", "zh-Hans"):
                 lang + ": orange performance heading and final warning " + field)
     require("[c/FF6E6E:" in loc and "\tSeparator:" not in loc and "\tEnd:" not in loc, lang + ": retain red override and multiline welcome")
 
+require(all(t in public_api for t in ("config.Enabled ? config.EffectiveOpacity(value.Value) : 100",
+        "config.EffectiveOpacity(config.WeaponAppearance)", "config.EffectiveOpacity(config.MountAppearance)",
+        "global.Resolve(projectile, config", "EquipmentAppearancePlayer.Multiplier(config")) and
+        "Math.Clamp(config.WeaponAppearance" not in public_api and "Math.Clamp(config.MountAppearance" not in public_api,
+        "All existing opacity queries use effective requests")
+stat_row = read("Common/UI/OpacityStatisticsRow.cs")
+require("HudTooltipText.ShowWithHeadings" in stat_row and "SourceMod" not in stat_row and "DisplayName" not in stat_row,
+        "Independent statistics tooltip without self-source footer")
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    debug = loc.split("\t\tDebugMode: {", 1)[1].split("\n\t\t}", 1)[0]
+    require(("client.log only" if lang == "en-US" else "仅在 client.log") in debug and
+        "Statistics.SourceMod" not in keys(lang), lang + ": log-only debug and no unused self footer key")
+lifecycle = read("docs/config_lifecycle_tests.cs.txt")
+lifecycle_runner = read("docs/test_config_lifecycle.py")
+require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.PopulateObject", "JsonConvert.DeserializeObject<OpacityConfig>",
+        "DefaultValueHandling.IgnoreAndPopulate", "ObjectCreationHandling.Replace", "NullValueHandling.Ignore",
+        "Unexpected OTC config lifecycle cases: {passed}/24")) and
+        '"OpacityConfig.cs", "OpacityConfig.cs"' in lifecycle_runner and
+        '"Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"' in lifecycle_runner and
+        "Newtonsoft.Json.dll" in lifecycle_runner and bool(read("docs/config_lifecycle_stubs.cs.txt")),
+        "Actual config scalar lifecycle fixture, separate from native target acceptance")
+require("42 rows" in read("docs/api_public_v1.md") and "publish 42 rows" in read("docs/status_buff_consumer.md") and
+        "All five percentage-query paths" in read("docs/api_opacity_v1.md"), "Current V1 documentation")
 for error in errors:
     print("ERROR:", error)
 if errors:

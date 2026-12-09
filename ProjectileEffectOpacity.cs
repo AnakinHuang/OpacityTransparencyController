@@ -50,7 +50,7 @@ public sealed class ProjectileEffectOpacity : Mod
             };
             if (!value.HasValue)
                 return null;
-            return config.Enabled ? Math.Clamp(value.Value, 0, 200) : 100;
+            return config.Enabled ? config.EffectiveOpacity(value.Value) : 100;
         }
 
         if (args is { Length: 2 } && args[0] is "GetProjectileOpacityV1" &&
@@ -77,7 +77,7 @@ public sealed class ProjectileEffectOpacity : Mod
         {
             OpacityRuleCache.PrepareEquipment(config);
             return !config.Enabled || OpacityRuleCache.IsExcludedWeapon(itemType)
-                ? 100 : Math.Clamp(config.WeaponAppearance, 0, 200);
+                ? 100 : config.EffectiveOpacity(config.WeaponAppearance);
         }
 
         if (args is { Length: 2 } && args[0] is "GetMountOpacityV1" && args[1] is int mountType &&
@@ -85,7 +85,7 @@ public sealed class ProjectileEffectOpacity : Mod
         {
             OpacityRuleCache.PrepareEquipment(config);
             return !config.Enabled || OpacityRuleCache.IsExcludedMount(mountType)
-                ? 100 : Math.Clamp(config.MountAppearance, 0, 200);
+                ? 100 : config.EffectiveOpacity(config.MountAppearance);
         }
 
         return null;

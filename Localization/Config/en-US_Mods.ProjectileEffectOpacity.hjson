@@ -450,9 +450,9 @@ Configs: {
 			Label: Debug Mode
 			Tooltip:
 				'''
-				Default off. Report local settings and first observed
-				rendering samples per config revision in chat and client.log.
-				Reports are rate-limited; no per-projectile logging.
+				Default off. Log local settings and first observed rendering
+				samples per config revision to client.log only.
+				Rate-limited; no per-projectile logs or forced rule preparation.
 				Does not change opacity or map behavior.
 				'''
 		}
@@ -488,7 +488,6 @@ Statistics: {
 	Reset: Reset
 	Lock: Lock
 	Unlock: Unlock
-	SourceMod: Source Mod:
 	Configured: Configured
 	FinalLabel: Prefer final opacity pass
 	SyncTip: Sync writes the base values; turning it off retains the last synchronized values.
@@ -508,7 +507,7 @@ Statistics: {
 	IgnoredProjectiles: Ignored projectile definitions
 	IgnoredEquipment: Ignored item definitions
 	EnabledTip: Master switch. Disabled returns neutral category multipliers.
-	DebugTip: Existing optional diagnostic reporting preference.
+	DebugTip: Optional bounded local log evidence; no forced rule preparation.
 	AttachedTip: Requests supported attached-layer capture; availability is separate.
 	FinalTip: Requests the final relative pass; each hook can fall back independently.
 	AbsoluteTip: Experimental vertex-color override; may affect dyes even at 100%. Does not control arbitrary shaders.

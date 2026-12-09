@@ -448,9 +448,9 @@ Configs: {
 			Label: 调试模式
 			Tooltip:
 				'''
-				默认关闭。在本地聊天栏和 client.log 记录配置，
+				默认关闭。仅在 client.log 记录本地配置，
 				以及每次配置更新后的首次分类绘制样本。
-				限制输出频率，不逐个弹幕记录，
+				限制输出频率，不逐个弹幕记录或主动准备规则缓存。
 				不改变不透明度或地图行为。
 				'''
 		}
@@ -486,7 +486,6 @@ Statistics: {
 	Reset: 重置
 	Lock: 锁定
 	Unlock: 解锁
-	SourceMod: 所属模组：
 	Configured: 配置值
 	FinalLabel: 优先应用最终倍率
 	SyncTip: 同步直接修改各项基准值；关闭后保留最后同步的值。
@@ -506,7 +505,7 @@ Statistics: {
 	IgnoredProjectiles: 忽略的弹幕定义
 	IgnoredEquipment: 忽略的物品定义
 	EnabledTip: 总开关。禁用时各类别返回中性倍率。
-	DebugTip: 现有可选诊断输出设置。
+	DebugTip: 可选的有界本地日志诊断，不主动准备规则缓存。
 	AttachedTip: 请求已支持的附属绘制层捕获；可用性单独显示。
 	FinalTip: 请求最终相对倍率；各 Hook 可独立回退。
 	AbsoluteTip: 实验性顶点颜色覆盖；即使 100% 也可能影响染料，不控制任意着色器。

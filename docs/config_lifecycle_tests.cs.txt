@@ -1,0 +1,115 @@
+using System;
+using System.Linq;
+using System.Reflection;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
+using ProjectileEffectOpacity;
+
+// Real config source and Json.NET callbacks, scalar projection only.
+// Native resolver, color/list serialization, UI and SaveChanges remain target gates.
+var settings = new JsonSerializerSettings
+{
+    DefaultValueHandling = DefaultValueHandling.IgnoreAndPopulate,
+    ObjectCreationHandling = ObjectCreationHandling.Replace,
+    NullValueHandling = NullValueHandling.Ignore,
+    ContractResolver = new ScalarResolver()
+};
+string[] fields = { "Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
+    "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "HeadAppearance", "BodyAppearance",
+    "LegAppearance", "EquipmentAppearance", "WingAppearance", "ShoeAppearance",
+    "WeaponAppearance", "MountAppearance", "GrapplingHooks" };
+var bases = fields.Select(name => typeof(OpacityConfig).GetProperty(name) ??
+    throw new Exception("Missing base " + name)).ToArray();
+int passed = 0;
+void Check(string name, bool ok)
+{
+    if (!ok) throw new Exception("FAIL: " + name);
+    passed++;
+}
+bool All(OpacityConfig c, int value) => bases.All(p => (int)p.GetValue(c) == value);
+bool Defaults(OpacityConfig c) => !c.SyncGlobalOpacity && !c.ScaleGlobalOpacity &&
+    c.GlobalOpacity == 100 && c.GlobalOpacityScale == 100 && All(c, 100) &&
+    c.InvisibleMapOpacity == 55 && c.ShowInvisibleSelfOnMap && c.Enabled;
+OpacityConfig Clone(OpacityConfig c)
+{
+    var clone = (OpacityConfig)c.Clone();
+    JsonConvert.PopulateObject(JsonConvert.SerializeObject(c, settings), clone, settings);
+    return clone;
+}
+OpacityConfig Read(string json) => JsonConvert.DeserializeObject<OpacityConfig>(json, settings)
+    ?? throw new Exception("Missing config");
+var c = new OpacityConfig();
+Check("fresh defaults", Defaults(c));
+c.GlobalOpacity = 80;
+Check("inactive target preserves bases", All(c, 100) && c.InvisibleMapOpacity == 55);
+c.SyncGlobalOpacity = true;
+Check("enable sync all 18", All(c, 80) && c.InvisibleMapOpacity == 80);
+c.GlobalOpacity = 200;
+Check("upper bound portrait", All(c, 200) && c.InvisibleMapOpacity == 100);
+c.GlobalOpacity = 0;
+Check("lower bound portrait", All(c, 0) && c.InvisibleMapOpacity == 20);
+c.GlobalOpacity = 80;
+c.Minions = 80;
+Check("same base not unsync", c.SyncGlobalOpacity);
+c.Minions = 60;
+Check("individual edit exits sync only", !c.SyncGlobalOpacity && c.Minions == 60 && c.Pets == 80);
+c.ScaleGlobalOpacity = true;
+c.GlobalOpacityScale = 50;
+Check("scale retains bases", c.Minions == 60 && c.Pets == 80 && c.EffectiveOpacity(c.Minions) == 30);
+c.SyncGlobalOpacity = true;
+Check("sync then scale", All(c, 80) && c.EffectiveOpacity(c.Minions) == 40);
+c.SyncGlobalOpacity = false;
+Check("turn sync off retains all", All(c, 80) && c.EffectiveOpacity(c.Minions) == 40);
+c.ScaleGlobalOpacity = false;
+Check("turn scale off restores requests", All(c, 80) && c.EffectiveOpacity(c.Minions) == 80);
+c.SyncGlobalOpacity = true;
+c.ScaleGlobalOpacity = true;
+c.GlobalOpacityScale = 150;
+c.ShowInvisibleSelfOnMap = false;
+var copy = Clone(c);
+Check("scalar clone roundtrip", !ReferenceEquals(c, copy) && copy.SyncGlobalOpacity &&
+    copy.ScaleGlobalOpacity && copy.GlobalOpacityScale == 150 && All(copy, 80) && !copy.ShowInvisibleSelfOnMap);
+copy.Pets = 45;
+Check("pending edit isolation", !copy.SyncGlobalOpacity && c.SyncGlobalOpacity && c.Pets == 80);
+var saved = Read(JsonConvert.SerializeObject(c, settings));
+Check("fresh deserialization roundtrip", saved.SyncGlobalOpacity && saved.ScaleGlobalOpacity && All(saved, 80) && !saved.ShowInvisibleSelfOnMap);
+var json = JObject.Parse(JsonConvert.SerializeObject(c, settings));
+var reordered = new JObject(json.Properties().Reverse().Select(p => new JProperty(p.Name, p.Value.DeepClone())));
+var reversed = Read(reordered.ToString());
+Check("JSON reversed property order", reversed.SyncGlobalOpacity && All(reversed, 80) && reversed.InvisibleMapOpacity == 80);
+var conflicting = Read("{\"Minions\":12,\"InvisibleMapOpacity\":22,\"GlobalOpacity\":150,\"SyncGlobalOpacity\":true}");
+Check("loaded sync canonicalizes inconsistent bases", All(conflicting, 150) && conflicting.InvisibleMapOpacity == 100);
+var legacy = Read("{\"Minions\":42,\"InvisibleMapOpacity\":73,\"ShowInvisibleSelfOnMap\":false}");
+Check("legacy explicit off", !legacy.SyncGlobalOpacity && !legacy.ScaleGlobalOpacity && legacy.Minions == 42 && legacy.InvisibleMapOpacity == 73 && !legacy.ShowInvisibleSelfOnMap);
+Check("missing fields new defaults", Defaults(Read("{}")));
+var reset = Clone(c);
+JsonConvert.PopulateObject("{}", reset, settings);
+Check("native-style scalar reset on populated clone", Defaults(reset) && c.SyncGlobalOpacity);
+var pending = Clone(c);
+// Model the current LMC scalar batch order/changed-only comparison, not LMC runtime.
+var changes = typeof(OpacityConfig).GetProperties(BindingFlags.Public | BindingFlags.Instance)
+    .Where(p => p.CanWrite && (p.PropertyType == typeof(bool) || p.PropertyType == typeof(int)))
+    .Select(p => (Property: p, Value: p.GetValue(reset)))
+    .Where(x => !Equals(x.Property.GetValue(c), x.Value)).ToArray();
+foreach (var x in changes) x.Property.SetValue(pending, x.Value);
+Check("LMC-style changed scalar reset in native property order", Defaults(pending) &&
+    changes.All(x => Equals(x.Property.GetValue(pending), x.Value)));
+JsonConvert.PopulateObject("{\"SyncGlobalOpacity\":false,\"Minions\":31,\"ScaleGlobalOpacity\":false}", copy, settings);
+Check("populate explicit off and independent value", !copy.SyncGlobalOpacity && !copy.ScaleGlobalOpacity && copy.Minions == 31 && copy.Pets == 100);
+c.InvisibleMapOpacity = 90;
+Check("portrait edit exits sync retains scale", !c.SyncGlobalOpacity && c.ScaleGlobalOpacity && c.InvisibleMapOpacity == 90 && c.EffectiveOpacity(c.InvisibleMapOpacity, true) == 100);
+c.GlobalOpacityScale = int.MaxValue;
+c.GlobalOpacity = int.MinValue;
+Check("malformed target clamped", c.GlobalOpacity == 0 && c.GlobalOpacityScale == 200);
+Check("config edit never overwrites enable or exclusion lists", c.Enabled && !c.ShowInvisibleSelfOnMap && c.ExcludedTypes.Count == 0);
+if (passed != 24) throw new Exception($"Unexpected OTC config lifecycle cases: {passed}/24");
+Console.WriteLine($"OTC actual config scalar lifecycle: {passed}/24 PASS");
+
+sealed class ScalarResolver : DefaultContractResolver
+{
+    protected override IList<JsonProperty> CreateProperties(Type type, MemberSerialization memberSerialization) =>
+        base.CreateProperties(type, memberSerialization)
+            .Where(p => p.Writable && (p.PropertyType == typeof(bool) || p.PropertyType == typeof(int))).ToList();
+}

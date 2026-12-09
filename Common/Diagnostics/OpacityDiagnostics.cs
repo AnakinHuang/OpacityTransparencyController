@@ -1,8 +1,6 @@
 using System;
-using Microsoft.Xna.Framework;
 using ProjectileEffectOpacity.Common.Rendering;
 using Terraria;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace ProjectileEffectOpacity.Common.Diagnostics;
@@ -25,10 +23,9 @@ internal enum OpacityCategory
 }
 
 // First observation per category per config revision, never one log per draw.
-// The draw hooks record numbers only; local chat is emitted from update.
+// The draw hooks record numbers only; bounded automatic evidence is log-only.
 public sealed class OpacityDiagnostics : ModSystem
 {
-    private static readonly Color Accent = new(189, 163, 245);
     private static readonly int[] Types = new int[(int)OpacityCategory.Count];
     private static readonly int[] Values = new int[(int)OpacityCategory.Count];
     private static int seen, pending;
@@ -69,24 +66,11 @@ public sealed class OpacityDiagnostics : ModSystem
         equipmentExcluded = excluded;
     }
 
-    private static string L(string key, params object[] args) =>
-        Language.GetTextValue("Mods.ProjectileEffectOpacity.Diagnostics." + key, args);
-
-    private static string Label(string field) =>
-        Language.GetTextValue("Mods.ProjectileEffectOpacity.Configs.OpacityConfig." + field + ".Label");
-
-    private void Header(string key)
-    {
-        Main.NewText("[OTC]", Accent);
-        Main.NewText(L(key), Accent);
+    private void Header(string key) =>
         Mod.Logger.Info("[OTC][DEBUG] report=" + key);
-    }
 
-    private void Line(string text)
-    {
-        Main.NewText(text, Color.White);
+    private void Line(string text) =>
         Mod.Logger.Info("[OTC][DEBUG] " + text.Replace('\r', ' ').Replace('\n', ' '));
-    }
 
     public override void PostUpdateEverything()
     {
@@ -108,7 +92,6 @@ public sealed class OpacityDiagnostics : ModSystem
         {
             wasEnabled = true;
             dirty = true;
-            reported = false;
         }
         if (now < lastReport)
             lastReport = 0;
@@ -117,21 +100,25 @@ public sealed class OpacityDiagnostics : ModSystem
 
         if (dirty)
         {
-            // A debug report may be requested before either render hook has
-            // sampled a texture. Resolve the rule lists now, only in debug.
-            OpacityRuleCache.PrepareProjectiles(config);
-            OpacityRuleCache.PrepareEquipment(config);
+            // Observe existing cache readiness. Diagnostics must not prepare rules.
             Header("Settings");
-            Line(Label(nameof(config.Enabled)) + ": " + L(config.Enabled ? "Yes" : "No"));
-            Line(Label(nameof(config.ShowStatusBuff)) + ": " + L(config.ShowStatusBuff ? "Yes" : "No"));
-            Line(Label(nameof(config.SyncGlobalOpacity)) + ": " + L(config.SyncGlobalOpacity ? "Yes" : "No"));
-            Line(Label(nameof(config.GlobalOpacity)) + ": " + config.GlobalOpacity + "%");
-            Line(Label(nameof(config.ScaleGlobalOpacity)) + ": " + L(config.ScaleGlobalOpacity ? "Yes" : "No"));
-            Line(Label(nameof(config.GlobalOpacityScale)) + ": " + config.GlobalOpacityScale + "%");
+            Line(nameof(config.Enabled) + "=" + config.Enabled);
+            Line(nameof(config.ShowStatusBuff) + "=" + config.ShowStatusBuff);
+            Line(nameof(config.SyncGlobalOpacity) + "=" + config.SyncGlobalOpacity);
+            Line(nameof(config.ScaleGlobalOpacity) + "=" + config.ScaleGlobalOpacity);
+            Line(nameof(config.IncludeAttachedDrawLayers) + "=" + config.IncludeAttachedDrawLayers);
+            Line(nameof(config.PreferFinalOpacity) + "=" + config.PreferFinalOpacity);
+            Line(nameof(config.ForceAbsoluteOpacity) + "=" + config.ForceAbsoluteOpacity);
+            Line(nameof(config.ShowInvisibleSelfOnMap) + "=" + config.ShowInvisibleSelfOnMap);
+            Line(nameof(config.InvisibleMapBorder) + "=" + config.InvisibleMapBorder);
+            Line(nameof(config.InvisibleMapPulse) + "=" + config.InvisibleMapPulse);
+            Line(nameof(config.OverrideVisibleMapIcon) + "=" + config.OverrideVisibleMapIcon);
+            Line(nameof(config.GlobalOpacity) + "=" + config.GlobalOpacity + "%");
+            Line(nameof(config.GlobalOpacityScale) + "=" + config.GlobalOpacityScale + "%");
             void Multiplier(string field, int basis, bool portrait = false)
             {
                 int effective = portrait || config.Enabled ? config.EffectiveOpacity(basis, portrait) : 100;
-                Line(Label(field) + ": " + basis + "% -> " + effective + "%");
+                Line(field + " base=" + basis + "% effective=" + effective + "%");
             }
             Multiplier(nameof(config.Minions), config.Minions);
             Multiplier(nameof(config.Pets), config.Pets);
@@ -150,28 +137,25 @@ public sealed class OpacityDiagnostics : ModSystem
             Multiplier(nameof(config.WeaponAppearance), config.WeaponAppearance);
             Multiplier(nameof(config.MountAppearance), config.MountAppearance);
             Multiplier(nameof(config.GrapplingHooks), config.GrapplingHooks);
-            Line(Label(nameof(config.IncludeAttachedDrawLayers)) + ": " + L(config.IncludeAttachedDrawLayers ? "Yes" : "No") +
-                " | " + Label(nameof(config.PreferFinalOpacity)) + ": " + L(config.PreferFinalOpacity ? "Yes" : "No"));
-            Line(Label(nameof(config.ForceAbsoluteOpacity)) + ": " + L(config.ForceAbsoluteOpacity ? "Yes" : "No"));
-            Line(Label(nameof(config.ShowInvisibleSelfOnMap)) + ": " + L(config.ShowInvisibleSelfOnMap ? "Yes" : "No"));
             Multiplier(nameof(config.InvisibleMapOpacity), config.InvisibleMapOpacity, portrait: true);
-            Line(Label(nameof(config.InvisibleMapBorder)) + ": " + L(config.InvisibleMapBorder ? "Yes" : "No") +
-                " | " + Label(nameof(config.InvisibleMapPulse)) + ": " + L(config.InvisibleMapPulse ? "Yes" : "No"));
             var invisibleBorder = config.InvisibleMapBorderColor;
             var visibleBorder = config.VisibleMapBorderColor;
-            Line(Label(nameof(config.InvisibleMapBorderColor)) + $": #{invisibleBorder.R:X2}{invisibleBorder.G:X2}{invisibleBorder.B:X2}");
-            Line(Label(nameof(config.OverrideVisibleMapIcon)) + ": " + L(config.OverrideVisibleMapIcon ? "Yes" : "No") +
-                " | " + Label(nameof(config.VisibleMapBorderColor)) + $": #{visibleBorder.R:X2}{visibleBorder.G:X2}{visibleBorder.B:X2}");
-            if (AppearanceDrawHooks.WantsFinalPass(config))
-                Line(L("FinalAvailability", L(AppearanceDrawHooks.FinalPlayerAvailable ? "Yes" : "No"),
-                    L(AppearanceDrawHooks.FinalProjectileAvailable ? "Yes" : "No")));
-            Line(L("ExtraLists", config.ExcludedWeapons?.Count ?? 0, config.WeaponProjectileTypes?.Count ?? 0,
-                config.GrapplingHookTypes?.Count ?? 0, config.ExcludedMounts?.Count ?? 0));
-            Line(L("Lists", config.OrbitalTypes?.Count ?? 0, config.AuraTypes?.Count ?? 0,
-                config.ExcludedTypes?.Count ?? 0, config.ExcludedEquipment?.Count ?? 0));
-            if (OpacityRuleCache.IgnoredProjectileDefinitions > 0 || OpacityRuleCache.IgnoredEquipmentDefinitions > 0)
-                Line(L("IgnoredRules", OpacityRuleCache.IgnoredProjectileDefinitions,
-                    OpacityRuleCache.IgnoredEquipmentDefinitions));
+            Line(nameof(config.InvisibleMapBorderColor) + $"=#{invisibleBorder.R:X2}{invisibleBorder.G:X2}{invisibleBorder.B:X2}");
+            Line(nameof(config.VisibleMapBorderColor) + $"=#{visibleBorder.R:X2}{visibleBorder.G:X2}{visibleBorder.B:X2}");
+            Line("finalPlayerAvailable=" + AppearanceDrawHooks.FinalPlayerAvailable +
+                " finalProjectileAvailable=" + AppearanceDrawHooks.FinalProjectileAvailable);
+            Line(nameof(config.OrbitalTypes) + " count=" + (config.OrbitalTypes?.Count ?? 0));
+            Line(nameof(config.AuraTypes) + " count=" + (config.AuraTypes?.Count ?? 0));
+            Line(nameof(config.ExcludedTypes) + " count=" + (config.ExcludedTypes?.Count ?? 0));
+            Line(nameof(config.ExcludedEquipment) + " count=" + (config.ExcludedEquipment?.Count ?? 0));
+            Line(nameof(config.ExcludedWeapons) + " count=" + (config.ExcludedWeapons?.Count ?? 0));
+            Line(nameof(config.WeaponProjectileTypes) + " count=" + (config.WeaponProjectileTypes?.Count ?? 0));
+            Line(nameof(config.GrapplingHookTypes) + " count=" + (config.GrapplingHookTypes?.Count ?? 0));
+            Line(nameof(config.ExcludedMounts) + " count=" + (config.ExcludedMounts?.Count ?? 0));
+            Line("ignoredProjectileDefinitions=" + (OpacityRuleCache.ProjectilesPrepared(config)
+                ? OpacityRuleCache.IgnoredProjectileDefinitions.ToString() : "N/A"));
+            Line("ignoredEquipmentDefinitions=" + (OpacityRuleCache.EquipmentPrepared(config)
+                ? OpacityRuleCache.IgnoredEquipmentDefinitions.ToString() : "N/A"));
             dirty = false;
             lastReport = now;
             reported = true;
@@ -187,12 +171,10 @@ public sealed class OpacityDiagnostics : ModSystem
             if ((pending & (1 << i)) == 0)
                 continue;
             var category = (OpacityCategory)i;
-            string label = category is OpacityCategory.Excluded or OpacityCategory.Unclassified
-                ? L(category.ToString()) : Label(category.ToString());
-            Line(L("Projectile", label, Lang.GetProjectileName(Types[i]).Value, Types[i], Values[i]));
+            Line("category=" + category + " projectileType=" + Types[i] + " effective=" + Values[i] + "%");
         }
         if (equipmentPending)
-            Line(L("Equipment", equipmentAdjusted, equipmentExcluded));
+            Line("equipmentAdjusted=" + equipmentAdjusted + " equipmentExcluded=" + equipmentExcluded);
 
         pending = 0;
         equipmentPending = false;

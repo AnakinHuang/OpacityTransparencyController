@@ -1,0 +1,50 @@
+// Test-only native type stand-ins. No production setter or policy is duplicated.
+using System;
+namespace Microsoft.Xna.Framework
+{
+    public struct Color
+    {
+        public Color(int r, int g, int b) { }
+        public static Color White => new(255, 255, 255);
+    }
+}
+namespace Terraria.ModLoader.Config
+{
+    public enum ConfigScope { ClientSide }
+    public abstract class ModConfig
+    {
+        public abstract ConfigScope Mode { get; }
+        public virtual void OnChanged() { }
+        public ModConfig Clone() => (ModConfig)MemberwiseClone();
+    }
+    public sealed class BackgroundColorAttribute : Attribute
+    { public BackgroundColorAttribute(int r, int g, int b, int a = 255) { } }
+    public sealed class HeaderAttribute : Attribute
+    { public HeaderAttribute(string name) { } }
+    public sealed class RangeAttribute : Attribute
+    { public RangeAttribute(int min, int max) { } }
+    public sealed class IncrementAttribute : Attribute
+    { public IncrementAttribute(int value) { } }
+    public sealed class SliderAttribute : Attribute { }
+    public sealed class SliderColorAttribute : Attribute
+    { public SliderColorAttribute(int r, int g, int b) { } }
+    public sealed class ColorNoAlphaAttribute : Attribute { }
+    public sealed class CustomModConfigItemAttribute : Attribute
+    { public CustomModConfigItemAttribute(Type type) { } }
+    public sealed class ProjectileDefinition { }
+    public sealed class ItemDefinition { }
+}
+namespace ProjectileEffectOpacity.Common.UI
+{
+    public sealed class MapBorderColorElement { }
+    public sealed class OpacityAdjustmentElement { }
+}
+namespace ProjectileEffectOpacity.Common.Diagnostics
+{
+    internal static class OpacityDiagnostics { internal static void SettingsChanged() { } }
+    internal static class OpacityStatistics { internal static void Invalidate() { } }
+}
+namespace ProjectileEffectOpacity.Common.Rendering
+{
+    internal static class OpacityRuleCache { internal static void Invalidate() { } }
+}

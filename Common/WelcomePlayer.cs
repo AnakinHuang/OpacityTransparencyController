@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -20,7 +19,7 @@ internal sealed class WelcomePlayer : ModPlayer
     {
         if (binding == null)
             return;
-        string[] keys = binding.GetAssignedKeys().Concat(binding.GetAssignedKeys(InputMode.XBoxGamepad))
+        string[] keys = binding.GetAssignedKeys()
             .Where(value => !string.IsNullOrWhiteSpace(value)).Distinct().ToArray();
         if (keys.Length > 0)
             hints.Add(L(key, string.Join(" / ", keys)));

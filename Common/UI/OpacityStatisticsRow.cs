@@ -5,8 +5,6 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.UI;
-using Terraria.ModLoader;
-using ProjectileEffectOpacity.Common.Diagnostics;
 
 namespace ProjectileEffectOpacity.Common.UI;
 
@@ -52,6 +50,6 @@ internal sealed class OpacityStatisticsRow : UIElement
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
-        if (IsMouseHovering) HudTooltipText.ShowWithHeadings("[c/E3C989:" + Plain(label) + "]\n" + Plain(formatted) + (string.IsNullOrEmpty(tip) ? "" : "\n" + Plain(tip)), "", "[c/E3C989:" + OpacityStatistics.L("SourceMod") + "] " + ModContent.GetInstance<ProjectileEffectOpacity>().DisplayName);
+        if (IsMouseHovering) HudTooltipText.ShowWithHeadings("[c/E3C989:" + Plain(label) + "]\n" + Plain(formatted) + (string.IsNullOrEmpty(tip) ? "" : "\n" + Plain(tip)), "", "");
     }
 }
