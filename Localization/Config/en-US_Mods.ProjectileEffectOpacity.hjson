@@ -33,10 +33,12 @@ Configs: {
 			Tooltip:
 				'''
 				Default off. On sets all 18 base values to the global value.
-				Changing the global value keeps them synchronized within
-				their original limits. Off retains the last synchronized values.
-				Editing an individual value exits sync.
-				Does not change the master switch, exclusions or other settings.
+				Changing the global value keeps them synchronized
+				within their original limits.
+				Off retains the last synchronized values;
+				editing an individual value exits sync.
+				Does not change the master switch, exclusions
+				or other appearance settings.
 				'''
 		}
 
@@ -45,9 +47,11 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				With sync on, set all 17 draw multipliers and the invisible
-				portrait directly. The portrait retains its 20–100% range.
-				With sync off, store the global value without changing others.
+				With sync on, set all 17 draw multipliers
+				and the invisible portrait directly.
+				The portrait retains its 20–100% range.
+				With sync off, store the global value
+				without changing individual values.
 				'''
 		}
 
@@ -56,8 +60,10 @@ Configs: {
 			Tooltip:
 				'''
 				Default off. Scale each base value by the global percentage.
-				Saved base values stay intact; off restores unscaled values.
-				With sync also on, synchronize the bases first, then scale.
+				Saved base values stay intact;
+				off restores unscaled values.
+				With sync also on, synchronize the bases first,
+				then apply scaling.
 				Exclusions and original limits remain in effect.
 				'''
 		}
@@ -68,8 +74,10 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				With scaling on, multiply each base by this percentage.
-				Round to a whole percent and clamp to the original range.
-				Invisible portrait: 20–100%; visible portrait and outline unchanged.
+				Round to a whole percent and clamp
+				to each original range.
+				Invisible portrait: 20–100%;
+				visible portrait and outline unchanged.
 				'''
 		}
 
