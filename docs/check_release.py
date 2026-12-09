@@ -164,7 +164,7 @@ statistics = read("Common/Diagnostics/OpacityStatistics.cs")
 public_api = read("ProjectileEffectOpacity.cs")
 require(all(token in public_api for token in ("GetStatisticsApiVersion", "GetStatisticsRowsV1", "GetHudApiVersion", "GetHudSurfaceIdsV1", "GetHudStateV1")), "Common V1 API")
 require(statistics.count('Multiplier("') == 17 and statistics.count('Rule("') == 8 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "42 statistics rows (stable original IDs plus global settings and portrait)")
-require("OpacityRuleCache.Prepare" not in statistics and "Main.projectile" not in statistics and "CopyRows(cached)" in statistics, "Observational statistics, independent row copies")
+require("OpacityRuleCache.Prepare" not in statistics and "Main.projectile" not in statistics and "StatisticsRows.Copy(Rows())" in statistics, "Observational statistics, independent row copies")
 require("OpacityStatistics.Invalidate()" in config and "ProjectilesPrepared(c)" in statistics and "EquipmentPrepared(c)" in statistics, "Cache validity")
 require("RegisterReadOnlyPanel" in read("Common/LiveConfigCompatibility.cs"), "Optional LMC statistics")
 require("committed = true" in read("Common/Diagnostics/OpacityStatisticsUISystem.cs") and "OpacityStatisticsPolicy.Recent" in read("Common/Diagnostics/OpacityStatisticsUISystem.cs"), "Committed statistics HUD state")
@@ -248,7 +248,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "f79c7c875c4089b9aab118b2e74c7316443e8f2f", "Canonical five-mod standard blob")
+require(standard_hash == "476a205a198dfc9eca3bbb5780c1168fb833f3ea", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -347,6 +347,9 @@ require("ReadOnlyStatisticsLayout.GroupRows" in read("Common/UI/OpacityStatistic
 
 require('"RegisterScalarEditor", Mod, typeof(MapBorderColorElement), typeof(Color)' in read("Common/LiveConfigCompatibility.cs"), "F.4 native map RGB scalar registration")
 
+typed_raw = (root / "Common/UI/StatisticsRows.cs").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(typed_raw)).encode() + b"\0" + typed_raw).hexdigest() == "ad5ac30f1b7da341b78a1c86550a9796f988ac37", "Shared V2 statistics source")
+require("GetStatisticsApiVersionV2" in public_api and "GetStatisticsRowsV2" in public_api, "Additive V2 statistics")
 for error in errors:
     print("ERROR:", error)
 if errors:

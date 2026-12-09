@@ -12,6 +12,7 @@ internal sealed class OpacityStatusSystem : ModSystem
 {
     private Mod sbm;
     private int buffType;
+    private bool rowsV2;
     private bool registered, addAttempted, published, panelWasOpen, wasEnabled;
     private ulong lastAdd, lastPublish, lastEvidence;
     private bool evidenceSeen;
@@ -25,6 +26,8 @@ internal sealed class OpacityStatusSystem : ModSystem
         {
             if (sbm.Call("GetStatusBuffApiVersion") is not int version || version != 1)
                 return;
+            try { rowsV2 = sbm.Call("GetStatusBuffRowsApiVersionV2") is int typed && typed == 2; }
+            catch (Exception) { rowsV2 = false; }
             registered = sbm.Call("RegisterStatusBuffV1", Mod, buffType, true, 3, true) is true;
             if (registered)
                 Mod.Logger.Info("[OTC][STATUS] SBM V1 registered pin=True index=3");
@@ -127,11 +130,11 @@ internal sealed class OpacityStatusSystem : ModSystem
 
             // Closed panels never request formatted rows. Unprepared rule caches
             // remain N/A; no forced rule preparation.
-            string[][] rows = OpacityStatistics.GetRows();
-            bool accepted = sbm.Call("PublishStatusBuffRowsV1", Mod, buffType, rows) is true;
+            string[][] rows = rowsV2 ? OpacityStatistics.GetRowsV2() : OpacityStatistics.GetRows();
+            bool accepted = sbm.Call(rowsV2 ? "PublishStatusBuffRowsV2" : "PublishStatusBuffRowsV1", Mod, buffType, rows) is true;
             published = true;
             lastPublish = now;
-            if (!accepted)
+            if (!accepted && !rowsV2)
             {
                 DisableIntegration("SBM rejected status rows");
             }

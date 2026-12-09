@@ -1,3 +1,4 @@
+using AnakinsQoL.Internal;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -49,7 +50,11 @@ internal sealed class OpacityStatistics : ModSystem
     private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
     private static string Percent(int value) => Number(value) + "%";
 
-    internal static string[][] GetRows()
+    internal static string[][] GetRows() => StatisticsRows.V1(Rows());
+
+    internal static string[][] GetRowsV2() => StatisticsRows.Copy(Rows());
+
+    private static string[][] Rows()
     {
         if (!TryLocalPlayer(out _)) return Array.Empty<string[]>();
         var c = ModContent.GetInstance<OpacityConfig>();
@@ -63,23 +68,23 @@ internal sealed class OpacityStatistics : ModSystem
             lastTick = now;
             culture = currentCulture;
         }
-        return OpacityStatisticsPolicy.CopyRows(cached);
+        return cached;
     }
 
     private static string[][] Build(OpacityConfig c)
     {
         var rows = new List<string[]>(42);
-        void Row(string section, string key, string label, string value, string tip) =>
-            rows.Add(new[] { section + "." + key, L("Sections." + section), label, value, tip });
-        void Flag(string key, bool value, string tip, string label = null) =>
-            Row("Mode", key, label ?? Label(key), Bool(value), L(tip));
+        void Row(string section, string key, string label, string value, string tip, StatisticsValueState state = StatisticsValueState.Normal) =>
+            rows.Add(StatisticsRows.Row(section + "." + key, L("Sections." + section), label, value, tip, state));
+        void Flag(string key, bool value, string tip, string label = null, StatisticsValueState state = StatisticsValueState.Normal) =>
+            Row("Mode", key, label ?? Label(key), Bool(value), L(tip), state);
         void Multiplier(string section, string key, int value) =>
             Row(section, key, Label(key), Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, c.EffectiveOpacity(value))),
                 L("Configured") + ": " + Percent(Math.Clamp(value, 0, 200)) + "\n" + L("MultiplierTip"));
         void Rule(string section, string key, int count) =>
             Row(section, key, Label(key), Number(count), L("RuleTip"));
 
-        Flag(nameof(c.Enabled), c.Enabled, "EnabledTip");
+        Flag(nameof(c.Enabled), c.Enabled, "EnabledTip", state: StatisticsRows.Enabled(c.Enabled));
         Flag(nameof(c.SyncGlobalOpacity), c.SyncGlobalOpacity, "SyncTip");
         Row("Mode", nameof(c.GlobalOpacity), Label(nameof(c.GlobalOpacity)), Percent(c.GlobalOpacity), L("SyncTip"));
         Flag(nameof(c.ScaleGlobalOpacity), c.ScaleGlobalOpacity, "ScaleTip");
@@ -89,13 +94,17 @@ internal sealed class OpacityStatistics : ModSystem
         Flag(nameof(c.PreferFinalOpacity), c.PreferFinalOpacity, "FinalTip", L("FinalLabel"));
         Flag(nameof(c.ForceAbsoluteOpacity), c.ForceAbsoluteOpacity, "AbsoluteTip", L("AbsoluteLabel"));
         bool attached = ModContent.GetInstance<AppearanceDrawHooks>().AttachedAvailable;
-        Flag("AttachedAvailable", attached, "HookTip", L("AttachedAvailable"));
-        Flag("FinalPlayerAvailable", AppearanceDrawHooks.FinalPlayerAvailable, "HookTip", L("FinalPlayerAvailable"));
-        Flag("FinalProjectileAvailable", AppearanceDrawHooks.FinalProjectileAvailable, "HookTip", L("FinalProjectileAvailable"));
+        Flag("AttachedAvailable", attached, "HookTip", L("AttachedAvailable"), StatisticsRows.Available(attached));
+        Flag("FinalPlayerAvailable", AppearanceDrawHooks.FinalPlayerAvailable, "HookTip", L("FinalPlayerAvailable"), StatisticsRows.Available(AppearanceDrawHooks.FinalPlayerAvailable));
+        Flag("FinalProjectileAvailable", AppearanceDrawHooks.FinalProjectileAvailable, "HookTip", L("FinalProjectileAvailable"), StatisticsRows.Available(AppearanceDrawHooks.FinalProjectileAvailable));
         Row("Mode", "PlayerMode", L("PlayerMode"), L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
-            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalPlayerAvailable)), L("PlayerModeTip"));
+            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalPlayerAvailable)), L("PlayerModeTip"),
+            !c.Enabled ? StatisticsValueState.Disabled :
+            c.PreferFinalOpacity && !AppearanceDrawHooks.FinalPlayerAvailable ? StatisticsValueState.Partial : StatisticsValueState.Normal);
         Row("Mode", "ProjectileMode", L("ProjectileMode"), L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
-            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalProjectileAvailable)), L("ProjectileModeTip"));
+            c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalProjectileAvailable)), L("ProjectileModeTip"),
+            !c.Enabled ? StatisticsValueState.Disabled :
+            c.PreferFinalOpacity && !AppearanceDrawHooks.FinalProjectileAvailable ? StatisticsValueState.Partial : StatisticsValueState.Normal);
 
         Multiplier("Projectiles", nameof(c.Minions), c.Minions);
         Multiplier("Projectiles", nameof(c.Pets), c.Pets);
@@ -128,9 +137,9 @@ internal sealed class OpacityStatistics : ModSystem
         Rule("Exclusions", nameof(c.ExcludedMounts), c.ExcludedMounts?.Count ?? 0);
         Rule("Exclusions", nameof(c.ExcludedTypes), c.ExcludedTypes?.Count ?? 0);
         Row("Rules", "IgnoredProjectiles", L("IgnoredProjectiles"), OpacityRuleCache.ProjectilesPrepared(c)
-            ? Number(OpacityRuleCache.IgnoredProjectileDefinitions) : L("Unavailable"), L("IgnoredTip"));
+            ? Number(OpacityRuleCache.IgnoredProjectileDefinitions) : L("Unavailable"), L("IgnoredTip"), StatisticsRows.Available(OpacityRuleCache.ProjectilesPrepared(c)));
         Row("Rules", "IgnoredEquipment", L("IgnoredEquipment"), OpacityRuleCache.EquipmentPrepared(c)
-            ? Number(OpacityRuleCache.IgnoredEquipmentDefinitions) : L("Unavailable"), L("IgnoredTip"));
+            ? Number(OpacityRuleCache.IgnoredEquipmentDefinitions) : L("Unavailable"), L("IgnoredTip"), StatisticsRows.Available(OpacityRuleCache.EquipmentPrepared(c)));
         return rows.ToArray();
     }
 
@@ -162,14 +171,14 @@ internal sealed class OpacityStatistics : ModSystem
         Main.NewText("[OTC]", accent);
         Main.NewText(L("Title"), accent);
         string section = null;
-        foreach (var row in GetRows())
+        foreach (var row in GetRowsV2())
         {
             if (section != row[1])
             {
                 section = row[1];
                 Main.NewText(section, accent);
             }
-            Main.NewText(row[2] + ": " + row[3], Color.White);
+            Main.NewText(row[2] + ": [c/" + StatisticsRows.Hex(row, "FFFFFF") + ":" + row[3] + "]", Color.White);
         }
     }
 }

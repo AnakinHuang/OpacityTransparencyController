@@ -10,6 +10,8 @@ public sealed class ProjectileEffectOpacity : Mod
 {
     public override object Call(params object[] args)
     {
+        if (args is { Length: 1 } && args[0] is "GetStatisticsApiVersionV2") return 2;
+        if (args is { Length: 1 } && args[0] is "GetStatisticsRowsV2") return OpacityStatistics.GetRowsV2();
         if (args is { Length: 1 } && args[0] is "GetOpacityApiVersion")
             return 1;
         if (args is { Length: 1 } && args[0] is "GetStatisticsApiVersion" or "GetHudApiVersion")

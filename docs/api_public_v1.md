@@ -15,3 +15,6 @@ Exact arity and names. Five columns: stable Section.Key, localized section, labe
 Status Buff consumer: optional SBM legacy Panel Mode V1, pin true/index 3/panel true. 42 rows only while actual panel open, first and six-tick publication, no new API semantics. Independent native right-click toggles OTC Statistics. Status visibility itself is not a claimed surface.
 
 No new public map surface or per-cell visibility claim. Other map appearance preferences remain local configuration. The independent statistics row tooltip has no self-source footer; aggregators retain their own optional external-source attribution.
+
+## Joint II
+The 42 existing V1 rows and all five opacity domain query methods are retained. See [Statistics V2](api_statistics_v2.md). Typed states describe configuration and observed hook/cache readiness, without claiming final GPU alpha or changing the rendering policy. Target acceptance pending.

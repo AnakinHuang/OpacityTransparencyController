@@ -214,7 +214,7 @@ internal sealed class OpacityStatisticsUIState : UIState
 
     private void Refresh()
     {
-        string[][] rows = AnakinsQoL.Internal.ReadOnlyStatisticsLayout.GroupRows(OpacityStatistics.GetRows());
+        string[][] rows = AnakinsQoL.Internal.ReadOnlyStatisticsLayout.GroupRows(OpacityStatistics.GetRowsV2());
         string culture = Terraria.Localization.Language.ActiveCulture.Name;
         bool cultureChanged = culture != cultureName;
         if (cultureChanged)

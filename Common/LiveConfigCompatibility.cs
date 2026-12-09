@@ -36,7 +36,17 @@ public sealed class LiveConfigCompatibility : ModSystem
         }
         try
         {
-            if (lmc.Call("GetReadOnlyPanelApiVersion") is int version && version == 1 &&
+            bool v2 = false;
+            try { v2 = lmc.Call("GetReadOnlyPanelApiVersionV2") is int typed && typed == 2; }
+            catch (Exception) { /* Older consumer; retain V1. */ }
+            if (v2)
+            {
+                if (lmc.Call("RegisterReadOnlyPanelV2", Mod, "OpacityStatistics",
+                    "Mods.ProjectileEffectOpacity.Statistics.Title", new[] { nameof(OpacityConfig) },
+                    "GetStatisticsRowsV1", "GetStatisticsRowsV2") is not true)
+                    Mod.Logger.Warn("[OTC] LMC V2 read-only registration rejected");
+            }
+            else if (lmc.Call("GetReadOnlyPanelApiVersion") is int version && version == 1 &&
                 lmc.Call("RegisterReadOnlyPanel", Mod, "OpacityStatistics",
                     "Mods.ProjectileEffectOpacity.Statistics.Title", new[] { nameof(OpacityConfig) },
                     "GetStatisticsRowsV1") is not true)
