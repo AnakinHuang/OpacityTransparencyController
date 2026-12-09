@@ -71,7 +71,7 @@ internal sealed class WelcomePlayer : ModPlayer
         AddBinding(hints, OpacityStatisticsUISystem.ToggleKey, "Toggle");
         AddBinding(hints, OpacityStatisticsUISystem.PrintKey, "Print");
         hints.Add(L("Settings"));
-        Main.NewText($"{L("Title")} [c/AAAAAA:- v{Mod.Version}]\n{L("Greeting")}\n{string.Join("\n", hints)}",
+        Main.NewText($"{L("Title")} [c/AAAAAA:- v{Mod.Version}]\n[c/E3C989:{L("Greeting")}]\n{string.Join("\n", hints)}",
             new Color(189, 163, 245));
     }
 }

@@ -248,7 +248,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "888860f948860e26efd535728479ee37fbd92fba", "Canonical five-mod standard blob")
+require(standard_hash == "3c607d630646b8a0c0f1929ae69d2d3446e83ad3", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -342,6 +342,7 @@ require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.Populat
         "Actual config scalar lifecycle fixture, separate from native target acceptance")
 require("42 rows" in read("docs/api_public_v1.md") and "publish 42 rows" in read("docs/status_buff_consumer.md") and
         "All five percentage-query paths" in read("docs/api_opacity_v1.md"), "Current V1 documentation")
+require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
 for error in errors:
     print("ERROR:", error)
 if errors:
