@@ -145,7 +145,7 @@ require("invisible ? showInvisible : overrideVisible" in map_policy and "config.
 require(all(t in diagnostics for t in ("nameof(config.InvisibleMapBorderColor)", "nameof(config.VisibleMapBorderColor)", "nameof(config.OverrideVisibleMapIcon)")), "Map palette and visible override debug report")
 require("invisible ? config.InvisibleMapBorderColor : config.VisibleMapBorderColor" in map_layer and "new Color(rgb.R, rgb.G, rgb.B, (byte)255)" in map_layer and "preparedBorderColor == color" in map_layer and "TargetContentLost" in map_layer, "Opaque independent RGB and safe target/color readiness")
 require('public Color InvisibleMapBorderColor { get; set; } = new(189, 163, 245);' in config and 'public Color VisibleMapBorderColor { get; set; } = Color.White;' in config and config.count("[ColorNoAlpha]") == 2 and config.count("[CustomModConfigItem(typeof(MapBorderColorElement))]") == 2 and re.search(r"\[Header\(\"VisibleMapAppearance\"\)\]\s+\[DefaultValue\(false\)\]", config) is not None, "Independent palettes and opt-in visible override")
-for rel, digest in (("Common/UI/ConfigControlFrame.cs", "ea65c7825bf33eaa88058eee18afa5888f1109b8"), ("Common/UI/RoundedIconGeometry.cs", "b51802a587a97bd3bd576927d7fc5a72fcd07aaf"), ("Common/UI/MapBorderColorElement.cs", "76c3a77e376b1fcc210694b2870f3d9bff93a887"), ("Common/UI/NativeCustomEditorLayout.cs", "34db7f0673c5432570cbee01ec6c58027029d579")):
+for rel, digest in (("Common/UI/ConfigControlFrame.cs", "ea65c7825bf33eaa88058eee18afa5888f1109b8"), ("Common/UI/RoundedIconGeometry.cs", "b51802a587a97bd3bd576927d7fc5a72fcd07aaf"), ("Common/UI/MapBorderColorElement.cs", "b12e66a0b3005a2cba3d025a0aa52a774f197ef5"), ("Common/UI/NativeCustomEditorLayout.cs", "a0cc70babdfc63e8c13aaac0c9f2069572c0ad19")):
     raw = (root / rel).read_bytes()
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "SBM reference opaque RGB geometry " + rel)
 # Phase VI-C: native status with legacy Panel Mode, exact icon and bounded publisher.
@@ -248,7 +248,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "476a205a198dfc9eca3bbb5780c1168fb833f3ea", "Canonical five-mod standard blob")
+require(standard_hash == "46bb7f1bd42ab31f206ac002cbb6bdc178ba704d", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -267,7 +267,7 @@ require(all(t in diagnostics for t in ('[OTC][DEBUG] report=', 'Header("Settings
 require("StatusSummary()" in status_buff and "Mod.DisplayName" not in status_buff and 'L("Title")' not in status_buff, "Compact status summary without redundant subtitle or self footer")
 require("SeriesTooltipContract" not in status_buff and "override void ModifyBuffText" in status_buff and "[c/AAAAAA:" in status_buff,
         "Ordinary native status tooltip, no provider admission marker")
-require('[c/E3C989:' in statistics and '[c/BDA3F5:' in statistics and 'Main.NewText(row[2] + ": " + row[3], Color.White)' in statistics,
+require('[c/E3C989:' in statistics and '[c/BDA3F5:' in statistics and 'StatisticsRows.Hex(row, "FFFFFF")' in statistics and "Color.White" in statistics,
         "Gold status labels, provider values and white print body")
 global_policy = read("Common/Rendering/GlobalOpacityPolicy.cs")
 require("private int globalOpacity = 100, globalOpacityScale = 100;" in config and
@@ -276,10 +276,10 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 2 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 20 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
-        "Two global integer editors and independent default-off switches")
+        "All twenty native integer editors and independent default-off switches")
 for field in fields + ("InvisibleMapOpacity",):
     backing = field[0].lower() + field[1:]
     require(re.search(r"private int " + backing + r" = " + ("55" if field == "InvisibleMapOpacity" else "100") + ";", config) is not None and
@@ -289,9 +289,9 @@ require("Math.Clamp(value, portrait ? 20 : 0, portrait ? 100 : 200)" in global_p
         "(basis * Clamp(scale) + 50) / 100" in global_policy and "if (!enabled) return basis;" in global_policy and
         "Unexpected OTC global opacity cases: {passed}/18" in read("docs/statistics_policy_tests.cs.txt"),
         "Pure scale and range policy")
-editor = read("Common/UI/OpacityAdjustmentElement.cs")
+editor = read("Common/UI/OpacityAdjustmentElement.cs") + read("Common/UI/NativeIntegerPrecision.cs")
 require(all(t in editor for t in ("Height.Set(66f, 0f)", "PrimitiveRangeElement<int>", "slider.Bind(MemberInfo, Item, List, Index)",
-        "int.TryParse", 'AddStepButton("-", -1', 'AddStepButton("+", 1', "SetObject(normalized)", "OnDeactivate")) and
+        "int.TryParse", "AddStepButton(false, -1", "AddStepButton(true, 1", "SetObject(normalized)", "OnDeactivate")) and
         '"RegisterScalarEditor", Mod, typeof(OpacityAdjustmentElement), typeof(int)' in read("Common/LiveConfigCompatibility.cs"),
         "MSL-style pending integer editor and optional scalar V1 registration")
 projectile = read("OpacityProjectile.cs")
@@ -350,6 +350,10 @@ require('"RegisterScalarEditor", Mod, typeof(MapBorderColorElement), typeof(Colo
 typed_raw = (root / "Common/UI/StatisticsRows.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(typed_raw)).encode() + b"\0" + typed_raw).hexdigest() == "ad5ac30f1b7da341b78a1c86550a9796f988ac37", "Shared V2 statistics source")
 require("GetStatisticsApiVersionV2" in public_api and "GetStatisticsRowsV2" in public_api, "Additive V2 statistics")
+require("NativeIntegerPrecision.Attach" in read("Common/UI/MapBorderColorElement.cs") and "ChannelHeight = 66" in read("Common/UI/NativeCustomEditorLayout.cs"), "Native RGB precision rows")
+for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "584bb7703e75ade7703c477815e79df2fa27e304"), ("Common/UI/IntegerPrecisionPolicy.cs", "d1b97fc832b3c71988073bd78a862f760766ff43"), ("Common/UI/NativePrecisionLabel.cs", "dbf18e2f02b432643682bf3c832f4f0651710c9b")):
+    raw = (root / rel).read_bytes()
+    require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
 for error in errors:
     print("ERROR:", error)
 if errors:

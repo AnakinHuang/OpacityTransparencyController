@@ -86,9 +86,10 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool ShowInvisibleSelfOnMap { get; set; } = true;
 
-    [DefaultValue(55), Range(20, 100), Increment(1), Slider]
+    [DefaultValue(55), Range(20, 100), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int InvisibleMapOpacity { get => invisibleMapOpacity; set => SetBase(ref invisibleMapOpacity, value, true); }
 
     [DefaultValue(true)]
@@ -117,92 +118,109 @@ public sealed class OpacityConfig : ModConfig
     public Color VisibleMapBorderColor { get; set; } = Color.White;
 
     [Header("Projectiles")]
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int Minions { get => minions; set => SetBase(ref minions, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int Pets { get => pets; set => SetBase(ref pets, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int LightPets { get => lightPets; set => SetBase(ref lightPets, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int OwnProjectiles { get => ownProjectiles; set => SetBase(ref ownProjectiles, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int OtherProjectiles { get => otherProjectiles; set => SetBase(ref otherProjectiles, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int AccessoryOrbitals { get => accessoryOrbitals; set => SetBase(ref accessoryOrbitals, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int AuraEffects { get => auraEffects; set => SetBase(ref auraEffects, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int HostileProjectiles { get => hostileProjectiles; set => SetBase(ref hostileProjectiles, value); }
 
     [Header("Armor")]
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int HeadAppearance { get => headAppearance; set => SetBase(ref headAppearance, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int BodyAppearance { get => bodyAppearance; set => SetBase(ref bodyAppearance, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int LegAppearance { get => legAppearance; set => SetBase(ref legAppearance, value); }
 
     [Header("Accessories")]
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int EquipmentAppearance { get => equipmentAppearance; set => SetBase(ref equipmentAppearance, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int WingAppearance { get => wingAppearance; set => SetBase(ref wingAppearance, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int ShoeAppearance { get => shoeAppearance; set => SetBase(ref shoeAppearance, value); }
 
     [Header("WeaponsAndTravel")]
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int WeaponAppearance { get => weaponAppearance; set => SetBase(ref weaponAppearance, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int MountAppearance { get => mountAppearance; set => SetBase(ref mountAppearance, value); }
 
-    [DefaultValue(100), Range(0, 200), Increment(1), Slider]
+    [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int GrapplingHooks { get => grapplingHooks; set => SetBase(ref grapplingHooks, value); }
 
     [Header("ManualClassification")]

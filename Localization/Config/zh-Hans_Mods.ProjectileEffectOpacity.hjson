@@ -24,12 +24,12 @@ Configs: {
 		}
 
 		Enabled: {
-			Label: 启用
+			Label: 启用不透明度控制（总开关）
 			Tooltip: 启用本地透明度调整。状态 Buff 与地图定位使用独立开关。
 		}
 
 		SyncGlobalOpacity: {
-			Label: 全局透明度同步调整
+			Label: 启用全局同步调整
 			Tooltip:
 				'''
 				默认关闭。开启时，将 18 项基准值统一设为全局值。
@@ -51,7 +51,7 @@ Configs: {
 		}
 
 		ScaleGlobalOpacity: {
-			Label: 全局百分比缩放
+			Label: 启用整体倍率缩放
 			Tooltip:
 				'''
 				默认关闭。按全局缩放百分比调整各项基准值。
@@ -62,7 +62,7 @@ Configs: {
 		}
 
 		GlobalOpacityScale: {
-			Label: 全局缩放倍率（%）
+			Label: 整体不透明度倍率（%）
 			Tooltip:
 				'''
 				范围 0–200%，默认 100%，步长 1%。
@@ -74,7 +74,7 @@ Configs: {
 		}
 
 		IncludeAttachedDrawLayers: {
-			Label: 包含附属绘制层
+			Label: 启用附属绘制层控制
 			Tooltip:
 				'''
 				包含翅膀、手持物品与坐骑的子绘制层。
@@ -153,7 +153,7 @@ Configs: {
 		}
 
 		InvisibleMapPulse: {
-			Label: "[c/F0A66E:隐身头像呼吸效果]"
+			Label: "[c/F0A66E:启用隐身头像呼吸效果]"
 			Tooltip:
 				'''
 				[c/F0A66E:［性能警告］]
@@ -446,7 +446,7 @@ Configs: {
 		}
 
 		DebugMode: {
-			Label: 调试模式
+			Label: 启用调试模式
 			Tooltip:
 				'''
 				默认关闭。仅在 client.log 记录本地配置，

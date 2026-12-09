@@ -24,12 +24,12 @@ Configs: {
 		}
 
 		Enabled: {
-			Label: Enabled
+			Label: Enable opacity control (master switch)
 			Tooltip: Enable local opacity adjustments. Status Buff and map positioning use separate switches.
 		}
 
 		SyncGlobalOpacity: {
-			Label: Synchronize global opacity
+			Label: Enable global synchronization
 			Tooltip:
 				'''
 				Default off. On sets all 18 base values to the global value.
@@ -56,7 +56,7 @@ Configs: {
 		}
 
 		ScaleGlobalOpacity: {
-			Label: Scale global opacity
+			Label: Enable overall scaling
 			Tooltip:
 				'''
 				Default off. Scale each base value by the global percentage.
@@ -69,7 +69,7 @@ Configs: {
 		}
 
 		GlobalOpacityScale: {
-			Label: Global opacity scale (%)
+			Label: Overall opacity scale (%)
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
@@ -82,7 +82,7 @@ Configs: {
 		}
 
 		IncludeAttachedDrawLayers: {
-			Label: Include attached draw layers
+			Label: Enable attached draw layer control
 			Tooltip:
 				'''
 				Include child layers of wings, held items and mounts.
@@ -121,7 +121,7 @@ Configs: {
 		}
 
 		ShowInvisibleSelfOnMap: {
-			Label: Show Self on Map While Invisible
+			Label: Show self on map while invisible
 			Tooltip:
 				'''
 				Show your native head portrait while actually invisible.
@@ -133,7 +133,7 @@ Configs: {
 		}
 
 		InvisibleMapOpacity: {
-			Label: Invisible Portrait Opacity (%)
+			Label: Invisible portrait opacity (%)
 			Tooltip:
 				'''
 				Set the portrait interior opacity (20–100%, default 55%).
@@ -143,7 +143,7 @@ Configs: {
 		}
 
 		InvisibleMapBorder: {
-			Label: Show Invisible Portrait Outline
+			Label: Show invisible portrait outline
 			Tooltip:
 				'''
 				Show a solid black outer and custom-color inner outline.
@@ -152,7 +152,7 @@ Configs: {
 		}
 
 		InvisibleMapBorderColor: {
-			Label: Invisible Portrait Outline Color
+			Label: Invisible portrait outline color
 			Tooltip:
 				'''
 				Default: [c/BDA3F5:#BDA3F5].
@@ -162,7 +162,7 @@ Configs: {
 		}
 
 		InvisibleMapPulse: {
-			Label: "[c/F0A66E:Invisible Portrait Pulse]"
+			Label: "[c/F0A66E:Enable invisible portrait pulse]"
 			Tooltip:
 				'''
 				[c/F0A66E:［Performance warning］]
@@ -173,7 +173,7 @@ Configs: {
 		}
 
 		OverrideVisibleMapIcon: {
-			Label: Override Visible Map Portrait
+			Label: Override visible map portrait
 			Tooltip:
 				'''
 				Off: retain native map behavior while not invisible.
@@ -185,7 +185,7 @@ Configs: {
 		}
 
 		VisibleMapBorderColor: {
-			Label: Visible Portrait Outline Color
+			Label: Visible portrait outline color
 			Tooltip:
 				'''
 				Default: [c/FFFFFF:#FFFFFF].
@@ -444,7 +444,7 @@ Configs: {
 		}
 
 		ShowStatusBuff: {
-			Label: Show Status Buff
+			Label: Show status Buff
 			Tooltip:
 				'''
 				Show the native status Buff shortcut to opacity statistics.
@@ -455,7 +455,7 @@ Configs: {
 		}
 
 		DebugMode: {
-			Label: Debug Mode
+			Label: Enable debug mode
 			Tooltip:
 				'''
 				Default off. Log local settings and first observed rendering
