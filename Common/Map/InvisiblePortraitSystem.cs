@@ -228,7 +228,7 @@ public sealed class InvisiblePortraitSystem : ModSystem
         if (outline && content.BorderReadyFor(color))
             Main.spriteBatch.Draw(content.Border, position, null, Color.White,
                 0f, origin, scale, SpriteEffects.None, 0f);
-        float interior = InvisibleMapPolicy.PortraitAlpha(invisible, config.InvisibleMapOpacity, config.InvisibleMapPulse, Main.GameUpdateCount);
+        float interior = InvisibleMapPolicy.PortraitAlpha(invisible, config.EffectiveOpacity(config.InvisibleMapOpacity, portrait: true), config.InvisibleMapPulse, Main.GameUpdateCount);
         Main.spriteBatch.Draw(content.Portrait, position, null, Color.White * interior,
             0f, origin, scale, SpriteEffects.None, 0f);
 

@@ -45,37 +45,37 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (p.hostile)
         {
             category = OpacityCategory.HostileProjectiles;
-            return c.HostileProjectiles;
+            return c.EffectiveOpacity(c.HostileProjectiles);
         }
         if (p.type < ProjectileID.Sets.LightPet.Length && ProjectileID.Sets.LightPet[p.type])
         {
             category = OpacityCategory.LightPets;
-            return c.LightPets;
+            return c.EffectiveOpacity(c.LightPets);
         }
         if (p.minion || p.sentry || p.minionSlots > 0f)
         {
             category = OpacityCategory.Minions;
-            return c.Minions;
+            return c.EffectiveOpacity(c.Minions);
         }
         if (p.type < Main.projPet.Length && Main.projPet[p.type])
         {
             category = OpacityCategory.Pets;
-            return c.Pets;
+            return c.EffectiveOpacity(c.Pets);
         }
         if (OpacityRuleCache.IsOrbital(p.type))
         {
             category = OpacityCategory.AccessoryOrbitals;
-            return c.AccessoryOrbitals;
+            return c.EffectiveOpacity(c.AccessoryOrbitals);
         }
         if (OpacityRuleCache.IsAura(p.type))
         {
             category = OpacityCategory.AuraEffects;
-            return c.AuraEffects;
+            return c.EffectiveOpacity(c.AuraEffects);
         }
         if (p.aiStyle == ProjAIStyleID.Hook || OpacityRuleCache.IsHookProjectile(p.type))
         {
             category = OpacityCategory.GrapplingHooks;
-            return c.GrapplingHooks;
+            return c.EffectiveOpacity(c.GrapplingHooks);
         }
         bool held = p.owner >= 0 && p.owner < Main.maxPlayers &&
             Main.player[p.owner].active && Main.player[p.owner].heldProj == p.whoAmI;
@@ -93,7 +93,7 @@ public sealed class OpacityProjectile : GlobalProjectile
                     return 100;
                 }
                 category = OpacityCategory.WeaponAppearance;
-                return c.WeaponAppearance;
+                return c.EffectiveOpacity(c.WeaponAppearance);
             }
         }
         if (p.owner >= 0 && p.owner < Main.maxPlayers)
@@ -101,23 +101,23 @@ public sealed class OpacityProjectile : GlobalProjectile
             if (buffSource && p.damage == 0)
             {
                 category = OpacityCategory.AuraEffects;
-                return c.AuraEffects;
+                return c.EffectiveOpacity(c.AuraEffects);
             }
             if (accessorySource)
             {
                 category = OpacityCategory.AccessoryOrbitals;
-                return c.AccessoryOrbitals;
+                return c.EffectiveOpacity(c.AccessoryOrbitals);
             }
             if (p.friendly && p.damage == 0)
             {
                 category = OpacityCategory.AuraEffects;
-                return c.AuraEffects;
+                return c.EffectiveOpacity(c.AuraEffects);
             }
             if (p.friendly)
             {
                 bool own = p.owner == Main.myPlayer;
                 category = own ? OpacityCategory.OwnProjectiles : OpacityCategory.OtherProjectiles;
-                return own ? c.OwnProjectiles : c.OtherProjectiles;
+                return own ? c.EffectiveOpacity(c.OwnProjectiles) : c.EffectiveOpacity(c.OtherProjectiles);
             }
         }
         return 100;
@@ -139,7 +139,7 @@ public sealed class OpacityProjectile : GlobalProjectile
         var config = ModContent.GetInstance<OpacityConfig>();
         // Native chains bypass GetAlpha. Zero can suppress their native extras
         // without replacing chain geometry or mutating lighting.
-        return !config.Enabled || config.GrapplingHooks > 0 ||
+        return !config.Enabled || config.EffectiveOpacity(config.GrapplingHooks) > 0 ||
             Resolve(projectile, config, out var category) > 0 ||
             category != OpacityCategory.GrapplingHooks;
     }
@@ -147,7 +147,7 @@ public sealed class OpacityProjectile : GlobalProjectile
     public override bool PreDraw(Projectile projectile, ref Color lightColor)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (!config.Enabled || (config.GrapplingHooks > 0 && config.WeaponAppearance > 0))
+        if (!config.Enabled || (config.EffectiveOpacity(config.GrapplingHooks) > 0 && config.EffectiveOpacity(config.WeaponAppearance) > 0))
             return true;
         int opacity = Resolve(projectile, config, out var category);
         bool draw = opacity > 0 || category is not (OpacityCategory.GrapplingHooks or OpacityCategory.WeaponAppearance);

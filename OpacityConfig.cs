@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using System.Collections.Generic;
 using System.ComponentModel;
 using Microsoft.Xna.Framework;
@@ -22,6 +23,52 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool Enabled { get; set; } = true;
 
+    // Only scalar pending configuration is changed by these setters.
+    // Native SaveChanges serializes the pending values before OnChanged.
+    private bool populating, syncGlobalOpacity;
+    private int globalOpacity = 100, globalOpacityScale = 100;
+
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool SyncGlobalOpacity
+    {
+        get => syncGlobalOpacity;
+        set
+        {
+            bool changed = syncGlobalOpacity != value;
+            syncGlobalOpacity = value;
+            if (!populating && changed && value) SynchronizeOpacity();
+        }
+    }
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int GlobalOpacity
+    {
+        get => globalOpacity;
+        set
+        {
+            globalOpacity = GlobalOpacityPolicy.Clamp(value);
+            if (!populating && syncGlobalOpacity) SynchronizeOpacity();
+        }
+    }
+
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ScaleGlobalOpacity { get; set; }
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int GlobalOpacityScale
+    {
+        get => globalOpacityScale;
+        set => globalOpacityScale = GlobalOpacityPolicy.Clamp(value);
+    }
+
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
     public bool IncludeAttachedDrawLayers { get; set; } = true;
@@ -35,14 +82,14 @@ public sealed class OpacityConfig : ModConfig
     public bool ForceAbsoluteOpacity { get; set; }
 
     [Header("MapVisibility")]
-    [DefaultValue(false)]
+    [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
-    public bool ShowInvisibleSelfOnMap { get; set; }
+    public bool ShowInvisibleSelfOnMap { get; set; } = true;
 
     [DefaultValue(55), Range(20, 100), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int InvisibleMapOpacity { get; set; } = 55;
+    public int InvisibleMapOpacity { get => invisibleMapOpacity; set => SetBase(ref invisibleMapOpacity, value, true); }
 
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
@@ -73,90 +120,90 @@ public sealed class OpacityConfig : ModConfig
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int Minions { get; set; } = 100;
+    public int Minions { get => minions; set => SetBase(ref minions, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int Pets { get; set; } = 100;
+    public int Pets { get => pets; set => SetBase(ref pets, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int LightPets { get; set; } = 100;
+    public int LightPets { get => lightPets; set => SetBase(ref lightPets, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int OwnProjectiles { get; set; } = 100;
+    public int OwnProjectiles { get => ownProjectiles; set => SetBase(ref ownProjectiles, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int OtherProjectiles { get; set; } = 100;
+    public int OtherProjectiles { get => otherProjectiles; set => SetBase(ref otherProjectiles, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int AccessoryOrbitals { get; set; } = 100;
+    public int AccessoryOrbitals { get => accessoryOrbitals; set => SetBase(ref accessoryOrbitals, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int AuraEffects { get; set; } = 100;
+    public int AuraEffects { get => auraEffects; set => SetBase(ref auraEffects, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int HostileProjectiles { get; set; } = 100;
+    public int HostileProjectiles { get => hostileProjectiles; set => SetBase(ref hostileProjectiles, value); }
 
     [Header("Armor")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int HeadAppearance { get; set; } = 100;
+    public int HeadAppearance { get => headAppearance; set => SetBase(ref headAppearance, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int BodyAppearance { get; set; } = 100;
+    public int BodyAppearance { get => bodyAppearance; set => SetBase(ref bodyAppearance, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int LegAppearance { get; set; } = 100;
+    public int LegAppearance { get => legAppearance; set => SetBase(ref legAppearance, value); }
 
     [Header("Accessories")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int EquipmentAppearance { get; set; } = 100;
+    public int EquipmentAppearance { get => equipmentAppearance; set => SetBase(ref equipmentAppearance, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int WingAppearance { get; set; } = 100;
+    public int WingAppearance { get => wingAppearance; set => SetBase(ref wingAppearance, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int ShoeAppearance { get; set; } = 100;
+    public int ShoeAppearance { get => shoeAppearance; set => SetBase(ref shoeAppearance, value); }
 
     [Header("WeaponsAndTravel")]
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int WeaponAppearance { get; set; } = 100;
+    public int WeaponAppearance { get => weaponAppearance; set => SetBase(ref weaponAppearance, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int MountAppearance { get; set; } = 100;
+    public int MountAppearance { get => mountAppearance; set => SetBase(ref mountAppearance, value); }
 
     [DefaultValue(100), Range(0, 200), Increment(1), Slider]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
-    public int GrapplingHooks { get; set; } = 100;
+    public int GrapplingHooks { get => grapplingHooks; set => SetBase(ref grapplingHooks, value); }
 
     [Header("ManualClassification")]
     [BackgroundColor(81, 65, 111, 224)]
@@ -193,6 +240,70 @@ public sealed class OpacityConfig : ModConfig
     [DefaultValue(false)]
     [BackgroundColor(81, 65, 111, 224)]
     public bool DebugMode { get; set; }
+
+    private int minions = 100;
+    private int pets = 100;
+    private int lightPets = 100;
+    private int ownProjectiles = 100;
+    private int otherProjectiles = 100;
+    private int accessoryOrbitals = 100;
+    private int auraEffects = 100;
+    private int hostileProjectiles = 100;
+    private int headAppearance = 100;
+    private int bodyAppearance = 100;
+    private int legAppearance = 100;
+    private int equipmentAppearance = 100;
+    private int wingAppearance = 100;
+    private int shoeAppearance = 100;
+    private int weaponAppearance = 100;
+    private int mountAppearance = 100;
+    private int grapplingHooks = 100;
+    private int invisibleMapOpacity = 55;
+
+    private void SetBase(ref int field, int value, bool portrait = false)
+    {
+        value = GlobalOpacityPolicy.Clamp(value, portrait);
+        if (!populating && field != value) syncGlobalOpacity = false;
+        field = value;
+    }
+
+    private void SynchronizeOpacity()
+    {
+        // Assign backing scalars directly, not through editing setters.
+        minions = GlobalOpacityPolicy.Clamp(globalOpacity);
+        pets = GlobalOpacityPolicy.Clamp(globalOpacity);
+        lightPets = GlobalOpacityPolicy.Clamp(globalOpacity);
+        ownProjectiles = GlobalOpacityPolicy.Clamp(globalOpacity);
+        otherProjectiles = GlobalOpacityPolicy.Clamp(globalOpacity);
+        accessoryOrbitals = GlobalOpacityPolicy.Clamp(globalOpacity);
+        auraEffects = GlobalOpacityPolicy.Clamp(globalOpacity);
+        hostileProjectiles = GlobalOpacityPolicy.Clamp(globalOpacity);
+        headAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        bodyAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        legAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        equipmentAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        wingAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        shoeAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        weaponAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        mountAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        grapplingHooks = GlobalOpacityPolicy.Clamp(globalOpacity);
+        invisibleMapOpacity = GlobalOpacityPolicy.Clamp(globalOpacity, true);
+    }
+
+    [OnDeserializing]
+    private void BeginPopulate(StreamingContext _) => populating = true;
+
+    [OnDeserialized]
+    private void EndPopulate(StreamingContext _)
+    {
+        populating = false;
+        // One canonical reconciliation after all native defaults and saved
+        // members have been populated, independent of JSON property order.
+        if (syncGlobalOpacity) SynchronizeOpacity();
+    }
+
+    internal int EffectiveOpacity(int value, bool portrait = false) =>
+        GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait);
 
     public override void OnChanged()
     {

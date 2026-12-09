@@ -28,6 +28,50 @@ Configs: {
 			Tooltip: 启用本地透明度调整。状态 Buff 与地图定位使用独立开关。
 		}
 
+		SyncGlobalOpacity: {
+			Label: 全局透明度同步调整
+			Tooltip:
+				'''
+				默认关闭。开启时，将 18 项基准值统一设为全局值。
+				调整全局值时继续同步，各项目保留原有上下限。
+				关闭后保留最后同步的值；修改单项会退出同步。
+				不改变总开关、排除规则或其他外观设置。
+				'''
+		}
+
+		GlobalOpacity: {
+			Label: 全局不透明度（%）
+			Tooltip:
+				'''
+				范围 0–200%，默认 100%，步长 1%。
+				开启同步时直接写入 17 项绘制倍率及隐身头像。
+				隐身头像保留 20–100% 范围。
+				关闭同步时仅保存全局值，不改变各项。
+				'''
+		}
+
+		ScaleGlobalOpacity: {
+			Label: 全局百分比缩放
+			Tooltip:
+				'''
+				默认关闭。按全局缩放百分比调整各项基准值。
+				不改变已保存的基准；关闭后恢复未缩放的值。
+				与同步同时开启时，先同步基准，再计算缩放。
+				排除规则与原有上下限仍然优先。
+				'''
+		}
+
+		GlobalOpacityScale: {
+			Label: 全局缩放倍率（%）
+			Tooltip:
+				'''
+				范围 0–200%，默认 100%，步长 1%。
+				开启缩放时，各项基准值乘以此百分比。
+				结果四舍五入至整数，并限制在各自原有范围。
+				隐身头像仍为 20–100%，非隐身头像与描边不变。
+				'''
+		}
+
 		IncludeAttachedDrawLayers: {
 			Label: 包含附属绘制层
 			Tooltip:
@@ -39,12 +83,14 @@ Configs: {
 		}
 
 		PreferFinalOpacity: {
-			Label: 优先应用最终倍率
+			Label: "[c/F0A66E:优先应用最终倍率]"
 			Tooltip:
 				'''
+				[c/F0A66E:［性能警告］]
 				在可用时于原生 Hook 调度之后应用相对倍率。
 				关闭时沿用普通 Hook 顺序（强制模式另行生效）。
-				无法恢复其他模组隐藏的绘制或控制独立自绘。
+				[c/F0A66E:无法恢复其他模组隐藏的绘制或控制独立自绘。]
+				[c/F0A66E:可能影响性能。]
 				'''
 		}
 
@@ -71,7 +117,7 @@ Configs: {
 				实际隐身时显示自身原生人物头像。
 				适用于小地图、覆盖地图及全屏地图。
 				独立于透明度总开关及非隐身地图覆盖。
-				需要受支持的 tML 版本，默认关闭。
+				需要受支持的 tML 版本，默认开启。
 				不会解除隐身或揭示其他玩家。
 				'''
 		}
@@ -106,11 +152,13 @@ Configs: {
 		}
 
 		InvisibleMapPulse: {
-			Label: 隐身头像呼吸效果
+			Label: "[c/F0A66E:隐身头像呼吸效果]"
 			Tooltip:
 				'''
+				[c/F0A66E:［性能警告］]
 				仅缓慢改变隐身头像本体的不透明度。
 				描边保持实心，默认关闭。
+				[c/F0A66E:可能影响性能。]
 				'''
 		}
 
@@ -440,6 +488,10 @@ Statistics: {
 	Unlock: 解锁
 	SourceMod: 所属模组：
 	Configured: 配置值
+	FinalLabel: 优先应用最终倍率
+	SyncTip: 同步直接修改各项基准值；关闭后保留最后同步的值。
+	ScaleTip: 缩放仅改变有效倍率，基准值保持不变。
+	MapOpacityTip: 隐身头像请求的本体不透明度；不受绘制倍率总开关影响，呼吸与描边另行设置。
 	AbsoluteLabel: 强制绝对不透明度
 	AttachedAvailable: 附属绘制层 Hook 可用
 	FinalPlayerAvailable: 人物最终绘制 Hook 可用
@@ -471,6 +523,7 @@ Statistics: {
 		Armor: 盔甲与时装
 		Accessories: 饰品外观
 		WeaponsAndTravel: 武器与移动
+		Map: 地图头像
 		Classification: 手动分类
 		Exclusions: 排除规则
 		Rules: 规则解析
@@ -488,9 +541,7 @@ MapVisibility.SelfMarker: 自己（隐身）
 
 Welcome: {
 	Title: "[c/BDA3F5:［OTC］透明度][c/E3C989:控制器]"
-	Greeting: "欢迎使用！"
-	Separator: "；"
-	End: "。"
+	Greeting: 欢迎使用！
 	Status: 右键状态 Buff 开关统计窗口
 	Toggle: 按 {0} 开关统计窗口
 	Print: 按 {0} 打印统计

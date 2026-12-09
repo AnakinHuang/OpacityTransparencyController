@@ -56,7 +56,7 @@ fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
 require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected seventeen ranges")
 for field in fields:
     require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+\[SliderColor\(189, 163, 245\)\]\s+public int "
-                      + field + r" \{ get; set; \} = 100;", config) is not None,
+                      + field + r" \{ get => \w+; set => SetBase\(ref \w+, value\); \}", config) is not None,
             "Range/default/step " + field)
 require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool DebugMode \{ get; set; \}", config)
         is not None, "Debug default off")
@@ -108,7 +108,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity", "ForceAbsoluteOpacity", "ShowStatusBuff") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity", "ForceAbsoluteOpacity", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -133,7 +133,7 @@ require("INeedRenderTargetContent" in map_layer and "ContentThatNeedsRenderTarge
 require(not re.search(r"\.invis\s*=(?!=)", map_layer) and not any(t in map_layer for t in ("NetMessage", "GetData<", "SetData<", "Main.player[", "MapSelfMarker", "MapSelfBorder", "new Player(", "new Hook(")), "No actual invisibility mutation, networking, CPU readback, generic marker or global detour")
 require(not (root / "Common/Map/InvisibleSelfMapLayer.cs").exists() and not (root / "Common/Map/MapSelfMarker.png").exists() and not (root / "Common/Map/MapSelfBorder.png").exists(), "Retired generic marker implementation and assets")
 require("Unexpected OTC policy cases: {passed}/71" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
-require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap", config) is not None and re.search(r"\[DefaultValue\(55\), Range\(20, 100\), Increment\(1\), Slider\]", config) is not None, "Map opt-in and alpha default")
+require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(55\), Range\(20, 100\), Increment\(1\), Slider\]", config) is not None, "Map default on and alpha default")
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
 for lang in ("en-US", "zh-Hans"):
     loc = keys(lang)
@@ -163,7 +163,7 @@ for lang in ("en-US", "zh-Hans"):
 statistics = read("Common/Diagnostics/OpacityStatistics.cs")
 public_api = read("ProjectileEffectOpacity.cs")
 require(all(token in public_api for token in ("GetStatisticsApiVersion", "GetStatisticsRowsV1", "GetHudApiVersion", "GetHudSurfaceIdsV1", "GetHudStateV1")), "Common V1 API")
-require(statistics.count('Multiplier("') == 17 and statistics.count('Rule("') == 8 and statistics.count("Flag(") == 9 and statistics.count('Row("Mode",') == 3 and statistics.count('Row("Rules",') == 2, "37 statistics rows")
+require(statistics.count('Multiplier("') == 17 and statistics.count('Rule("') == 8 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "42 statistics rows (stable original IDs plus global settings and portrait)")
 require("OpacityRuleCache.Prepare" not in statistics and "Main.projectile" not in statistics and "CopyRows(cached)" in statistics, "Observational statistics, independent row copies")
 require("OpacityStatistics.Invalidate()" in config and "ProjectilesPrepared(c)" in statistics and "EquipmentPrepared(c)" in statistics, "Cache validity")
 require("RegisterReadOnlyPanel" in read("Common/LiveConfigCompatibility.cs"), "Optional LMC statistics")
@@ -262,7 +262,58 @@ for lang in ("en-US", "zh-Hans"):
 
 require(all(t in diagnostics for t in ('[OTC][DEBUG] report=', 'Header("Settings")', 'Header("Samples")', "now - lastReport < 120", "(seen & bit) != 0", "nameof(config.ShowStatusBuff)")), "Bounded OTC debug chat and file evidence")
 require("StatusSummary()" in status_buff and "Mod.DisplayName" not in status_buff and 'L("Title")' not in status_buff, "Compact status summary without redundant subtitle or self footer")
-require("internal const int SeriesTooltipContract = 1;" in status_buff, "Reviewed local tooltip presentation capability")
+require("SeriesTooltipContract" not in status_buff and "override void ModifyBuffText" in status_buff and "[c/AAAAAA:" in status_buff,
+        "Ordinary native status tooltip, no provider admission marker")
+require('[c/E3C989:' in statistics and '[c/BDA3F5:' in statistics and 'Main.NewText(row[2] + ": " + row[3], Color.White)' in statistics,
+        "Gold status labels, provider values and white print body")
+global_policy = read("Common/Rendering/GlobalOpacityPolicy.cs")
+require("private int globalOpacity = 100, globalOpacityScale = 100;" in config and
+        "[OnDeserializing]" in config and "[OnDeserialized]" in config and
+        "if (syncGlobalOpacity) SynchronizeOpacity();" in config and
+        "if (!populating && field != value) syncGlobalOpacity = false;" in config and
+        "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
+        "Pending scalar sync with order-independent native population, independent scaling")
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 2 and
+        "public bool ScaleGlobalOpacity { get; set; }" in config and
+        "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
+        "Two global integer editors and independent default-off switches")
+for field in fields + ("InvisibleMapOpacity",):
+    backing = field[0].lower() + field[1:]
+    require(re.search(r"private int " + backing + r" = " + ("55" if field == "InvisibleMapOpacity" else "100") + ";", config) is not None and
+            backing + " = GlobalOpacityPolicy.Clamp(globalOpacity" + (", true" if field == "InvisibleMapOpacity" else "") + ");" in config,
+            "Canonical synced base " + field)
+require("Math.Clamp(value, portrait ? 20 : 0, portrait ? 100 : 200)" in global_policy and
+        "(basis * Clamp(scale) + 50) / 100" in global_policy and "if (!enabled) return basis;" in global_policy and
+        "Unexpected OTC global opacity cases: {passed}/18" in read("docs/statistics_policy_tests.cs.txt"),
+        "Pure scale and range policy")
+editor = read("Common/UI/OpacityAdjustmentElement.cs")
+require(all(t in editor for t in ("Height.Set(66f, 0f)", "PrimitiveRangeElement<int>", "slider.Bind(MemberInfo, Item, List, Index)",
+        "int.TryParse", 'AddStepButton("-", -1', 'AddStepButton("+", 1', "SetObject(normalized)", "OnDeactivate")) and
+        '"RegisterScalarEditor", Mod, typeof(OpacityAdjustmentElement), typeof(int)' in read("Common/LiveConfigCompatibility.cs"),
+        "MSL-style pending integer editor and optional scalar V1 registration")
+projectile = read("OpacityProjectile.cs")
+appearance = read("Common/Rendering/AppearanceDrawHooks.cs")
+require("config.EffectiveOpacity(config.GrapplingHooks)" in projectile and "config.EffectiveOpacity(config.WeaponAppearance)" in projectile and
+        "c.EffectiveOpacity(c.Minions)" in projectile and "config.EffectiveOpacity(config.HeadAppearance)" in equipment and
+        "config.EffectiveOpacity(config.WingAppearance)" in appearance and
+        "config.EffectiveOpacity(config.InvisibleMapOpacity, portrait: true)" in map_layer and
+        "c.EffectiveOpacity(value)" in statistics,
+        "Effective percentage used by native draw and early exits, map and statistics")
+welcome = read("Common/WelcomePlayer.cs")
+require(all(t in welcome for t in ("WelcomeDelayTicks = 30", "PlayerDisconnect()", "OnWorldUnload()", "Unload()", "Main.LocalPlayer", "FindBuffIndex",
+        "GetAssignedKeys(InputMode.XBoxGamepad)", "[c/AAAAAA:- v{Mod.Version}]", 'string.Join("\\n", hints)', "new Color(189, 163, 245)")),
+        "EVS-style delayed local welcome, live keys and status")
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    heading = "[c/F0A66E:［性能警告］]" if lang == "zh-Hans" else "[c/F0A66E:［Performance warning］]"
+    warning = "[c/F0A66E:可能影响性能。]" if lang == "zh-Hans" else "[c/F0A66E:May affect performance.]"
+    for field in ("PreferFinalOpacity", "InvisibleMapPulse"):
+        block = loc.split("\t\t" + field + ": {", 1)[1].split("\n\t\t}", 1)[0]
+        require('Label: "[c/F0A66E:' in block and block.split("'''", 2)[1].strip().splitlines()[0].strip() == heading and
+                block.split("'''", 2)[1].strip().splitlines()[-1].strip() == warning,
+                lang + ": orange performance heading and final warning " + field)
+    require("[c/FF6E6E:" in loc and "\tSeparator:" not in loc and "\tEnd:" not in loc, lang + ": retain red override and multiline welcome")
+
 for error in errors:
     print("ERROR:", error)
 if errors:

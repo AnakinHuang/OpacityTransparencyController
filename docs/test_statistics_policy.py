@@ -24,6 +24,7 @@ with tempfile.TemporaryDirectory(prefix="otc_statistics_tests_") as directory:
     shutil.copyfile(root / "Common/UI/OpacityStatisticsPolicy.cs", p / "Policy.cs")
     shutil.copyfile(root / "Common/Status/StatusBuffPolicy.cs", p / "StatusPolicy.cs")
     shutil.copyfile(root / "Common/Map/InvisibleMapPolicy.cs", p / "MapPolicy.cs")
+    shutil.copyfile(root / "Common/Rendering/GlobalOpacityPolicy.cs", p / "GlobalPolicy.cs")
     shutil.copyfile(root / "docs/statistics_policy_tests.cs.txt", p / "Program.cs")
     subprocess.run([dotnet, "run", "--project", str(p / "Tests.csproj"),
                     "--configuration", "Release"], check=True, cwd=p)

@@ -84,7 +84,7 @@ public sealed class OpacityDiagnostics : ModSystem
 
     private void Line(string text)
     {
-        Main.NewText(text, Accent);
+        Main.NewText(text, Color.White);
         Mod.Logger.Info("[OTC][DEBUG] " + text.Replace('\r', ' ').Replace('\n', ' '));
     }
 
@@ -124,28 +124,37 @@ public sealed class OpacityDiagnostics : ModSystem
             Header("Settings");
             Line(Label(nameof(config.Enabled)) + ": " + L(config.Enabled ? "Yes" : "No"));
             Line(Label(nameof(config.ShowStatusBuff)) + ": " + L(config.ShowStatusBuff ? "Yes" : "No"));
-            Line(Label(nameof(config.Minions)) + ": " + config.Minions + "% | " +
-                Label(nameof(config.Pets)) + ": " + config.Pets + "% | " +
-                Label(nameof(config.LightPets)) + ": " + config.LightPets + "%");
-            Line(Label(nameof(config.OwnProjectiles)) + ": " + config.OwnProjectiles + "% | " +
-                Label(nameof(config.OtherProjectiles)) + ": " + config.OtherProjectiles + "%");
-            Line(Label(nameof(config.AccessoryOrbitals)) + ": " + config.AccessoryOrbitals + "% | " +
-                Label(nameof(config.AuraEffects)) + ": " + config.AuraEffects + "%");
-            Line(Label(nameof(config.HostileProjectiles)) + ": " + config.HostileProjectiles + "% | " +
-                Label(nameof(config.EquipmentAppearance)) + ": " + config.EquipmentAppearance + "%");
-            Line(Label(nameof(config.HeadAppearance)) + ": " + config.HeadAppearance + "% | " +
-                Label(nameof(config.BodyAppearance)) + ": " + config.BodyAppearance + "% | " +
-                Label(nameof(config.LegAppearance)) + ": " + config.LegAppearance + "%");
-            Line(Label(nameof(config.WingAppearance)) + ": " + config.WingAppearance + "% | " +
-                Label(nameof(config.ShoeAppearance)) + ": " + config.ShoeAppearance + "%");
-            Line(Label(nameof(config.WeaponAppearance)) + ": " + config.WeaponAppearance + "% | " +
-                Label(nameof(config.MountAppearance)) + ": " + config.MountAppearance + "% | " +
-                Label(nameof(config.GrapplingHooks)) + ": " + config.GrapplingHooks + "%");
+            Line(Label(nameof(config.SyncGlobalOpacity)) + ": " + L(config.SyncGlobalOpacity ? "Yes" : "No"));
+            Line(Label(nameof(config.GlobalOpacity)) + ": " + config.GlobalOpacity + "%");
+            Line(Label(nameof(config.ScaleGlobalOpacity)) + ": " + L(config.ScaleGlobalOpacity ? "Yes" : "No"));
+            Line(Label(nameof(config.GlobalOpacityScale)) + ": " + config.GlobalOpacityScale + "%");
+            void Multiplier(string field, int basis, bool portrait = false)
+            {
+                int effective = portrait || config.Enabled ? config.EffectiveOpacity(basis, portrait) : 100;
+                Line(Label(field) + ": " + basis + "% -> " + effective + "%");
+            }
+            Multiplier(nameof(config.Minions), config.Minions);
+            Multiplier(nameof(config.Pets), config.Pets);
+            Multiplier(nameof(config.LightPets), config.LightPets);
+            Multiplier(nameof(config.OwnProjectiles), config.OwnProjectiles);
+            Multiplier(nameof(config.OtherProjectiles), config.OtherProjectiles);
+            Multiplier(nameof(config.AccessoryOrbitals), config.AccessoryOrbitals);
+            Multiplier(nameof(config.AuraEffects), config.AuraEffects);
+            Multiplier(nameof(config.HostileProjectiles), config.HostileProjectiles);
+            Multiplier(nameof(config.EquipmentAppearance), config.EquipmentAppearance);
+            Multiplier(nameof(config.HeadAppearance), config.HeadAppearance);
+            Multiplier(nameof(config.BodyAppearance), config.BodyAppearance);
+            Multiplier(nameof(config.LegAppearance), config.LegAppearance);
+            Multiplier(nameof(config.WingAppearance), config.WingAppearance);
+            Multiplier(nameof(config.ShoeAppearance), config.ShoeAppearance);
+            Multiplier(nameof(config.WeaponAppearance), config.WeaponAppearance);
+            Multiplier(nameof(config.MountAppearance), config.MountAppearance);
+            Multiplier(nameof(config.GrapplingHooks), config.GrapplingHooks);
             Line(Label(nameof(config.IncludeAttachedDrawLayers)) + ": " + L(config.IncludeAttachedDrawLayers ? "Yes" : "No") +
                 " | " + Label(nameof(config.PreferFinalOpacity)) + ": " + L(config.PreferFinalOpacity ? "Yes" : "No"));
             Line(Label(nameof(config.ForceAbsoluteOpacity)) + ": " + L(config.ForceAbsoluteOpacity ? "Yes" : "No"));
-            Line(Label(nameof(config.ShowInvisibleSelfOnMap)) + ": " + L(config.ShowInvisibleSelfOnMap ? "Yes" : "No") +
-                " | " + Label(nameof(config.InvisibleMapOpacity)) + ": " + Math.Clamp(config.InvisibleMapOpacity, 20, 100) + "%");
+            Line(Label(nameof(config.ShowInvisibleSelfOnMap)) + ": " + L(config.ShowInvisibleSelfOnMap ? "Yes" : "No"));
+            Multiplier(nameof(config.InvisibleMapOpacity), config.InvisibleMapOpacity, portrait: true);
             Line(Label(nameof(config.InvisibleMapBorder)) + ": " + L(config.InvisibleMapBorder ? "Yes" : "No") +
                 " | " + Label(nameof(config.InvisibleMapPulse)) + ": " + L(config.InvisibleMapPulse ? "Yes" : "No"));
             var invisibleBorder = config.InvisibleMapBorderColor;

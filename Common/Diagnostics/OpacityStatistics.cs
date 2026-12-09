@@ -68,21 +68,25 @@ internal sealed class OpacityStatistics : ModSystem
 
     private static string[][] Build(OpacityConfig c)
     {
-        var rows = new List<string[]>(37);
+        var rows = new List<string[]>(42);
         void Row(string section, string key, string label, string value, string tip) =>
             rows.Add(new[] { section + "." + key, L("Sections." + section), label, value, tip });
         void Flag(string key, bool value, string tip, string label = null) =>
             Row("Mode", key, label ?? Label(key), Bool(value), L(tip));
         void Multiplier(string section, string key, int value) =>
-            Row(section, key, Label(key), Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, value)),
+            Row(section, key, Label(key), Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, c.EffectiveOpacity(value))),
                 L("Configured") + ": " + Percent(Math.Clamp(value, 0, 200)) + "\n" + L("MultiplierTip"));
         void Rule(string section, string key, int count) =>
             Row(section, key, Label(key), Number(count), L("RuleTip"));
 
         Flag(nameof(c.Enabled), c.Enabled, "EnabledTip");
+        Flag(nameof(c.SyncGlobalOpacity), c.SyncGlobalOpacity, "SyncTip");
+        Row("Mode", nameof(c.GlobalOpacity), Label(nameof(c.GlobalOpacity)), Percent(c.GlobalOpacity), L("SyncTip"));
+        Flag(nameof(c.ScaleGlobalOpacity), c.ScaleGlobalOpacity, "ScaleTip");
+        Row("Mode", nameof(c.GlobalOpacityScale), Label(nameof(c.GlobalOpacityScale)), Percent(c.GlobalOpacityScale), L("ScaleTip"));
         Flag(nameof(c.DebugMode), c.DebugMode, "DebugTip");
         Flag(nameof(c.IncludeAttachedDrawLayers), c.IncludeAttachedDrawLayers, "AttachedTip");
-        Flag(nameof(c.PreferFinalOpacity), c.PreferFinalOpacity, "FinalTip");
+        Flag(nameof(c.PreferFinalOpacity), c.PreferFinalOpacity, "FinalTip", L("FinalLabel"));
         Flag(nameof(c.ForceAbsoluteOpacity), c.ForceAbsoluteOpacity, "AbsoluteTip", L("AbsoluteLabel"));
         bool attached = ModContent.GetInstance<AppearanceDrawHooks>().AttachedAvailable;
         Flag("AttachedAvailable", attached, "HookTip", L("AttachedAvailable"));
@@ -111,6 +115,10 @@ internal sealed class OpacityStatistics : ModSystem
         Multiplier("WeaponsAndTravel", nameof(c.MountAppearance), c.MountAppearance);
         Multiplier("WeaponsAndTravel", nameof(c.GrapplingHooks), c.GrapplingHooks);
 
+        Row("Map", nameof(c.InvisibleMapOpacity), Label(nameof(c.InvisibleMapOpacity)),
+            Percent(c.EffectiveOpacity(c.InvisibleMapOpacity, portrait: true)),
+            L("Configured") + ": " + Percent(c.InvisibleMapOpacity) + "\n" + L("MapOpacityTip"));
+
         Rule("Classification", nameof(c.OrbitalTypes), c.OrbitalTypes?.Count ?? 0);
         Rule("Classification", nameof(c.AuraTypes), c.AuraTypes?.Count ?? 0);
         Rule("Classification", nameof(c.WeaponProjectileTypes), c.WeaponProjectileTypes?.Count ?? 0);
@@ -131,8 +139,8 @@ internal sealed class OpacityStatistics : ModSystem
     internal static string StatusSummary()
     {
         var c = ModContent.GetInstance<OpacityConfig>();
-        string Line(string label, string value) => label + ": [c/BDA3F5:" + value + "]";
-        string P(int value) => Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, value));
+        string Line(string label, string value) => "[c/E3C989:" + label + ":] [c/BDA3F5:" + value + "]";
+        string P(int value) => Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, c.EffectiveOpacity(value)));
         string player = L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
             c.ForceAbsoluteOpacity, AppearanceDrawHooks.FinalPlayerAvailable));
         string projectile = L(OpacityStatisticsPolicy.DrawMode(c.Enabled, c.PreferFinalOpacity,
@@ -153,7 +161,15 @@ internal sealed class OpacityStatistics : ModSystem
         var accent = new Color(189, 163, 245);
         Main.NewText("[OTC]", accent);
         Main.NewText(L("Title"), accent);
+        string section = null;
         foreach (var row in GetRows())
-            Main.NewText(row[2] + ": " + row[3], accent);
+        {
+            if (section != row[1])
+            {
+                section = row[1];
+                Main.NewText(section, accent);
+            }
+            Main.NewText(row[2] + ": " + row[3], Color.White);
+        }
     }
 }

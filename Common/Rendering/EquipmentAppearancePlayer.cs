@@ -91,10 +91,10 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null ||
             InvisiblePortraitSystem.IsCapture(ref drawInfo))
             return;
-        if (!forceAbsolute && config.EquipmentAppearance == 100 && config.HeadAppearance == 100 &&
-            config.BodyAppearance == 100 && config.LegAppearance == 100 &&
-            config.WeaponAppearance == 100 && config.MountAppearance == 100 &&
-            config.WingAppearance == 100 && config.ShoeAppearance == 100)
+        if (!forceAbsolute && config.EffectiveOpacity(config.EquipmentAppearance) == 100 && config.EffectiveOpacity(config.HeadAppearance) == 100 &&
+            config.EffectiveOpacity(config.BodyAppearance) == 100 && config.EffectiveOpacity(config.LegAppearance) == 100 &&
+            config.EffectiveOpacity(config.WeaponAppearance) == 100 && config.EffectiveOpacity(config.MountAppearance) == 100 &&
+            config.EffectiveOpacity(config.WingAppearance) == 100 && config.EffectiveOpacity(config.ShoeAppearance) == 100)
             return;
 
         var player = drawInfo.drawPlayer;
@@ -237,14 +237,14 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
 
     internal static int Multiplier(OpacityConfig config, AppearanceKind kind) => Math.Clamp(kind switch
     {
-        AppearanceKind.Wings => config.WingAppearance,
-        AppearanceKind.Shoes => config.ShoeAppearance,
-        AppearanceKind.Head => config.HeadAppearance,
-        AppearanceKind.Body => config.BodyAppearance,
-        AppearanceKind.Legs => config.LegAppearance,
-        AppearanceKind.Weapon => config.WeaponAppearance,
-        AppearanceKind.Mount => config.MountAppearance,
-        _ => config.EquipmentAppearance
+        AppearanceKind.Wings => config.EffectiveOpacity(config.WingAppearance),
+        AppearanceKind.Shoes => config.EffectiveOpacity(config.ShoeAppearance),
+        AppearanceKind.Head => config.EffectiveOpacity(config.HeadAppearance),
+        AppearanceKind.Body => config.EffectiveOpacity(config.BodyAppearance),
+        AppearanceKind.Legs => config.EffectiveOpacity(config.LegAppearance),
+        AppearanceKind.Weapon => config.EffectiveOpacity(config.WeaponAppearance),
+        AppearanceKind.Mount => config.EffectiveOpacity(config.MountAppearance),
+        _ => config.EffectiveOpacity(config.EquipmentAppearance)
     }, 0, 200);
 
     private static Texture2D Loaded(Asset<Texture2D> asset) =>

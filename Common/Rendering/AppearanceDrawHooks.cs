@@ -83,11 +83,11 @@ public sealed class AppearanceDrawHooks : ModSystem
         if (config.Enabled && config.IncludeAttachedDrawLayers && player != null)
         {
             bool force = config.ForceAbsoluteOpacity && FinalPlayerAvailable && info.shadow == 0f;
-            if (wings && player.wings > 0 && (config.WingAppearance != 100 || force))
+            if (wings && player.wings > 0 && (config.EffectiveOpacity(config.WingAppearance) != 100 || force))
                 kind = AppearanceKind.Wings;
-            else if (held && info.heldItem?.damage > 0 && (config.WeaponAppearance != 100 || force))
+            else if (held && info.heldItem?.damage > 0 && (config.EffectiveOpacity(config.WeaponAppearance) != 100 || force))
                 kind = AppearanceKind.Weapon;
-            else if (mount && player.mount != null && player.mount.Active && (config.MountAppearance != 100 || force))
+            else if (mount && player.mount != null && player.mount.Active && (config.EffectiveOpacity(config.MountAppearance) != 100 || force))
                 kind = AppearanceKind.Mount;
         }
 

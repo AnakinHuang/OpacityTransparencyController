@@ -8,9 +8,6 @@ namespace ProjectileEffectOpacity.Common.Status;
 // the series small icon, packaged as a normal tML asset.
 public sealed class OpacityStatusBuff : ModBuff
 {
-    // Local presentation capability, not a public Mod.Call API version.
-    internal const int SeriesTooltipContract = 1;
-
     public override void SetStaticDefaults()
     {
         Main.buffNoSave[Type] = true;
@@ -23,11 +20,11 @@ public sealed class OpacityStatusBuff : ModBuff
     public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
     {
         if (!OpacityStatistics.TryLocalPlayer(out Player player) || player.dead) return;
-        tip = OpacityStatistics.StatusSummary() + (string.IsNullOrEmpty(tip) ? "" : "\n" + tip);
+        tip = OpacityStatistics.StatusSummary() + (string.IsNullOrEmpty(tip) ? "" : "\n[c/AAAAAA:" + tip + "]");
     }
 
-    // Keep native drawing inherited: SBM rejects unreviewed PreDraw/PostDraw
-    // overrides even if they are passive diagnostics or disabled at runtime.
+    // Keep native drawing inherited; the native hover chain remains available
+    // both standalone and when SBM supplies the presentation shell.
 
     public override bool RightClick(int buffIndex)
     {

@@ -28,6 +28,51 @@ Configs: {
 			Tooltip: Enable local opacity adjustments. Status Buff and map positioning use separate switches.
 		}
 
+		SyncGlobalOpacity: {
+			Label: Synchronize global opacity
+			Tooltip:
+				'''
+				Default off. On sets all 18 base values to the global value.
+				Changing the global value keeps them synchronized within
+				their original limits. Off retains the last synchronized values.
+				Editing an individual value exits sync.
+				Does not change the master switch, exclusions or other settings.
+				'''
+		}
+
+		GlobalOpacity: {
+			Label: Global opacity (%)
+			Tooltip:
+				'''
+				Range 0–200%, default 100%, step 1%.
+				With sync on, set all 17 draw multipliers and the invisible
+				portrait directly. The portrait retains its 20–100% range.
+				With sync off, store the global value without changing others.
+				'''
+		}
+
+		ScaleGlobalOpacity: {
+			Label: Scale global opacity
+			Tooltip:
+				'''
+				Default off. Scale each base value by the global percentage.
+				Saved base values stay intact; off restores unscaled values.
+				With sync also on, synchronize the bases first, then scale.
+				Exclusions and original limits remain in effect.
+				'''
+		}
+
+		GlobalOpacityScale: {
+			Label: Global opacity scale (%)
+			Tooltip:
+				'''
+				Range 0–200%, default 100%, step 1%.
+				With scaling on, multiply each base by this percentage.
+				Round to a whole percent and clamp to the original range.
+				Invisible portrait: 20–100%; visible portrait and outline unchanged.
+				'''
+		}
+
 		IncludeAttachedDrawLayers: {
 			Label: Include attached draw layers
 			Tooltip:
@@ -39,13 +84,15 @@ Configs: {
 		}
 
 		PreferFinalOpacity: {
-			Label: Prefer final opacity pass
+			Label: "[c/F0A66E:Prefer final opacity pass]"
 			Tooltip:
 				'''
+				[c/F0A66E:［Performance warning］]
 				Apply our relative multiplier after native hook dispatch
 				where available. Off uses normal ordering unless force is on.
-				Cannot restore effects hidden by another mod or control
-				independent drawing.
+				[c/F0A66E:Cannot restore effects hidden by another mod]
+				[c/F0A66E:or control independent drawing.]
+				[c/F0A66E:May affect performance.]
 				'''
 		}
 
@@ -72,7 +119,7 @@ Configs: {
 				Show your native head portrait while actually invisible.
 				Applies to minimap, overlay and fullscreen map.
 				Independent of the opacity master and visible-map override.
-				Requires a supported tML build; off by default.
+				Requires a supported tML build; on by default.
 				Does not cancel invisibility or reveal other players.
 				'''
 		}
@@ -107,11 +154,13 @@ Configs: {
 		}
 
 		InvisibleMapPulse: {
-			Label: Invisible Portrait Pulse
+			Label: "[c/F0A66E:Invisible Portrait Pulse]"
 			Tooltip:
 				'''
+				[c/F0A66E:［Performance warning］]
 				Slowly vary only the invisible portrait's interior opacity.
 				The outline stays solid. Off by default.
+				[c/F0A66E:May affect performance.]
 				'''
 		}
 
@@ -441,6 +490,10 @@ Statistics: {
 	Unlock: Unlock
 	SourceMod: Source Mod:
 	Configured: Configured
+	FinalLabel: Prefer final opacity pass
+	SyncTip: Sync writes the base values; turning it off retains the last synchronized values.
+	ScaleTip: Scaling changes effective percentages only; base values remain intact.
+	MapOpacityTip: Requested invisible portrait interior opacity; independent of the draw master, pulse and outline.
 	AbsoluteLabel: Force absolute opacity
 	AttachedAvailable: Attached-layer hook available
 	FinalPlayerAvailable: Final player hook available
@@ -472,6 +525,7 @@ Statistics: {
 		Armor: Armor and vanity
 		Accessories: Accessories
 		WeaponsAndTravel: Weapons and travel
+		Map: Map portrait
 		Classification: Manual classification
 		Exclusions: Exclusions
 		Rules: Rule resolution
@@ -489,11 +543,9 @@ MapVisibility.SelfMarker: Self (Invisible)
 
 Welcome: {
 	Title: "[c/BDA3F5:［OTC］ Opacity & Transparency] [c/E3C989:Controller]"
-	Greeting: "Welcome! "
-	Separator: "; "
-	End: "."
+	Greeting: Welcome!
 	Status: Right-click the Status Buff to toggle statistics
 	Toggle: Press {0} to toggle statistics
 	Print: Press {0} to print statistics
-	Settings: adjust opacity and map appearance in Mod Configuration
+	Settings: Adjust opacity and map appearance in Mod Configuration
 }

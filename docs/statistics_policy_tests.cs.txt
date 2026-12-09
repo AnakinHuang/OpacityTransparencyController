@@ -1,3 +1,4 @@
+using ProjectileEffectOpacity.Common.Rendering;
 using System;
 using ProjectileEffectOpacity.Common.UI;
 using ProjectileEffectOpacity.Common.Status;
@@ -48,7 +49,7 @@ Check("first publish", StatusBuffPolicy.Due(false, 0, 0, StatusBuffPolicy.Publis
 Check("publish boundary", StatusBuffPolicy.Due(true, 10, 16, StatusBuffPolicy.PublishTicks) && !StatusBuffPolicy.Due(true, 10, 15, StatusBuffPolicy.PublishTicks));
 Check("retry boundary and rewind", StatusBuffPolicy.Due(true, 10, 40, StatusBuffPolicy.RetryTicks) && !StatusBuffPolicy.Due(true, 10, 39, StatusBuffPolicy.RetryTicks) && StatusBuffPolicy.Due(true, 10, 9, StatusBuffPolicy.RetryTicks));
 Check("map local alive invisible", InvisibleMapPolicy.ShouldDraw(true, true, true, true, true));
-Check("map default disabled", !InvisibleMapPolicy.ShouldDraw(false, true, true, true, true));
+Check("map explicit disabled", !InvisibleMapPolicy.ShouldDraw(false, true, true, true, true));
 Check("map disabled", !InvisibleMapPolicy.ShouldDraw(true, false, true, true, true));
 Check("map not local active", !InvisibleMapPolicy.ShouldDraw(true, true, false, true, true));
 Check("map dead", !InvisibleMapPolicy.ShouldDraw(true, true, true, false, true));
@@ -89,3 +90,25 @@ Check("visible alpha independent", Near(InvisibleMapPolicy.PortraitAlpha(false, 
 Check("invisible alpha unchanged", Near(InvisibleMapPolicy.PortraitAlpha(true, 55, true, 90), .385f));
 if (passed != 71) throw new Exception($"Unexpected OTC policy cases: {passed}/71");
 Console.WriteLine($"OTC statistics, status and map policy: {passed}/71 PASS");
+
+passed = 0;
+Check("sync ordinary zero", GlobalOpacityPolicy.Clamp(0) == 0);
+Check("sync ordinary upper", GlobalOpacityPolicy.Clamp(200) == 200);
+Check("sync portrait lower", GlobalOpacityPolicy.Clamp(0, true) == 20);
+Check("sync portrait upper", GlobalOpacityPolicy.Clamp(200, true) == 100);
+Check("sync bounds malformed", GlobalOpacityPolicy.Clamp(int.MinValue) == 0 && GlobalOpacityPolicy.Clamp(int.MaxValue) == 200);
+Check("scale off preserves basis", GlobalOpacityPolicy.Scale(55, false, 0) == 55 && GlobalOpacityPolicy.Scale(55, false, 200, true) == 55);
+Check("scale neutral", GlobalOpacityPolicy.Scale(65, true, 100) == 65);
+Check("scale down", GlobalOpacityPolicy.Scale(80, true, 50) == 40);
+Check("scale up", GlobalOpacityPolicy.Scale(60, true, 150) == 90);
+Check("scale zero", GlobalOpacityPolicy.Scale(200, true, 0) == 0);
+Check("scale cap", GlobalOpacityPolicy.Scale(200, true, 200) == 200);
+Check("scale round half up", GlobalOpacityPolicy.Scale(25, true, 50) == 13);
+Check("scale invalid bounded", GlobalOpacityPolicy.Scale(int.MaxValue, true, int.MaxValue) == 200 && GlobalOpacityPolicy.Scale(int.MinValue, true, int.MinValue) == 0);
+Check("portrait lower after scaling", GlobalOpacityPolicy.Scale(55, true, 0, true) == 20);
+Check("portrait upper after scaling", GlobalOpacityPolicy.Scale(80, true, 200, true) == 100);
+Check("sync then scale ordinary", GlobalOpacityPolicy.Scale(GlobalOpacityPolicy.Clamp(150), true, 50) == 75);
+Check("sync then scale portrait", GlobalOpacityPolicy.Scale(GlobalOpacityPolicy.Clamp(150, true), true, 50, true) == 50);
+Check("scale off restores base not cumulative", GlobalOpacityPolicy.Scale(80, false, 200) == 80 && GlobalOpacityPolicy.Scale(80, true, 50) == 40 && GlobalOpacityPolicy.Scale(80, true, 50) == 40);
+if (passed != 18) throw new Exception($"Unexpected OTC global opacity cases: {passed}/18");
+Console.WriteLine($"OTC global opacity policy: {passed}/18 PASS");
