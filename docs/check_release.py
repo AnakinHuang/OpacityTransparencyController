@@ -345,6 +345,8 @@ require("42 rows" in read("docs/api_public_v1.md") and "publish 42 rows" in read
 require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
 require("ReadOnlyStatisticsLayout.GroupRows" in read("Common/UI/OpacityStatisticsUIState.cs") and "ReadOnlyStatisticsLayout.Section" in read("Common/UI/OpacityStatisticsUIState.cs") and "Height.Set(64, 0)" in stat_row, "F.2 full read-only layout")
 
+require('"RegisterScalarEditor", Mod, typeof(MapBorderColorElement), typeof(Color)' in read("Common/LiveConfigCompatibility.cs"), "F.4 native map RGB scalar registration")
+
 for error in errors:
     print("ERROR:", error)
 if errors:

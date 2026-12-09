@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using System;
 using ProjectileEffectOpacity.Common.UI;
 using Terraria;
@@ -20,6 +21,18 @@ public sealed class LiveConfigCompatibility : ModSystem
         catch (Exception ex)
         {
             Mod.Logger.Warn("[OTC] LMC optional scalar registration unavailable: " + ex.GetType().Name);
+        }
+        // RGB map border editor uses the same native scalar Color contract.
+        // Independent failure boundary: integer editor/panel still register.
+        try
+        {
+            if (lmc.Call("GetScalarEditorApiVersion") is int colorVersion && colorVersion == 1 &&
+                lmc.Call("RegisterScalarEditor", Mod, typeof(MapBorderColorElement), typeof(Color)) is not true)
+                Mod.Logger.Warn("[OTC] LMC map border color editor registration rejected");
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warn("[OTC] LMC optional color registration unavailable: " + ex.GetType().Name);
         }
         try
         {
