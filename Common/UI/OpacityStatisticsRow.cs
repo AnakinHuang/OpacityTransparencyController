@@ -18,10 +18,10 @@ internal sealed class OpacityStatisticsRow : UIElement
     internal OpacityStatisticsRow()
     {
         Width.Set(0, 1);
-        Height.Set(54, 0);
-        value.Top.Set(27, 0);
-        Append(name);
-        Append(value);
+        Height.Set(64, 0);
+        SetPadding(5);
+        Append(AnakinsQoL.Internal.ReadOnlyStatisticsLayout.Band(name, 0, 27));
+        Append(AnakinsQoL.Internal.ReadOnlyStatisticsLayout.Band(value, 27, 27));
     }
 
     internal void SetRow(string[] row)
@@ -50,6 +50,6 @@ internal sealed class OpacityStatisticsRow : UIElement
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
-        if (IsMouseHovering) HudTooltipText.ShowWithHeadings("[c/E3C989:" + Plain(label) + "]\n" + Plain(formatted) + (string.IsNullOrEmpty(tip) ? "" : "\n" + Plain(tip)), "", "");
+        if (IsMouseHovering) HudTooltipText.ShowWithHeadings("[c/E3C989:" + Plain(label) + "]\n[c/BDA3F5:" + Plain(formatted) + "]" + (string.IsNullOrEmpty(tip) ? "" : "\n" + Plain(tip)), "", "");
     }
 }

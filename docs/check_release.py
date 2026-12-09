@@ -248,7 +248,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "3c607d630646b8a0c0f1929ae69d2d3446e83ad3", "Canonical five-mod standard blob")
+require(standard_hash == "f79c7c875c4089b9aab118b2e74c7316443e8f2f", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -343,6 +343,8 @@ require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.Populat
 require("42 rows" in read("docs/api_public_v1.md") and "publish 42 rows" in read("docs/status_buff_consumer.md") and
         "All five percentage-query paths" in read("docs/api_opacity_v1.md"), "Current V1 documentation")
 require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
+require("ReadOnlyStatisticsLayout.GroupRows" in read("Common/UI/OpacityStatisticsUIState.cs") and "ReadOnlyStatisticsLayout.Section" in read("Common/UI/OpacityStatisticsUIState.cs") and "Height.Set(64, 0)" in stat_row, "F.2 full read-only layout")
+
 for error in errors:
     print("ERROR:", error)
 if errors:

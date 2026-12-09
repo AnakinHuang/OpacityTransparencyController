@@ -214,7 +214,7 @@ internal sealed class OpacityStatisticsUIState : UIState
 
     private void Refresh()
     {
-        string[][] rows = OpacityStatistics.GetRows();
+        string[][] rows = AnakinsQoL.Internal.ReadOnlyStatisticsLayout.GroupRows(OpacityStatistics.GetRows());
         string culture = Terraria.Localization.Language.ActiveCulture.Name;
         bool cultureChanged = culture != cultureName;
         if (cultureChanged)
@@ -239,18 +239,20 @@ internal sealed class OpacityStatisticsUIState : UIState
             ids.Clear();
             sections.Clear();
             string group = null;
+            bool afterGroup = false;
             foreach (string[] row in rows)
             {
                 if (group != row[1])
                 {
                     group = row[1];
-                    entries.Add(new ReadOnlySection(group));
+                    if (!string.IsNullOrEmpty(group)) entries.Add(AnakinsQoL.Internal.ReadOnlyStatisticsLayout.Section(new ReadOnlySection(group), afterGroup));
                 }
                 var text = new OpacityStatisticsRow();
                 entries.Add(text);
                 values.Add(text);
                 ids.Add(row[0]);
                 sections.Add(row[1]);
+                afterGroup = true;
             }
         }
         for (int i = 0; i < rows.Length; i++)
