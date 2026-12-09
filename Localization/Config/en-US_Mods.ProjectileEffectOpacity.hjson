@@ -20,12 +20,20 @@ Configs: {
 
 		ShowWelcomeMessage: {
 			Label: Show welcome message
-			Tooltip: Default on. Show a short entry guide on entering a world, independently of Debug Mode.
+			Tooltip:
+				'''
+				Default on. Show a short entry guide on entering a world.
+				Independent of debug mode.
+				'''
 		}
 
 		Enabled: {
 			Label: Enable opacity control (master switch)
-			Tooltip: Enable local opacity adjustments. Status Buff and map positioning use separate switches.
+			Tooltip:
+				'''
+				Default on. Enable local opacity adjustments.
+				Status Buff and map positioning use separate switches.
+				'''
 		}
 
 		SyncGlobalOpacity: {
@@ -85,6 +93,7 @@ Configs: {
 			Label: Enable attached draw layer control
 			Tooltip:
 				'''
+				Default on.
 				Include child layers of wings, held items and mounts.
 				May include related effects attached to those layers.
 				Turn off to use registered texture matching only.
@@ -96,6 +105,7 @@ Configs: {
 			Tooltip:
 				'''
 				[c/F0A66E:［Performance warning］]
+				Default off.
 				Apply our relative multiplier after native hook dispatch
 				where available. Off uses normal ordering unless force is on.
 				[c/F0A66E:Cannot restore effects hidden by another mod]
@@ -136,7 +146,8 @@ Configs: {
 			Label: Invisible portrait opacity (%)
 			Tooltip:
 				'''
-				Set the portrait interior opacity (20–100%, default 55%).
+				Range 20–100%, default 55%, step 1%.
+				Set the portrait interior opacity.
 				Does not affect the outline or the visible-state portrait.
 				Pulsing never exceeds this limit.
 				'''
@@ -158,6 +169,7 @@ Configs: {
 				Default: [c/BDA3F5:#BDA3F5].
 				Set the inner outline RGB; outer outline stays black.
 				Always opaque; active only with the invisible outline enabled.
+				RGB channels: 0–255, step 1; alpha stays opaque.
 				'''
 		}
 
@@ -176,6 +188,7 @@ Configs: {
 			Label: Override visible map portrait
 			Tooltip:
 				'''
+				Default off.
 				Off: retain native map behavior while not invisible.
 				On: show your native head portrait at full opacity with
 				a custom outline, including on the overlay map.
@@ -191,6 +204,7 @@ Configs: {
 				Default: [c/FFFFFF:#FFFFFF].
 				Set the visible-state inner outline RGB; outer stays black.
 				Always opaque; requires the visible-map override.
+				RGB channels: 0–255, step 1; alpha stays opaque.
 				'''
 		}
 
@@ -198,10 +212,10 @@ Configs: {
 			Label: Minions and sentries
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of minions and sentries.
-				100% preserves normal drawing;
-				above 100% amplifies supported RGBA colors up to
-				saturation.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -209,10 +223,10 @@ Configs: {
 			Label: Pets
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of ordinary pets.
-				100% preserves normal drawing;
-				above 100% amplifies supported RGBA colors up to
-				saturation.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -220,10 +234,10 @@ Configs: {
 			Label: Light pets
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Visual opacity only; emitted light is unchanged.
-				100% preserves normal drawing;
-				above 100% amplifies supported RGBA colors up to
-				saturation.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -231,10 +245,10 @@ Configs: {
 			Label: Own friendly projectiles
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of local friendly projectiles.
-				100% preserves normal drawing;
-				above 100% amplifies supported RGBA colors up to
-				saturation.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -242,10 +256,10 @@ Configs: {
 			Label: Other players' friendly projectiles
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of remote friendly projectiles.
-				100% preserves normal drawing;
-				above 100% amplifies supported RGBA colors up to
-				saturation.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -253,9 +267,11 @@ Configs: {
 			Label: Accessory orbitals
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Automatic: accessory-sourced projectiles, subject to priority.
 				Manual: Orbital projectile types.
-				100% preserves native drawing; above 100% amplifies colors.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -263,9 +279,11 @@ Configs: {
 			Label: Aura and shield projectiles
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Automatic: eligible zero-damage friendly or buff projectiles.
 				Manual: Aura projectile types.
-				100% preserves native drawing; above 100% amplifies colors.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -273,10 +291,10 @@ Configs: {
 			Label: Hostile projectiles
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Keep at 100 for combat visibility.
-				100% preserves normal drawing;
-				above 100% amplifies supported RGBA colors up to
-				saturation.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -284,8 +302,11 @@ Configs: {
 			Label: Head armor and vanity
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of registered head armor and vanity textures.
 				Hidden skin or hair is not reconstructed.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -293,8 +314,11 @@ Configs: {
 			Label: Body armor and vanity
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of registered torso and arm armor textures.
 				Hidden skin is not reconstructed.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -302,8 +326,11 @@ Configs: {
 			Label: Leg armor and vanity
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of registered leg armor and vanity textures.
 				Hidden skin is not reconstructed.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -311,9 +338,11 @@ Configs: {
 			Label: Accessory appearance
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Automatic: registered visible accessory textures.
 				Wings, footwear and armor have separate controls.
-				100% preserves native drawing; above 100% amplifies colors.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -321,9 +350,11 @@ Configs: {
 			Label: Wing appearance
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Automatic: registered wings and supported child layers.
 				Equipment exclusions also protect shared wing slots.
-				100% preserves native drawing; above 100% amplifies colors.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -331,9 +362,11 @@ Configs: {
 			Label: Footwear appearance
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Automatic: registered shoe and boot accessory textures.
 				Leg armor and vanity legwear use their own setting.
-				100% preserves native drawing; above 100% amplifies colors.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -341,10 +374,12 @@ Configs: {
 			Label: Held weapons
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Automatic: damaging held items and recognized holdouts.
 				Manual: Weapon projectile types.
 				Damaging tools can qualify; independent effects may remain.
-				100% preserves native drawing; above 100% amplifies colors.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -352,8 +387,11 @@ Configs: {
 			Label: Mount appearance
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Opacity of registered mount textures and supported layers.
 				Does not change mount movement or stats.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -361,10 +399,12 @@ Configs: {
 			Label: Grappling hooks
 			Tooltip:
 				'''
+				Range 0–200%, default 100%, step 1%.
 				Automatic: native hook AI style.
 				Manual: Grappling hook types.
 				Native chains hide at 0%; partial chain opacity may differ.
-				100% preserves native drawing; above 100% amplifies colors.
+				In relative mode, 100% preserves normal drawing;
+				above 100% amplifies supported draw colors up to saturation.
 				'''
 		}
 
@@ -447,9 +487,11 @@ Configs: {
 			Label: Show status Buff
 			Tooltip:
 				'''
-				Show the native status Buff shortcut to opacity statistics.
-				Uses one native slot; waits for a free slot when full.
+				Default on. Show a status Buff shortcut
+				to local opacity statistics.
+				Uses one native Buff slot; waits for a free slot when full.
 				Right-click to open or close the statistics window.
+				Provides no gameplay bonuses.
 				Independent of the opacity master switch.
 				'''
 		}
@@ -484,8 +526,8 @@ Diagnostics: {
 }
 
 Keybinds: {
-	PrintOpacityStatistics.DisplayName: Print Opacity Statistics
-	ToggleOpacityStatistics.DisplayName: Toggle Opacity Statistics
+	PrintOpacityStatistics.DisplayName: Print opacity statistics
+	ToggleOpacityStatistics.DisplayName: Toggle opacity statistics window
 }
 
 Statistics: {
@@ -551,8 +593,8 @@ MapVisibility.SelfMarker: Self (Invisible)
 Welcome: {
 	Title: "[c/BDA3F5:［OTC］ Opacity & Transparency] [c/E3C989:Controller]"
 	Greeting: Welcome!
-	Status: Right-click the Status Buff to toggle statistics
-	Toggle: Press {0} to toggle statistics
+	Status: Right-click the status Buff to toggle the statistics window
+	Toggle: Press {0} to toggle the statistics window
 	Print: Press {0} to print statistics
 	Settings: Adjust opacity and map appearance in Mod Configuration
 }
