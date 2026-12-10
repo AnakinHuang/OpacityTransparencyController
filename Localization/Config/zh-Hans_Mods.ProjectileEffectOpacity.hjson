@@ -6,8 +6,8 @@ Configs: {
 
 		Headers: {
 			General: "[i:509] 常规设置"
-			MapVisibility: "[i:3099] 隐身地图头像"
-			VisibleMapAppearance: "[i:3099] 非隐身地图头像"
+			MapVisibility: "[i:297] 隐身地图头像"
+			VisibleMapAppearance: "[i:893] 非隐身地图头像"
 			Projectiles: "[i:184] 弹幕与特效"
 			Armor: "[i:90] 盔甲与时装"
 			Accessories: "[i:493] 饰品、翅膀与鞋靴"
@@ -15,7 +15,7 @@ Configs: {
 			ManualClassification: "[i:149] 手动弹幕分类"
 			Exclusions: "[i:156] 外观与弹幕排除"
 			StatusDisplay: "[i:395] 状态显示"
-			Diagnostics: "[i:3099] 调试诊断"
+			Diagnostics: "[i:3123] 调试诊断"
 		}
 
 		ShowWelcomeMessage: {

@@ -272,7 +272,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "8eb7a5eec70315ac6f9ec4126f240651ed5c018e", "Canonical five-mod standard blob")
+require(standard_hash == "bf5a1e552604c883cf4e6bd21d1f5008b229817b", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -282,7 +282,7 @@ ordered_config = read("OpacityConfig.cs")
 require(ordered_config.rfind('[Header("StatusDisplay")]') < ordered_config.rfind('[Header("Diagnostics")]') and ordered_config.rfind('[Header("Diagnostics")]') == ordered_config.rfind("[Header(") and ordered_config.index("public bool DebugMode") > ordered_config.index("public bool ShowStatusBuff"), "Shared final status and diagnostics sections")
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
-    require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc and "Configs.OpacityConfig.Headers.Diagnostics" in keys(lang), lang + ": shared icons and diagnostics header")
+    require('Diagnostics: "[i:3123]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc and "Configs.OpacityConfig.Headers.Diagnostics" in keys(lang), lang + ": shared icons and diagnostics header")
 
 require(all(t in diagnostics for t in ('[OTC][DEBUG] report=', 'Header("Settings")', 'Header("Samples")', "now - lastReport < 120", "(seen & bit) != 0", "nameof(config.ShowStatusBuff)", "OpacityRuleCache.ProjectilesPrepared(config)", "OpacityRuleCache.EquipmentPrepared(config)", '"N/A"')) and
         "Main.NewText" not in diagnostics and "OpacityRuleCache.PrepareProjectiles(" not in diagnostics and
@@ -375,9 +375,13 @@ typed_raw = (root / "Common/UI/StatisticsRows.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(typed_raw)).encode() + b"\0" + typed_raw).hexdigest() == "ad5ac30f1b7da341b78a1c86550a9796f988ac37", "Shared V2 statistics source")
 require("GetStatisticsApiVersionV2" in public_api and "GetStatisticsRowsV2" in public_api, "Additive V2 statistics")
 require("NativeIntegerPrecision.Attach" in read("Common/UI/MapBorderColorElement.cs") and "ChannelHeight = 66" in read("Common/UI/NativeCustomEditorLayout.cs"), "Native RGB precision rows")
-for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "584bb7703e75ade7703c477815e79df2fa27e304"), ("Common/UI/IntegerPrecisionPolicy.cs", "d1b97fc832b3c71988073bd78a862f760766ff43"), ("Common/UI/NativePrecisionLabel.cs", "dbf18e2f02b432643682bf3c832f4f0651710c9b")):
+for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "4d823604dc55adc60d6ba30d98954f41e90ebfd1"), ("Common/UI/IntegerPrecisionPolicy.cs", "d1b97fc832b3c71988073bd78a862f760766ff43"), ("Common/UI/NativePrecisionLabel.cs", "dbf18e2f02b432643682bf3c832f4f0651710c9b")):
     raw = (root / rel).read_bytes()
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
+from native_section_contract import audit_native_sections
+contract_raw = (root / "docs/native_section_contract.py").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
+errors.extend(audit_native_sections(root, "ProjectileEffectOpacity"))
 for error in errors:
     print("ERROR:", error)
 if errors:

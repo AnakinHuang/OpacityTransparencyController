@@ -6,8 +6,8 @@ Configs: {
 
 		Headers: {
 			General: "[i:509] General"
-			MapVisibility: "[i:3099] Invisible map portrait"
-			VisibleMapAppearance: "[i:3099] Visible map portrait"
+			MapVisibility: "[i:297] Invisible map portrait"
+			VisibleMapAppearance: "[i:893] Visible map portrait"
 			Projectiles: "[i:184] Projectile effects"
 			Armor: "[i:90] Armor and vanity"
 			Accessories: "[i:493] Accessories, wings and footwear"
@@ -15,7 +15,7 @@ Configs: {
 			ManualClassification: "[i:149] Manual projectile classification"
 			Exclusions: "[i:156] Appearance and projectile exclusions"
 			StatusDisplay: "[i:395] Status display"
-			Diagnostics: "[i:3099] Diagnostics"
+			Diagnostics: "[i:3123] Diagnostics"
 		}
 
 		ShowWelcomeMessage: {
