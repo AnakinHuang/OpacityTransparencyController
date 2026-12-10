@@ -9,11 +9,11 @@
 
 ![Version](https://img.shields.io/badge/version-v4.1.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update complete. / 最终维护者验收已完成，工坊更新完成。
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
-[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [📦 Releases](https://github.com/AnakinHuang/OpacityTransparencyController/releases) / [💬 Issues](https://github.com/AnakinHuang/OpacityTransparencyController/issues) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/OpacityTransparencyController/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 [English](#english) / [简体中文](#simplified-chinese) / [Screenshots / 游戏截图](#screenshots)
 
@@ -57,7 +57,7 @@ The eight projectile categories are minions/sentries, pets, light pets, own frie
 
 Right-click the Status Buff to toggle statistics or bind the print/toggle shortcuts in Controls. The Buff waits for a free native slot, grants no gameplay bonuses and is independent of the opacity master. With [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384), eligible scalars can be edited live and registered statistics viewed read-only. Complex lists and unregistered custom RGB editors remain native in Safe mode.
 
-### 🛠️ Compatibility
+### 🛠️ Stability & Compatibility
 
 - **Relative mode:** Affects supported drawing colors only, not damage, AI, collision, Buffs, emitted light or equipment function. 101-200% does not mean alpha above 100%. Other mods, lighting, blend state and shaders can change the visible result.
 - **Performance warning - Prefer final opacity pass / invisible portrait pulse:** Both default off. Final relative opacity runs after native hook dispatch where available; it cannot restore missing draws or control independent drawing. Both options may affect performance.
@@ -108,7 +108,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 右键状态 Buff 切换统计窗口，或在控制设置绑定输出及切换统计窗口快捷键。状态 Buff 等待原生空闲栏位，不提供额外属性，独立于不透明度总开关。通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 可实时编辑符合条件的标量设置并查看已注册的只读统计；安全模式下复杂列表及未注册自定义 RGB 控件仍在原生设置中编辑。
 
-### 🛠️ 兼容性
+### 🛠️ 稳定性与兼容性
 
 - **相对倍率：**仅影响受支持绘制颜色，不改变伤害、AI、碰撞、Buff、照明或装备功能。101-200% 并非 Alpha 超过 100%。其他模组、光照、混合状态及 Shader 均可能影响实际画面。
 - **性能警告 - 优先应用最终倍率 / 隐身头像呼吸效果：**均默认关闭。最终相对倍率在可用时于原生 Hook 调度之后应用，不能恢复缺失绘制或控制独立自绘；两项设置均可能影响性能。
@@ -166,10 +166,10 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 [View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)
-- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368)
+- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter)
+- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [💻 GitHub](https://github.com/AnakinHuang/LiveModConfig)
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) / [💻 GitHub](https://github.com/AnakinHuang/SummonBuffManager)
+- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) / [💻 GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch)
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 
