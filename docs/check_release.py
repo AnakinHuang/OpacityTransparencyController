@@ -202,8 +202,8 @@ require("Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Missing third-party not
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
-require("version-3.0.0-" in readme, "Historical released README badge retained until final publication")
-require("v4.1.0 Joint Validation Candidate" in readme, "Candidate notice (not a published version)")
+require("target-v4.1.1-" in readme and "v4.1.1 publication preparation" in readme, "Explicit staged release target")
+require("v4.1.0 Joint Validation Candidate" in readme and "not a published v4.1.1 package" in readme, "Accepted core notice; not a published version")
 if args.final:
     require(False, "Joint III acceptance, final assets and v4.1.1 publication metadata are pending")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
@@ -247,16 +247,32 @@ if args.final:
         require(name in readme, "Missing README icon reference " + name)
     for name in ("docs/releases/v1.0.0.md", "docs/releases/v1.0.1.md", "docs/releases/README.md"):
         require(bool(read(name).strip()), "Empty " + name)
-    expected = ["demo_en.png", "demo_zh.png", "settings_en.png", "settings_zh.png"]
-    seen = {}
-    for name in expected:
-        rel = "docs/screenshots/" + name
-        require(png_size(rel) is not None and rel in readme, "Missing screenshot/reference " + rel)
-        if (root / rel).is_file():
-            digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
-            if digest in seen:
-                require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
-            seen[digest] = name
+# Selected publication screenshots are required on this staging branch.
+expected = {
+    "screenshot_minion_opacity_example_en.png": "032400086a23c39c4c442a2dae5fb85ea5ab0130662fe3f58553505b63b924c9",
+    "screenshot_minion_opacity_example_zh.png": "1c16483714588599e3cab4c7239f99c7db0f592e448d7d929ff50776e80ac881",
+    "screenshot_map_portrait_en.png": "e3698500faa82d8614e81e10e8957362cf4eb00a18dbdacdb048e926ce451014",
+    "screenshot_map_portrait_zh.png": "c888a33973c3d60df3c700f95dac92100c157e65b6597a55cbfc3bc05fde093a",
+    "screenshot_statistics_rendering_policy_en.png": "253929d6efaa942e5d3e2114bea919aaf9fbce514ec3775dd573af20d576a244",
+    "screenshot_statistics_rendering_policy_zh.png": "5be5e2703ff32fdf9f09105ca42a13d8effe0125092e6c98019e4b846e73938f",
+    "screenshot_status_buff_en.png": "50136335b1bc6204593c14bd9f3dde701bae7e2bc920048f1193f92752b278a3",
+    "screenshot_status_buff_zh.png": "62829cb470ddaa9a5467f9b5cd0f273bd9a6f166bd50c397ccb522e3c85c413c",
+}
+seen = {}
+positions = []
+for name, expected_digest in expected.items():
+    rel = "docs/screenshots/" + name
+    require(png_size(rel) is not None and readme.count(rel) == 1, "Missing or repeated screenshot/reference " + rel)
+    if rel in readme:
+        positions.append(readme.index(rel))
+    if (root / rel).is_file():
+        digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+        require(digest == expected_digest, "Selected screenshot bytes differ: " + rel)
+        if digest in seen:
+            require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
+        seen[digest] = name
+require(positions == sorted(positions) and len(positions) == len(expected), "Selected screenshot order (EN then ZH)")
+require("THIRD_PARTY_NOTICES.md" in readme and "Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Third-party attribution retained")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -272,7 +288,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "bf5a1e552604c883cf4e6bd21d1f5008b229817b", "Canonical five-mod standard blob")
+require(standard_hash == "8a1fd0f62f7bd3a7dbbe80cc1f88128e76b2acab", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):

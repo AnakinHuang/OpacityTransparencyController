@@ -7,7 +7,8 @@ Use `Opacity & Transparency Controller vX.Y.Z - Update theme` and the same bilin
 | v1.0.0 | Opacity & Transparency Controller v1.0.0 - Initial Stable Release | [Notes](v1.0.0.md) |
 | v1.0.1 | Opacity & Transparency Controller v1.0.1 - Workshop Metadata & Visual Update | [Notes](v1.0.1.md) |
 | v2.0.1 | Opacity & Transparency Controller v2.0.1 - Series Integration | [Notes](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/RELEASE_NOTES.md) |
-| v3.0.0 | Opacity & Transparency Controller v3.0.0 - Equipment Appearance & Diagnostics | [Candidate notes](../../RELEASE_NOTES.md) |
+| v3.0.0 | Opacity & Transparency Controller v3.0.0 - Equipment Appearance & Diagnostics | [Archived notes](v3.0.0.md) |
+| v4.1.1 | Opacity & Transparency Controller v4.1.1 - Series Consolidation (preparation) | [Current notes](../../RELEASE_NOTES.md) |
 
 ## Repository About description
 

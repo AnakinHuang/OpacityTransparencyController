@@ -1,4 +1,6 @@
-# Opacity & Transparency Controller v3.0.0 - Equipment Appearance & Diagnostics
+# Opacity & Transparency Controller v4.1.1 - Series Consolidation
+
+> Publication preparation / 正式发行准备 — accepted v4.1.0 core; final v4.1.1 package and publication gates remain pending.
 
 **Your effects. Your control.**
 
@@ -6,42 +8,36 @@
 
 ## ✨ What's new
 
-- Native localized sections, separate wing and footwear opacity, mount item exclusions and read-only Opacity API v1.
-- Expand to seventeen independent opacity controls: the original eight projectile categories, accessories/wings/footwear, head/body/leg armor and vanity, held weapons, mounts and grappling hooks (0-200%, step 1%, default 100%).
-- Generic attached player draw-layer matching, including custom wings and held-item glow layers; optional final relative opacity pass (off by default).
-- Add item-based equipment, weapon and mount exclusions, plus manual weapon and hook projectile types. Shared visual slots are preserved; existing manual projectile rules retain precedence.
-- Add local Debug Mode (off by default), with amethyst, standalone [OTC] headings and bounded first-observation reports.
-- Cache resolved definition rules on native config changes; keep the native projectile preview, client-only operation and optional Live Mod Config scalar editing.
+- Consolidate 17 independent drawing controls, native precision input, four manual classification lists and four exclusions.
+- Global synchronization and overall scaling cover 18 bases with independent limits and preserve the map/Status Buff switches.
+- Independent local invisible and visible map portraits, RGB outlines and optional pulse on validated native builds; native fallback.
+- Default-on Status Buff, 42 read-only statistics, independent statistics window and optional LMC/SBM integration; retain V1 and additive V2 contracts.
+- Clarify relative/final/force rendering policies, warnings and requested-versus-observed values; unify native localization and Icon v2, curated screenshots and publication documents.
 
 ## 🇨🇳 中文更新日志
 
-- 原生双语分区、独立翅膀及鞋靴倍率、坐骑物品排除和只读 Opacity API v1。
-- 扩展至十七项独立不透明度控制：原八项弹幕分类、饰品、翅膀及鞋靴、头部/身体/腿部盔甲与时装、手持武器、坐骑及钩爪（0-200%，步进 1%，默认 100%）。
-- 通用附属玩家绘制层识别，支持自定义翅膀及手持发光层；可选最终相对倍率（默认关闭）。
-- 新增装备、武器及坐骑物品排除，以及武器、钩爪手动弹幕类型；共享外观槽一起保留，原有手动弹幕规则优先。
-- 新增本地调试模式（默认关闭），紫水晶色独占首行 [OTC] 标识及限频的首次采样报告。
-- 原生配置变化时刷新类型规则缓存；保留原生弹幕预览、纯客户端机制及可选 Live Mod Config 标量编辑。
+- 整合 17 项独立绘制控制、原生精确输入、四项手动分类及四项排除列表。
+- 全局同步调整及整体倍率缩放涵盖 18 项基准值，各自保留范围，地图及状态 Buff 开关独立。
+- 受验证的原生版本支持独立隐身与非隐身自身地图头像、RGB 描边及可选呼吸效果，不可用时保留原版行为。
+- 默认开启状态 Buff、42 项只读统计、独立统计窗口及可选 LMC/SBM 联动；保留 V1 和增量式 V2 协议。
+- 明确相对倍率、最终倍率及强制模式的风险与请求值/观察值区别；统一原生本地化、Icon v2、精选截图及发行文档。
 
 ## 🛠️ Compatibility / 兼容性
 
-Client-only. Seventeen relative multipliers, 100% neutral. Standard registered equipment textures and known armor glow masks are supported; arbitrary custom layers, shader output and particles may differ. Native hidden skin is not reconstructed. Shared visual slots are excluded together. No new dependencies or packets. Native item picker for equipment, weapon and mount exclusions; animated enlarged previews remain projectile-only.
+Client-only; no additional dependencies. Preserve the native identity `ProjectileEffectOpacity` and existing configuration keys. Relative 100% is neutral; force absolute mode is experimental and may override alpha/dyes at 100%. Final hooks and map capture are build-dependent; unavailable paths retain the supported fallback. Map portraits are local only; no gameplay/network changes. Exclusions win; no universal compatibility or performance guarantee.
 
-纯客户端，十七项相对倍率，100% 保留原样。支持注册装备纹理和已知盔甲发光层；自绘层、着色器及粒子可能不受影响。不会重绘被原版隐藏的皮肤。共享外观槽一起排除，装备列表使用原生物品选择器，放大动画预览仍仅用于弹幕列表。
+纯客户端，无额外前置依赖。保留原生内部名称 `ProjectileEffectOpacity` 及原有配置键。相对倍率 100% 为中性；实验性强制绝对不透明度可能在 100% 覆盖 Alpha/染料。最终 Hook 与地图捕获依赖受支持版本，不可用时回退对应路径。地图头像仅本地自身显示，不改变游戏机制或网络。排除规则优先，不保证兼容所有模组或性能表现。
 
-[Technical review / 技术审查](docs/review_v3.0.0.md) / [Changelog / 更新日志](CHANGELOG.md) / [License / 许可](LICENSE)
+## 📦 Installation / 安装
 
-Development candidate; final build, game tests, package and publication pending. / 开发候选版，待实机验证及发行。
+[Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [Published releases / 已发行版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases)
 
-[GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+Subscribe and enable, or install a matching published `.tmod`. / 订阅后启用，或手动安装对应已发行编译包。
 
-Custom layer coverage is limited to recognized subtrees and textures. Hook chains are hidden at 0%, but partial chain opacity is not guaranteed. Final relative opacity is optional, off by default, and cannot resurrect hidden draws. Earlier candidate's combined equipment value now applies to accessories only; new armor/weapon/mount/hook controls default to 100%.
+## 🔗 Project links / 项目链接
 
-自绘层仅覆盖可识别子树和纹理。钩爪链条 0% 隐藏，中间倍率不保证；最终相对倍率默认关闭，不恢复已隐藏的绘制。旧候选版综合装备倍率现用于饰品，新倍率默认 100%。
+[GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) · [Issues / 反馈](https://github.com/AnakinHuang/OpacityTransparencyController/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/CHANGELOG.md) · [MIT License](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/LICENSE) · [Third-party notices / 第三方声明](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/THIRD_PARTY_NOTICES.md)
 
-### Experimental absolute opacity / 实验性绝对不透明度
+[Anakin's QoL Collection / 同系列模组合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-Experimental absolute draw alpha override (default off) automatically selects the final pass and bypasses dyes on matched primary player records. Exclusions win; arbitrary shaders and independent draws are not universally controlled.
-
-实验性绝对绘制 Alpha 覆盖（默认关闭）自动采用最终路径，并绕过匹配的玩家本体记录染料。排除优先；不保证控制任意 Shader 及独立绘制。
-
-100% is no longer neutral for identified draws in force mode; >100% amplifies RGB only. Unavailable final hooks fall back to the relative path. Fully transparent black, skipped drawing, texture alpha and custom GPU blend/effect output are not reconstructible by this color pass. / 强制模式下 100% 不再保证原样，高于 100% 只增强 RGB；最终 Hook 不可用时回退相对倍率。不恢复完全透明黑色、被跳过的绘制、纹理自身 Alpha 或任意 GPU 着色输出。
+Thanks to the tModLoader community and Fargo Team for inspiration and the MIT-licensed rendering approach. / 感谢 tModLoader 社区及 Fargo Team 带来的启发及 MIT 开源渲染实现。
