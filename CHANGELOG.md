@@ -1,6 +1,6 @@
 # 📋 Changelog
 
-## 4.1.1 - Series Consolidation (publication preparation)
+## 4.1.1 - Series Consolidation
 
 - Consolidate 17 independent drawing controls, native precision input, four manual classification lists and four exclusions.
 - Global synchronization and overall scaling cover 18 bases with independent limits and preserve the map/Status Buff switches.

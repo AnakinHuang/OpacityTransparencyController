@@ -8,7 +8,7 @@ Use `Opacity & Transparency Controller vX.Y.Z - Update theme` and the same bilin
 | v1.0.1 | Opacity & Transparency Controller v1.0.1 - Workshop Metadata & Visual Update | [Notes](v1.0.1.md) |
 | v2.0.1 | Opacity & Transparency Controller v2.0.1 - Series Integration | [Notes](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/RELEASE_NOTES.md) |
 | v3.0.0 | Opacity & Transparency Controller v3.0.0 - Equipment Appearance & Diagnostics | [Archived notes](v3.0.0.md) |
-| v4.1.1 | Opacity & Transparency Controller v4.1.1 - Series Consolidation (preparation) | [Current notes](../../RELEASE_NOTES.md) |
+| v4.1.1 | Opacity & Transparency Controller v4.1.1 - Series Consolidation | [Current notes](../../RELEASE_NOTES.md) |
 
 ## Repository About description
 
@@ -23,4 +23,4 @@ gh release edit v1.0.0 --repo AnakinHuang/OpacityTransparencyController --title 
 gh release edit v1.0.1 --repo AnakinHuang/OpacityTransparencyController --title "Opacity & Transparency Controller v1.0.1 - Workshop Metadata & Visual Update" --notes-file docs/releases/v1.0.1.md
 ```
 
-Do not change historical tags or binaries. The v2.0.1 tag and asset links in prepared notes become valid at publication. Publish only after the coordinated series gate.
+Do not change historical tags or binaries. The v2.0.1 tag and asset links in prepared notes become valid at publication. The v4.1.1 stable package has been accepted by the maintainer.
