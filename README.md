@@ -9,13 +9,13 @@
 
 ![Target version](https://img.shields.io/badge/target-v4.1.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 publication preparation / 正式发行准备** — v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
+> **v4.1.1 publication preparation / 正式发行准备** - v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
-[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [📦 Releases](https://github.com/AnakinHuang/OpacityTransparencyController/releases) · [💬 Issues](https://github.com/AnakinHuang/OpacityTransparencyController/issues) · [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [📦 Releases](https://github.com/AnakinHuang/OpacityTransparencyController/releases) / [💬 Issues](https://github.com/AnakinHuang/OpacityTransparencyController/issues) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) · [简体中文](#simplified-chinese) · [Screenshots / 游戏截图](#screenshots)
+[English](#english) / [简体中文](#simplified-chinese) / [Screenshots / 游戏截图](#screenshots)
 
 </div>
 
@@ -30,7 +30,7 @@ In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2
 
 ### ✨ Features
 
-- **Independent appearance:** 17 draw multipliers (0–200%, default 100%, step 1%) for projectile categories, armor and vanity, accessories, wings, footwear, held weapons, mounts and grappling hooks.
+- **Independent appearance:** 17 draw multipliers (0-200%, default 100%, step 1%) for projectile categories, armor and vanity, accessories, wings, footwear, held weapons, mounts and grappling hooks.
 - **Global control:** Synchronize all 18 base values (17 draw multipliers plus invisible portrait) or scale them without overwriting the saved bases. Separate master switch for drawing adjustments.
 - **Local map portraits:** See your own native head portrait while invisible; independent visible-state override, custom RGB outlines and optional invisible portrait pulse on supported builds.
 - **Flexible classification:** Four manual projectile lists, equipment/weapon/mount and projectile exclusions, optional attached-layer control and best-effort animated picker previews.
@@ -40,15 +40,15 @@ In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2
 
 ### 🎮 Getting started
 
-Open Mod Configuration → Opacity & Transparency Controller → Opacity settings. Start with the ordinary relative mode. At 100% the multiplier is neutral; 0% hides supported draws, 50% halves their draw-color multiplier and values above 100% amplify supported colors up to saturation. Keep hostile projectile visibility in mind when using global controls. These are requested draw multipliers, not measured pixel alpha.
+Open Mod Configuration -> Opacity & Transparency Controller -> Opacity settings. Start with the ordinary relative mode. At 100% the multiplier is neutral; 0% hides supported draws, 50% halves their draw-color multiplier and values above 100% amplify supported colors up to saturation. Keep hostile projectile visibility in mind when using global controls. These are requested draw multipliers, not measured pixel alpha.
 
 | Control | Default | Range / behavior |
 | --- | --- | --- |
 | Opacity master | On | Drawing adjustments only; map and Status Buff have independent switches |
-| 17 drawing categories | 100% | 0–200%, step 1% |
+| 17 drawing categories | 100% | 0-200%, step 1% |
 | Global synchronization | Off; 100% | Writes 18 bases, each clamped to its own range; individual edit exits sync |
-| Overall scaling | Off; 100% | 0–200%, step 1%; rounds to integer and clamps; bases unchanged |
-| Invisible map portrait | On; 55% interior | 20–100%, step 1%; outline on, #BDA3F5 inner color, pulse off |
+| Overall scaling | Off; 100% | 0-200%, step 1%; rounds to integer and clamps; bases unchanged |
+| Invisible map portrait | On; 55% interior | 20-100%, step 1%; outline on, #BDA3F5 inner color, pulse off |
 | Visible map portrait override | Off | Full-opacity portrait, black outer / #FFFFFF inner outline; independent of invisible setting |
 | Attached draw layers | On | Include supported children of wings, held items and mounts |
 | Final pass / force absolute opacity | Both off | Optional, subject to hook availability and warnings |
@@ -59,9 +59,9 @@ Right-click the Status Buff to toggle statistics or bind the print/toggle shortc
 
 ### 🛠️ Compatibility
 
-- **Relative mode:** Affects supported drawing colors only, not damage, AI, collision, Buffs, emitted light or equipment function. 101–200% does not mean alpha above 100%. Other mods, lighting, blend state and shaders can change the visible result.
-- **Performance warning — Prefer final opacity pass / invisible portrait pulse:** Both default off. Final relative opacity runs after native hook dispatch where available; it cannot restore missing draws or control independent drawing. Both options may affect performance.
-- **Use at your own risk — Force absolute opacity:** Default off. Replaces recognized draw alpha even at 100%, caps alpha above 100% while amplifying RGB, and bypasses dye shaders on matched primary player records. Can disrupt glow, dyes, invisibility and fades; exclusions win. Automatically selects the final path when available; otherwise falls back to relative mode.
+- **Relative mode:** Affects supported drawing colors only, not damage, AI, collision, Buffs, emitted light or equipment function. 101-200% does not mean alpha above 100%. Other mods, lighting, blend state and shaders can change the visible result.
+- **Performance warning - Prefer final opacity pass / invisible portrait pulse:** Both default off. Final relative opacity runs after native hook dispatch where available; it cannot restore missing draws or control independent drawing. Both options may affect performance.
+- **Use at your own risk - Force absolute opacity:** Default off. Replaces recognized draw alpha even at 100%, caps alpha above 100% while amplifying RGB, and bypasses dye shaders on matched primary player records. Can disrupt glow, dyes, invisibility and fades; exclusions win. Automatically selects the final path when available; otherwise falls back to relative mode.
 - **Map portraits:** Living local non-ghost player only, based on actual native invisibility. Minimap, overlay and fullscreen map use the supported native-head capture; visible override includes self on the overlay map. No remote-player reveal, world invisibility change or gameplay/network change. Exact reviewed game assembly and hook validation are required; unsupported builds or capture failures retain native behavior. No arbitrary shader-only invisibility support. See [map implementation and historical review](docs/invisible_self_map.md).
 - **Compatibility limits:** Classification is heuristic; remote spawn provenance can be missing. Independent particles, custom shaders and unsupported draw layers may remain visible. Hidden skin/hair is not reconstructed. Native hook chains hide at 0%; intermediate opacity is not guaranteed. Other opacity mods may conflict. Statistics and APIs report configuration, effective requests and observed hook/cache availability, not final GPU alpha. No universal compatibility or zero-overhead claim.
 
@@ -81,7 +81,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ### ✨ 主要功能
 
-- **独立外观控制：**17 项绘制倍率（0–200%，默认 100%，步长 1%），涵盖弹幕分类、盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。
+- **独立外观控制：**17 项绘制倍率（0-200%，默认 100%，步长 1%），涵盖弹幕分类、盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。
 - **全局控制：**同步 18 项基准值（17 项绘制倍率及隐身头像），或在保留已保存基准的前提下进行整体倍率缩放。不透明度绘制调整拥有独立总开关。
 - **自身地图头像：**在受支持的版本中，隐身时显示自身原生头像；非隐身地图覆盖独立可选，支持自定义 RGB 描边和可选隐身头像呼吸效果。
 - **灵活分类：**四项手动弹幕列表，装备、武器、坐骑及弹幕排除，可选附属绘制层控制及尽力提供的动画纹理预览。
@@ -91,15 +91,15 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ### 🎮 使用方式
 
-进入模组配置 → 透明度控制器 → 不透明度设置。建议先使用普通相对倍率。100% 为中性倍率，0% 隐藏受支持的绘制，50% 将绘制颜色倍率减半，高于 100% 时增强受支持的颜色直至饱和。使用全局控制时注意保留敌方弹幕可见性。这些是请求的绘制倍率，不是测量得到的像素 Alpha。
+进入模组配置 -> 透明度控制器 -> 不透明度设置。建议先使用普通相对倍率。100% 为中性倍率，0% 隐藏受支持的绘制，50% 将绘制颜色倍率减半，高于 100% 时增强受支持的颜色直至饱和。使用全局控制时注意保留敌方弹幕可见性。这些是请求的绘制倍率，不是测量得到的像素 Alpha。
 
 | 设置 | 默认值 | 范围及行为 |
 | --- | --- | --- |
 | 不透明度控制总开关 | 开启 | 仅控制绘制调整；地图头像及状态 Buff 拥有独立开关 |
-| 17 项绘制分类 | 100% | 0–200%，步长 1% |
+| 17 项绘制分类 | 100% | 0-200%，步长 1% |
 | 全局同步调整 | 关闭；100% | 写入 18 项基准值，各自保留范围；修改单项退出同步 |
-| 整体倍率缩放 | 关闭；100% | 0–200%，步长 1%；结果四舍五入并限制范围，基准值不变 |
-| 隐身地图头像 | 开启；本体 55% | 20–100%，步长 1%；描边开启，内描边 #BDA3F5，呼吸效果关闭 |
+| 整体倍率缩放 | 关闭；100% | 0-200%，步长 1%；结果四舍五入并限制范围，基准值不变 |
+| 隐身地图头像 | 开启；本体 55% | 20-100%，步长 1%；描边开启，内描边 #BDA3F5，呼吸效果关闭 |
 | 非隐身地图头像覆盖 | 关闭 | 全不透明头像，黑色外描边及 #FFFFFF 内描边，独立于隐身设置 |
 | 附属绘制层控制 | 开启 | 包含受支持的翅膀、手持物品及坐骑子绘制层 |
 | 最终倍率 / 强制绝对不透明度 | 均关闭 | 可选，受 Hook 可用性及风险警告约束 |
@@ -110,9 +110,9 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ### 🛠️ 兼容性
 
-- **相对倍率：**仅影响受支持绘制颜色，不改变伤害、AI、碰撞、Buff、照明或装备功能。101–200% 并非 Alpha 超过 100%。其他模组、光照、混合状态及 Shader 均可能影响实际画面。
-- **性能警告 — 优先应用最终倍率 / 隐身头像呼吸效果：**均默认关闭。最终相对倍率在可用时于原生 Hook 调度之后应用，不能恢复缺失绘制或控制独立自绘；两项设置均可能影响性能。
-- **后果自负 — 强制绝对不透明度：**默认关闭。即使 100% 也覆盖已识别绘制的 Alpha，高于 100% 时仅增强 RGB、Alpha 仍受上限限制；已识别的玩家本体绘制记录绕过染料 Shader。可能破坏发光、染料、隐身与渐变，排除规则优先。可用时自动采用最终倍率路径，否则回退相对倍率。
+- **相对倍率：**仅影响受支持绘制颜色，不改变伤害、AI、碰撞、Buff、照明或装备功能。101-200% 并非 Alpha 超过 100%。其他模组、光照、混合状态及 Shader 均可能影响实际画面。
+- **性能警告 - 优先应用最终倍率 / 隐身头像呼吸效果：**均默认关闭。最终相对倍率在可用时于原生 Hook 调度之后应用，不能恢复缺失绘制或控制独立自绘；两项设置均可能影响性能。
+- **后果自负 - 强制绝对不透明度：**默认关闭。即使 100% 也覆盖已识别绘制的 Alpha，高于 100% 时仅增强 RGB、Alpha 仍受上限限制；已识别的玩家本体绘制记录绕过染料 Shader。可能破坏发光、染料、隐身与渐变，排除规则优先。可用时自动采用最终倍率路径，否则回退相对倍率。
 - **地图头像：**仅针对存活且非幽灵的本地玩家，以实际原生隐身状态为依据。受支持的原生头像捕获适用于小地图、覆盖地图及全屏地图，开启非隐身覆盖时覆盖地图也显示自身头像。不揭示其他玩家，不改变世界隐身、游戏机制或网络。要求精确已审查的游戏程序集及 Hook 验证，版本不支持或捕获失败时保留原版地图行为。不支持任意仅由 Shader 实现的隐身。参阅[地图实现与历史审查](docs/invisible_self_map.md)。
 - **兼容性限制：**分类为近似判断，远端生成来源可能缺失；独立粒子、自定义 Shader 和不受支持的绘制层可能仍可见。不重绘隐藏皮肤或头发。原版钩爪链条在 0% 隐藏，中间倍率不保证。同类透明度模组可能冲突。统计及 API 展示配置、有效请求值和实际观察到的 Hook/缓存可用性，并非最终 GPU Alpha。不保证兼容所有模组或零性能开销。
 
@@ -152,24 +152,24 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 ## 📦 Installation / 安装
 
-- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) — subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
-- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) — install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
-- 🛠️ Source / 源码：place the source in `ModSources/ProjectileEffectOpacity` (the original native internal name, not the repository name), keep the native `tModLoader.targets`, then Workshop → Develop Mods → Build + Reload. / 将源码放入原有内部名称对应的目录，保留原生 targets 文件，构建并重载。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
+- 🛠️ Source / 源码：place the source in `ModSources/ProjectileEffectOpacity` (the original native internal name, not the repository name), keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将源码放入原有内部名称对应的目录，保留原生 targets 文件，构建并重载。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
-[CHANGELOG.md](CHANGELOG.md) · [Release notes / 发行说明](RELEASE_NOTES.md) · [Development Standard / 开发规范](docs/development_standard.md) · [Historical releases / 历史版本](docs/releases/README.md)
+[CHANGELOG.md](CHANGELOG.md) / [Release notes / 发行说明](RELEASE_NOTES.md) / [Development Standard / 开发规范](docs/development_standard.md) / [Historical releases / 历史版本](docs/releases/README.md)
 
-[Opacity API V1 / 不透明度协议](docs/api_opacity_v1.md) · [Statistics V2 / 统计协议](docs/api_statistics_v2.md) · [HUD & Statistics V1](docs/api_public_v1.md) · [Map portrait implementation / 地图头像实现](docs/invisible_self_map.md) · [Screenshot archive / 截图归档](docs/screenshots/README.md)
+[Opacity API V1 / 不透明度协议](docs/api_opacity_v1.md) / [Statistics V2 / 统计协议](docs/api_statistics_v2.md) / [HUD & Statistics V1](docs/api_public_v1.md) / [Map portrait implementation / 地图头像实现](docs/invisible_self_map.md) / [Screenshot archive / 截图归档](docs/screenshots/README.md)
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
 [View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** — [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** — [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** — [GitHub](https://github.com/AnakinHuang/SummonBuffManager) · Workshop link pending first publication / 工坊链接待首次发行
-- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** — [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) · Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) / Workshop link pending first publication / 工坊链接待首次发行
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 
@@ -179,7 +179,7 @@ All five mods are independently usable; integrations are optional. / 五个模�
 
 ## 📜 License / 开源协议
 
-[MIT License](LICENSE) · [Third-party notices / 第三方声明](THIRD_PARTY_NOTICES.md).
+[MIT License](LICENSE) / [Third-party notices / 第三方声明](THIRD_PARTY_NOTICES.md).
 
 ---
 

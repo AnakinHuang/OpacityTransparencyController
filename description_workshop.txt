@@ -2,7 +2,7 @@
 [b]Your effects. Your control.[/b]
 [i]Sometimes, less is more.[/i]
 
-Terraria · tModLoader 1.4.4 Stable · English / 简体中文
+Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
 In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and other large modpacks, summons and effects can obscure enemies and incoming attacks. I wanted clearer combat without giving up equipment or summons.
@@ -10,7 +10,7 @@ In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688
 [h2]✨ Features[/h2]
 [list]
 [*]17 independent drawing multipliers: minions/sentries, pets, light pets, own/other friendly projectiles, orbitals, auras/shields, hostile projectiles, three armor/vanity parts, accessories, wings, footwear, held weapons, mounts and hooks.
-[*]Native precision input: 0–200%, default 100%, step 1%; global synchronization and overall scaling also include the invisible portrait within its own range.
+[*]Native precision input: 0-200%, default 100%, step 1%; global synchronization and overall scaling also include the invisible portrait within its own range.
 [*]Local map head portraits on supported builds: invisible self display (default on), optional visible override, separate RGB outlines and optional pulse.
 [*]Four manual projectile classification lists, equipment/weapon/mount and projectile exclusions, supported attached layers and best-effort animated picker previews.
 [*]Optional final opacity pass and experimental force absolute opacity, both off by default.
@@ -18,7 +18,7 @@ In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Open Mod Configuration → Opacity settings. In relative mode, 100% is neutral, 0% hides supported drawing and above 100% amplifies supported colors up to saturation, not alpha beyond 100%. Keep hostile projectiles visible. Sync changes saved bases; scaling preserves them. Right-click the Status Buff to open statistics. Map and Status Buff switches are independent of the drawing master.
+Open Mod Configuration -> Opacity settings. In relative mode, 100% is neutral, 0% hides supported drawing and above 100% amplifies supported colors up to saturation, not alpha beyond 100%. Keep hostile projectiles visible. Sync changes saved bases; scaling preserves them. Right-click the Status Buff to open statistics. Map and Status Buff switches are independent of the drawing master.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Client-only, no extra dependencies; other players and servers need not install it. Visual only: damage, AI, collision, Buffs and emitted light stay unchanged. Classification is heuristic; independent particles, shaders and custom layers may remain visible. Exclusions win.
@@ -38,7 +38,7 @@ Client-only, no extra dependencies; other players and servers need not install i
 [h2]✨ 主要功能[/h2]
 [list]
 [*]17 项独立绘制倍率：召唤物与哨兵、普通宠物、光照宠物、自身及其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕、三部位盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑及钩爪。
-[*]原生精确输入：0–200%，默认 100%，步长 1%；全局同步及整体倍率缩放还包含独立范围的隐身头像。
+[*]原生精确输入：0-200%，默认 100%，步长 1%；全局同步及整体倍率缩放还包含独立范围的隐身头像。
 [*]受支持版本的自身原生地图头像：隐身显示默认开启，可选非隐身覆盖、独立 RGB 描边及可选呼吸效果。
 [*]四项手动弹幕分类、装备/武器/坐骑及弹幕排除、受支持的附属绘制层及尽力提供的动画纹理预览。
 [*]可选最终倍率及实验性强制绝对不透明度，均默认关闭。
@@ -46,7 +46,7 @@ Client-only, no extra dependencies; other players and servers need not install i
 [/list]
 
 [h2]🎮 使用方式[/h2]
-进入模组配置 → 不透明度设置。相对倍率下 100% 为中性，0% 隐藏受支持的绘制，高于 100% 增强受支持颜色直至饱和，并非 Alpha 超过 100%。建议保留敌方弹幕可见性。同步修改已保存基准，缩放保留基准。右键状态 Buff 打开统计窗口。地图及状态 Buff 开关独立于绘制总开关。
+进入模组配置 -> 不透明度设置。相对倍率下 100% 为中性，0% 隐藏受支持的绘制，高于 100% 增强受支持颜色直至饱和，并非 Alpha 超过 100%。建议保留敌方弹幕可见性。同步修改已保存基准，缩放保留基准。右键状态 Buff 打开统计窗口。地图及状态 Buff 开关独立于绘制总开关。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 纯客户端，无额外前置依赖，其他玩家及服务器无需安装。仅影响视觉，不改变伤害、AI、碰撞、Buff 或照明。分类为近似判断，独立粒子、Shader 和自定义绘制层可能仍可见，排除规则优先。
@@ -59,7 +59,7 @@ Client-only, no extra dependencies; other players and servers need not install i
 📦 [url=https://github.com/AnakinHuang/OpacityTransparencyController/releases]Releases / 正式版本[/url]
 💬 [url=https://github.com/AnakinHuang/OpacityTransparencyController/issues]Issues / 问题反馈[/url]
 📋 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
-📜 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/LICENSE]MIT License / 开源协议[/url] · [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/THIRD_PARTY_NOTICES.md]Third-party notices / 第三方声明[/url]
+📜 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/LICENSE]MIT License / 开源协议[/url] / [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/THIRD_PARTY_NOTICES.md]Third-party notices / 第三方声明[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]View the complete collection / 查看完整合集[/url]

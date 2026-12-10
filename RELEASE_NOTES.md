@@ -1,6 +1,6 @@
 # Opacity & Transparency Controller v4.1.1 - Series Consolidation
 
-> Publication preparation / 正式发行准备 — accepted v4.1.0 core; final v4.1.1 package and publication gates remain pending.
+> Publication preparation / 正式发行准备 - accepted v4.1.0 core; final v4.1.1 package and publication gates remain pending.
 
 **Your effects. Your control.**
 
@@ -30,13 +30,13 @@ Client-only; no additional dependencies. Preserve the native identity `Projectil
 
 ## 📦 Installation / 安装
 
-[Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [Published releases / 已发行版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases)
+[Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [Published releases / 已发行版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases)
 
 Subscribe and enable, or install a matching published `.tmod`. / 订阅后启用，或手动安装对应已发行编译包。
 
 ## 🔗 Project links / 项目链接
 
-[GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) · [Issues / 反馈](https://github.com/AnakinHuang/OpacityTransparencyController/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/CHANGELOG.md) · [MIT License](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/LICENSE) · [Third-party notices / 第三方声明](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/THIRD_PARTY_NOTICES.md)
+[GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Issues / 反馈](https://github.com/AnakinHuang/OpacityTransparencyController/issues) / [Changelog / 更新日志](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/CHANGELOG.md) / [MIT License](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/LICENSE) / [Third-party notices / 第三方声明](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/THIRD_PARTY_NOTICES.md)
 
 [Anakin's QoL Collection / 同系列模组合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
