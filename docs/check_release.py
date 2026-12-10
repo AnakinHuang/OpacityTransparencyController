@@ -214,9 +214,9 @@ for path in root.rglob("*"):
                 "Corrupt text/control character: " + str(path.relative_to(root)))
 if args.final:
     expected_icons = {
-        "icon.png": "24e5097d0cfd50a0c66ad74543c57e357f7009dfd1de863e2c0161098107322a",
-        "icon_small.png": "492a284d5be436b0c28ff4788b6aee0444ff5fc92deb3b001fc4359e2354cbec",
-        "icon_workshop.png": "3f0e42f9518ba90a4dfef70deca3b93391f5efc16935e4549ef424763cdf5256",
+        "icon.png": "85c0af606b76e6e77fb5e65b2e952dba4bb155425362724bb6abfdf52c6e3ab8",
+        "icon_small.png": "86399f77ac3af44c8b9f0619b6ff7686ce0e1d5d0a349c8bc74f698fedafbedf",
+        "icon_workshop.png": "785c92ddfa8924eecd8207a0a154d142219a3cdee7d899fc337f81364697e017",
     }
     for name, digest in expected_icons.items():
         p = root / name
