@@ -53,10 +53,26 @@ require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in con
 fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
           "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance",
           "HeadAppearance", "BodyAppearance", "LegAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
-require(config.count("Range(0, 200), Increment(1), Slider") == len(fields), "Expected seventeen ranges")
+# The native precision editor replaced the stock Slider attribute. Validate
+# the actual attributed member inventory, not a legacy attribute count.
+def precision_prefix(default, low, high):
+    attrs = (
+        f"[DefaultValue({default}), Range({low}, {high}), Increment(1)]",
+        "[BackgroundColor(81, 65, 111, 224)]",
+        "[SliderColor(189, 163, 245)]",
+        "[CustomModConfigItem(typeof(OpacityAdjustmentElement))]",
+    )
+    return r"\s+".join(re.escape(attr) for attr in attrs) + r"\s+"
+
+ordinary_prefix = precision_prefix(100, 0, 200)
+ordinary_members = re.findall(ordinary_prefix + r"public int (\w+)\b", config)
+require(sorted(ordinary_members) == sorted(fields + ("GlobalOpacity", "GlobalOpacityScale")),
+        "Expected seventeen category ranges and two global ranges")
 for field in fields:
-    require(re.search(r"\[DefaultValue\(100\), Range\(0, 200\), Increment\(1\), Slider\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+\[SliderColor\(189, 163, 245\)\]\s+public int "
-                      + field + r" \{ get => \w+; set => SetBase\(ref \w+, value\); \}", config) is not None,
+    backing = field[0].lower() + field[1:]
+    require(re.search(ordinary_prefix + r"public int " + field +
+                      r" \{ get => " + backing + r"; set => SetBase\(ref " + backing + r", value\); \}", config) is not None and
+            re.search(r"(?m)^\s*private int " + backing + r" = 100;\s*$", config) is not None,
             "Range/default/step " + field)
 require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool DebugMode \{ get; set; \}", config)
         is not None, "Debug default off")
@@ -133,7 +149,12 @@ require("INeedRenderTargetContent" in map_layer and "ContentThatNeedsRenderTarge
 require(not re.search(r"\.invis\s*=(?!=)", map_layer) and not any(t in map_layer for t in ("NetMessage", "GetData<", "SetData<", "Main.player[", "MapSelfMarker", "MapSelfBorder", "new Player(", "new Hook(")), "No actual invisibility mutation, networking, CPU readback, generic marker or global detour")
 require(not (root / "Common/Map/InvisibleSelfMapLayer.cs").exists() and not (root / "Common/Map/MapSelfMarker.png").exists() and not (root / "Common/Map/MapSelfBorder.png").exists(), "Retired generic marker implementation and assets")
 require("Unexpected OTC policy cases: {passed}/71" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
-require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(55\), Range\(20, 100\), Increment\(1\), Slider\]", config) is not None, "Map default on and alpha default")
+portrait_prefix = precision_prefix(55, 20, 100)
+require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap \{ get; set; \} = true;", config) is not None and
+        re.findall(portrait_prefix + r"public int (\w+)\b", config) == ["InvisibleMapOpacity"] and
+        re.search(portrait_prefix + r"public int InvisibleMapOpacity \{ get => invisibleMapOpacity; set => SetBase\(ref invisibleMapOpacity, value, true\); \}", config) is not None and
+        re.search(r"(?m)^\s*private int invisibleMapOpacity = 55;\s*$", config) is not None,
+        "Map default on and alpha default")
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
 for lang in ("en-US", "zh-Hans"):
     loc = keys(lang)
