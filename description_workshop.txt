@@ -5,23 +5,23 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and other large modpacks, summons and effects can obscure enemies and incoming attacks. I wanted clearer combat without giving up equipment or summons.
+In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and other large modpacks, summons and effects can obscure enemies and incoming attacks. I wanted clearer combat without giving up equipment or summons: adjust visuals, not their function.
 
 [h2]✨ Features[/h2]
 [list]
-[*]17 independent drawing multipliers: minions/sentries, pets, light pets, own/other friendly projectiles, orbitals, auras/shields, hostile projectiles, three armor/vanity parts, accessories, wings, footwear, held weapons, mounts and hooks.
-[*]Native precision input: 0-200%, default 100%, step 1%; global synchronization and overall scaling also include the invisible portrait within its own range.
-[*]Local map head portraits on supported builds: invisible self display (default on), optional visible override, separate RGB outlines and optional pulse.
-[*]Four manual projectile classification lists, equipment/weapon/mount and projectile exclusions, supported attached layers and best-effort animated picker previews.
-[*]Optional final opacity pass and experimental force absolute opacity, both off by default.
-[*]Default-on Status Buff, 42 read-only statistics, independent statistics window, optional LMC and SBM integration.
+[*][b]17 independent drawing multipliers:[/b] minions/sentries, pets, light pets, own/other friendly projectiles, orbitals, auras/shields, hostile projectiles, three armor/vanity parts, accessories, wings, footwear, held weapons, mounts and hooks.
+[*][b]Native precision input:[/b] 0-200%, default 100%, step 1%; global synchronization and overall scaling also include the invisible portrait within its own range.
+[*][b]Local map head portraits[/b] on supported builds: invisible self display (default on), optional visible override, separate RGB outlines and optional pulse.
+[*][b]Four manual projectile classification lists[/b], equipment/weapon/mount and projectile exclusions, supported attached layers and best-effort animated picker previews.
+[*][b]Optional final opacity pass[/b] and experimental force absolute opacity, both off by default.
+[*][b]Default-on Status Buff[/b], 42 read-only statistics, independent statistics window, optional LMC and SBM integration.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
 Open Mod Configuration -> Opacity settings. In relative mode, 100% is neutral, 0% hides supported drawing and above 100% amplifies supported colors up to saturation, not alpha beyond 100%. Keep hostile projectiles visible. Sync changes saved bases; scaling preserves them. Right-click the Status Buff to open statistics. Map and Status Buff switches are independent of the drawing master.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only, no extra dependencies; other players and servers need not install it. Visual only: damage, AI, collision, Buffs and emitted light stay unchanged. Classification is heuristic; independent particles, shaders and custom layers may remain visible. Exclusions win.
+Client-only, no extra dependencies; other players and servers need not install it. Visual only: damage, AI, collision, Buffs and emitted light stay unchanged. Classification is heuristic; independent particles, shaders and custom layers may remain visible. Exclusions win. Statistics report requests and availability, not measured pixel alpha.
 [b]Performance warning:[/b] final pass and invisible portrait pulse may affect performance.
 [b]Use at your own risk:[/b] force absolute opacity can change alpha even at 100%, bypass recognized player dyes and disrupt glow, fades or invisibility; relative fallback if final hooks are unavailable. Map portraits are local self only, require a supported exact build and fall back to native rendering if unavailable. No universal compatibility guarantee.
 
@@ -33,23 +33,23 @@ Client-only, no extra dependencies; other players and servers need not install i
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]等大型整合包后期，召唤物与特效常遮挡敌人及来袭攻击。我希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。
+在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]等大型整合包后期，召唤物与特效常遮挡敌人及来袭攻击。我希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面：调整绘制，而非功能。
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*]17 项独立绘制倍率：召唤物与哨兵、普通宠物、光照宠物、自身及其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕、三部位盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑及钩爪。
-[*]原生精确输入：0-200%，默认 100%，步长 1%；全局同步及整体倍率缩放还包含独立范围的隐身头像。
-[*]受支持版本的自身原生地图头像：隐身显示默认开启，可选非隐身覆盖、独立 RGB 描边及可选呼吸效果。
-[*]四项手动弹幕分类、装备/武器/坐骑及弹幕排除、受支持的附属绘制层及尽力提供的动画纹理预览。
-[*]可选最终倍率及实验性强制绝对不透明度，均默认关闭。
-[*]默认开启状态 Buff、42 项只读统计、独立统计窗口及可选 LMC 与 SBM 联动。
+[*][b]17 项独立绘制倍率：[/b]召唤物与哨兵、普通宠物、光照宠物、自身及其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕、三部位盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑及钩爪。
+[*][b]原生精确输入：[/b]0-200%，默认 100%，步长 1%；全局同步及整体倍率缩放还包含独立范围的隐身头像。
+[*][b]受支持版本的自身原生地图头像：[/b]隐身显示默认开启，可选非隐身覆盖、独立 RGB 描边及可选呼吸效果。
+[*][b]四项手动弹幕分类[/b]、装备/武器/坐骑及弹幕排除、受支持的附属绘制层及尽力提供的动画纹理预览。
+[*][b]可选最终倍率[/b]及实验性强制绝对不透明度，均默认关闭。
+[*][b]默认开启状态 Buff[/b]、42 项只读统计、独立统计窗口及可选 LMC 与 SBM 联动。
 [/list]
 
 [h2]🎮 使用方式[/h2]
 进入模组配置 -> 不透明度设置。相对倍率下 100% 为中性，0% 隐藏受支持的绘制，高于 100% 增强受支持颜色直至饱和，并非 Alpha 超过 100%。建议保留敌方弹幕可见性。同步修改已保存基准，缩放保留基准。右键状态 Buff 打开统计窗口。地图及状态 Buff 开关独立于绘制总开关。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-纯客户端，无额外前置依赖，其他玩家及服务器无需安装。仅影响视觉，不改变伤害、AI、碰撞、Buff 或照明。分类为近似判断，独立粒子、Shader 和自定义绘制层可能仍可见，排除规则优先。
+纯客户端，无额外前置依赖，其他玩家及服务器无需安装。仅影响视觉，不改变伤害、AI、碰撞、Buff 或照明。分类为近似判断，独立粒子、Shader 和自定义绘制层可能仍可见，排除规则优先。统计展示请求值及可用性，而非实测像素 Alpha。
 [b]性能警告：[/b]最终倍率及隐身头像呼吸效果可能影响性能。
 [b]后果自负：[/b]强制绝对不透明度即使在 100% 也会覆盖已识别 Alpha、绕过已识别玩家染料，可能破坏发光、渐变或隐身；最终 Hook 不可用时回退相对倍率。地图仅显示本地自身头像，需受支持的精确版本，不可用时回退原版绘制。不保证兼容所有模组。
 
