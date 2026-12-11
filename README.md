@@ -4,7 +4,9 @@
 
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/opacity_transparency_controller/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/opacity_transparency_controller/title_light.svg"><img src="docs/assets/opacity_transparency_controller/title_light.svg" width="752" alt="Opacity &amp; Transparency Controller 透明度控制器"></picture></h1>
 
-**Your effects. Your control.**  
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/opacity_transparency_controller/slogan_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/opacity_transparency_controller/slogan_light.svg"><img src="docs/assets/opacity_transparency_controller/slogan_light.svg" alt="Your effects. Your control."></picture>
+
+**你的特效，由你掌控。**  
 *Sometimes, less is more.*
 
 ![Source version](https://img.shields.io/badge/version-v4.2.0-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -24,7 +26,7 @@
 
 ### 💡 Why we made this mod
 
-In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, summons, pets, orbiting accessories and projectiles can obscure enemies and incoming attacks. I wanted clearer combat without giving up equipment or summons. Adjust how supported effects are drawn, not what they do. Keep the effects that matter visible while reducing visual clutter from the rest; independent categories and exclusions let you choose rather than apply one blanket opacity setting.
+In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, summons, pets, orbiting accessories and projectiles can obscure enemies and incoming attacks. We wanted clearer combat without giving up equipment or summons. Adjust how supported effects are drawn, not what they do. Keep the effects that matter visible while reducing visual clutter from the rest; independent categories and exclusions let you choose rather than apply one blanket opacity setting.
 
 ### ✨ Features
 
@@ -75,7 +77,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ### 💡 开发初衷
 
-在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型整合包后期，召唤物、宠物、饰品环绕物与弹幕常遮挡敌人及来袭攻击。我希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。调整受支持特效的绘制方式，而非改变其功能。通过独立分类及排除规则，保留重要特效的可见性并减少其他视觉干扰，无需对所有特效使用同一个倍率。
+在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型整合包后期，召唤物、宠物、饰品环绕物与弹幕常遮挡敌人及来袭攻击。我们希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。调整受支持特效的绘制方式，而非改变其功能。通过独立分类及排除规则，保留重要特效的可见性并减少其他视觉干扰，无需对所有特效使用同一个倍率。
 
 ### ✨ 主要功能
 

@@ -4,7 +4,7 @@
 
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
-[h2]💡 Why I Made This Mod[/h2]
+[h2]💡 Why We Made This Mod[/h2]
 Sometimes the hardest part of a late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] fight is seeing the boss through your own effects. I like the spectacle, but I'd also like to see what I'm dodging! OTC changes visuals, not what your gear or summons do.
 
 [h2]✨ Features[/h2]
@@ -21,9 +21,9 @@ Sometimes the hardest part of a late-game [url=https://steamcommunity.com/shared
 Open Mod Configuration -> Opacity settings. In relative mode, 100% is neutral, 0% hides supported drawing and above 100% amplifies supported colors up to saturation, not alpha beyond 100%. Keep enemy attacks visible! Sync changes saved bases; scaling preserves them. Enable scaling before editing its multiplier. Right-click the Status Buff to open statistics. Map and Status Buff switches are independent of the drawing master.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only, no extra dependencies; other players and servers need not install it. Visual only: damage, AI, collision, Buffs and emitted light stay unchanged. Classification is heuristic; independent particles, shaders and custom layers may remain visible. Exclusions win. Statistics report requests and availability, not measured pixel alpha.
-[b]Performance warning:[/b] final pass and invisible portrait pulse may affect performance.
-[b]Use at your own risk:[/b] force absolute opacity can change alpha even at 100%, bypass recognized player dyes and disrupt glow, fades or invisibility; relative fallback if final hooks are unavailable. Map portraits are local self only, require a supported exact build and fall back to native rendering if unavailable. No universal compatibility guarantee.
+Client-only, no extra dependencies; other players and servers need not install it. Visual only: damage, AI, collision, Buffs and emitted light stay unchanged. Some custom particles, shaders and drawing layers may remain visible. Exclusions take priority. Stats show requested values and support, not measured pixel alpha.
+[b]Performance warning:[/b] Final relative and invisible portrait pulse may affect performance.
+[b]Use at your own risk:[/b] Force opacity can change alpha even at 100%, bypass recognized player dyes and disrupt glow, fades or invisibility; relative fallback if final hooks are unavailable. Map portraits affect only your own local map display; unsupported builds keep normal rendering.
 
 [hr][/hr]
 [h1]🇨🇳 透明度控制器[/h1]
@@ -40,18 +40,18 @@ Client-only, no extra dependencies; other players and servers need not install i
 [*][b]17 项独立绘制倍率：[/b]召唤物与哨兵、普通宠物、光照宠物、自身及其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕、三部位盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑及钩爪。
 [*][b]想淡多少自己调：[/b]0-200%，默认 100%，步长 1%，支持原生精确输入；全局同步及整体倍率缩放还包含独立范围的隐身头像。
 [*][b]地图上也能找到自己：受支持版本的自身头像[/b]隐身显示默认开启，可选非隐身覆盖、独立 RGB 描边及可选呼吸效果。
-[*][b]四项手动弹幕分类[/b]、装备/武器/坐骑及弹幕排除、受支持的附属绘制层及尽力提供的动画纹理预览。
+[*][b]手动分类与排除[/b]，可指定四类弹幕，排除装备、武器、坐骑和弹幕；支持附带外观特效及部分动画预览。
 [*][b]三种绘制模式[/b]：普通模式（默认）、最终绘制及实验性强制透明度。
 [*][b]默认开启状态 Buff[/b]、42 项只读统计、独立统计窗口及可选 LMC 与 SBM 联动。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-进入模组配置 -> 不透明度设置。相对倍率下 100% 为中性，0% 隐藏受支持的绘制，高于 100% 增强受支持颜色直至饱和，并非 Alpha 超过 100%。敌方攻击记得留着看！同步修改已保存基准，缩放保留基准。开启全局倍率后才可调整倍率。右键状态 Buff 打开统计窗口。地图及状态 Buff 开关独立于绘制总开关。
+在模组配置中找到不透明度设置。普通模式下，100% 保持原样，0% 隐藏受支持的外观，超过 100% 增强颜色而不是让 Alpha 超过上限。敌方攻击记得留着看！同步会统一数值，倍率则保留单项设置。右键状态 Buff 查看统计。地图和状态 Buff 可以独立开关。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-纯客户端，无额外前置依赖，其他玩家及服务器无需安装。仅影响视觉，不改变伤害、AI、碰撞、Buff 或照明。分类为近似判断，独立粒子、Shader 和自定义绘制层可能仍可见，排除规则优先。统计展示请求值及可用性，而非实测像素 Alpha。
-[b]性能警告：[/b]最终倍率及隐身头像呼吸效果可能影响性能。
-[b]风险自负：[/b]强制绝对不透明度即使在 100% 也会覆盖已识别 Alpha、绕过已识别玩家染料，可能破坏发光、渐变或隐身；最终 Hook 不可用时回退相对倍率。地图仅显示本地自身头像，需受支持的精确版本，不可用时回退原版绘制。不保证兼容所有模组。
+纯客户端，无额外前置依赖，其他玩家及服务器无需安装。仅影响视觉，不改变伤害、AI、碰撞、Buff 或照明。部分模组的独立粒子、Shader 或自定义外观可能无法识别。排除名单优先；统计显示设置和实际支持状态，不测量最终像素 Alpha。
+[b]性能警告：[/b]最终绘制及隐身头像呼吸效果可能影响性能。
+[b]风险自负：[/b]强制透明度在 100% 时也可能改变原有外观，绕过已识别染料，影响发光、渐变或隐身。不支持时恢复相对倍率。地图头像只影响自己，需游戏版本支持。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
