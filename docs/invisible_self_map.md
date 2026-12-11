@@ -24,4 +24,4 @@ r2a 8/8 and supplemental native IL 10/10 are previously accepted evidence, not t
 
 ## VI-E disposition (2026-12-08)
 
-Maintainer r2c 40/40 accepted, including map appearance and both independent palettes; r2e historical 71/71 OTC policy verified. Map implementation unchanged through r2f. See final_global_audit.md for historical versus current evidence, exact supported assembly and joint verification requirements. No new target execution or universal compatibility claim.
+Our Team r2c 40/40 accepted, including map appearance and both independent palettes; r2e historical 71/71 OTC policy verified. Map implementation unchanged through r2f. See final_global_audit.md for historical versus current evidence, exact supported assembly and joint verification requirements. No new target execution or universal compatibility claim.
