@@ -2,7 +2,7 @@ Opacity & Transparency Controller
 Your effects. Your control.
 Sometimes, less is more.
 
-Love your summons, but can't see the boss? Turn down only the effects that get in the way. Adjust 17 kinds of appearance separately, choose a drawing mode, or scale them together without changing your individual settings. Right-click the Status Buff for 42 stats. Optional LMC and SBM integration.
+Love your summons, but can't see the boss? Turn down only the effects that get in the way. Adjust 17 kinds of appearance separately, choose a drawing mode, or scale them together without changing your individual settings. Manual classification, exclusions and local map portraits are also available. Right-click the Status Buff for 42 stats. Optional LMC and SBM integration.
 
 Visual only. Keep enemy attacks visible! Normal drawing is the default; experimental Force opacity is optional. Client-only; others need not install it. No extra mod dependencies. English and Simplified Chinese.
 

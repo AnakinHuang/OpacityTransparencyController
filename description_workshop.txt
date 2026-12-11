@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why We Made This Mod[/h2]
-Sometimes the hardest part of a late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] fight is seeing the boss through your own effects. I like the spectacle, but I'd also like to see what I'm dodging! OTC changes visuals, not what your gear or summons do.
+Sometimes the hardest part of a late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] fight is seeing the boss through your own effects. We like the spectacle, but we'd also like to see what we're dodging! OTC changes visuals, not what your gear or summons do.
 
 [h2]✨ Features[/h2]
 [list]
@@ -33,7 +33,7 @@ Client-only, no extra dependencies; other players and servers need not install i
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后期，有时最难的不是打 Boss，而是从自己的特效里找到 Boss。特效很帅，但我也想看清自己在躲什么啊！OTC 只调画面，不改变装备或召唤物的功能。
+在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后期，有时最难的不是打 Boss，而是从自己的特效里找到 Boss。特效很帅，但也得看清自己在躲什么啊！OTC 只调画面，不改变装备或召唤物的功能。
 
 [h2]✨ 主要功能[/h2]
 [list]
