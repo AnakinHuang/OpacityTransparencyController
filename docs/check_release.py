@@ -80,7 +80,11 @@ require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 
 for field in ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts"):
     require("List<ItemDefinition> " + field in config, "Missing item exclusion " + field)
 require("OpacityRuleCache.Invalidate()" in config, "Cache invalidation on native save")
-require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(116, 46, 53\)\]\s+public bool ForceAbsoluteOpacity", config) is not None, "Force absolute default off and risk style")
+require("public OpacityDrawMode DrawingMode { get; set; } = OpacityDrawMode.Normal;" in config and
+        "[DefaultValue(OpacityDrawMode.Normal)]" in config and "JsonProperty(\"ForceAbsoluteOpacity\"," in config and
+        "legacyAbsolute == true ? OpacityDrawMode.Absolute" in config and
+        "internal bool ForceAbsoluteOpacity => DrawingMode == OpacityDrawMode.Absolute;" in config,
+        "Normal drawing default, legacy absolute migration and scoped risk mode")
 require("config.PreferFinalOpacity || config.ForceAbsoluteOpacity" in read("Common/Rendering/AppearanceDrawHooks.cs"), "Force implies final pass")
 require("AbsoluteOpacity.Replace" in read("Common/Rendering/EquipmentAppearancePlayer.cs"), "Scoped absolute color path")
 equipment = read("Common/Rendering/EquipmentAppearancePlayer.cs")
@@ -125,7 +129,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity", "ForceAbsoluteOpacity", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -351,12 +355,13 @@ for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
     heading = "[c/F0A66E:［性能警告］]" if lang == "zh-Hans" else "[c/F0A66E:［Performance warning］]"
     warning = "[c/F0A66E:可能影响性能。]" if lang == "zh-Hans" else "[c/F0A66E:May affect performance.]"
-    for field in ("PreferFinalOpacity", "InvisibleMapPulse"):
+    for field in ("FinalRelative", "InvisibleMapPulse"):
         block = loc.split("\t\t" + field + ": {", 1)[1].split("\n\t\t}", 1)[0]
         require('Label: "[c/F0A66E:' in block and block.split("'''", 2)[1].strip().splitlines()[0].strip() == heading and
                 block.split("'''", 2)[1].strip().splitlines()[-1].strip() == warning,
                 lang + ": orange performance heading and final warning " + field)
-    require("[c/FF6E6E:" in loc and "\tSeparator:" not in loc and "\tEnd:" not in loc, lang + ": retain red override and multiline welcome")
+    absolute = loc.split("\t\tAbsolute: {", 1)[1].split("\n\t\t}", 1)[0]
+    require('Label: "[c/FF9696:' in absolute and "[c/FF6E6E:" in absolute and "\tSeparator:" not in loc and "\tEnd:" not in loc, lang + ": retain red override and multiline welcome")
 
 require(all(t in public_api for t in ("config.Enabled ? config.EffectiveOpacity(value.Value) : 100",
         "config.EffectiveOpacity(config.WeaponAppearance)", "config.EffectiveOpacity(config.MountAppearance)",
@@ -396,7 +401,7 @@ for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "4d823604dc55adc60d6
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
 from native_section_contract import audit_native_sections
 contract_raw = (root / "docs/native_section_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "47d67acd677d7478562d829e75b70b7d373bc0b3", "Canonical native section contract")
 errors.extend(audit_native_sections(root, "ProjectileEffectOpacity"))
 # Icon v3 publication assets: exact original bytes, including sibling documentation copies.
 for rel, expected_blob in {
