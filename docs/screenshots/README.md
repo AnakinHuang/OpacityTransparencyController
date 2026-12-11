@@ -21,3 +21,7 @@ Historical record: all four images had distinct Git blob hashes at 6d08acf and w
 | Opacity Status Buff / 不透明度状态 Buff | [EN](screenshot_status_buff_en.png) | [ZH](screenshot_status_buff_zh.png) |
 
 Selected real captures from the accepted core, in README and Workshop order (EN then ZH). Paired images illustrate the same feature, not controlled before/after experiments. Preserve original bytes and historical files; docs are excluded from the runtime package.
+
+Current selected captures retain their original Icon v2 appearance; current approved artwork uses Icon v3. No retouching or new capture is required for this documentation-only update. Bilingual pairs illustrate the same feature, not necessarily identical values or scenes. See the [current README gallery](../../README.md). Documentation images are excluded from the runtime package.
+
+精选实机截图保留拍摄时的 Icon v2 外观，现行正式美术为 Icon v3。此次文档更新不修改图片或新增截图；双语组展示同类功能，不保证相同数值或场景。文档图片不进入运行包。
