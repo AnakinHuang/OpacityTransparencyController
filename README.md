@@ -9,7 +9,9 @@
 
 ![Version](https://img.shields.io/badge/version-v4.1.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update complete. / 最终维护者验收已完成，工坊更新完成。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete; GitHub package available. Workshop update submitted; public availability not yet verified. / 最终维护者验收已完成，GitHub 编译包已发布；工坊更新已提交，尚未确认公开可用。
+>
+> **v4.1.3** - Documentation & Publication Alignment in progress; not yet released. / 文档与发行规范统一进行中，尚未发行。
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
@@ -26,7 +28,7 @@
 
 ### 💡 Why I made this mod
 
-In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, summons, pets, orbiting accessories and projectiles can obscure enemies and incoming attacks. I wanted clearer combat without giving up equipment or summons. Adjust how supported effects are drawn, not what they do.
+In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, summons, pets, orbiting accessories and projectiles can obscure enemies and incoming attacks. I wanted clearer combat without giving up equipment or summons. Adjust how supported effects are drawn, not what they do. Keep the effects that matter visible while reducing visual clutter from the rest; independent categories and exclusions let you choose rather than apply one blanket opacity setting.
 
 ### ✨ Features
 
@@ -77,7 +79,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ### 💡 开发初衷
 
-在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型整合包后期，召唤物、宠物、饰品环绕物与弹幕常遮挡敌人及来袭攻击。我希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。调整受支持特效的绘制方式，而非改变其功能。
+在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型整合包后期，召唤物、宠物、饰品环绕物与弹幕常遮挡敌人及来袭攻击。我希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。调整受支持特效的绘制方式，而非改变其功能。通过独立分类及排除规则，保留重要特效的可见性并减少其他视觉干扰，无需对所有特效使用同一个倍率。
 
 ### ✨ 主要功能
 
@@ -122,7 +124,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ## 📸 Screenshots / 游戏截图
 
-> These captures retain their original Icon v2 appearance; the approved v4.1.1 artwork is Icon v3. / 实机图保留拍摄时的 Icon v2 外观，v4.1.1 正式发行素材采用 Icon v3。
+> These real in-game captures retain the original Icon v2 appearance. Current approved artwork uses Icon v3; historical screenshots are preserved without retouching. / 真实实机截图保留拍摄时的 Icon v2 外观，现行正式美术采用 Icon v3；历史截图保留原样，不进行修饰。
 
 Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical settings or scenes; they are not controlled before/after comparisons. / 已验收核心的真实实机画面；双语组展示同类功能，不一定采用相同设置或场景，并非严格前后对照。
 
@@ -155,6 +157,7 @@ Real in-game captures from the accepted core. Paired images show the same featur
 - 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
 - 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
 - 🛠️ Source / 源码：place the source in `ModSources/ProjectileEffectOpacity` (the original native internal name, not the repository name), keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将源码放入原有内部名称对应的目录，保留原生 targets 文件，构建并重载。
+- Multiplayer / 联机：client-only; other players and the server need not install this mod / 纯客户端，其他玩家及服务器无需安装本模组。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
@@ -164,7 +167,18 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
-[View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+<div align="center">
+
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975"><img src="docs/assets/collection/background/background.png" width="720" alt="Anakin's QoL Collection artwork / 模组合集美术"></a>
+
+**Your game. Your control. / 你的游戏，由你掌控。**
+
+*Five independent quality-of-life mods. One consistent experience.*  
+*五个独立的体验优化模组，一套统一的游玩体验。*
+
+[🎮 View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+</div>
 
 - <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter)
 - <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [💻 GitHub](https://github.com/AnakinHuang/LiveModConfig)
