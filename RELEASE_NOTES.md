@@ -1,5 +1,9 @@
 # Opacity & Transparency Controller v4.2.0 - Refined Appearance Controls
 
+**Your effects. Your control.**
+
+*Sometimes, less is more.*
+
 ## ✨ What's new
 
 - Choose one of three appearance drawing modes: Normal (default), Final relative and Force opacity; preserve existing effective choices when upgrading.
