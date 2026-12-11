@@ -117,13 +117,13 @@ Configs: {
 		}
 
 		IncludeAttachedDrawLayers: {
-			Label: Enable attached draw layer control
+			Label: Include attached appearance effects
 			Tooltip:
 				'''
 				Default on.
-				Include child layers of wings, held items and mounts.
-				May include related effects attached to those layers.
-				Turn off to use registered texture matching only.
+				Include extra visual layers of wings, held items and mounts,
+				including some related effects.
+				Turn off to match only registered textures.
 				'''
 		}
 
@@ -408,9 +408,9 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: native hook AI style.
-				Manual: Grappling hook types.
-				Native chains hide at 0%; partial chain opacity may differ.
+				Automatically recognizes hooks using the game's normal hook behavior.
+				Add other hooks in the manual list.
+				At 0%, normal hook chains disappear; partial opacity may differ.
 				In relative mode, 100% preserves normal drawing;
 				above 100% amplifies supported draw colors up to saturation.
 				'''
@@ -438,7 +438,7 @@ Configs: {
 			Label: Manual weapon projectile types
 			Tooltip:
 				'''
-				Add custom holdouts not recognized automatically.
+				Add held-weapon projectiles that are not detected automatically.
 				Earlier orbital, aura and hook rules win.
 				'''
 		}
