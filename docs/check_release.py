@@ -292,7 +292,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "88a1a757af14f7e4738cb5c374072f46d83809a5", "Canonical five-mod standard blob")
+require(standard_hash == "9ad89f9c9ec5e274966160af8036250adb65ef42", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -434,7 +434,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "071f2b4fa73afafc1ee0094f020353c074369330", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "3dd7e5a28b83142733a600158f273866cdf87688", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 for error in errors:
     print("ERROR:", error)

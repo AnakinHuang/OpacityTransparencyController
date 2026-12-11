@@ -13,12 +13,12 @@ Sometimes the hardest part of a late-game [url=https://steamcommunity.com/shared
 [*][b]Fine-tune it:[/b] 0-200%, default 100%, step 1%, native precision input; global synchronization and overall scaling also include the invisible portrait within its own range.
 [*][b]Local map head portraits[/b] on supported builds: invisible self display (default on), optional visible override, separate RGB outlines and optional pulse.
 [*][b]Four manual projectile classification lists[/b], equipment/weapon/mount and projectile exclusions, supported attached layers and best-effort animated picker previews.
-[*][b]Optional final opacity pass[/b] and experimental force absolute opacity, both off by default.
+[*][b]Three drawing modes[/b]: Normal (default), Final relative and experimental Force opacity.
 [*][b]Default-on Status Buff[/b], 42 read-only statistics, independent statistics window, optional LMC and SBM integration.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Open Mod Configuration -> Opacity settings. In relative mode, 100% is neutral, 0% hides supported drawing and above 100% amplifies supported colors up to saturation, not alpha beyond 100%. Keep enemy attacks visible! Sync changes saved bases; scaling preserves them. Right-click the Status Buff to open statistics. Map and Status Buff switches are independent of the drawing master.
+Open Mod Configuration -> Opacity settings. In relative mode, 100% is neutral, 0% hides supported drawing and above 100% amplifies supported colors up to saturation, not alpha beyond 100%. Keep enemy attacks visible! Sync changes saved bases; scaling preserves them. Enable scaling before editing its multiplier. Right-click the Status Buff to open statistics. Map and Status Buff switches are independent of the drawing master.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Client-only, no extra dependencies; other players and servers need not install it. Visual only: damage, AI, collision, Buffs and emitted light stay unchanged. Classification is heuristic; independent particles, shaders and custom layers may remain visible. Exclusions win. Statistics report requests and availability, not measured pixel alpha.
@@ -41,12 +41,12 @@ Client-only, no extra dependencies; other players and servers need not install i
 [*][b]想淡多少自己调：[/b]0-200%，默认 100%，步长 1%，支持原生精确输入；全局同步及整体倍率缩放还包含独立范围的隐身头像。
 [*][b]地图上也能找到自己：受支持版本的自身头像[/b]隐身显示默认开启，可选非隐身覆盖、独立 RGB 描边及可选呼吸效果。
 [*][b]四项手动弹幕分类[/b]、装备/武器/坐骑及弹幕排除、受支持的附属绘制层及尽力提供的动画纹理预览。
-[*][b]可选最终倍率[/b]及实验性强制绝对不透明度，均默认关闭。
+[*][b]三种绘制模式[/b]：普通模式（默认）、最终绘制及实验性强制透明度。
 [*][b]默认开启状态 Buff[/b]、42 项只读统计、独立统计窗口及可选 LMC 与 SBM 联动。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-进入模组配置 -> 不透明度设置。相对倍率下 100% 为中性，0% 隐藏受支持的绘制，高于 100% 增强受支持颜色直至饱和，并非 Alpha 超过 100%。敌方攻击记得留着看！同步修改已保存基准，缩放保留基准。右键状态 Buff 打开统计窗口。地图及状态 Buff 开关独立于绘制总开关。
+进入模组配置 -> 不透明度设置。相对倍率下 100% 为中性，0% 隐藏受支持的绘制，高于 100% 增强受支持颜色直至饱和，并非 Alpha 超过 100%。敌方攻击记得留着看！同步修改已保存基准，缩放保留基准。开启全局倍率后才可调整倍率。右键状态 Buff 打开统计窗口。地图及状态 Buff 开关独立于绘制总开关。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 纯客户端，无额外前置依赖，其他玩家及服务器无需安装。仅影响视觉，不改变伤害、AI、碰撞、Buff 或照明。分类为近似判断，独立粒子、Shader 和自定义绘制层可能仍可见，排除规则优先。统计展示请求值及可用性，而非实测像素 Alpha。
