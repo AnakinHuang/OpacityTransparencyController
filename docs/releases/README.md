@@ -1,6 +1,8 @@
 # Release metadata / 发行文档规范
 
-Use `Opacity & Transparency Controller vX.Y.Z - Update theme` and the same bilingual sections as [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) and [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384). Historical notes retain version-specific behavior; the v1.0.0 native input wording is clarified to reflect its integer sliders, not a separate precision textbox.
+Use `Opacity & Transparency Controller vX.Y.Z - Update theme` and the shared bilingual publication format. The current v4.1.3 notes are in [RELEASE_NOTES.md](../../RELEASE_NOTES.md); this version is in preparation, not yet released. The latest GitHub package is [v4.1.1](https://github.com/AnakinHuang/OpacityTransparencyController/releases/tag/v4.1.1). Earlier Workshop updates were submitted; public availability has not yet been verified. Historical archives retain their original wording and do not establish current availability.
+
+现行 v4.1.3 发行说明尚处于发行准备阶段；上一 GitHub 编译包为 v4.1.1。此前工坊更新已提交，公开可用性尚待确认。历史归档保留原始口径，不代表当前发行状态。
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -8,7 +10,8 @@ Use `Opacity & Transparency Controller vX.Y.Z - Update theme` and the same bilin
 | v1.0.1 | Opacity & Transparency Controller v1.0.1 - Workshop Metadata & Visual Update | [Notes](v1.0.1.md) |
 | v2.0.1 | Opacity & Transparency Controller v2.0.1 - Series Integration | [Notes](https://github.com/AnakinHuang/OpacityTransparencyController/blob/v2.0.1/RELEASE_NOTES.md) |
 | v3.0.0 | Opacity & Transparency Controller v3.0.0 - Equipment Appearance & Diagnostics | [Archived notes](v3.0.0.md) |
-| v4.1.1 | Opacity & Transparency Controller v4.1.1 - Series Consolidation | [Current notes](../../RELEASE_NOTES.md) |
+| v4.1.1 | Opacity & Transparency Controller v4.1.1 - Series Consolidation | [Archived notes](v4.1.1.md) |
+| v4.1.3 | Opacity & Transparency Controller v4.1.3 - Documentation & Publication Alignment (in preparation) | [Current notes](../../RELEASE_NOTES.md) |
 
 ## Historical release metadata / 历史发行元数据
 
@@ -21,16 +24,16 @@ gh release edit v1.0.1 --repo AnakinHuang/OpacityTransparencyController --title 
 
 ## Repository About / 仓库简介
 
-Opacity & Transparency Controller (OTC) - Independent opacity multipliers, manual classification, exclusions and local map portraits. Terraria / tModLoader 1.4.4. Client-only. EN/ZH. No extra mod dependencies.
+Opacity & Transparency Controller (OTC) - Selective visual control, independent opacity multipliers, classification, exclusions and local map portraits. Terraria / tModLoader 1.4.4. Client-only. EN/ZH. No extra mod dependencies.
 
 Website: https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669
 
-Topics: `terraria`, `terraria-mod`, `tmodloader`, `tmodloader-mod`.
+Topics: `terraria`, `terraria-mod`, `tmodloader`, `tmodloader-mod` (existing additional topic: `tml`).
 
 Repository About is separate from Git commits. Apply this version-neutral metadata via GitHub About or authenticated GitHub CLI:
 
 ```powershell
-gh repo edit AnakinHuang/OpacityTransparencyController --description "Opacity & Transparency Controller (OTC) - Independent opacity multipliers, manual classification, exclusions and local map portraits. Terraria / tModLoader 1.4.4. Client-only. EN/ZH. No extra mod dependencies." --homepage "https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669"
+gh repo edit AnakinHuang/OpacityTransparencyController --description "Opacity & Transparency Controller (OTC) - Selective visual control, independent opacity multipliers, classification, exclusions and local map portraits. Terraria / tModLoader 1.4.4. Client-only. EN/ZH. No extra mod dependencies." --homepage "https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669"
 ```
 
 ## Series presentation / 系列排版
