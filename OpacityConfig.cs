@@ -1,4 +1,5 @@
 using System.Runtime.Serialization;
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.ComponentModel;
 using Microsoft.Xna.Framework;
@@ -8,6 +9,8 @@ using ProjectileEffectOpacity.Common.Rendering;
 using Terraria.ModLoader.Config;
 
 namespace ProjectileEffectOpacity;
+
+public enum OpacityDrawMode { Normal = 0, FinalRelative = 1, Absolute = 2 }
 
 [BackgroundColor(57, 45, 80, 216)]
 public sealed class OpacityConfig : ModConfig
@@ -73,13 +76,19 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool IncludeAttachedDrawLayers { get; set; } = true;
 
-    [DefaultValue(false)]
+    [DefaultValue(OpacityDrawMode.Normal)]
     [BackgroundColor(81, 65, 111, 224)]
-    public bool PreferFinalOpacity { get; set; }
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
+    public OpacityDrawMode DrawingMode { get; set; } = OpacityDrawMode.Normal;
 
-    [DefaultValue(false)]
-    [BackgroundColor(116, 46, 53)]
-    public bool ForceAbsoluteOpacity { get; set; }
+    // Existing rendering and statistics consume effective mode flags.
+    internal bool PreferFinalOpacity => DrawingMode is OpacityDrawMode.FinalRelative or OpacityDrawMode.Absolute;
+    internal bool ForceAbsoluteOpacity => DrawingMode == OpacityDrawMode.Absolute;
+    private bool? legacyFinal, legacyAbsolute;
+    [JsonProperty("PreferFinalOpacity", DefaultValueHandling = DefaultValueHandling.Include)]
+    private bool? LegacyFinal { set => legacyFinal = value; }
+    [JsonProperty("ForceAbsoluteOpacity", DefaultValueHandling = DefaultValueHandling.Include)]
+    private bool? LegacyAbsolute { set => legacyAbsolute = value; }
 
     [Header("MapVisibility")]
     [DefaultValue(true)]
@@ -309,12 +318,23 @@ public sealed class OpacityConfig : ModConfig
     }
 
     [OnDeserializing]
-    private void BeginPopulate(StreamingContext _) => populating = true;
+    private void BeginPopulate(StreamingContext _)
+    {
+        populating = true;
+        DrawingMode = (OpacityDrawMode)(-1);
+        legacyFinal = legacyAbsolute = null;
+    }
 
     [OnDeserialized]
     private void EndPopulate(StreamingContext _)
     {
         populating = false;
+        if (DrawingMode == (OpacityDrawMode)(-1))
+            DrawingMode = legacyAbsolute == true ? OpacityDrawMode.Absolute :
+                legacyFinal == true ? OpacityDrawMode.FinalRelative : OpacityDrawMode.Normal;
+        else if (DrawingMode is not (OpacityDrawMode.Normal or OpacityDrawMode.FinalRelative or OpacityDrawMode.Absolute))
+            DrawingMode = OpacityDrawMode.Normal;
+        legacyFinal = legacyAbsolute = null;
         // One canonical reconciliation after all native defaults and saved
         // members have been populated, independent of JSON property order.
         if (syncGlobalOpacity) SynchronizeOpacity();

@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 4.2.0 - Refined Appearance Controls
+
+- Choose one of three appearance drawing modes: Normal (default), Final relative and Force opacity; preserve existing effective choices when upgrading.
+- Protect the global scale while scaling is disabled; keep individual opacity settings and saved scale intact.
+- Support the same multiplier editing protection in Live Mod Config v4.2.0.
+- Improve bilingual explanations for drawing modes, attached effects and projectile classification, with performance and risk warnings intact.
+
+### 🇨🇳 中文更新日志
+
+- 外观绘制模式收敛为普通模式（默认）、最终绘制及强制透明度三项；升级时保留旧配置的实际行为。
+- 关闭全局倍率时禁止误调，保留单项不透明度及已保存的倍率。
+- Live Mod Config v4.2.0 同步支持倍率编辑保护。
+- 优化绘制模式、附带外观特效和弹幕分类的双语说明，保留性能与风险提示。
+
 ## 4.1.3 - Documentation & Publication Alignment
 
 > Package and in-game checks accepted on 2026-12-11. / 编译包及实机专项验收于 2026-12-11 完成。

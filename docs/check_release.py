@@ -80,7 +80,11 @@ require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 
 for field in ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts"):
     require("List<ItemDefinition> " + field in config, "Missing item exclusion " + field)
 require("OpacityRuleCache.Invalidate()" in config, "Cache invalidation on native save")
-require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(116, 46, 53\)\]\s+public bool ForceAbsoluteOpacity", config) is not None, "Force absolute default off and risk style")
+require("public OpacityDrawMode DrawingMode { get; set; } = OpacityDrawMode.Normal;" in config and
+        "[DefaultValue(OpacityDrawMode.Normal)]" in config and "JsonProperty(\"ForceAbsoluteOpacity\"," in config and
+        "legacyAbsolute == true ? OpacityDrawMode.Absolute" in config and
+        "internal bool ForceAbsoluteOpacity => DrawingMode == OpacityDrawMode.Absolute;" in config,
+        "Normal drawing default, legacy absolute migration and scoped risk mode")
 require("config.PreferFinalOpacity || config.ForceAbsoluteOpacity" in read("Common/Rendering/AppearanceDrawHooks.cs"), "Force implies final pass")
 require("AbsoluteOpacity.Replace" in read("Common/Rendering/EquipmentAppearancePlayer.cs"), "Scoped absolute color path")
 equipment = read("Common/Rendering/EquipmentAppearancePlayer.cs")
@@ -125,7 +129,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "PreferFinalOpacity", "ForceAbsoluteOpacity", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -247,16 +251,27 @@ if args.final:
         require(name in readme, "Missing README icon reference " + name)
     for name in ("docs/releases/v1.0.0.md", "docs/releases/v1.0.1.md", "docs/releases/README.md"):
         require(bool(read(name).strip()), "Empty " + name)
-# Selected publication screenshots are required on this staging branch.
+# Final collection artwork: preserve the exact uploaded bytes.
+for collection_rel, collection_blob in {
+    "docs/assets/collection/background/background.png": "8e716408a7b7e8de6cb38bdc3f41bcb173935186",
+    "docs/assets/collection/cover/cover.png": "9664dc5914e198ede7b10f831c2b55ede7ab4829",
+    "docs/assets/collection/title_divider.png": "85881916656f6e208a80ec0cefaaf9405f365e3d",
+    "docs/assets/collection/title_en.png": "96ccfb63cfe1419f55942970327a79bf1f0eec54",
+    "docs/assets/collection/title_slogan.png": "01dbab02583cb94d5efb922e879eb37d4af6b74d",
+    "docs/assets/collection/title_zh.png": "6c55c4ae0a6b4c24b79f84c0673df5f03264d46c",
+}.items():
+    collection_path = root / collection_rel
+    collection_raw = collection_path.read_bytes() if collection_path.is_file() else b""
+    require(hashlib.sha1(b"blob " + str(len(collection_raw)).encode() + b"\0" + collection_raw).hexdigest() == collection_blob, "Collection artwork bytes: " + collection_rel)
+require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
+# Selected publication screenshots follow the v4.2.0 Workshop gallery.
 expected = {
     "screenshot_minion_opacity_example_en.png": "032400086a23c39c4c442a2dae5fb85ea5ab0130662fe3f58553505b63b924c9",
     "screenshot_minion_opacity_example_zh.png": "1c16483714588599e3cab4c7239f99c7db0f592e448d7d929ff50776e80ac881",
-    "screenshot_map_portrait_en.png": "e3698500faa82d8614e81e10e8957362cf4eb00a18dbdacdb048e926ce451014",
-    "screenshot_map_portrait_zh.png": "c888a33973c3d60df3c700f95dac92100c157e65b6597a55cbfc3bc05fde093a",
+    "screenshot_map_portrait_v420_en.png": "eea130434f563cb126b3dbd79ad96864f163ad826f313193a907743355bfdafd",
+    "screenshot_map_portrait_v420_zh.png": "e31fc9d874ba6a590353abc2f0cf6e501feae5015a7309a9d622bd6bb4100dc8",
     "screenshot_statistics_rendering_policy_en.png": "253929d6efaa942e5d3e2114bea919aaf9fbce514ec3775dd573af20d576a244",
     "screenshot_statistics_rendering_policy_zh.png": "5be5e2703ff32fdf9f09105ca42a13d8effe0125092e6c98019e4b846e73938f",
-    "screenshot_status_buff_en.png": "50136335b1bc6204593c14bd9f3dde701bae7e2bc920048f1193f92752b278a3",
-    "screenshot_status_buff_zh.png": "62829cb470ddaa9a5467f9b5cd0f273bd9a6f166bd50c397ccb522e3c85c413c",
 }
 seen = {}
 positions = []
@@ -288,7 +303,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "88a1a757af14f7e4738cb5c374072f46d83809a5", "Canonical five-mod standard blob")
+require(standard_hash == "9ad89f9c9ec5e274966160af8036250adb65ef42", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -351,12 +366,13 @@ for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
     heading = "[c/F0A66E:［性能警告］]" if lang == "zh-Hans" else "[c/F0A66E:［Performance warning］]"
     warning = "[c/F0A66E:可能影响性能。]" if lang == "zh-Hans" else "[c/F0A66E:May affect performance.]"
-    for field in ("PreferFinalOpacity", "InvisibleMapPulse"):
+    for field in ("FinalRelative", "InvisibleMapPulse"):
         block = loc.split("\t\t" + field + ": {", 1)[1].split("\n\t\t}", 1)[0]
         require('Label: "[c/F0A66E:' in block and block.split("'''", 2)[1].strip().splitlines()[0].strip() == heading and
                 block.split("'''", 2)[1].strip().splitlines()[-1].strip() == warning,
                 lang + ": orange performance heading and final warning " + field)
-    require("[c/FF6E6E:" in loc and "\tSeparator:" not in loc and "\tEnd:" not in loc, lang + ": retain red override and multiline welcome")
+    absolute = loc.split("\t\tAbsolute: {", 1)[1].split("\n\t\t}", 1)[0]
+    require('Label: "[c/FF9696:' in absolute and "[c/FF6E6E:" in absolute and "\tSeparator:" not in loc and "\tEnd:" not in loc, lang + ": retain red override and multiline welcome")
 
 require(all(t in public_api for t in ("config.Enabled ? config.EffectiveOpacity(value.Value) : 100",
         "config.EffectiveOpacity(config.WeaponAppearance)", "config.EffectiveOpacity(config.MountAppearance)",
@@ -396,7 +412,7 @@ for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "4d823604dc55adc60d6
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
 from native_section_contract import audit_native_sections
 contract_raw = (root / "docs/native_section_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "47d67acd677d7478562d829e75b70b7d373bc0b3", "Canonical native section contract")
 errors.extend(audit_native_sections(root, "ProjectileEffectOpacity"))
 # Icon v3 publication assets: exact original bytes, including sibling documentation copies.
 for rel, expected_blob in {
@@ -429,7 +445,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "071f2b4fa73afafc1ee0094f020353c074369330", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "3dd7e5a28b83142733a600158f273866cdf87688", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 for error in errors:
     print("ERROR:", error)

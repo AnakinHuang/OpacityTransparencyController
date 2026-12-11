@@ -1,6 +1,42 @@
 DisplayName: "[c/BDA3F5:Opacity & Transparency] [c/E3C989:Controller] [c/BDA3F5:透明度][c/E3C989:控制器]"
 
 Configs: {
+	OpacityDrawMode: {
+		Tooltip: Choose how opacity is applied.
+
+		Normal: {
+			Label: Normal
+			Tooltip:
+				'''
+				Apply relative opacity in the normal game drawing order.
+				Default mode.
+				'''
+		}
+
+		FinalRelative: {
+			Label: "[c/F0A66E:Final relative]"
+			Tooltip:
+				'''
+				[c/F0A66E:［Performance warning］]
+				Apply relative opacity after native drawing hooks where supported.
+				[c/F0A66E:Cannot restore effects hidden by another mod or control independent drawing.]
+				[c/F0A66E:May affect performance.]
+				'''
+		}
+
+		Absolute: {
+			Label: "[c/FF9696:Force opacity]"
+			Tooltip:
+				'''
+				[c/FF6E6E:［Use at your own risk］]
+				Replace the opacity of recognized draw colors, even at 100%.
+				Above 100% only amplifies RGB; alpha remains capped.
+				Uses final drawing where available and bypasses dyes on recognized primary player draws.
+				May break glow, dye, invisibility and fade effects.
+				'''
+		}
+	}
+
 	OpacityConfig: {
 		DisplayName: Opacity settings
 
@@ -15,7 +51,7 @@ Configs: {
 			ManualClassification: "[i:149] Manual projectile classification"
 			Exclusions: "[i:156] Appearance and projectile exclusions"
 			StatusDisplay: "[i:395] Status display"
-			Diagnostics: "[i:3123] Diagnostics"
+			Diagnostics: "[i:3123] Debug Mode"
 		}
 
 		ShowWelcomeMessage: {
@@ -40,93 +76,65 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Default off. On sets all 18 base values to the global value.
-				Changing the global value keeps them synchronized
-				within their original limits.
-				Off retains the last synchronized values;
-				editing an individual value exits sync.
-				Does not change the master switch, exclusions
-				or other appearance settings.
+				Turn on to set all 17 appearance multipliers and the invisible portrait to the value below.
+				Turn off to keep the last values. Editing any individual setting exits sync.
+				The portrait retains its 20–100% range; exclusions stay unchanged.
+				Default off.
 				'''
 		}
 
 		GlobalOpacity: {
-			Label: Global opacity (%)
+			Label: Global synchronized opacity (%)
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				With sync on, set all 17 draw multipliers
-				and the invisible portrait directly.
-				The portrait retains its 20–100% range.
-				With sync off, store the global value
-				without changing individual values.
+				With sync on, changing this value updates all individual settings.
+				With sync off, prepare this value without changing individual settings.
 				'''
 		}
 
 		ScaleGlobalOpacity: {
-			Label: Enable overall scaling
+			Label: Enable global scaling
 			Tooltip:
 				'''
-				Default off. Scale each base value by the global percentage.
-				Saved base values stay intact;
-				off restores unscaled values.
-				With sync also on, synchronize the bases first,
-				then apply scaling.
-				Exclusions and original limits remain in effect.
+				Scale all opacity effects without changing the individual settings.
+				Turn off to restore unscaled effects and keep the scale value.
+				If sync is also on, synchronize values before applying the scale.
+				Exclusions and original ranges still apply.
+				Default off.
 				'''
 		}
 
 		GlobalOpacityScale: {
-			Label: Overall opacity scale (%)
+			Label: Global scale (%)
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				With scaling on, multiply each base by this percentage.
-				Round to a whole percent and clamp
-				to each original range.
-				Invisible portrait: 20–100%;
-				visible portrait and outline unchanged.
+				Editable only when global scaling is enabled.
+				100% keeps the original opacity effects; results round to a whole percent.
+				Invisible portraits stay within 20–100%; visible portraits and outlines are unchanged.
 				'''
 		}
 
 		IncludeAttachedDrawLayers: {
-			Label: Enable attached draw layer control
+			Label: Include attached appearance effects
 			Tooltip:
 				'''
 				Default on.
-				Include child layers of wings, held items and mounts.
-				May include related effects attached to those layers.
-				Turn off to use registered texture matching only.
+				Include extra visual layers of wings, held items and mounts,
+				including some related effects.
+				Turn off to match only registered textures.
 				'''
 		}
 
-		PreferFinalOpacity: {
-			Label: "[c/F0A66E:Prefer final opacity pass]"
+		DrawingMode: {
+			Label: Appearance drawing mode
 			Tooltip:
 				'''
-				[c/F0A66E:［Performance warning］]
-				Default off.
-				Apply our relative multiplier after native hook dispatch
-				where available. Off uses normal ordering unless force is on.
-				[c/F0A66E:Cannot restore effects hidden by another mod]
-				[c/F0A66E:or control independent drawing.]
-				[c/F0A66E:May affect performance.]
-				'''
-		}
-
-		ForceAbsoluteOpacity: {
-			Label: "[c/FF9696:Force absolute opacity]"
-			Tooltip:
-				'''
-				[c/FF6E6E:［Use at your own risk］]
-				Replace alpha of recognized draw colors, even at 100%.
-				Above 100% only amplifies RGB; alpha stays capped.
-				Automatically uses the final pass, when available.
-				Bypasses dye shaders on recognized primary player draws.
-				May break glow, dye, invisibility and fade effects.
-				Cannot recover missing draws or override arbitrary shaders.
-				Falls back to relative opacity if the final hook is unavailable.
-				Exclusions win; off by default.
+				Default: normal. Preserve existing game and mod drawing behavior.
+				Final relative applies the multiplier later where supported; performance may be affected.
+				[c/FF6E6E:Absolute mode may disrupt dyes, glow, invisibility and fades.]
+				Exclusions still apply; effects completely hidden by another mod cannot be restored.
 				'''
 		}
 
@@ -400,9 +408,9 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: native hook AI style.
-				Manual: Grappling hook types.
-				Native chains hide at 0%; partial chain opacity may differ.
+				Automatically recognizes hooks using the game's normal hook behavior.
+				Add other hooks in the manual list.
+				At 0%, normal hook chains disappear; partial opacity may differ.
 				In relative mode, 100% preserves normal drawing;
 				above 100% amplifies supported draw colors up to saturation.
 				'''
@@ -430,7 +438,7 @@ Configs: {
 			Label: Manual weapon projectile types
 			Tooltip:
 				'''
-				Add custom holdouts not recognized automatically.
+				Add held-weapon projectiles that are not detected automatically.
 				Earlier orbital, aura and hook rules win.
 				'''
 		}

@@ -4,10 +4,12 @@
 
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/opacity_transparency_controller/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/opacity_transparency_controller/title_light.svg"><img src="docs/assets/opacity_transparency_controller/title_light.svg" width="752" alt="Opacity &amp; Transparency Controller 透明度控制器"></picture></h1>
 
-**Your effects. Your control.**  
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/opacity_transparency_controller/slogan_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/opacity_transparency_controller/slogan_light.svg"><img src="docs/assets/opacity_transparency_controller/slogan_light.svg" alt="Your effects. Your control."></picture>
+
+**你的特效，由你掌控。**  
 *Sometimes, less is more.*
 
-![Source version](https://img.shields.io/badge/version-v4.1.3-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.2.0-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
@@ -22,9 +24,9 @@
 
 ## 🌐 English
 
-### 💡 Why I made this mod
+### 💡 Why we made this mod
 
-In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, summons, pets, orbiting accessories and projectiles can obscure enemies and incoming attacks. I wanted clearer combat without giving up equipment or summons. Adjust how supported effects are drawn, not what they do. Keep the effects that matter visible while reducing visual clutter from the rest; independent categories and exclusions let you choose rather than apply one blanket opacity setting.
+In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, summons, pets, orbiting accessories and projectiles can obscure enemies and incoming attacks. We wanted clearer combat without giving up equipment or summons. Adjust how supported effects are drawn, not what they do. Keep the effects that matter visible while reducing visual clutter from the rest; independent categories and exclusions let you choose rather than apply one blanket opacity setting.
 
 ### ✨ Features
 
@@ -32,7 +34,7 @@ In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2
 - **Global control:** Synchronize all 18 base values (17 draw multipliers plus invisible portrait) or scale them without overwriting the saved bases. Separate master switch for drawing adjustments.
 - **Local map portraits:** See your own native head portrait while invisible; independent visible-state override, custom RGB outlines and optional invisible portrait pulse on supported builds.
 - **Flexible classification:** Four manual projectile lists, equipment/weapon/mount and projectile exclusions, optional attached-layer control and best-effort animated picker previews.
-- **Rendering policy:** Ordinary relative opacity, optional final pass and experimental force absolute opacity; warnings and fallback behavior remain explicit.
+- **Rendering policy:** Three drawing modes: Normal (default), Final relative (performance warning) and Force opacity (experimental).
 - **Statistics and integration:** Default-on native Status Buff, independent movable statistics window, 42 read-only statistics, optional LMC scalar editing/read-only panels and SBM Status Panel integration. Existing Opacity V1 API retained.
 - **Quality of life:** Native precise input, bilingual tooltips, optional welcome guide and bounded opt-in local diagnostics. Client-only; no additional mod dependencies.
 
@@ -45,11 +47,11 @@ Open Mod Configuration -> Opacity & Transparency Controller -> Opacity settings.
 | Opacity master | On | Drawing adjustments only; map and Status Buff have independent switches |
 | 17 drawing categories | 100% | 0-200%, step 1% |
 | Global synchronization | Off; 100% | Writes 18 bases, each clamped to its own range; individual edit exits sync |
-| Overall scaling | Off; 100% | 0-200%, step 1%; rounds to integer and clamps; bases unchanged |
+| Overall scaling | Off; 100% | 0-200%, step 1%; editable only when enabled; bases unchanged |
 | Invisible map portrait | On; 55% interior | 20-100%, step 1%; outline on, #BDA3F5 inner color, pulse off |
 | Visible map portrait override | Off | Full-opacity portrait, black outer / #FFFFFF inner outline; independent of invisible setting |
 | Attached draw layers | On | Include supported children of wings, held items and mounts |
-| Final pass / force absolute opacity | Both off | Optional, subject to hook availability and warnings |
+| Appearance drawing mode | Normal | Final relative or Force opacity; subject to availability and warnings |
 
 The eight projectile categories are minions/sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura/shield projectiles and hostile projectiles. The other nine controls are head/body/leg armor and vanity, accessories, wings, footwear, held weapons, mounts and hooks. Use native manual classification and exclusions for supported custom effects; exclusions take priority. Save to apply without a reload.
 
@@ -75,7 +77,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ### 💡 开发初衷
 
-在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型整合包后期，召唤物、宠物、饰品环绕物与弹幕常遮挡敌人及来袭攻击。我希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。调整受支持特效的绘制方式，而非改变其功能。通过独立分类及排除规则，保留重要特效的可见性并减少其他视觉干扰，无需对所有特效使用同一个倍率。
+在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型整合包后期，召唤物、宠物、饰品环绕物与弹幕常遮挡敌人及来袭攻击。我们希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。调整受支持特效的绘制方式，而非改变其功能。通过独立分类及排除规则，保留重要特效的可见性并减少其他视觉干扰，无需对所有特效使用同一个倍率。
 
 ### ✨ 主要功能
 
@@ -83,7 +85,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 - **全局控制：** 同步 18 项基准值（17 项绘制倍率及隐身头像），或在保留已保存基准的前提下进行整体倍率缩放。不透明度绘制调整拥有独立总开关。
 - **自身地图头像：** 在受支持的版本中，隐身时显示自身原生头像；非隐身地图覆盖独立可选，支持自定义 RGB 描边和可选隐身头像呼吸效果。
 - **灵活分类：** 四项手动弹幕列表，装备、武器、坐骑及弹幕排除，可选附属绘制层控制及尽力提供的动画纹理预览。
-- **绘制策略：** 普通相对倍率、可选最终倍率及实验性强制绝对不透明度，明确风险警告与回退行为。
+- **绘制策略：** 三种绘制模式：普通模式（默认）、最终绘制（性能警告）、强制透明度（实验性）。
 - **统计及联动：** 默认开启的原生状态 Buff、独立可移动统计窗口、42 项只读统计、可选 LMC 标量编辑与只读面板及 SBM 状态面板联动，保留 Opacity V1 协议。
 - **体验优化：** 原生精确输入、双语悬停提示、可选欢迎语及默认关闭的有界本地诊断。纯客户端，无额外前置依赖。
 
@@ -96,11 +98,11 @@ Client-only: other players and the server need not install OTC. No custom networ
 | 不透明度控制总开关 | 开启 | 仅控制绘制调整；地图头像及状态 Buff 拥有独立开关 |
 | 17 项绘制分类 | 100% | 0-200%，步长 1% |
 | 全局同步调整 | 关闭；100% | 写入 18 项基准值，各自保留范围；修改单项退出同步 |
-| 整体倍率缩放 | 关闭；100% | 0-200%，步长 1%；结果四舍五入并限制范围，基准值不变 |
+| 整体倍率缩放 | 关闭；100% | 0-200%，步长 1%；开启后才可编辑，基准值不变 |
 | 隐身地图头像 | 开启；本体 55% | 20-100%，步长 1%；描边开启，内描边 #BDA3F5，呼吸效果关闭 |
 | 非隐身地图头像覆盖 | 关闭 | 全不透明头像，黑色外描边及 #FFFFFF 内描边，独立于隐身设置 |
 | 附属绘制层控制 | 开启 | 包含受支持的翅膀、手持物品及坐骑子绘制层 |
-| 最终倍率 / 强制绝对不透明度 | 均关闭 | 可选，受 Hook 可用性及风险警告约束 |
+| 外观绘制模式 | 普通模式 | 可选最终绘制或强制透明度，受兼容性及风险提示约束 |
 
 八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。其他九项分别为头部、身体、腿部盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑及钩爪。自定义特效可通过原生手动分类与排除列表辅助识别，排除规则优先。保存即时生效，无需重载。
 
@@ -120,33 +122,25 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ## 📸 Screenshots / 游戏截图
 
-> These real in-game captures retain the original Icon v2 appearance. Current approved artwork uses Icon v3; historical screenshots are preserved without retouching. / 真实实机截图保留拍摄时的 Icon v2 外观，现行正式美术采用 Icon v3；历史截图保留原样，不进行修饰。
+> Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
 
-Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical settings or scenes; they are not controlled before/after comparisons. / 已验收核心的真实实机画面；双语组展示同类功能，不一定采用相同设置或场景，并非严格前后对照。
-
-### Minion opacity and in-game effects / 召唤物不透明度与实机效果
+### Minion opacity in gameplay / 召唤物不透明度实际效果
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="Minion opacity and in-game effects"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="召唤物不透明度与实机效果"> |
+| <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="Minion opacity in gameplay"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="召唤物不透明度实际效果"> |
 
-### Local map portraits and outlines / 自身地图头像与描边
-
-| English | 简体中文 |
-| --- | --- |
-| <img src="docs/screenshots/screenshot_map_portrait_en.png" width="420" alt="Local map portraits and outlines"> | <img src="docs/screenshots/screenshot_map_portrait_zh.png" width="420" alt="自身地图头像与描边"> |
-
-### Independent statistics and rendering policy / 独立统计窗口与绘制策略
+### Invisible map portrait in gameplay / 实际游戏中的隐身地图头像
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_statistics_rendering_policy_en.png" width="420" alt="Independent statistics and rendering policy"> | <img src="docs/screenshots/screenshot_statistics_rendering_policy_zh.png" width="420" alt="独立统计窗口与绘制策略"> |
+| <img src="docs/screenshots/screenshot_map_portrait_v420_en.png" width="420" alt="Invisible map portrait in gameplay"> | <img src="docs/screenshots/screenshot_map_portrait_v420_zh.png" width="420" alt="实际游戏中的隐身地图头像"> |
 
-### Opacity Status Buff / 不透明度状态 Buff
+### Independent opacity statistics / 独立不透明度统计面板
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_status_buff_en.png" width="420" alt="Opacity Status Buff"> | <img src="docs/screenshots/screenshot_status_buff_zh.png" width="420" alt="不透明度状态 Buff"> |
+| <img src="docs/screenshots/screenshot_statistics_rendering_policy_en.png" width="420" alt="Independent opacity statistics"> | <img src="docs/screenshots/screenshot_statistics_rendering_policy_zh.png" width="420" alt="独立不透明度统计面板"> |
 
 ## 📦 Installation / 安装
 
