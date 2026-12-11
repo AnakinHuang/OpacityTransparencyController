@@ -1,6 +1,6 @@
 # OTC common Statistics and HUD V1
 
-Current released contract (v4.1.1 series, retained for v4.1.3). See [Core Freeze evidence](https://github.com/AnakinHuang/SummonBuffManager/blob/5c032bc99497c95d462da96e9368b3db2d48c607/docs/core_freeze_v4.1.0_20261210.md) and [current release notes](../RELEASE_NOTES.md) for version-specific validation and publication status. Historical development stages below describe the evolution of this contract, not new changes.
+Current v4.2.0 contract. Existing public signatures are retained. / 当前 v4.2.0 接口契约，保留原有公开接口。
 
 Native mod name ProjectileEffectOpacity; call on game thread. Existing Opacity V1 remains documented in api_opacity_v1.md.
 
