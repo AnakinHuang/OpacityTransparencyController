@@ -1,24 +1,26 @@
-# Opacity & Transparency Controller v4.1.1 - Series Consolidation
+# Opacity & Transparency Controller v4.1.3 - Documentation & Publication Alignment
 
 **Your effects. Your control.**
 
 *Sometimes, less is more.*
 
-> v4.1.1 Stable / 稳定版 - Final maintainer acceptance and Workshop update complete. / 最终维护者验收及工坊更新完成。
+> v4.1.3 - Documentation & Publication Alignment, in preparation; not yet released. / 文档与发行规范统一，发行准备中，尚未发行。
+>
+> Previous GitHub release: v4.1.1; the earlier Workshop update was submitted, but its public availability is not yet verified. / 上一 GitHub 正式版本为 v4.1.1；此前工坊更新已提交，尚未确认公开可用。
 
 ## ✨ What's new
-- Consolidate 17 independent drawing controls, native precision input, four manual classification lists and four exclusions.
-- Global synchronization and overall scaling cover 18 bases with independent limits and preserve the map/Status Buff switches.
-- Independent local invisible and visible map portraits, RGB outlines and optional pulse on validated native builds; native fallback.
-- Default-on Status Buff, 42 read-only statistics, independent statistics window and optional LMC/SBM integration; retain V1 and additive V2 contracts.
-- Clarify relative/final/force rendering policies, warnings and requested-versus-observed values; unify native localization and Icon v3, curated screenshots and publication documents.
+
+- Refine bilingual README, in-game and Workshop descriptions; align feature summaries, usage guidance, compatibility warnings and series links.
+- Clarify selective visual control, requested-versus-rendered opacity and supported map portraits; retain performance and experimental rendering warnings.
+- Add the original collection background to the README and organize shared artwork layers and fixed frame masters without changing image bytes. Preserve curated in-game screenshots.
+- Preserve the accepted gameplay behavior, configuration defaults, public APIs, multiplayer scope and Icon v3 artwork.
 
 ## 🇨🇳 中文更新日志
-- 整合 17 项独立绘制控制、原生精确输入、四项手动分类及四项排除列表。
-- 全局同步调整及整体倍率缩放涵盖 18 项基准值，各自保留范围，地图及状态 Buff 开关独立。
-- 受验证的原生版本支持独立隐身与非隐身自身地图头像、RGB 描边及可选呼吸效果，不可用时保留原版行为。
-- 默认开启状态 Buff、42 项只读统计、独立统计窗口及可选 LMC/SBM 联动；保留 V1 和增量式 V2 协议。
-- 明确相对倍率、最终倍率及强制模式的风险与请求值/观察值区别；统一原生本地化、Icon v3、精选截图及发行文档。
+
+- 完善双语 README、游戏内简介及创意工坊描述，统一功能摘要、使用说明、兼容性警告与系列链接。
+- 明确选择性视觉控制、请求倍率与实际绘制结果的区别及受支持的地图头像；保留性能与实验性绘制风险提示。
+- 在 README 中引用原始合集背景，规范共享美术图层及固定边框母版的命名与归档，不改变图片字节；保留精选实机截图。
+- 保留已验收的游戏行为、配置默认值、公共 API、联机安装范围及 Icon v3 正式美术。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
@@ -30,7 +32,23 @@ Client-only; no additional dependencies. Preserve the native identity `Projectil
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases)
 
-Subscribe and enable, or install a matching published `.tmod`. / 订阅并启用，或手动安装对应已发行编译包。
+After release, update the existing Workshop subscription or install the published `.tmod`. Other players and the server need not install this mod. / 正式发行后，更新原有工坊订阅或安装已发行编译包；其他玩家及服务器无需安装本模组。
+
+## 📋 Validation & release scope / 验收与发行范围
+
+The frozen v4.1.0 Joint III-F core recorded 125/125 accepted OTC automated cases at [`7ec6825`](https://github.com/AnakinHuang/OpacityTransparencyController/tree/7ec682576d9a27b52e5ce764fdedcfc6225d524a), within the 1,839/1,839 series run; ten native localization paths were EXACT. See the [immutable Core Freeze receipt](https://github.com/AnakinHuang/SummonBuffManager/blob/5c032bc99497c95d462da96e9368b3db2d48c607/docs/core_freeze_v4.1.0_20261210.md) for the evidence and its limits. These are historical core results, not new v4.1.3 tests.
+
+v4.1.0 Joint III-F 冻结核心在上述提交通过本模组 125/125 项自动化用例，系列合计 1,839/1,839，十项原生本地化文件 EXACT。具体证据与边界见不可变核心冻结记录。这些是历史核心验收结果，不是 v4.1.3 新执行的测试。
+
+The v4.1.3 documentation changes retain the previously accepted runtime scope; no new gameplay features are claimed. Static document and artwork checks have been performed for the completed phases. Final DS/checker alignment, package build and validation, maintainer sign-off and publication remain pending. Workshop submission and public availability are separate states.
+
+v4.1.3 文档变更继承此前已验收的运行时范围，不宣称新增游戏功能。已完成阶段已执行文档及美术静态核查；最终 DS/检查器统一、编译包构建及验证、维护者签收与发行仍待完成。工坊提交与公开可用为不同状态。
+
+## 🗂️ Previous release / 上一发行版本
+
+[v4.1.1 GitHub release / GitHub 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases/tag/v4.1.1) / [Archived original release notes / 原始发行说明归档](docs/releases/v4.1.1.md)
+
+The archived notes are preserved byte-for-byte as historical records; their old publication-status wording is not a current availability check. / 归档说明按原始字节保留，历史发行状态措辞不代表当前公开可用性验证。
 
 ## 💬 Feedback & Project Links / 反馈与项目链接
 
