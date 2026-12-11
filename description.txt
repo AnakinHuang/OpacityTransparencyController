@@ -2,13 +2,17 @@ Opacity & Transparency Controller
 Your effects. Your control.
 Sometimes, less is more.
 
-17 independent drawing multipliers, global synchronization and scaling, local map portraits on supported builds, manual classification and exclusions, Status Buff and 42 read-only statistics. Optional LMC/SBM integration. Visual only; client-only; English and Simplified Chinese; no extra dependencies.
+Reduce visual clutter without changing gameplay. 17 independent drawing multipliers, global synchronization/scaling, local map portraits on supported builds, manual classification and exclusions, 42 read-only statistics and a Status Buff shortcut. Optional LMC/SBM integration.
+
+Experimental force absolute opacity is opt-in; keep hostile effects visible. Client-only; other players and the server need not install it. No additional mod dependencies. English and Simplified Chinese.
 
 透明度控制器
 你的特效，由你掌控。
 有时候，少一点反而更好。
 
-17 项独立绘制倍率、全局同步与整体倍率缩放、受支持版本的自身地图头像、手动分类及排除、状态 Buff 与 42 项只读统计。可选 LMC/SBM 联动。仅影响视觉，纯客户端，中英双语，无额外前置依赖。
+减少视觉干扰，不改变游戏机制。提供 17 项独立绘制倍率、全局同步/缩放、受支持版本的自身地图头像、手动分类与排除、42 项只读统计及状态 Buff 快捷入口。可选 LMC/SBM 联动。
+
+实验性强制绝对不透明度默认关闭，注意保留敌方特效的可见性。纯客户端，其他玩家及服务器无需安装。无额外模组前置依赖，中英双语。
 
 Anakin's QoL Collection / 同系列模组合集:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975
