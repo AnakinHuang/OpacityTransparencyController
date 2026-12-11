@@ -251,16 +251,27 @@ if args.final:
         require(name in readme, "Missing README icon reference " + name)
     for name in ("docs/releases/v1.0.0.md", "docs/releases/v1.0.1.md", "docs/releases/README.md"):
         require(bool(read(name).strip()), "Empty " + name)
-# Selected publication screenshots are required on this staging branch.
+# Final collection artwork: preserve the exact uploaded bytes.
+for collection_rel, collection_blob in {
+    "docs/assets/collection/background/background.png": "8e716408a7b7e8de6cb38bdc3f41bcb173935186",
+    "docs/assets/collection/cover/cover.png": "9664dc5914e198ede7b10f831c2b55ede7ab4829",
+    "docs/assets/collection/title_divider.png": "85881916656f6e208a80ec0cefaaf9405f365e3d",
+    "docs/assets/collection/title_en.png": "96ccfb63cfe1419f55942970327a79bf1f0eec54",
+    "docs/assets/collection/title_slogan.png": "01dbab02583cb94d5efb922e879eb37d4af6b74d",
+    "docs/assets/collection/title_zh.png": "6c55c4ae0a6b4c24b79f84c0673df5f03264d46c",
+}.items():
+    collection_path = root / collection_rel
+    collection_raw = collection_path.read_bytes() if collection_path.is_file() else b""
+    require(hashlib.sha1(b"blob " + str(len(collection_raw)).encode() + b"\0" + collection_raw).hexdigest() == collection_blob, "Collection artwork bytes: " + collection_rel)
+require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
+# Selected publication screenshots follow the v4.2.0 Workshop gallery.
 expected = {
     "screenshot_minion_opacity_example_en.png": "032400086a23c39c4c442a2dae5fb85ea5ab0130662fe3f58553505b63b924c9",
     "screenshot_minion_opacity_example_zh.png": "1c16483714588599e3cab4c7239f99c7db0f592e448d7d929ff50776e80ac881",
-    "screenshot_map_portrait_en.png": "e3698500faa82d8614e81e10e8957362cf4eb00a18dbdacdb048e926ce451014",
-    "screenshot_map_portrait_zh.png": "c888a33973c3d60df3c700f95dac92100c157e65b6597a55cbfc3bc05fde093a",
+    "screenshot_map_portrait_v420_en.png": "eea130434f563cb126b3dbd79ad96864f163ad826f313193a907743355bfdafd",
+    "screenshot_map_portrait_v420_zh.png": "e31fc9d874ba6a590353abc2f0cf6e501feae5015a7309a9d622bd6bb4100dc8",
     "screenshot_statistics_rendering_policy_en.png": "253929d6efaa942e5d3e2114bea919aaf9fbce514ec3775dd573af20d576a244",
     "screenshot_statistics_rendering_policy_zh.png": "5be5e2703ff32fdf9f09105ca42a13d8effe0125092e6c98019e4b846e73938f",
-    "screenshot_status_buff_en.png": "50136335b1bc6204593c14bd9f3dde701bae7e2bc920048f1193f92752b278a3",
-    "screenshot_status_buff_zh.png": "62829cb470ddaa9a5467f9b5cd0f273bd9a6f166bd50c397ccb522e3c85c413c",
 }
 seen = {}
 positions = []

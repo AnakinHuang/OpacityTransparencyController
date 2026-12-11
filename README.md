@@ -122,33 +122,25 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ## 📸 Screenshots / 游戏截图
 
-> These real in-game captures retain the original Icon v2 appearance. Current approved artwork uses Icon v3; historical screenshots are preserved without retouching. / 真实实机截图保留拍摄时的 Icon v2 外观，现行正式美术采用 Icon v3；历史截图保留原样，不进行修饰。
+> Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
 
-Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical settings or scenes; they are not controlled before/after comparisons. / 已验收核心的真实实机画面；双语组展示同类功能，不一定采用相同设置或场景，并非严格前后对照。
-
-### Minion opacity and in-game effects / 召唤物不透明度与实机效果
+### Minion opacity in gameplay / 召唤物不透明度实际效果
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="Minion opacity and in-game effects"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="召唤物不透明度与实机效果"> |
+| <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="Minion opacity in gameplay"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="召唤物不透明度实际效果"> |
 
-### Local map portraits and outlines / 自身地图头像与描边
-
-| English | 简体中文 |
-| --- | --- |
-| <img src="docs/screenshots/screenshot_map_portrait_en.png" width="420" alt="Local map portraits and outlines"> | <img src="docs/screenshots/screenshot_map_portrait_zh.png" width="420" alt="自身地图头像与描边"> |
-
-### Independent statistics and rendering policy / 独立统计窗口与绘制策略
+### Invisible map portrait in gameplay / 实际游戏中的隐身地图头像
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_statistics_rendering_policy_en.png" width="420" alt="Independent statistics and rendering policy"> | <img src="docs/screenshots/screenshot_statistics_rendering_policy_zh.png" width="420" alt="独立统计窗口与绘制策略"> |
+| <img src="docs/screenshots/screenshot_map_portrait_v420_en.png" width="420" alt="Invisible map portrait in gameplay"> | <img src="docs/screenshots/screenshot_map_portrait_v420_zh.png" width="420" alt="实际游戏中的隐身地图头像"> |
 
-### Opacity Status Buff / 不透明度状态 Buff
+### Independent opacity statistics / 独立不透明度统计面板
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_status_buff_en.png" width="420" alt="Opacity Status Buff"> | <img src="docs/screenshots/screenshot_status_buff_zh.png" width="420" alt="不透明度状态 Buff"> |
+| <img src="docs/screenshots/screenshot_statistics_rendering_policy_en.png" width="420" alt="Independent opacity statistics"> | <img src="docs/screenshots/screenshot_statistics_rendering_policy_zh.png" width="420" alt="独立不透明度统计面板"> |
 
 ## 📦 Installation / 安装
 

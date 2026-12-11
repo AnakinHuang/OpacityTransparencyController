@@ -13,15 +13,19 @@ Historical record: all four images had distinct Git blob hashes at 6d08acf and w
 
 ## Current selected gallery / 当前精选截图
 
+README and Workshop order, English then Simplified Chinese. / README 与工坊顺序一致，每组英文在前。
+
 | Feature / 功能 | English | 简体中文 |
 | --- | --- | --- |
-| Minion opacity / 召唤物不透明度 | [EN](screenshot_minion_opacity_example_en.png) | [ZH](screenshot_minion_opacity_example_zh.png) |
-| Local map portrait / 自身地图头像 | [EN](screenshot_map_portrait_en.png) | [ZH](screenshot_map_portrait_zh.png) |
-| Statistics and rendering policy / 统计与绘制策略 | [EN](screenshot_statistics_rendering_policy_en.png) | [ZH](screenshot_statistics_rendering_policy_zh.png) |
-| Opacity Status Buff / 不透明度状态 Buff | [EN](screenshot_status_buff_en.png) | [ZH](screenshot_status_buff_zh.png) |
+| Minion opacity in gameplay / 召唤物不透明度实际效果 | [EN](screenshot_minion_opacity_example_en.png) | [ZH](screenshot_minion_opacity_example_zh.png) |
+| Invisible map portrait in gameplay / 实际游戏中的隐身地图头像 | [EN](screenshot_map_portrait_v420_en.png) | [ZH](screenshot_map_portrait_v420_zh.png) |
+| Independent opacity statistics / 独立不透明度统计面板 | [EN](screenshot_statistics_rendering_policy_en.png) | [ZH](screenshot_statistics_rendering_policy_zh.png) |
 
-Selected real captures from the accepted core, in README and Workshop order (EN then ZH). Paired images illustrate the same feature, not controlled before/after experiments. Preserve original bytes and historical files; docs are excluded from the runtime package.
+Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
 
-Current selected captures retain their original Icon v2 appearance; current approved artwork uses Icon v3. No retouching or new capture is required for this documentation-only update. Bilingual pairs illustrate the same feature, not necessarily identical values or scenes. See the [current README gallery](../../README.md). Documentation images are excluded from the runtime package.
+### Archived gallery / 历史图册
 
-精选实机截图保留拍摄时的 Icon v2 外观，现行正式美术为 Icon v3。此次文档更新不修改图片或新增截图；双语组展示同类功能，不保证相同数值或场景。文档图片不进入运行包。
+- [EN](./screenshot_map_portrait_en.png) / [ZH](./screenshot_map_portrait_zh.png)
+- [EN](./screenshot_status_buff_en.png) / [ZH](./screenshot_status_buff_zh.png)
+
+[README gallery / 首页图册](../../README.md)
