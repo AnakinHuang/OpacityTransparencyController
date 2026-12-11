@@ -2,7 +2,7 @@
 
 <img src="icon.png" width="80" alt="Opacity & Transparency Controller icon">
 
-# $`\bf\color{#BDA3F5}{\text{Opacity \& Transparency}}\ \color{#E3C989}{\text{Controller}}\ \color{#BDA3F5}{\text{透明度}}\color{#E3C989}{\text{控制器}}`$
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/opacity_transparency_controller/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/opacity_transparency_controller/title_light.svg"><img src="docs/assets/opacity_transparency_controller/title_light.svg" width="752" alt="Opacity &amp; Transparency Controller 透明度控制器"></picture></h1>
 
 **Your effects. Your control.**  
 *Sometimes, less is more.*
