@@ -1,6 +1,8 @@
 # OTC Opacity API v1
 
-The public name is Opacity & Transparency Controller and the GitHub repository is `OpacityTransparencyController`; the stable native lookup remains `ProjectileEffectOpacity`. Optional client-side read-only integration via native Mod.Call for independent custom rendering that OTC cannot identify automatically. Call on the game thread after content setup. Apply the returned percentage once; do not multiply draws already processed by OTC.
+The Workshop name is Opacity & Transparency Controller. The repository is `OpacityTransparencyController`. Use `ProjectileEffectOpacity` for tModLoader lookup. This optional client-side API returns a requested percentage for effects you draw yourself. Call it on the game thread after content setup. Apply it once, and skip draws OTC already handles.
+
+用内部名称 `ProjectileEffectOpacity` 查找模组。接口返回请求倍率，实际透明度还会受到混合方式和着色器影响。只给自己绘制且 OTC 尚未处理的特效应用一次倍率。
 
 ```csharp
 if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod otc) &&

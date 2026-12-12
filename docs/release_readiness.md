@@ -1,6 +1,8 @@
 # Release readiness review - v0.4.1
 
-> Historical development and publication record. See [v2.0.1 final review](review_v2.0.1.md) for current status.
+> This review covers v0.4.1. The [v2.0.1 review](review_v2.0.1.md) is also historical. See the [release notes](../RELEASE_NOTES.md) and [development standard](development_standard.md) for the current version.
+>
+> 这份记录和 v2.0.1 评审都对应旧版。当前说明见发行说明和开发规范。
 
 Baseline: 88a95b3078a5b27efd8b62ed16b577905b553887 (v0.4.0). Author reported 14/14 functional and 10/10 acceptance checks passed. Static review of repository text files and tModLoader 1.4.4 source; screenshot paths verified, pixels not reviewed. No local compilation, profiler or multiplayer runtime available for this revision.
 

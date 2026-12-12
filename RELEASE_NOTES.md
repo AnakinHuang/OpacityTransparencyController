@@ -6,24 +6,26 @@
 
 ## ✨ What's new
 
-- Choose one of three appearance drawing modes: Normal (default), Final relative and Force opacity; preserve existing effective choices when upgrading.
-- Protect the global scale while scaling is disabled; keep individual opacity settings and saved scale intact.
-- Support the same multiplier editing protection in Live Mod Config v4.2.0.
-- Improve bilingual explanations for drawing modes, attached effects and projectile classification, with performance and risk warnings intact.
+- Choose Normal (default), Final relative or Force opacity from one menu. Upgrading keeps the behavior of your old settings.
+- Turn on scaling before editing the multiplier. Turning it off preserves your multiplier and each individual opacity setting.
+- Live Mod Config v4.2.0 follows the same rule when you edit the multiplier.
+- English and Chinese tooltips explain drawing modes, attached effects and projectile groups, including performance costs and experimental risks.
 
 ## 🇨🇳 中文更新日志
 
-- 外观绘制模式收敛为普通模式（默认）、最终绘制及强制透明度三项；升级时保留旧配置的实际行为。
-- 关闭全局倍率时禁止误调，保留单项不透明度及已保存的倍率。
-- Live Mod Config v4.2.0 同步支持倍率编辑保护。
-- 优化绘制模式、附带外观特效和弹幕分类的双语说明，保留性能与风险提示。
+- 普通模式（默认）、最终绘制和强制透明度现在从同一个菜单选择。升级后会沿用旧设置的实际效果。
+- 开启整体倍率后才能修改倍率值。关闭时，倍率和每项不透明度都会保留。
+- 在 Live Mod Config v4.2.0 中修改倍率也遵循相同规则。
+- 中英文提示补充了绘制模式、附带特效和弹幕分类的用法，保留性能提醒和实验性功能的风险说明。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
-Client-only, no additional dependencies. Normal relative opacity at 100% is neutral. Final relative may affect performance. Force opacity can replace alpha at 100%, bypass recognized player dyes and disrupt glow, fades or invisibility; exclusions still apply. Unsupported rendering paths may retain native appearance. Keep enemy attacks visible.
+OTC runs on your client. Normal mode keeps the original appearance at 100%. Final relative can lower your frame rate. Force opacity may override transparency even at 100%, bypass dyes and change glows, fades or invisibility. Exclusions still apply. Custom effects may stay visible. Check enemy projectiles after using global controls.
 
-纯客户端，无额外前置依赖。普通相对倍率 100% 保留原有显示。最终绘制可能影响性能；强制透明度即使在 100% 也可能覆盖 Alpha、绕过已识别染料，影响发光、渐变或隐身。排除规则仍有效，不支持的绘制路径可能保留原版显示。敌方攻击记得留着看！
+OTC 只在自己的客户端生效。普通模式的 100% 保留原样。最终绘制可能降低帧率。强制透明度即使设为 100%，也可能覆盖原有透明度、跳过染料，影响发光、渐变或隐身效果。排除名单仍然有效，部分自定义特效可能依旧可见。用完全局调整，记得检查敌方弹幕是否还看得清。
 
 ## 📦 Installation / 安装
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases)
+
+Subscribe on the Workshop or install the released `.tmod` on your client. No other mods are required. / 在创意工坊订阅，或在自己的客户端安装发行版 `.tmod`。无需其他前置模组。

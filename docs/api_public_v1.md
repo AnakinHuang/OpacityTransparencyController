@@ -1,8 +1,8 @@
 # OTC common Statistics and HUD V1
 
-Current v4.2.0 contract. Existing public signatures are retained. / 当前 v4.2.0 接口契约，保留原有公开接口。
+Look up OTC by `ProjectileEffectOpacity`. Call on the game thread. To get a multiplier for one projectile or equipment slot, see the [Opacity API](api_opacity_v1.md). For the state of the 42 display rows, see [Statistics V2](api_statistics_v2.md).
 
-Native mod name ProjectileEffectOpacity; call on game thread. Existing Opacity V1 remains documented in api_opacity_v1.md.
+用内部名称 `ProjectileEffectOpacity` 查找 OTC。单个弹幕或装备栏位的倍率请查不透明度接口。统计面板共有 42 项，V2 还会返回每行的状态。
 
 | Call | Result |
 | --- | --- |
@@ -12,11 +12,17 @@ Native mod name ProjectileEffectOpacity; call on game thread. Existing Opacity V
 | GetHudSurfaceIdsV1 | fresh string[]: Statistics |
 | GetHudStateV1, string surfaceId | Unavailable, Hidden, Suspended, Visible; unknown ID null |
 
-Exact arity and names. Five columns: stable Section.Key, localized section, label, formatted value, tooltip. Fourteen mode rows, 17 effective category requests, eight saved list counts, two existing cache ignored-definition counts and one invisible-portrait requested percentage. All 37 original row IDs remain; five new IDs are Mode.SyncGlobalOpacity, Mode.GlobalOpacity, Mode.ScaleGlobalOpacity, Mode.GlobalOpacityScale and Map.InvisibleMapOpacity. Consumers should enumerate the rows rather than require a fixed historical count. Category percentages include global scaling; the invisible portrait retains its 20-100% range independently of the render master, and is not a claim of actual visibility or final pulse alpha. Configured percentages also in multiplier tooltip. Disabled requests neutral 100; absolute mode can alter recognized draws even at 100; no per-pixel or final alpha claim. Mode rows indicate selected path and independent availability, not actual per-draw success. No scans or forced rule cache preparation; N/A for unprepared caches. Rows rebuilt on demand at six ticks, culture/config changes, explicit invalidation; copies isolate consumers. Statistics surface requires recent successful draw in current context. No external mutation or invented StatusBuff visibility. Optional LMC read-only panel. See final_global_audit.md for historical acceptance, and visual_review_global_opacity.md for historical visual review.
+## Reading the 42 rows / 读取 42 项统计
 
-Status Buff consumer: optional SBM legacy Panel Mode V1, pin true/index 3/panel true. 42 rows only while actual panel open, first and six-tick publication, no new API semantics. Independent native right-click toggles OTC Statistics. Status visibility itself is not a claimed surface.
+Match names and argument counts exactly. The fields are stable Section.Key, localized section, label, formatted value and tooltip. The 42 rows cover 14 mode details, 17 category multipliers, eight saved list counts, two counts of definitions ignored by the cache and one invisible portrait percentage.
+
+All 37 original row IDs remain; five new IDs are Mode.SyncGlobalOpacity, Mode.GlobalOpacity, Mode.ScaleGlobalOpacity, Mode.GlobalOpacityScale and Map.InvisibleMapOpacity. Consumers should enumerate the rows rather than require a fixed historical count. Category percentages include global scaling; the invisible portrait retains its 20-100% range independently of the render master, and is not a claim of actual visibility or final pulse alpha. The tooltip also shows the configured percentage. With the master switch off, valid requests return 100. Force opacity can change supported effects even at 100%. These percentages cannot tell you the final pixel alpha. Mode rows indicate selected path and independent availability, not actual per-draw success. No scans or forced rule cache preparation; N/A for unprepared caches. Rows rebuilt on demand at six ticks, culture/config changes, explicit invalidation; copies isolate consumers. Statistics surface requires recent successful draw in current context. No external mutation or invented StatusBuff visibility. Optional LMC read-only panel. See final_global_audit.md for historical acceptance, and visual_review_global_opacity.md for historical visual review.
+
+## Status Buff / 状态 Buff
+
+The optional SBM panel uses V1 registration with pin enabled, preferred index 3 and panel mode on. Publish the 42 rows when the panel opens, then every six ticks while it remains open. Independent native right-click toggles OTC Statistics. Status visibility itself is not a claimed surface.
 
 No new public map surface or per-cell visibility claim. Other map appearance preferences remain local configuration. The independent statistics row tooltip has no self-source footer; aggregators retain their own optional external-source attribution.
 
-## Joint II
+## Statistics V2 / 统计接口 V2
 The 42 existing V1 rows and all five opacity domain query methods are retained. See [Statistics V2](api_statistics_v2.md). Typed states describe configuration and observed hook/cache readiness, without claiming final GPU alpha or changing the rendering policy. The V2 contract shipped in the v4.1.1 series.

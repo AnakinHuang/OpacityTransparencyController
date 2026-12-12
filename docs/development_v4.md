@@ -1,5 +1,9 @@
 # OTC v4 — Phase VI-A baseline and scope
 
+> Historical record. The versions, defaults and test status below apply to that stage. For current behavior, see the [player guide](../README.md), [release notes](../RELEASE_NOTES.md) and [development standard](development_standard.md).
+>
+> 以下记录保留了当时的版本、默认值和测试进度。当前行为和开发要求请以上面的使用说明、发行说明和开发规范为准。
+
 2026-12-08. Anakin's QoL Collection v4.1.1 Stable, dev/v3.0.1. Keep native identity ProjectileEffectOpacity, existing repo, Workshop and serialization names. Phase V complete: SBM accepted native action 0949a00fbc5c3160ae9ed98be97f3ec132826773, MSL accepted f2653db9167d5b32bd76cba77678c8c03d147517, LMC accepted 72715dbbc0f9bd1156b888e11412e37c534b8121 with final our team-directed source-only refinement 8991bb4f9bb672506eea6a89f218400930d33b0a awaiting final joint test. DS 0c969a99ac092c48e592fa7d671e45a4fb9dd9b8. Current OTC baseline 7d336b9c2a9686cf3c24022f8cadb1cf9e3ad79f (docs/DS only from db81605). 9 authored C# files, 57016 bytes; all nine read for baseline structure and selected contracts, not yet final semantic review.
 
 ## VI-A — baseline

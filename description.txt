@@ -2,17 +2,17 @@ Opacity & Transparency Controller
 Your effects. Your control.
 Sometimes, less is more.
 
-Love your summons, but can't see the boss? Turn down only the effects that get in the way. Adjust 17 kinds of appearance separately, choose a drawing mode, or scale them together without changing your individual settings. Manual classification, exclusions and local map portraits are also available. Right-click the Status Buff for 42 stats. Optional LMC and SBM integration.
+Can't see the boss behind your minions? Turn them down and leave enemy shots at 100%. Adjust 17 categories separately from 0 to 200%. Sync writes individual settings. Scaling keeps them. Customize your map portrait on supported versions, assign projectiles to groups or exclude items. Right-click the Status Buff for 42 stats. LMC and SBM are optional.
 
-Visual only. Keep enemy attacks visible! Normal drawing is the default; experimental Force opacity is optional. Client-only; others need not install it. No extra mod dependencies. English and Simplified Chinese.
+Only the visuals change. Normal is the default. Final relative may lower your frame rate. Experimental Force opacity may override dyes or invisibility even at 100%. Only your client needs OTC. No other mods required. English and Simplified Chinese.
 
 透明度控制器
 你的特效，由你掌控。
 有时候，少一点反而更好。
 
-召唤物很帅，但 Boss 在哪儿？只把挡视线的特效调淡就好。17 类外观可以分别调节，也能用全局倍率一起调，不影响原来的精调数值。三种绘制模式按需选择，支持手动分类、排除及自身地图头像。右键状态 Buff 查看 42 项统计，可搭配 LMC 和 SBM。
+召唤物挡住了 Boss？先把它们调淡，敌方弹幕留在 100%。17 项外观各自可调到 0-200%。全局同步会改写各项设置，整体倍率保留原值。可以手动给弹幕分类、排除指定物品，在支持的版本里还能改自己的地图头像。右键状态 Buff 查看 42 项统计。可搭配 LMC 和 SBM。
 
-只改视觉，敌方攻击记得留着看！默认普通绘制，可选实验性强制透明度。纯客户端，其他玩家及服务器无需安装。无额外模组前置依赖，中英双语。
+只改画面，默认使用普通模式。最终绘制可能降低帧率。实验性的强制透明度即使设为 100%，也可能影响染料或隐身。只需自己安装 OTC，无需其他前置模组，支持中英双语。
 
-Anakin's QoL Collection / 同系列模组合集:
+Anakin's QoL Collection / Anakin的自制模组合集
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

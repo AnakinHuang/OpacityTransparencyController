@@ -11,6 +11,12 @@
 
 No server-side dependency or mod references should be declared. The mod is a client-side quality-of-life tool. Suggested Workshop tags: Quality of Life, Client-side (if available), English and Simplified Chinese where supported; use the actual publishing UI choices.
 
+## Check the public text / 核对公开正文
+
+Open [OTC on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669). Check the first line of the body in each language as well as the page title. The current copy covers 17 categories, 0-200% and client-only installation. Eight groups describe projectiles alone. The older public name belongs in release history. Keep `ProjectileEffectOpacity` as the internal identity.
+
+打开条目 3850014669，分别看页面标题、英文正文首行和中文正文首行。正文应写明 17 项、0-200% 和仅客户端安装。八类只指弹幕。旧公开名称保留在历史记录中，内部名称仍用 `ProjectileEffectOpacity`。
+
 ## v1.0.0 publication record / 正式发布记录
 
 - [Steam Workshop - 3850014669](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
@@ -21,4 +27,4 @@ No server-side dependency or mod references should be declared. The mod is a cli
 
 The v1.0.0 checklist was completed; see [release readiness review](release_readiness.md) for verification scope.
 
-For v2.0.1, both static checks, final build/package validation and three-mod joint regression are required before Merge, Tag, GitHub Release and Workshop update. See [development](development.md) and [final review](review_v2.0.1.md).
+The v2.0.1 checklist required both static checks, final package validation and a three-mod regression run before publication. See [development](development.md) and [final review](review_v2.0.1.md).

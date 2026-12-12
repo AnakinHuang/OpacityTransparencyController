@@ -1,6 +1,6 @@
-# Real in-game screenshots
+# In-game screenshots / 实机截图
 
-Our historical v2.0.1 screenshots, displayed in earlier versions of the [README](../../README.md). The following four images remain unchanged.
+These four images appeared in the v2.0.1 [README](../../README.md). The original files are unchanged. / 以下四张旧图来自 v2.0.1 首页，保留原文件。
 
 - [settings_en.png](settings_en.png)
 - [settings_zh.png](settings_zh.png)
@@ -11,9 +11,9 @@ Verify readability, language and privacy before publication. No artwork or scree
 
 Historical record: all four images had distinct Git blob hashes at 6d08acf and were referenced in the former README. They remain archived byte-for-byte.
 
-## Current selected gallery / 当前精选截图
+## Current gallery / 当前精选截图
 
-README and Workshop order, English then Simplified Chinese. / README 与工坊顺序一致，每组英文在前。
+Each pair follows the README order, English first, then Simplified Chinese. Use the same order on the Workshop. / 每组先放英文，再放简体中文。创意工坊沿用首页的顺序。
 
 | Feature / 功能 | English | 简体中文 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ README and Workshop order, English then Simplified Chinese. / README 与工坊�
 | Invisible map portrait in gameplay / 实际游戏中的隐身地图头像 | [EN](screenshot_map_portrait_v420_en.png) | [ZH](screenshot_map_portrait_v420_zh.png) |
 | Independent opacity statistics / 独立不透明度统计面板 | [EN](screenshot_statistics_rendering_policy_en.png) | [ZH](screenshot_statistics_rendering_policy_zh.png) |
 
-Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
+Older screenshots may show Icon v2 or earlier setting names. The current artwork is Icon v3. Only the crop has changed in the latest captures. / 部分旧图仍使用 Icon v2 和旧版设置名，当前图标为 Icon v3。新增截图只做了裁切。
 
 ### Archived gallery / 历史图册
 

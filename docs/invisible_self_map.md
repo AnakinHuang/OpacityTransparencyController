@@ -1,8 +1,10 @@
-# Invisible and visible self map portraits — VI-D2-r2c
+# Your map portrait / 自己的地图头像
 
-> **IV.2.3 publication clarification (2026-12-10):** The accepted core at `7ec682576d9a27b52e5ce764fdedcfc6225d524a` defaults `ShowInvisibleSelfOnMap` to **on**, as confirmed by `OpacityConfig.cs` and both native localization files. The older “off” default below is historical, not the current product default. Visible override and pulse remain off; invisible interior defaults to 55%, with outline on. Global synchronization/scaling also include the invisible portrait's independent 20–100% range. The historical record and exact-build native fallback contract are retained; this clarification changes no code or acceptance evidence.
+In v4.2.0, `ShowInvisibleSelfOnMap` is on by default. While invisible, your own portrait starts at 55% with an outline. Sync and scaling respect its 20-100% range. The pulse and the separate visible override start off. These settings affect only your view of the map. Unsupported builds keep Terraria's normal map.
 
-> **发行说明：**以已验收源码及中英文原生配置为准，隐身时显示自身地图头像默认开启；下方早期设计的默认关闭为历史记录。非隐身覆盖及呼吸效果默认关闭；隐身头像本体默认 55%，描边开启。全局同步及缩放包含独立的 20–100% 隐身头像范围。
+v4.2.0 默认在隐身时显示自己的地图头像，本体不透明度为 55%，描边开启。全局同步和整体倍率仍受 20-100% 范围限制。呼吸效果和非隐身覆盖默认关闭。只有自己看到的地图会改变，版本不支持时保持原样。
+
+The 2026-12-10 review of `7ec682576d9a27b52e5ce764fdedcfc6225d524a` confirmed this default in `OpacityConfig.cs` and both localizations. The earlier VI-D2-r2c design below records the old off setting and the exact-build fallback tests.
 
 ## Approved visual contract (2026-12-08)
 
