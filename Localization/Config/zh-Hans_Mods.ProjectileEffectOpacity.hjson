@@ -37,6 +37,95 @@ Configs: {
 		}
 	}
 
+	PlayerLayerMode: {
+		Tooltip: 选择此绘制层的控制方式。
+
+		Preserve: {
+			Label: 保持原样
+			Tooltip: 不调整此绘制层的外观。
+		}
+
+		Custom: {
+			Label: 独立倍率
+			Tooltip: 使用此规则的独立倍率。
+		}
+
+		ArmorSet: {
+			Label: 套装特效
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Accessories: {
+			Label: 饰品外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Aura: {
+			Label: 光环特效
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Orbitals: {
+			Label: 饰品环绕
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Head: {
+			Label: 头部盔甲外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Body: {
+			Label: 身体盔甲外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Legs: {
+			Label: 腿部盔甲外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Wings: {
+			Label: 翅膀外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Shoes: {
+			Label: 鞋靴外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Weapon: {
+			Label: 手持武器外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+
+		Mount: {
+			Label: 坐骑外观
+			Tooltip: 跟随对应分类的有效倍率。
+		}
+	}
+
+	PlayerLayerRule: {
+		Label: 绘制层规则
+		Tooltip: 选择绘制层及对应倍率。
+
+		Layer: {
+			Label: 绘制层
+			Tooltip: 从当前加载的原版和模组绘制层中选择。
+		}
+
+		Mode: {
+			Label: 控制方式
+			Tooltip: 保持原样、跟随分类或使用独立倍率。
+		}
+
+		Opacity: {
+			Label: 独立倍率（%）
+			Tooltip: 仅在独立倍率模式下生效，范围 0–200%，默认 100%。受全局倍率影响，但不参与全局同步。
+		}
+	}
+
 	OpacityConfig: {
 		DisplayName: 不透明度设置
 
@@ -341,6 +430,15 @@ Configs: {
 				'''
 		}
 
+		ArmorSetEffects: {
+			Label: 套装特效
+			Tooltip:
+				'''
+				调节日曜盾、禁戒标记、甲虫等已识别的套装特效，不影响盔甲本体或属性。
+				其他模组特效可尝试添加自定义绘制层规则。范围 0–200%，默认 100%，步长 1%。
+				'''
+		}
+
 		EquipmentAppearance: {
 			Label: 饰品外观
 			Tooltip:
@@ -448,6 +546,16 @@ Configs: {
 				'''
 				添加未使用原生钩爪 AI 的自定义钩爪。
 				环绕物及光环规则优先。
+				'''
+		}
+
+		PlayerLayerRules: {
+			Label: 自定义绘制层控制
+			Tooltip:
+				'''
+				选择原版或模组绘制层，跟随已有分类、设置独立倍率或保持原样。
+				同一绘制层可能包含多种外观。已排除的装备纹理仍保持原样。
+				调试模式可在 client.log 中列出实际绘制的层。
 				'''
 		}
 
@@ -603,4 +711,9 @@ Welcome: {
 	Toggle: 按 {0} 打开或关闭统计窗口
 	Print: 按 {0} 打印统计
 	Settings: 在模组设置中调整不透明度与地图外观
+}
+
+LayerPicker: {
+	Selected: 当前选择
+	None: 未选择
 }

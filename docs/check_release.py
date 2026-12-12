@@ -129,7 +129,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -189,7 +189,7 @@ for lang in ("en-US", "zh-Hans"):
 statistics = read("Common/Diagnostics/OpacityStatistics.cs")
 public_api = read("ProjectileEffectOpacity.cs")
 require(all(token in public_api for token in ("GetStatisticsApiVersion", "GetStatisticsRowsV1", "GetHudApiVersion", "GetHudSurfaceIdsV1", "GetHudStateV1")), "Common V1 API")
-require(statistics.count('Multiplier("') == 18 and statistics.count('Rule("') == 8 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "43 statistics rows (existing IDs plus armor set effects)")
+require(statistics.count('Multiplier("') == 18 and statistics.count('Rule("') == 9 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "44 statistics rows (existing IDs plus armor set effects and layer rules)")
 require("OpacityRuleCache.Prepare" not in statistics and "Main.projectile" not in statistics and "StatisticsRows.Copy(Rows())" in statistics, "Observational statistics, independent row copies")
 require("OpacityStatistics.Invalidate()" in config and "ProjectilesPrepared(c)" in statistics and "EquipmentPrepared(c)" in statistics, "Cache validity")
 require("RegisterReadOnlyPanel" in read("Common/LiveConfigCompatibility.cs"), "Optional LMC statistics")

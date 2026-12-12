@@ -148,6 +148,7 @@ public sealed class OpacityDiagnostics : ModSystem
             Line(nameof(config.OrbitalTypes) + " count=" + (config.OrbitalTypes?.Count ?? 0));
             Line(nameof(config.AuraTypes) + " count=" + (config.AuraTypes?.Count ?? 0));
             Line(nameof(config.ExcludedTypes) + " count=" + (config.ExcludedTypes?.Count ?? 0));
+            Line(nameof(config.PlayerLayerRules) + " count=" + (config.PlayerLayerRules?.Count ?? 0));
             Line(nameof(config.ExcludedEquipment) + " count=" + (config.ExcludedEquipment?.Count ?? 0));
             Line(nameof(config.ExcludedWeapons) + " count=" + (config.ExcludedWeapons?.Count ?? 0));
             Line(nameof(config.WeaponProjectileTypes) + " count=" + (config.WeaponProjectileTypes?.Count ?? 0));

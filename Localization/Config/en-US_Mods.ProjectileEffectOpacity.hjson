@@ -37,6 +37,95 @@ Configs: {
 		}
 	}
 
+	PlayerLayerMode: {
+		Tooltip: Choose how to control this drawing layer.
+
+		Preserve: {
+			Label: Keep original
+			Tooltip:  Leave this drawing layer unchanged.
+		}
+
+		Custom: {
+			Label: Independent opacity
+			Tooltip:  Use this rule's own multiplier.
+		}
+
+		ArmorSet: {
+			Label: Armor set effects
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Accessories: {
+			Label: Accessory appearance
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Aura: {
+			Label: Aura effects
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Orbitals: {
+			Label: Accessory orbitals
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Head: {
+			Label: Head armor
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Body: {
+			Label: Body armor
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Legs: {
+			Label: Leg armor
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Wings: {
+			Label: Wings
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Shoes: {
+			Label: Footwear
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Weapon: {
+			Label: Held weapon
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+
+		Mount: {
+			Label: Mount
+			Tooltip:  Follow the effective multiplier of this category.
+		}
+	}
+
+	PlayerLayerRule: {
+		Label: Drawing layer rule
+		Tooltip: Select a drawing layer and its multiplier.
+
+		Layer: {
+			Label: Drawing layer
+			Tooltip: Choose from currently loaded vanilla and mod drawing layers.
+		}
+
+		Mode: {
+			Label: Control mode
+			Tooltip: Preserve, follow a category or use an independent multiplier.
+		}
+
+		Opacity: {
+			Label: Independent opacity (%)
+			Tooltip: Only used in independent mode. 0–200%, default 100%. Global scaling applies; global synchronization does not overwrite it.
+		}
+	}
+
 	OpacityConfig: {
 		DisplayName: Opacity settings
 
@@ -342,6 +431,15 @@ Configs: {
 				'''
 		}
 
+		ArmorSetEffects: {
+			Label: Armor set effects
+			Tooltip:
+				'''
+				Adjust recognized set effects such as Solar shields, Forbidden signs and Beetle effects, without changing armor or stats.
+				For other mod effects, try a custom drawing layer rule. 0–200%, default 100%, step 1%.
+				'''
+		}
+
 		EquipmentAppearance: {
 			Label: Accessory appearance
 			Tooltip:
@@ -449,6 +547,16 @@ Configs: {
 				'''
 				Add custom hooks not recognized by native hook AI.
 				Earlier orbital and aura rules win.
+				'''
+		}
+
+		PlayerLayerRules: {
+			Label: Custom drawing layer controls
+			Tooltip:
+				'''
+				Select vanilla or mod drawing layers to follow a category, use independent opacity or preserve their appearance.
+				One layer may contain several visuals. Excluded equipment textures remain protected.
+				Debug mode lists observed drawing layers in client.log.
 				'''
 		}
 
@@ -605,4 +713,9 @@ Welcome: {
 	Toggle: Press {0} to toggle the statistics window
 	Print: Press {0} to print statistics
 	Settings: Adjust opacity and map appearance in Mod Configuration
+}
+
+LayerPicker: {
+	Selected: Selected
+	None: None
 }

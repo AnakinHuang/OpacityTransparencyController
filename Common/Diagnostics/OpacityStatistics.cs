@@ -73,7 +73,7 @@ internal sealed class OpacityStatistics : ModSystem
 
     private static string[][] Build(OpacityConfig c)
     {
-        var rows = new List<string[]>(43);
+        var rows = new List<string[]>(44);
         void Row(string section, string key, string label, string value, string tip, StatisticsValueState state = StatisticsValueState.Normal) =>
             rows.Add(StatisticsRows.Row(section + "." + key, L("Sections." + section), label, value, tip, state));
         void Flag(string key, bool value, string tip, string label = null, StatisticsValueState state = StatisticsValueState.Normal) =>
@@ -133,6 +133,7 @@ internal sealed class OpacityStatistics : ModSystem
         Rule("Classification", nameof(c.AuraTypes), c.AuraTypes?.Count ?? 0);
         Rule("Classification", nameof(c.WeaponProjectileTypes), c.WeaponProjectileTypes?.Count ?? 0);
         Rule("Classification", nameof(c.GrapplingHookTypes), c.GrapplingHookTypes?.Count ?? 0);
+        Rule("Classification", nameof(c.PlayerLayerRules), c.PlayerLayerRules?.Count ?? 0);
         Rule("Exclusions", nameof(c.ExcludedEquipment), c.ExcludedEquipment?.Count ?? 0);
         Rule("Exclusions", nameof(c.ExcludedWeapons), c.ExcludedWeapons?.Count ?? 0);
         Rule("Exclusions", nameof(c.ExcludedMounts), c.ExcludedMounts?.Count ?? 0);
