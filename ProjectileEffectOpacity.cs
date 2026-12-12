@@ -42,6 +42,7 @@ public sealed class ProjectileEffectOpacity : Mod
                 "HeadAppearance" => config.HeadAppearance,
                 "BodyAppearance" => config.BodyAppearance,
                 "LegAppearance" => config.LegAppearance,
+                "ArmorSetEffects" => config.ArmorSetEffects,
                 "EquipmentAppearance" => config.EquipmentAppearance,
                 "WingAppearance" => config.WingAppearance,
                 "ShoeAppearance" => config.ShoeAppearance,

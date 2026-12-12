@@ -194,6 +194,12 @@ public sealed class OpacityConfig : ModConfig
     [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int LegAppearance { get => legAppearance; set => SetBase(ref legAppearance, value); }
 
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int ArmorSetEffects { get => armorSetEffects; set => SetBase(ref armorSetEffects, value); }
+
     [Header("Accessories")]
     [DefaultValue(100), Range(0, 200), Increment(1)]
     [BackgroundColor(81, 65, 111, 224)]
@@ -279,6 +285,7 @@ public sealed class OpacityConfig : ModConfig
     private int headAppearance = 100;
     private int bodyAppearance = 100;
     private int legAppearance = 100;
+    private int armorSetEffects = 100;
     private int equipmentAppearance = 100;
     private int wingAppearance = 100;
     private int shoeAppearance = 100;
@@ -308,6 +315,7 @@ public sealed class OpacityConfig : ModConfig
         headAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
         bodyAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
         legAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
+        armorSetEffects = GlobalOpacityPolicy.Clamp(globalOpacity);
         equipmentAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
         wingAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
         shoeAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);

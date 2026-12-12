@@ -53,7 +53,7 @@ require("BackgroundColor(57, 45, 80, 216)" in config, "Native page theme")
 require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in config, "Enabled default")
 fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
           "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance",
-          "HeadAppearance", "BodyAppearance", "LegAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
+          "HeadAppearance", "BodyAppearance", "LegAppearance", "ArmorSetEffects", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
 # The native precision editor replaced the stock Slider attribute. Validate
 # the actual attributed member inventory, not a legacy attribute count.
 def precision_prefix(default, low, high):
@@ -189,7 +189,7 @@ for lang in ("en-US", "zh-Hans"):
 statistics = read("Common/Diagnostics/OpacityStatistics.cs")
 public_api = read("ProjectileEffectOpacity.cs")
 require(all(token in public_api for token in ("GetStatisticsApiVersion", "GetStatisticsRowsV1", "GetHudApiVersion", "GetHudSurfaceIdsV1", "GetHudStateV1")), "Common V1 API")
-require(statistics.count('Multiplier("') == 17 and statistics.count('Rule("') == 8 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "42 statistics rows (stable original IDs plus global settings and portrait)")
+require(statistics.count('Multiplier("') == 18 and statistics.count('Rule("') == 8 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "43 statistics rows (existing IDs plus armor set effects)")
 require("OpacityRuleCache.Prepare" not in statistics and "Main.projectile" not in statistics and "StatisticsRows.Copy(Rows())" in statistics, "Observational statistics, independent row copies")
 require("OpacityStatistics.Invalidate()" in config and "ProjectilesPrepared(c)" in statistics and "EquipmentPrepared(c)" in statistics, "Cache validity")
 require("RegisterReadOnlyPanel" in read("Common/LiveConfigCompatibility.cs"), "Optional LMC statistics")
@@ -331,7 +331,7 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 20 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 21 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
         "All twenty native integer editors and independent default-off switches")

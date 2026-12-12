@@ -132,6 +132,7 @@ public sealed class OpacityDiagnostics : ModSystem
             Multiplier(nameof(config.HeadAppearance), config.HeadAppearance);
             Multiplier(nameof(config.BodyAppearance), config.BodyAppearance);
             Multiplier(nameof(config.LegAppearance), config.LegAppearance);
+            Multiplier(nameof(config.ArmorSetEffects), config.ArmorSetEffects);
             Multiplier(nameof(config.WingAppearance), config.WingAppearance);
             Multiplier(nameof(config.ShoeAppearance), config.ShoeAppearance);
             Multiplier(nameof(config.WeaponAppearance), config.WeaponAppearance);

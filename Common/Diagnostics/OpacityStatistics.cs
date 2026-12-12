@@ -73,7 +73,7 @@ internal sealed class OpacityStatistics : ModSystem
 
     private static string[][] Build(OpacityConfig c)
     {
-        var rows = new List<string[]>(42);
+        var rows = new List<string[]>(43);
         void Row(string section, string key, string label, string value, string tip, StatisticsValueState state = StatisticsValueState.Normal) =>
             rows.Add(StatisticsRows.Row(section + "." + key, L("Sections." + section), label, value, tip, state));
         void Flag(string key, bool value, string tip, string label = null, StatisticsValueState state = StatisticsValueState.Normal) =>
@@ -117,6 +117,7 @@ internal sealed class OpacityStatistics : ModSystem
         Multiplier("Armor", nameof(c.HeadAppearance), c.HeadAppearance);
         Multiplier("Armor", nameof(c.BodyAppearance), c.BodyAppearance);
         Multiplier("Armor", nameof(c.LegAppearance), c.LegAppearance);
+        Multiplier("Armor", nameof(c.ArmorSetEffects), c.ArmorSetEffects);
         Multiplier("Accessories", nameof(c.EquipmentAppearance), c.EquipmentAppearance);
         Multiplier("Accessories", nameof(c.WingAppearance), c.WingAppearance);
         Multiplier("Accessories", nameof(c.ShoeAppearance), c.ShoeAppearance);
