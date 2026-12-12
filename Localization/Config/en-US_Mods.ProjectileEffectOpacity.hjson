@@ -19,7 +19,7 @@ Configs: {
 				'''
 				[c/F0A66E:［Performance warning］]
 				Apply relative opacity after native drawing hooks where supported.
-				[c/F0A66E:Cannot restore effects hidden by another mod or control independent drawing.]
+				[c/F0A66E:Cannot restore effects hidden by another mod or control arbitrary special drawing.]
 				[c/F0A66E:May affect performance.]
 				'''
 		}
@@ -47,7 +47,7 @@ Configs: {
 
 		Preserve: {
 			Label: Keep original
-			Tooltip: Keep the original drawing, including during isolation tests.
+			Tooltip: Keep the original effect, regardless of global scaling.
 		}
 
 		Custom: {
@@ -142,111 +142,194 @@ Configs: {
 	}
 
 	ExtendedDrawTarget: {
-		Tooltip: Only reviewed effects are listed. Missing or unmatched targets have no effect.
+		Tooltip: Choose a supported effect. Missing or unsupported targets have no effect.
 
 		None: {
 			Label: Select an effect
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Select a supported effect first.
+				'''
 		}
 
 		Ares: {
 			Label: Lines: Ares skeleton
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: the cyan lines connecting Ares's four cannons.
+				Follows minions by default.
+				'''
 		}
 
 		Tesla: {
 			Label: Direct: Tesla aura
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: the Tesla aura.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		Inferno: {
 			Label: Native: Inferno ring
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Vanilla: the Inferno Buff's fire ring.
+				Follows aura effects by default.
+				'''
 		}
 
 		VoidField: {
 			Label: Metaball: Quiver of Nihility
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: all visible Quiver of Nihility void fields.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		ProfanedShield: {
 			Label: Shader: Profaned soul shields
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: shield interiors and rings, not shield mechanics or summons.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		StardustGuardian: {
 			Label: Native: Stardust Guardian
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Vanilla: the Stardust Guardian body, not its attack.
+				Follows minions by default.
+				'''
 		}
 
 		ZenithGuardian: {
 			Label: Native: Zenith guardian
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Zenith Armor: the guardian body on supported versions.
+				Follows minions by default.
+				'''
 		}
 
 		EndogenesisGlow: {
 			Label: Glow: Endogenesis
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: the extra glow on Endogenesis's core and limbs.
+				Follows minions by default.
+				'''
 		}
 
 		NebulaStar: {
 			Label: Glow: Nebulous Core
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Nebulous Core's floating stars and glow.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		BlunderBoosterAura: {
 			Label: Direct: Blunder Booster
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Blunder Booster's lightning aura.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		AmuletEnergy: {
 			Label: Direct: Sea Spirit Amulet
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Sea Spirit Amulet's orbiting energy.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		PlaguePulse: {
 			Label: Direct: Toxic Heart
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Toxic Heart's green pulses.
+				Follows aura effects by default.
+				'''
 		}
 
 		CosmicViperSummon: {
 			Label: Glow: Cosmic Viper Engine
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Cosmic Viper Engine's body and glow.
+				Follows minions by default.
+				'''
 		}
 
 		BlackHawkSummon: {
 			Label: Glow: Black Hawk Remote
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Black Hawk Remote's body and glow.
+				Follows minions by default.
+				'''
 		}
 
 		GodKiller: {
 			Label: Glow: God Slayer retaliation
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: God Slayer and Auric Tesla melee armor retaliation.
+				Follows armor set effects by default.
+				'''
 		}
 
 		DiamondOfTheDeepProjectile: {
 			Label: Direct: Diamond of the Deep
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Diamond of the Deep's orbiting energy.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		TransformerAura: {
 			Label: Direct: Transformer aura
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: The Transformer's aura.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		TransformerBlob: {
 			Label: Direct: Transformer blobs
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: The Transformer's orbiting energy blobs.
+				Follows accessory orbitals by default.
+				'''
 		}
 
 		LiliesOfFinalityAriane: {
 			Label: Direct: Lilies of Finality (Ariane)
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Ariane's body, glow and blinking eyes.
+				Follows minions by default.
+				'''
 		}
 
 		LiliesOfFinalityElster: {
 			Label: Direct: Lilies of Finality (Elster)
-			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+			Tooltip:
+				'''
+				Calamity: Elster's body and blinking eyes.
+				Follows minions by default.
+				'''
 		}
 	}
 
@@ -256,7 +339,11 @@ Configs: {
 
 		Target: {
 			Label: Supported effect
-			Tooltip: Choose an effect from the reviewed whitelist.
+			Tooltip:
+				'''
+				Choose an effect from the supported list.
+				Missing or unsupported targets have no effect.
+				'''
 		}
 
 		Mode: {
@@ -266,7 +353,12 @@ Configs: {
 
 		Opacity: {
 			Label: Independent opacity (%)
-			Tooltip: Used in independent mode. 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite it.
+			Tooltip:
+				'''
+				Range 0–200%, default 100%, step 1%.
+				Editable only in independent mode.
+				Global scaling applies; global sync does not overwrite it.
+				'''
 		}
 	}
 
@@ -360,7 +452,7 @@ Configs: {
 	}
 
 	OpacityConfig: {
-		DisplayName: Opacity settings
+		DisplayName: Local Settings
 
 		Headers: {
 			General: "[i:509] General"
@@ -372,7 +464,7 @@ Configs: {
 			WeaponsAndTravel: "[i:24] Weapons, mounts and grappling hooks"
 			ManualClassification: "[i:149] Manual projectile classification"
 			Exclusions: "[i:156] Appearance and projectile exclusions"
-			ExperimentalDrawing: "[i:1344] Extended drawing (B.2)"
+			ExperimentalDrawing: "[i:1344] Special drawing compatibility"
 			StatusDisplay: "[i:395] Status display"
 			Diagnostics: "[i:3123] Debug Mode"
 		}
@@ -399,9 +491,10 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Turn on to set all 17 appearance multipliers and the invisible portrait to the value below.
-				Turn off to keep the last values. Editing any individual setting exits sync.
-				The portrait retains its 20–100% range; exclusions stay unchanged.
+				Turn on to set all 18 appearance multipliers and the invisible portrait
+				to the value below. Turning off keeps the last values.
+				Editing an individual multiplier exits sync.
+				The portrait keeps its 20–100% range; exclusions and custom rules stay unchanged.
 				Default off.
 				'''
 		}
@@ -443,10 +536,10 @@ Configs: {
 			Label: Include attached appearance effects
 			Tooltip:
 				'''
-				Default on.
-				Include extra visual layers of armor, accessories, shoes, wings, held items and mounts.
-				Some shields and other attached effects follow their drawing layer.
-				Turn off to match only registered textures.
+				Default on. Also adjust supported effects attached to armor, accessories,
+				wings, shoes, held items and mounts.
+				Turn off to adjust only recognized equipment textures.
+				Special drawing rules are controlled separately.
 				'''
 		}
 
@@ -454,10 +547,11 @@ Configs: {
 			Label: Appearance drawing mode
 			Tooltip:
 				'''
-				Default: normal. Preserve existing game and mod drawing behavior.
-				Final relative applies the multiplier later where supported; performance may be affected.
-				[c/FF6E6E:Absolute mode may disrupt dyes, glow, invisibility and fades.]
-				Exclusions still apply; effects completely hidden by another mod cannot be restored.
+				Normal mode is the default and preserves the game's usual drawing order.
+				Final relative applies opacity later where supported.
+				[c/FF6E6E:Force opacity may affect dyes, glow, invisibility and fades.]
+				Exclusions still apply. Effects hidden by other mods cannot be restored.
+				Special drawing adaptations always use relative opacity.
 				'''
 		}
 
@@ -599,22 +693,20 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: accessory-sourced projectiles, subject to priority.
-				Manual: Orbital projectile types.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				Adjust recognized orbiting accessory effects, including supported special draws.
+				Add unrecognized ordinary projectiles to the manual orbital list.
+				In relative mode, 100% keeps the original; higher values brighten supported colors.
 				'''
 		}
 
 		AuraEffects: {
-			Label: Aura and shield projectiles
+			Label: Aura effects
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: eligible zero-damage friendly or buff projectiles.
-				Manual: Aura projectile types.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				Adjust recognized friendly aura and shield effects.
+				Add unrecognized ordinary projectiles to the manual aura list.
+				In relative mode, 100% keeps the original; higher values brighten supported colors.
 				'''
 		}
 
@@ -669,8 +761,10 @@ Configs: {
 			Label: Armor set effects
 			Tooltip:
 				'''
-				Adjust recognized set effects such as Solar shields, Forbidden signs and Beetle effects, without changing armor or stats.
-				For other mod effects, try a custom drawing layer rule. 0–200%, default 100%, step 1%.
+				Range 0–200%, default 100%, step 1%.
+				Adjust supported set effects such as Solar Flare shields, Forbidden signs and beetles.
+				Armor appearance, defense and set bonuses are unchanged.
+				Use the manual drawing-layer or special drawing rules for individual effects.
 				'''
 		}
 
@@ -749,20 +843,21 @@ Configs: {
 		}
 
 		OrbitalTypes: {
-			Label: Manual orbital projectile types
+			Label: Manual orbital projectiles
 			Tooltip:
 				'''
-				Add loaded projectile types to the orbital category.
-				Exclusions, hostile, light pet, minion and pet rules win.
+				Add ordinary projectiles that should follow accessory orbital opacity.
+				Exclusions, hostile projectiles, matched special drawing rules, light pets,
+				minions and pets take priority.
 				'''
 		}
 
 		AuraTypes: {
-			Label: Manual aura projectile types
+			Label: Manual aura projectiles
 			Tooltip:
 				'''
-				Add loaded projectile types to the aura category.
-				Orbital rules and higher-priority categories win.
+				Add ordinary projectiles that should follow aura opacity.
+				Orbital rules and higher-priority categories take precedence.
 				'''
 		}
 
@@ -785,12 +880,13 @@ Configs: {
 		}
 
 		PlayerLayerRules: {
-			Label: Custom drawing layer controls
+			Label: Manual drawing-layer rules
 			Tooltip:
 				'''
-				Select vanilla or mod drawing layers to follow a category, use independent opacity or preserve their appearance. The two Zenith armor gem layers follow armor set effects by default; this list overrides them.
-				One layer may contain several visuals. Excluded equipment textures remain protected.
-				Debug mode lists observed drawing layers in client.log.
+				Choose a vanilla or mod drawing layer and follow a category,
+				keep it original or set an independent opacity.
+				One layer may contain several effects. Equipment exclusions still apply.
+				Debug mode reports observed drawing layers in client.log.
 				'''
 		}
 
@@ -824,143 +920,38 @@ Configs: {
 		}
 
 		ExcludedTypes: {
-			Label: Excluded projectile types (all categories)
+			Label: Excluded projectiles
 			Tooltip:
 				'''
-				Preserve selected projectile types in every category,
-				including hostile, pets, minions, hooks and holdouts.
-				This is not limited to unclassified types.
+				Keep selected projectiles unchanged in every category,
+				including hostile projectiles, summons, pets, hooks and supported special draws.
+				This takes priority over manual rules and automatic adaptation.
 				'''
-		}
-
-		AresDrawMode: {
-			Label: Ares skeleton lines control mode
-			Tooltip: Default: Minions and sentries; preserve the original, choose another category or use an independent value.
-		}
-
-		AresDrawOpacity: {
-			Label: Ares skeleton lines independent opacity (%)
-			Tooltip: Only used in independent mode. Range 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite this value.
-		}
-
-		TeslaDrawMode: {
-			Label: Tesla aura control mode
-			Tooltip: Default: Accessory orbitals; preserve the original, choose another category or use an independent value.
-		}
-
-		TeslaDrawOpacity: {
-			Label: Tesla aura independent opacity (%)
-			Tooltip: Only used in independent mode. Range 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite this value.
-		}
-
-		InfernoDrawMode: {
-			Label: Vanilla inferno ring control mode
-			Tooltip: Default: Aura effects; preserve the original, choose another category or use an independent value.
-		}
-
-		InfernoDrawOpacity: {
-			Label: Vanilla inferno ring independent opacity (%)
-			Tooltip: Only used in independent mode. Range 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite this value.
-		}
-
-		ExperimentalDrawingEnabled: {
-			Label: Enable B.1 isolation testing
-			Tooltip: Off by default. The three test values below replace normal category multipliers, independently of global sync, global scale and drawing mode. Preserve and exclusions still take priority. Values are retained when disabled.
-		}
-
-		ExperimentalAresOpacity: {
-			Label: Ares skeleton lines (%)
-			Tooltip: Only the cyan lines of the four Ares cannons. Cannon and arm textures still follow minion opacity. Range 0–200%, default 100%, step 1%.
-		}
-
-		ExperimentalTeslaOpacity: {
-			Label: Tesla aura (%)
-			Tooltip: Only the custom draw color of Calamity Tesla aura; preserves Calamity's own visual setting. Range 0–200%, default 100%, step 1%.
-		}
-
-		ExperimentalInfernoOpacity: {
-			Label: Vanilla inferno ring (%)
-			Tooltip: Only vanilla inferno ring opacity; does not change the buff or Calamity's independent drawing. Range 0–200%, default 100%, step 1%.
-		}
-
-		GuardianDrawProbe: {
-			Label: Guardian draw diagnostics
-			Tooltip: Off by default. With Debug Mode on, record draw callbacks for the vanilla and Zenith guardians without changing appearance.
-		}
-
-		ExperimentalHideStardustGuardian: {
-			Label: Vanilla guardian zero-opacity test
-			Tooltip: Off by default. Only with Debug Mode, guardian diagnostics and the master switch on, skip the local vanilla guardian body draw at effective minion opacity 0%. Exclusions are respected; attacks and the Zenith guardian are unaffected.
-		}
-
-		VoidFieldDrawMode: {
-			Label: Quiver of Nihility fields mode
-			Tooltip: Follows accessory orbitals by default. Applies to all fields of this type on screen.
-		}
-
-		VoidFieldDrawOpacity: {
-			Label: Quiver of Nihility fields custom opacity (%)
-			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
-		}
-
-		ProfanedShieldDrawMode: {
-			Label: Profaned soul shields mode
-			Tooltip: Follows accessory orbitals by default. Controls shield interior and rings, not summons or shield mechanics.
-		}
-
-		ProfanedShieldDrawOpacity: {
-			Label: Profaned soul shields custom opacity (%)
-			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
-		}
-
-		StardustGuardianDrawMode: {
-			Label: Vanilla Stardust Guardian mode
-			Tooltip: Follows minions by default. Controls the guardian body only; skips its normal drawing at zero.
-		}
-
-		StardustGuardianDrawOpacity: {
-			Label: Vanilla Stardust Guardian custom opacity (%)
-			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
-		}
-
-		ZenithGuardianDrawMode: {
-			Label: Zenith guardian mode
-			Tooltip: Follows minions by default. Controls the body in the reviewed version only; skips its normal drawing at zero.
-		}
-
-		ZenithGuardianDrawOpacity: {
-			Label: Zenith guardian custom opacity (%)
-			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
-		}
-
-		EndogenesisGlowDrawMode: {
-			Label: Endogenesis glow mode
-			Tooltip: Follows minions by default. Controls the extra glow on the core and limbs, without changing attacks or summon behavior.
-		}
-
-		EndogenesisGlowDrawOpacity: {
-			Label: Endogenesis glow custom opacity (%)
-			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
 		}
 
 		AutoExtendedDrawing: {
-			Label: Automatically adapt special drawing
-			Tooltip: On by default. Supported effects follow their default categories. Off applies only explicit rules; ordinary projectile control remains available.
+			Label: "[c/7DDC9B:Automatically adapt special drawing]"
+			Tooltip:
+				'''
+				[c/7DDC9B:［Ongoing updates］]
+				Default on. Supported special effects follow their usual categories,
+				including Ares's lines, Tesla aura and Nebulous Core's glow.
+				Turn off to apply only the special drawing rules you add below.
+				Ordinary projectile control remains available; your rules are kept.
+				Only supported drawing methods are affected.
+				'''
 		}
 
 		ExtendedDrawRules: {
 			Label: Manual special drawing rules
-			Tooltip: Reviewed targets only. Manual rules override automatic adaptation and legacy settings; keep original wins duplicates, otherwise the first valid rule wins. Edit in native Mod Configuration.
-		}
-
-		ExperimentalMetaballEnabled: {
-			Label: Enable void field visual test
-			Tooltip: Off by default. Tests only the final drawing of Calamity's orbiting void fields, without changing damage, particles or arrow effects. Independent of global scaling and B.1 isolation.
-		}
-
-		ExperimentalVoidFieldOpacity: {
-			Label: Quiver of Nihility void fields (%)
-			Tooltip: Range 0–200%, default 100%, step 1%. Applies to all fields of this type on screen, including other players and lingering particles. Excluding VoidFieldGenerator preserves the original.
+			Tooltip:
+				'''
+				Add only the supported effects you want to adjust separately.
+				Choose a category, independent opacity or keep original.
+				Manual rules take priority over automatic adaptation.
+				For duplicates, Keep original wins; otherwise the first valid rule wins.
+				Exclusions still take priority. Edit this list in Mod Configuration.
+				'''
 		}
 
 		ShowStatusBuff: {

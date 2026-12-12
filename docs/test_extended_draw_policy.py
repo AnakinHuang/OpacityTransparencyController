@@ -1,4 +1,4 @@
-"""Exercise the actual B.1 policy; real IL matching requires tML."""
+"""Exercise the actual relative drawing policy; real IL matching requires tML."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -25,18 +25,18 @@ with tempfile.TemporaryDirectory(prefix="otc_extended_draw_") as directory:
 using ProjectileEffectOpacity.Common.Rendering;
 int passed = 0;
 void Check(bool condition) { if (!condition) throw new Exception($"Case {passed+1}"); passed++; }
-Check(ExtendedDrawPolicy.Resolve(false,true,false,0)==100);
-Check(ExtendedDrawPolicy.Resolve(true,false,false,0)==100);
-Check(ExtendedDrawPolicy.Resolve(true,true,true,0)==100);
-Check(ExtendedDrawPolicy.Resolve(true,true,false,-5)==0);
-Check(ExtendedDrawPolicy.Resolve(true,true,false,500)==200);
-Check(ExtendedDrawPolicy.Resolve(true,true,false,20)==20);
-Check(ExtendedDrawPolicy.Resolve(true,true,false,100)==100);
+Check(ExtendedDrawPolicy.Scale(1f,0)==0f);
+Check(ExtendedDrawPolicy.Scale(1f,100)==1f);
+Check(ExtendedDrawPolicy.Scale(1f,200)==2f);
+Check(ExtendedDrawPolicy.Scale(0f,0)==0f);
+Check(ExtendedDrawPolicy.Scale(0f,100)==0f);
+Check(Math.Abs(ExtendedDrawPolicy.Scale(.8f,50)-.4f)<1e-6f);
+Check(Math.Abs(ExtendedDrawPolicy.Scale(.8f,150)-1.2f)<1e-6f);
 Check(ExtendedDrawPolicy.Scale(.25f,100)==.25f);
 Check(ExtendedDrawPolicy.Scale(.25f,0)==0f);
 Check(Math.Abs(ExtendedDrawPolicy.Scale(.25f,20)-.05f)<1e-6f);
 Check(ExtendedDrawPolicy.Scale(.25f,200)==.5f);
 Check(ExtendedDrawPolicy.Scale(0f,200)==0f);
-Console.WriteLine($"B.1 policy: {passed}/12 PASS");
+Console.WriteLine($"Relative drawing policy: {passed}/12 PASS");
 """, encoding="utf-8")
     subprocess.run([dotnet, "run", "--project", str(p / "Tests.csproj"), "--configuration", "Release"], check=True, cwd=p)

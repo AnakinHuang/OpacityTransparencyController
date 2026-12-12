@@ -55,29 +55,11 @@ internal static class ExtendedDrawRegistry
         if (protection != null) return new(100, protection);
         var descriptor = Describe(target);
         if (descriptor.DefaultMode == ExtendedDrawMode.Preserve) return new(100, "Unsupported");
-        var (mode, custom, experimental) = target switch
-        {
-            ExtendedDrawTarget.Ares => (c.AresDrawMode, c.AresDrawOpacity, c.ExperimentalAresOpacity),
-            ExtendedDrawTarget.Tesla => (c.TeslaDrawMode, c.TeslaDrawOpacity, c.ExperimentalTeslaOpacity),
-            ExtendedDrawTarget.Inferno => (c.InfernoDrawMode, c.InfernoDrawOpacity, c.ExperimentalInfernoOpacity),
-            ExtendedDrawTarget.VoidField => (c.VoidFieldDrawMode, c.VoidFieldDrawOpacity, c.ExperimentalVoidFieldOpacity),
-            ExtendedDrawTarget.ProfanedShield => (c.ProfanedShieldDrawMode, c.ProfanedShieldDrawOpacity, 100),
-            ExtendedDrawTarget.StardustGuardian => (c.StardustGuardianDrawMode, c.StardustGuardianDrawOpacity, 100),
-            ExtendedDrawTarget.ZenithGuardian => (c.ZenithGuardianDrawMode, c.ZenithGuardianDrawOpacity, 100),
-            ExtendedDrawTarget.EndogenesisGlow => (c.EndogenesisGlowDrawMode, c.EndogenesisGlowDrawOpacity, 100),
-            _ => (ExtendedDrawMode.FollowDefault, 100, 100)
-        };
         var rule = FindRule(target, c);
-        if (rule != null) { mode = rule.Mode; custom = rule.Opacity; }
-        else if (!c.AutoExtendedDrawing) return new(100, "AutoDisabled");
-        // Explicit preserve and invalid saved modes always win, even in isolation.
-        if (!Enum.IsDefined(mode) || mode == ExtendedDrawMode.Preserve)
-            return new(100, "Preserve");
-        bool isolate = target == ExtendedDrawTarget.VoidField ? c.ExperimentalMetaballEnabled :
-            (target is ExtendedDrawTarget.Ares or ExtendedDrawTarget.Tesla or ExtendedDrawTarget.Inferno) && c.ExperimentalDrawingEnabled;
-        if (isolate && rule == null)
-            return new(target == ExtendedDrawTarget.VoidField ? MetaballOpacityPolicy.Resolve(c, true, false) :
-                ExtendedDrawPolicy.Resolve(true, true, false, experimental), "Isolation", GlobalOpacityPolicy.Clamp(experimental));
+        if (rule == null && !c.AutoExtendedDrawing) return new(100, "AutoDisabled");
+        var mode = rule?.Mode ?? ExtendedDrawMode.FollowDefault;
+        int custom = rule?.Opacity ?? 100;
+        if (mode == ExtendedDrawMode.Preserve) return new(100, "Preserve");
         if (mode == ExtendedDrawMode.FollowDefault) mode = descriptor.DefaultMode;
         int basis = mode switch
         {

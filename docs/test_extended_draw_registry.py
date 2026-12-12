@@ -1,6 +1,6 @@
-"""Compile actual OTC config + B.2 registry policy against test-only tML stubs and SDK Json.NET.
-Scalar projection intentionally excludes native colors/lists and the tML contract resolver.
-No network package restore is required; full tML save/reset/UI acceptance stays separate.
+"""Compile actual OTC config, formal registry and migration with test-only tML stubs.
+Uses SDK Json.NET, including lists and the native serializer's public settings.
+No network package restore; tML's real resolver, UI and runtime remain local integration gates.
 """
 import argparse
 from pathlib import Path

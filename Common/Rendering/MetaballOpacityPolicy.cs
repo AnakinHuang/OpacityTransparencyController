@@ -13,7 +13,4 @@ internal static class MetaballOpacityPolicy
         version != null && version.Major == 2 && version.Minor == 2 &&
         (version.Build == 2 || version.Build == 4);
 
-    internal static int Resolve(OpacityConfig config, bool exactTarget, bool excluded) =>
-        ExtendedDrawPolicy.Resolve(config.Enabled, config.ExperimentalMetaballEnabled,
-            !exactTarget || excluded, config.ExperimentalVoidFieldOpacity);
 }

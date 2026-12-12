@@ -1,0 +1,2 @@
+# Release tooling only; not a mod runtime dependency.
+hjson==3.1.0

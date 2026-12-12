@@ -493,7 +493,6 @@ public sealed class ExtendedDrawHooks : ModSystem
     {
         if (Main.dedServ || Main.gameMenu) return;
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (!config.DebugMode || !config.GuardianDrawProbe) GuardianDrawProbe.Reset();
         if (!config.DebugMode)
         {
             samples.Clear();
@@ -535,7 +534,6 @@ public sealed class ExtendedDrawHooks : ModSystem
         guardianTypes.Clear();
         guardianScanned = false;
         lastGuardianScan = 0;
-        GuardianDrawProbe.Reset();
     }
 
     public override void OnWorldLoad() => ResetSamples();

@@ -1,4 +1,4 @@
-"""Compile actual OTC config + C.1 Metaball policy against test-only tML stubs and SDK Json.NET.
+"""Compile actual OTC config + formal Metaball policy against test-only tML stubs and SDK Json.NET.
 Scalar projection intentionally excludes native colors/lists and the tML contract resolver.
 No network package restore is required; full tML save/reset/UI acceptance stays separate.
 """
@@ -43,6 +43,7 @@ with tempfile.TemporaryDirectory(prefix="otc_metaball_policy_") as directory:
         ("docs/config_lifecycle_stubs.cs.txt", "NativeStubs.cs"),
         ("Common/Rendering/ExtendedDrawPolicy.cs", "ExtendedDrawPolicy.cs"),
         ("Common/Rendering/MetaballOpacityPolicy.cs", "MetaballOpacityPolicy.cs"),
+        ("Common/Rendering/ExtendedDrawRegistry.cs", "ExtendedDrawRegistry.cs"),
         ("docs/metaball_opacity_policy_tests.cs.txt", "Program.cs"),
     ):
         shutil.copyfile(root / source, p / target)

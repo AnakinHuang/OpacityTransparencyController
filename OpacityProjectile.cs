@@ -186,13 +186,6 @@ public sealed class OpacityProjectile : GlobalProjectile
     public override bool PreDraw(Projectile projectile, ref Color lightColor)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
-        GuardianDrawProbe.Observe(projectile, config, "PreDraw");
-        // Explicit diagnostic only; native guardian body, not its attack.
-        if (GuardianDrawProbe.ShouldHideNative(projectile, config))
-        {
-            GuardianDrawProbe.Observe(projectile, config, "NativeBodySkipped");
-            return false;
-        }
         // Exact guardian bodies only. Do not scale lightColor (GetAlpha already
         // consumes the registered policy); zero skips ordinary body drawing.
         if (config.Enabled && GuardianDrawControl.TryTarget(projectile, out var guardian) &&
@@ -212,18 +205,11 @@ public sealed class OpacityProjectile : GlobalProjectile
         return draw;
     }
 
-    public override void PostDraw(Projectile projectile, Color lightColor)
-    {
-        var config = ModContent.GetInstance<OpacityConfig>();
-        GuardianDrawProbe.Observe(projectile, config, "PostDraw");
-    }
-
     // Rendering approach adapted from FargoGlobalProjectile.GetAlpha (MIT).
     // See THIRD-PARTY-NOTICES.md for attribution.
     public override Color? GetAlpha(Projectile projectile, Color lightColor)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
-        GuardianDrawProbe.Observe(projectile, config, "GlobalGetAlpha");
         if (Main.dedServ || !config.Enabled)
             return null;
 

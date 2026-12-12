@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import struct
 from normalize_text import localization_issues
+from functools import lru_cache
 from publication_contract import audit_release_version
 
 parser = argparse.ArgumentParser()
@@ -67,8 +68,8 @@ def precision_prefix(default, low, high):
 
 ordinary_prefix = precision_prefix(100, 0, 200)
 ordinary_members = re.findall(ordinary_prefix + r"public int (\w+)\b", config)
-require(sorted(ordinary_members) == sorted(fields + ("GlobalOpacity", "GlobalOpacityScale", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "ExperimentalVoidFieldOpacity", "VoidFieldDrawOpacity", "ProfanedShieldDrawOpacity", "StardustGuardianDrawOpacity", "ZenithGuardianDrawOpacity", "EndogenesisGlowDrawOpacity")),
-        "Expected category/global ranges and twelve extended ranges")
+require(sorted(ordinary_members) == sorted(fields + ("GlobalOpacity", "GlobalOpacityScale")),
+        "Expected category/global ranges only; special rules use the nested editor")
 for field in fields:
     backing = field[0].lower() + field[1:]
     require(re.search(ordinary_prefix + r"public int " + field +
@@ -99,6 +100,7 @@ require('Main.NewText("[OTC]", accent)' in read("Common/Diagnostics/OpacityStati
 for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
     require("List<ProjectileDefinition> " + field in config, "Missing rule list " + field)
 
+@lru_cache(maxsize=2)
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
@@ -129,7 +131,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "GuardianDrawProbe", "ExperimentalHideStardustGuardian", "ExperimentalMetaballEnabled", "ExperimentalVoidFieldOpacity", "VoidFieldDrawMode", "VoidFieldDrawOpacity", "ProfanedShieldDrawMode", "ProfanedShieldDrawOpacity", "StardustGuardianDrawMode", "StardustGuardianDrawOpacity", "ZenithGuardianDrawMode", "ZenithGuardianDrawOpacity", "EndogenesisGlowDrawMode", "EndogenesisGlowDrawOpacity", "AutoExtendedDrawing", "ExtendedDrawRules"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "AutoExtendedDrawing", "ExtendedDrawRules"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -141,55 +143,97 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+# Parse with the actual HJSON grammar as well as our stricter native layout lint.
+# Python dependency is release tooling only, never part of the tML mod.
+try:
+    import hjson
+except ImportError:
+    hjson = None
+    require(not args.final, "Final release requires HJSON parser: python -m pip install -r docs/requirements-release.txt")
+    if not args.final:
+        print("HJSON grammar audit skipped (install docs/requirements-release.txt for the full gate).")
+
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate HJSON key: " + key)
+        result[key] = value
+    return result
+
+def parsed_keys(value, prefix=""):
+    if not isinstance(value, dict):
+        raise ValueError("localization root/group must be an object")
+    out = []
+    for key, item in value.items():
+        full = prefix + key
+        out.append(full)
+        if isinstance(item, dict):
+            out.extend(parsed_keys(item, full + "."))
+        elif not isinstance(item, str):
+            raise ValueError("localization leaf must be text: " + full)
+    return out
+
+if hjson is not None:
+    for lang in ("en-US", "zh-Hans"):
+        try:
+            data = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+            actual = parsed_keys(hjson.loads(data, object_pairs_hook=unique_pairs))
+            require(actual == keys(lang), lang + ": parsed HJSON keys/order differ from native layout")
+        except (ValueError, TypeError) as exc:
+            require(False, lang + ": HJSON grammar: " + str(exc))
+
 registry = read("Common/Rendering/ExtendedDrawRegistry.cs")
 for target, category in (("Ares", "Minions"), ("Tesla", "AccessoryOrbitals"), ("Inferno", "AuraEffects"), ("VoidField", "AccessoryOrbitals"), ("ProfanedShield", "AccessoryOrbitals"), ("StardustGuardian", "Minions"), ("ZenithGuardian", "Minions"), ("EndogenesisGlow", "Minions")):
-    require(re.search(ordinary_prefix + r"public int " + target + r"DrawOpacity \{ get; set; \} = 100;", config) is not None,
-            "B.2 custom range/default " + target)
-    require("public ExtendedDrawMode " + target + "DrawMode { get; set; } = ExtendedDrawMode.FollowDefault;" in config,
-            "B.2 default mode " + target)
+    require(f'[JsonProperty("{target}DrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]' in config and
+            f'[JsonProperty("{target}DrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]' in config and
+            not re.search(r"public (?:int|ExtendedDrawMode) " + target + r"Draw(?:Mode|Opacity)\b", config),
+            "E.3 private read-only migration aliases " + target)
     require(re.search(r"ExtendedDrawTarget\." + target + r' => new\("[^"]+", ExtendedDrawMode\.' + category + r"\)", registry) is not None,
             "B.2 default category " + target)
 for mode in ("FollowDefault", "Preserve", "Custom", "Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles", "AccessoryOrbitals", "AuraEffects", "ArmorSetEffects", "EquipmentAppearance", "HeadAppearance", "BodyAppearance", "LegAppearance", "WingAppearance", "ShoeAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks"):
     for lang in ("en-US", "zh-Hans"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.ExtendedDrawMode." + mode + "." + suffix in keys(lang), lang + ": B.2 mode " + mode)
-require("c.EffectiveOpacity(basis)" in registry and "c.ExperimentalDrawingEnabled" in registry and "ExtendedDrawMode.Preserve" in registry,
-        "B.2 single scaled basis with preserve and isolation")
+require("c.EffectiveOpacity(basis)" in registry and "ExtendedDrawMode.Preserve" in registry and "ExperimentalDrawingEnabled" not in registry,
+        "Formal single scaled basis with preserve and no isolation")
 require("ProjectileID.StardustGuardian" in read("Common/Rendering/ExtendedDrawHooks.cs") and
         "[OTC][GUARDIAN]" in read("Common/Rendering/ExtendedDrawHooks.cs"), "B.2 guardian identity diagnostics")
-for field in ("ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity"):
-    require(re.search(ordinary_prefix + r"public int " + field + r" \{ get; set; \} = 100;", config) is not None,
-            "B.1 independent range/default " + field)
-require(re.search(r'\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ExperimentalDrawingEnabled \{ get; set; \}', config) is not None and
-        re.search(r'\[Header\("ExperimentalDrawing"\)\]\s+\[DefaultValue\(ExtendedDrawMode.FollowDefault\)\]', config) is not None and
-        config.index('[Header("ExperimentalDrawing")]') < config.index("public bool ExperimentalDrawingEnabled") < config.index('[Header("StatusDisplay")]'),
-        "B.1 isolation opt-in within B.2 extended section")
+retired = ("ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity",
+           "ExperimentalInfernoOpacity", "GuardianDrawProbe", "ExperimentalHideStardustGuardian",
+           "ExperimentalMetaballEnabled", "ExperimentalVoidFieldOpacity")
+require(not any(re.search(r"public (?:bool|int) " + name + r"\b", config) for name in retired),
+        "E.2 temporary controls retired")
+special_section = config.split('[Header("ExperimentalDrawing")]', 1)[1].split('[Header("StatusDisplay")]', 1)[0]
+require(re.findall(r"public\s+(?:bool|List<ExtendedDrawRule>)\s+(\w+)", special_section) ==
+        ["AutoExtendedDrawing", "ExtendedDrawRules"] and len(re.findall(r"\bpublic\b", special_section)) == 2,
+        "E.1 exactly two visible special drawing settings")
+require(all(t in config for t in ("MigrateLegacyDrawing();", "legacyDraw = null;",
+        "if (AutoExtendedDrawing && legacyDraw != null)", "old.Mode == ExtendedDrawMode.FollowDefault",
+        "ExtendedDrawRules.Exists(", "migrated ??= new(ExtendedDrawRules)",
+        "GlobalOpacityPolicy.Clamp(old.Opacity ?? 100)")),
+        "E.3 migration preserves explicit rules, defaults, global scale and list isolation")
 extended = read("Common/Rendering/ExtendedDrawHooks.cs")
 require(all(t in extended for t in ("new ILHook(", "DrawLimbs", "DrawLineBetter", "TeslaAura", "DrawInfernoRings", "ExtendedDrawRegistry.Resolve", "IsExcludedProjectile", "hook.Dispose()", "Main.dedServ", "matches.Count != 1")), "B.1 hook and fallback contract")
 # B.2-r1: verified defaults, exact diagnostics, guarded opt-in native probe.
 layers = read("Common/Rendering/PlayerLayerControl.cs")
-probe = read("Common/Rendering/GuardianDrawProbe.cs")
 for token in ("ZenithArmor/ZenithShield_Back", "ZenithArmor/ZenithShield", "KnownArmorSetLayer(id)", "ShouldObserve", "now - last.Tick < 120"):
     require(token in layers, "B.2-r1 layer " + token)
 require(layers.index("rules.TryGetValue(id") < layers.index("nativeArmorSet || KnownArmorSetLayer(id)"),
         "B.2-r1 manual rules before verified defaults")
-for field in ("GuardianDrawProbe", "ExperimentalHideStardustGuardian"):
-    require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool " + field + r" \{ get; set; \}", config) is not None,
-            "B.2-r1 opt-in " + field)
-require(all(t in probe for t in ("p.type != ProjectileID.StardustGuardian", "ZenithArmor/ZenithWorld", "p.hostile || !p.friendly", "global.Resolve(p, c, out var category) == 0", "OpacityCategory.Minions", "c.DebugMode && c.GuardianDrawProbe")),
-        "B.2-r1 exact local native zero test and Zenith observation")
-require(all(t in extended for t in ("decision.Basis", "decision.GlobalScale", "decision.ScaleApplied", "GuardianDrawProbe.Reset()")),
-        "B.2-r1 coherent draw sample and lifecycle")
+require(not (root / "Common/Rendering/GuardianDrawProbe.cs").exists() and
+        all("GuardianDrawProbe" not in read(path) for path in
+            ("OpacityProjectile.cs", "Common/Rendering/AppearanceDrawHooks.cs", "Common/Rendering/ExtendedDrawHooks.cs")),
+        "E.2 temporary guardian probe retired; formal body policy retained")
+require(all(t in extended for t in ("decision.Basis", "decision.GlobalScale", "decision.ScaleApplied")),
+        "Bounded coherent draw samples retained")
 # C.1: independent exact-type composite experiment, no render state change.
 meta = read("Common/Rendering/MetaballDrawHooks.cs")
 meta_policy = read("Common/Rendering/MetaballOpacityPolicy.cs")
-require(re.search(ordinary_prefix + r"public int ExperimentalVoidFieldOpacity \{ get; set; \} = 100;", config) is not None and
-        re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ExperimentalMetaballEnabled \{ get; set; \}", config) is not None,
-        "C.1 independent opt-in and precision range")
 require(all(t in meta for t in ("DrawMetaballs", "PrepareShaderForTarget", "simple != 1", "flipped != 3", "writes != 1", "reads != 4", "instruction.Operand is ILLabel label", "conditionalEntries != 1", "instance?.GetType() != exactType", "IsExcludedProjectile(generatorType)", "cursor.EmitDelegate<Func<Color, object, Color>>", "owned?.Dispose()", "Main.dedServ")),
         "C.1 guarded composite hook and exact target")
-require("VoidGeneratorMetaball" in meta_policy and "ExtendedDrawPolicy.Resolve" in meta_policy and "EffectiveOpacity" not in meta_policy,
-        "C.1 independent relative policy")
+require("VoidGeneratorMetaball" in meta_policy and "CandidateVersion" in meta_policy and "Experimental" not in meta_policy,
+        "Formal composite exact identity and supported version policy")
 require(not any(t in meta for t in ("new Hook(", "typeof(SpriteBatch)", "SetRenderTarget(", ".Begin(", ".End(", "SpawnParticle(", ".SetValue(")),
         "C.1 no broad detour, shader or render state mutation")
 # C.2: formal targets, player-only shield, exact body fallback.
@@ -228,7 +272,7 @@ require("ExtendedDrawHooks.TryCompatibilityTarget" in read("OpacityProjectile.cs
 require("public bool AutoExtendedDrawing { get; set; } = true;" in config and
     "public List<ExtendedDrawRule> ExtendedDrawRules" in config and
     "FindRule(target, c)" in registry and '"AutoDisabled"' in registry and
-    "if (isolate && rule == null)" in registry, "E.0-r1 manual priority / automatic switch")
+    "if (rule == null && !c.AutoExtendedDrawing)" in registry, "E.0-r1 manual priority / automatic switch")
 for target, category in (("NebulaStar", "AccessoryOrbitals"), ("BlunderBoosterAura", "AccessoryOrbitals"), ("AmuletEnergy", "AccessoryOrbitals"), ("PlaguePulse", "AuraEffects"), ("CosmicViperSummon", "Minions"), ("BlackHawkSummon", "Minions"), ("GodKiller", "ArmorSetEffects"), ("DiamondOfTheDeepProjectile", "AccessoryOrbitals"), ("TransformerAura", "AccessoryOrbitals"), ("TransformerBlob", "AccessoryOrbitals"), ("LiliesOfFinalityAriane", "Minions"), ("LiliesOfFinalityElster", "Minions")):
     require(re.search(r"ExtendedDrawTarget\." + target + r' => new\("[^"]+", ExtendedDrawMode\.' + category + r"\)", registry) is not None,
         "E.0-r1 reviewed default " + target)
@@ -401,6 +445,20 @@ require(standard_hash == "5a73e4ad77dab6b84186161831a8b0cfcfa94e1f", "Canonical 
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
         require(False, f"{loc.relative_to(root)}: {issue}")
+# Formal special drawing vocabulary and retired localization keys.
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    require(all("Configs.OpacityConfig." + field + ".Label" not in keys(lang) for field in retired),
+            lang + ": no retired experimental labels")
+    require('Label: "[c/7DDC9B:' in loc and
+            ("[c/7DDC9B:［持续更新］]" if lang == "zh-Hans" else "[c/7DDC9B:［Ongoing updates］]") in loc,
+            lang + ": ongoing adaptation rich text")
+    require(('[i:1344] 特殊绘制兼容性' if lang == "zh-Hans" else '[i:1344] Special drawing compatibility') in loc,
+            lang + ": formal special drawing section")
+    require("Configs.ExtendedDrawRule.Opacity.Tooltip" in keys(lang),
+            lang + ": independent rule editor")
+require("Language.GetTextValue(\"Mods.ProjectileEffectOpacity.Configs.ExtendedDrawTarget.\"" in config,
+        "Localized native manual rule summary")
 # Shared configuration order and icons.
 ordered_config = read("OpacityConfig.cs")
 require(ordered_config.rfind('[Header("StatusDisplay")]') < ordered_config.rfind('[Header("Diagnostics")]') and ordered_config.rfind('[Header("Diagnostics")]') == ordered_config.rfind("[Header(") and ordered_config.index("public bool DebugMode") > ordered_config.index("public bool ShowStatusBuff"), "Shared final status and diagnostics sections")
@@ -424,10 +482,10 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 35 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 23 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
-        "All 33 native integer editors and independent default-off switches")
+        "All 23 native integer editors and independent default-off switches")
 for field in fields + ("InvisibleMapOpacity",):
     backing = field[0].lower() + field[1:]
     require(re.search(r"private int " + backing + r" = " + ("55" if field == "InvisibleMapOpacity" else "100") + ";", config) is not None and

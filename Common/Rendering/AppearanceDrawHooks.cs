@@ -161,7 +161,6 @@ public sealed class AppearanceDrawHooks : ModSystem
     {
         Color result = orig(projectile, color);
         var config = ModContent.GetInstance<OpacityConfig>();
-        GuardianDrawProbe.Observe(projectile, config, "NativeGetAlpha");
         if (!WantsFinalPass(config) || !config.Enabled ||
             !projectile.TryGetGlobalProjectile<OpacityProjectile>(out var global))
             return result;

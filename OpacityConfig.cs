@@ -7,6 +7,7 @@ using ProjectileEffectOpacity.Common.UI;
 using ProjectileEffectOpacity.Common.Diagnostics;
 using ProjectileEffectOpacity.Common.Rendering;
 using Terraria.ModLoader.Config;
+using Terraria.Localization;
 
 namespace ProjectileEffectOpacity;
 
@@ -267,138 +268,15 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public List<ProjectileDefinition> ExcludedTypes { get; set; } = new();
 
-    // B.2 verified drawing policies; B.1 remains an isolation override.
+    // Keep the shared native header identity and icon stable. The visible
+    // title no longer refers to a development phase.
     [Header("ExperimentalDrawing")]
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode AresDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int AresDrawOpacity { get; set; } = 100;
-
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode TeslaDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int TeslaDrawOpacity { get; set; } = 100;
-
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode InfernoDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int InfernoDrawOpacity { get; set; } = 100;
-
-    // B.1 independent isolation controls, outside global sync/scale.
-    [DefaultValue(false)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public bool ExperimentalDrawingEnabled { get; set; }
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int ExperimentalAresOpacity { get; set; } = 100;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int ExperimentalTeslaOpacity { get; set; } = 100;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int ExperimentalInfernoOpacity { get; set; } = 100;
-
-    [DefaultValue(false)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public bool GuardianDrawProbe { get; set; }
-
-    [DefaultValue(false)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public bool ExperimentalHideStardustGuardian { get; set; }
-
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode VoidFieldDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int VoidFieldDrawOpacity { get; set; } = 100;
-
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode ProfanedShieldDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int ProfanedShieldDrawOpacity { get; set; } = 100;
-
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode StardustGuardianDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int StardustGuardianDrawOpacity { get; set; } = 100;
-
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode ZenithGuardianDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int ZenithGuardianDrawOpacity { get; set; } = 100;
-
-    [DefaultValue(ExtendedDrawMode.FollowDefault)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public ExtendedDrawMode EndogenesisGlowDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int EndogenesisGlowDrawOpacity { get; set; } = 100;
-
-    // The whitelist is data-only. LMC exposes the scalar automatic switch;
-    // edit the nested rules in the native Mod Configuration menu.
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
     public bool AutoExtendedDrawing { get; set; } = true;
 
     [BackgroundColor(81, 65, 111, 224)]
     public List<ExtendedDrawRule> ExtendedDrawRules { get; set; } = new();
-
-    // C.1 independent isolation retained until Phase E.
-    [DefaultValue(false)]
-    [BackgroundColor(81, 65, 111, 224)]
-    public bool ExperimentalMetaballEnabled { get; set; }
-
-    [DefaultValue(100), Range(0, 200), Increment(1)]
-    [BackgroundColor(81, 65, 111, 224)]
-    [SliderColor(189, 163, 245)]
-    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
-    public int ExperimentalVoidFieldOpacity { get; set; } = 100;
 
     [Header("StatusDisplay")]
     [DefaultValue(true)]
@@ -461,12 +339,92 @@ public sealed class OpacityConfig : ModConfig
         invisibleMapOpacity = GlobalOpacityPolicy.Clamp(globalOpacity, true);
     }
 
+    // Development-build migration only. Private write-only JSON aliases are
+    // never exposed to native config/LMC and never serialized back out.
+    private Dictionary<ExtendedDrawTarget, (ExtendedDrawMode? Mode, int? Opacity)> legacyDraw;
+    private void RememberLegacy(ExtendedDrawTarget target, ExtendedDrawMode? mode = null, int? opacity = null)
+    {
+        if (mode == null && opacity == null) return;
+        legacyDraw ??= new();
+        legacyDraw.TryGetValue(target, out var old);
+        legacyDraw[target] = (mode ?? old.Mode, opacity ?? old.Opacity);
+    }
+
+    [JsonProperty("AresDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyAresMode { set => RememberLegacy(ExtendedDrawTarget.Ares, mode: value); }
+    [JsonProperty("AresDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyAresOpacity { set => RememberLegacy(ExtendedDrawTarget.Ares, opacity: value); }
+
+    [JsonProperty("TeslaDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyTeslaMode { set => RememberLegacy(ExtendedDrawTarget.Tesla, mode: value); }
+    [JsonProperty("TeslaDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyTeslaOpacity { set => RememberLegacy(ExtendedDrawTarget.Tesla, opacity: value); }
+
+    [JsonProperty("InfernoDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyInfernoMode { set => RememberLegacy(ExtendedDrawTarget.Inferno, mode: value); }
+    [JsonProperty("InfernoDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyInfernoOpacity { set => RememberLegacy(ExtendedDrawTarget.Inferno, opacity: value); }
+
+    [JsonProperty("VoidFieldDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyVoidFieldMode { set => RememberLegacy(ExtendedDrawTarget.VoidField, mode: value); }
+    [JsonProperty("VoidFieldDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyVoidFieldOpacity { set => RememberLegacy(ExtendedDrawTarget.VoidField, opacity: value); }
+
+    [JsonProperty("ProfanedShieldDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyProfanedShieldMode { set => RememberLegacy(ExtendedDrawTarget.ProfanedShield, mode: value); }
+    [JsonProperty("ProfanedShieldDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyProfanedShieldOpacity { set => RememberLegacy(ExtendedDrawTarget.ProfanedShield, opacity: value); }
+
+    [JsonProperty("StardustGuardianDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyStardustGuardianMode { set => RememberLegacy(ExtendedDrawTarget.StardustGuardian, mode: value); }
+    [JsonProperty("StardustGuardianDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyStardustGuardianOpacity { set => RememberLegacy(ExtendedDrawTarget.StardustGuardian, opacity: value); }
+
+    [JsonProperty("ZenithGuardianDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyZenithGuardianMode { set => RememberLegacy(ExtendedDrawTarget.ZenithGuardian, mode: value); }
+    [JsonProperty("ZenithGuardianDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyZenithGuardianOpacity { set => RememberLegacy(ExtendedDrawTarget.ZenithGuardian, opacity: value); }
+
+    [JsonProperty("EndogenesisGlowDrawMode", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private ExtendedDrawMode? LegacyEndogenesisGlowMode { set => RememberLegacy(ExtendedDrawTarget.EndogenesisGlow, mode: value); }
+    [JsonProperty("EndogenesisGlowDrawOpacity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+    private int? LegacyEndogenesisGlowOpacity { set => RememberLegacy(ExtendedDrawTarget.EndogenesisGlow, opacity: value); }
+
+    private void MigrateLegacyDrawing()
+    {
+        // Auto-off previously ignored legacy scalars. Do not activate those
+        // dormant settings as explicit rules. Test-only isolation settings
+        // are intentionally retired and are not copied into player rules.
+        ExtendedDrawRules ??= new();
+        if (AutoExtendedDrawing && legacyDraw != null)
+        {
+            List<ExtendedDrawRule> migrated = null;
+            foreach (var target in new[] { ExtendedDrawTarget.Ares, ExtendedDrawTarget.Tesla, ExtendedDrawTarget.Inferno, ExtendedDrawTarget.VoidField, ExtendedDrawTarget.ProfanedShield, ExtendedDrawTarget.StardustGuardian, ExtendedDrawTarget.ZenithGuardian, ExtendedDrawTarget.EndogenesisGlow })
+            {
+                if (!legacyDraw.TryGetValue(target, out var old) ||
+                    old.Mode == null || old.Mode == ExtendedDrawMode.FollowDefault) continue;
+                // Any valid existing manual rule was authoritative already.
+                bool explicitRule = ExtendedDrawRules.Exists(r => r != null &&
+                    r.Target == target && System.Enum.IsDefined(r.Mode));
+                if (explicitRule) continue;
+                var mode = System.Enum.IsDefined(old.Mode.Value) ? old.Mode.Value : ExtendedDrawMode.Preserve;
+                migrated ??= new(ExtendedDrawRules);
+                migrated.Add(new ExtendedDrawRule { Target = target, Mode = mode,
+                    Opacity = GlobalOpacityPolicy.Clamp(old.Opacity ?? 100) });
+            }
+            // Never append into a potentially shared pending config list.
+            if (migrated != null) ExtendedDrawRules = migrated;
+        }
+        legacyDraw = null;
+    }
+
     [OnDeserializing]
     private void BeginPopulate(StreamingContext _)
     {
         populating = true;
         DrawingMode = (OpacityDrawMode)(-1);
         legacyFinal = legacyAbsolute = null;
+        legacyDraw = null;
     }
 
     [OnDeserialized]
@@ -482,6 +440,7 @@ public sealed class OpacityConfig : ModConfig
         // One canonical reconciliation after all native defaults and saved
         // members have been populated, independent of JSON property order.
         if (syncGlobalOpacity) SynchronizeOpacity();
+        MigrateLegacyDrawing();
     }
 
     internal int EffectiveOpacity(int value, bool portrait = false) =>
@@ -574,5 +533,8 @@ public sealed class ExtendedDrawRule
     [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int Opacity { get; set; } = 100;
 
-    public override string ToString() => Target.ToString();
+    // Use the same localized name as the native target selector.
+    public override string ToString() => System.Enum.IsDefined(Target)
+        ? Language.GetTextValue("Mods.ProjectileEffectOpacity.Configs.ExtendedDrawTarget." + Target + ".Label")
+        : "-";
 }
