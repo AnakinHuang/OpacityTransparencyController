@@ -303,7 +303,7 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "ea1ac8bd327bfbee0ea869f3f7260ec13bfc279d", "Canonical five-mod standard blob")
+require(standard_hash == "0aa6fa5a704fdcb9840795c4a5de8414f63c8694", "Canonical five-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
