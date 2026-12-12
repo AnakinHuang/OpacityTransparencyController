@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], I kept losing sight of the boss behind my own minions. OTC lets me fade my minions and leave enemy attacks alone. My summons keep fighting as usual.
+In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], minions can hide the boss. Fade yours while leaving enemy attacks and damage alone.
 
 [h2]✨ Features[/h2]
 [list]
@@ -33,7 +33,7 @@ Client-only. No other mods required. Damage, AI, hitboxes, buffs and emitted lig
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-打[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。这样看得清要躲什么，召唤物也照常打。
+打 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls（魂灵）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 时，召唤物挡住 Boss？把它们调淡，敌方弹幕和伤害不变。
 
 [h2]✨ 主要功能[/h2]
 [list]

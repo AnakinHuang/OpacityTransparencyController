@@ -26,7 +26,7 @@
 
 ### 💡 Why I made this mod
 
-In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072), I kept losing sight of the boss behind my own minions. I wanted to turn them down and leave incoming attacks easy to see. With OTC you can fade one group of effects, keep another at full strength and make exceptions for individual items or projectiles.
+Late in mods like [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), it can be hard to see the boss behind your own minions. I wanted to turn them down and leave incoming attacks easy to see. With OTC you can fade one group of effects, keep another at full strength and make exceptions for individual items or projectiles.
 
 ### ✨ Features
 
@@ -77,7 +77,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ### 💡 开发初衷
 
-打[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。OTC 允许你按类别分开调，也能让指定物品或弹幕保持原样。
+打 [Fargo's Souls（魂灵）](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) 和 [Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 这类模组后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。OTC 允许你按类别分开调，也能让指定物品或弹幕保持原样。
 
 ### ✨ 主要功能
 
