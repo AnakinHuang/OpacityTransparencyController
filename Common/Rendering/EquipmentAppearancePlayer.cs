@@ -235,6 +235,9 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                 actualLayer = layerRecord.Layer;
                 var decision = PlayerLayerControl.Resolve(actualLayer, config);
                 bool protectedTexture = preserved.Contains(entry.texture);
+                if (decision.HasValue && !protectedTexture &&
+                    ExtendedAppearanceLayers.TryGet(actualLayer, out var anchor))
+                    protectedTexture = ExtendedAppearanceLayers.IsEquipmentExcluded(anchor, player, config);
                 if (useAttached && attached != null && attached.TryGetValue(i, out var legacyOrigin) &&
                     ReferenceEquals(legacyOrigin.Texture, entry.texture))
                     protectedTexture |= (legacyOrigin.Kind == AppearanceKind.Wings && wingExcluded) ||

@@ -95,6 +95,13 @@ require("opacity == 100" in equipment and "entry.color = Color.Transparent;" in 
         "Neutral/zero path and retained draw indices")
 require("IsExcludedEquipment" in equipment and "preserved.Contains(entry.texture)" in equipment,
         "Equipment exclusion priority")
+extended_layers = read("Common/Rendering/ExtendedAppearanceLayers.cs")
+require("decision.HasValue && !protectedTexture" in equipment and
+        "ExtendedAppearanceLayers.TryGet(actualLayer, out var anchor)" in equipment and
+        "ExtendedAppearanceLayers.IsEquipmentExcluded(anchor, player, config)" in equipment and
+        "IsEquipmentExcluded(anchor, player, config)" in extended_layers and
+        "slot > 0 && OpacityRuleCache.IsExcludedEquipment(type, slot)" in extended_layers,
+        "E.4-r1 explicit layer rules respect known equipment exclusions")
 diagnostics = read("Common/Diagnostics/OpacityDiagnostics.cs")
 require('Main.NewText("[OTC]", accent)' in read("Common/Diagnostics/OpacityStatistics.cs"), "Standalone explicit statistics header")
 for field in ("OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes"):
@@ -287,7 +294,12 @@ require("renderer.DrawPlayerHead(camera, player, position, alpha, scale, borderC
 require("config.Enabled" not in map_layer and "Color.White * interior" in map_layer and "Math.Clamp(percent, 20, 100)" in map_policy and "PortraitAlpha(invisible" in map_layer and "invisible ? Alpha(percent, pulse, tick) : 1f" in map_policy, "Independent map opacity and bounded pulse")
 require("capturePlayer = previous" in map_layer and "info.headOnlyRender" in map_layer and "original && !IsCapture" in map_layer and "InvisiblePortraitSystem.IsCapture(ref drawInfo)" in read("Common/Rendering/EquipmentAppearancePlayer.cs"), "Scoped head-only invisibility reads and independent equipment alpha")
 require("Size = 84" in map_layer and "DrawOutline(batch, 4, Color.Black)" in map_layer and "DrawOutline(batch, 2, color)" in map_layer and "Blend.InverseSourceAlpha" in map_layer and "Blend.Zero" in map_layer and 'Passes["ColorOnly"]' in map_layer and "IsOutlineOffset" in map_policy, "Native target geometry and destination-out outline ring")
-require("INeedRenderTargetContent" in map_layer and "ContentThatNeedsRenderTargets.Add(content)" in map_layer and "ContentThatNeedsRenderTargets.Remove(old)" in map_layer and "portrait?.Dispose()" in map_layer and "border?.Dispose()" in map_layer and "erase?.Dispose()" in map_layer and "hooks[i].Dispose()" in map_layer and "OnWorldUnload" in map_layer, "Owned target scheduler and resource/hook cleanup")
+require("INeedRenderTargetContent" in map_layer and "ContentThatNeedsRenderTargets.Add(content)" in map_layer and "ContentThatNeedsRenderTargets.Remove(old)" in map_layer and 'ReleaseTarget(oldPortrait, "portrait")' in map_layer and 'ReleaseTarget(oldBorder, "border")' in map_layer and "oldErase?.Dispose()" in map_layer and "hooks[i].Dispose()" in map_layer and "OnWorldUnload" in map_layer, "Owned target scheduler and resource/hook cleanup")
+require(all(t in map_layer for t in (
+        "try { hooks[i].Dispose(); }", "try { Main.ContentThatNeedsRenderTargets.Remove(old); }",
+        "try { target.ContentLost -= TargetContentLost; }", "try { target.Dispose(); }",
+        "try { oldErase?.Dispose(); }", "Faulted = true;", "Main.RunOnMainThread", "content = null;")),
+        "E.4-r1 independent map hook, scheduler and graphics disposal guards")
 require(not re.search(r"\.invis\s*=(?!=)", map_layer) and not any(t in map_layer for t in ("NetMessage", "GetData<", "SetData<", "Main.player[", "MapSelfMarker", "MapSelfBorder", "new Player(", "new Hook(")), "No actual invisibility mutation, networking, CPU readback, generic marker or global detour")
 require(not (root / "Common/Map/InvisibleSelfMapLayer.cs").exists() and not (root / "Common/Map/MapSelfMarker.png").exists() and not (root / "Common/Map/MapSelfBorder.png").exists(), "Retired generic marker implementation and assets")
 require("Unexpected OTC policy cases: {passed}/71" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
@@ -501,6 +513,17 @@ require(all(t in editor for t in ("Height.Set(66f, 0f)", "PrimitiveRangeElement<
         '"RegisterScalarEditor", Mod, typeof(OpacityAdjustmentElement), typeof(int)' in read("Common/LiveConfigCompatibility.cs"),
         "MSL-style pending integer editor and optional scalar V1 registration")
 projectile = read("OpacityProjectile.cs")
+category_policy = read("Common/Diagnostics/ProjectileOpacityCategoryPolicy.cs")
+require('"ArmorSetEffects" => OpacityCategory.ArmorSetEffects' in category_policy and
+        '"GrapplingHooks" => OpacityCategory.GrapplingHooks' in category_policy and
+        "ProjectileOpacityCategoryPolicy.ForSpecial(guardian" in projectile and
+        "ProjectileOpacityCategoryPolicy.ForSpecial(compatibility" in projectile and
+        projectile.count("nativeZeroGate = true;") == 2 and
+        "nativeZeroGate = false;" in projectile and
+        "!nativeZeroGate || category != OpacityCategory.GrapplingHooks" in projectile and
+        "!nativeZeroGate || category is not (OpacityCategory.GrapplingHooks or OpacityCategory.WeaponAppearance)" in projectile and
+        "guardianCategory != OpacityCategory.Excluded" in projectile,
+        "E.4-r1 public multiplier classification separate from native zero gates")
 appearance = read("Common/Rendering/AppearanceDrawHooks.cs")
 require("config.EffectiveOpacity(config.GrapplingHooks)" in projectile and "config.EffectiveOpacity(config.WeaponAppearance)" in projectile and
         "c.EffectiveOpacity(c.Minions)" in projectile and "config.EffectiveOpacity(config.HeadAppearance)" in equipment and

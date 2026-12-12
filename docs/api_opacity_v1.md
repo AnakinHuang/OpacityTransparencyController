@@ -18,7 +18,7 @@ if (ModLoader.TryGetMod("ProjectileEffectOpacity", out Mod otc) &&
 |---|---|
 | GetOpacityApiVersion | int 1 |
 | GetCategoryOpacityV1, string config field | int 0-200; category only, no per-entity exclusions |
-| GetProjectileOpacityV1, active Projectile | object[] { category string, int percent }; actual classification and exclusions, not final rendered alpha |
+| GetProjectileOpacityV1, active Projectile | object[] { category string, int percent }; requested multiplier category and exclusions, not native projectile identity or final rendered alpha |
 | GetEquipmentSlotOpacityV1, string EquipType name, int slot | int percent, including shared slot exclusions |
 | GetWeaponOpacityV1, int damaging item type | int percent, including item exclusion |
 | GetMountOpacityV1, int registered mount type | int percent, including shared mount-type exclusion |
@@ -34,3 +34,7 @@ The experimental Force opacity drawing mode (`DrawingMode = Absolute`) changes O
 `GetCategoryOpacityV1` additionally accepts `ArmorSetEffects`. This reports the requested effective category multiplier, not final opacity of any specific layer. Existing queries are unchanged.
 
 v4.3.0 增加 `ArmorSetEffects` 分类查询，返回套装特效有效倍率，不代表某一绘制层最终画面透明度。原有接口不变。
+
+For matched special drawing targets, `GetProjectileOpacityV1` reports the selected multiplier category (including `ArmorSetEffects` and appearance categories); a custom percentage retains the target's reviewed default category. Preserve and exclusions report `Excluded`; disabled or unclassified requests report `Unclassified`. The category string does not establish native projectile identity. In particular, following the grappling-hook or weapon multiplier does not make a summon a native hook or holdout. The returned percentage and V1 signature are unchanged.
+
+已匹配的特殊绘制目标返回实际跟随的倍率分类；独立倍率保留该目标的默认分类。保留原样及排除返回 `Excluded`，未启用或未分类返回 `Unclassified`。分类不代表弹幕的真实类型，例如召唤物跟随钩爪倍率并不会成为钩爪。返回倍率和 V1 接口格式不变。

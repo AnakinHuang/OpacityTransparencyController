@@ -90,33 +90,50 @@ internal static class ExtendedAppearanceLayers
         _ => AppearanceKind.Accessory
     };
 
-    internal static bool CanCapture(Anchor anchor, Player player, OpacityConfig config)
+    // Exclusion is independent of ordinary capture eligibility: an explicit
+    // layer rule can be active even when its native category is neutral.
+    internal static bool IsEquipmentExcluded(Anchor anchor, Player player, OpacityConfig config)
     {
-        if (EquipmentAppearancePlayer.Multiplier(config, Kind(anchor)) == 100)
-            return false;
         OpacityRuleCache.PrepareEquipment(config);
         bool Excluded(EquipType type, int slot) =>
             slot > 0 && OpacityRuleCache.IsExcludedEquipment(type, slot);
-        // Accessories can supply a child layer without a registered equip texture.
-        // For ambiguous attachments, preserve matching excluded native slots.
+        // Preserve matching excluded native slots for known attachments;
+        // an anchor is not proof of a particular owning item.
         return anchor switch
         {
-            Anchor.Back => !Excluded(EquipType.Back, player.back) &&
-                !Excluded(EquipType.Back, player.backpack) && !Excluded(EquipType.Back, player.tail),
-            Anchor.Front => !Excluded(EquipType.Front, player.front),
-            Anchor.HandsOn => !Excluded(EquipType.HandsOn, player.handon),
-            Anchor.HandsOff => !Excluded(EquipType.HandsOff, player.handoff),
-            Anchor.Shield => !Excluded(EquipType.Shield, player.shield),
-            Anchor.Waist => !Excluded(EquipType.Waist, player.waist),
-            Anchor.Neck => !Excluded(EquipType.Neck, player.neck),
-            Anchor.Face => !Excluded(EquipType.Face, player.face) &&
-                !Excluded(EquipType.Face, player.faceHead) && !Excluded(EquipType.Face, player.faceFlower),
-            Anchor.Balloon => !Excluded(EquipType.Balloon, player.balloon) &&
-                !Excluded(EquipType.Balloon, player.balloonFront),
-            Anchor.Shoes => player.shoe > 0 && !Excluded(EquipType.Shoes, player.shoe),
-            Anchor.Head => player.head > 0 && !Excluded(EquipType.Head, player.head),
-            Anchor.Body => player.body > 0 && !Excluded(EquipType.Body, player.body),
-            Anchor.Legs => player.legs > 0 && !Excluded(EquipType.Legs, player.legs),
+            Anchor.Back => Excluded(EquipType.Back, player.back) ||
+                Excluded(EquipType.Back, player.backpack) || Excluded(EquipType.Back, player.tail),
+            Anchor.Front => Excluded(EquipType.Front, player.front),
+            Anchor.HandsOn => Excluded(EquipType.HandsOn, player.handon),
+            Anchor.HandsOff => Excluded(EquipType.HandsOff, player.handoff),
+            Anchor.Shield => Excluded(EquipType.Shield, player.shield),
+            Anchor.Waist => Excluded(EquipType.Waist, player.waist),
+            Anchor.Neck => Excluded(EquipType.Neck, player.neck),
+            Anchor.Face => Excluded(EquipType.Face, player.face) ||
+                Excluded(EquipType.Face, player.faceHead) || Excluded(EquipType.Face, player.faceFlower),
+            Anchor.Balloon => Excluded(EquipType.Balloon, player.balloon) ||
+                Excluded(EquipType.Balloon, player.balloonFront),
+            Anchor.Shoes => Excluded(EquipType.Shoes, player.shoe),
+            Anchor.Head => Excluded(EquipType.Head, player.head),
+            Anchor.Body => Excluded(EquipType.Body, player.body),
+            Anchor.Legs => Excluded(EquipType.Legs, player.legs),
+            _ => false
+        };
+    }
+
+    internal static bool CanCapture(Anchor anchor, Player player, OpacityConfig config)
+    {
+        if (EquipmentAppearancePlayer.Multiplier(config, Kind(anchor)) == 100 ||
+            IsEquipmentExcluded(anchor, player, config))
+            return false;
+        return anchor switch
+        {
+            Anchor.Shoes => player.shoe > 0,
+            Anchor.Head => player.head > 0,
+            Anchor.Body => player.body > 0,
+            Anchor.Legs => player.legs > 0,
+            Anchor.Back or Anchor.Front or Anchor.HandsOn or Anchor.HandsOff or Anchor.Shield or
+                Anchor.Waist or Anchor.Neck or Anchor.Face or Anchor.Balloon => true,
             _ => false
         };
     }

@@ -30,8 +30,15 @@ public sealed class OpacityProjectile : GlobalProjectile
 
     // Exclusions first, protected automatic categories next, then manual
     // orbital/aura/hook/holdout rules and source/ownership heuristics.
-    internal int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category)
+    internal int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category) =>
+        Resolve(p, c, out category, out _);
+
+    private int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category,
+        out bool nativeZeroGate)
     {
+        // Only native hook/holdout classification may enable their draw skips.
+        // A special target may follow the same multiplier without that identity.
+        nativeZeroGate = false;
         category = OpacityCategory.Unclassified;
         if (!c.Enabled || p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount)
             return 100;
@@ -53,7 +60,7 @@ public sealed class OpacityProjectile : GlobalProjectile
             if (decision.Reason != "AutoDisabled")
             {
                 // Preserve also bypasses the existing optional absolute pass.
-                category = decision.Reason == "Preserve" ? OpacityCategory.Excluded : OpacityCategory.Minions;
+                category = ProjectileOpacityCategoryPolicy.ForSpecial(guardian, decision, p.owner == Main.myPlayer);
                 return decision.Opacity;
             }
         }
@@ -65,24 +72,7 @@ public sealed class OpacityProjectile : GlobalProjectile
             var decision = ExtendedDrawRegistry.Resolve(compatibility, c);
             if (decision.Reason != "AutoDisabled")
             {
-                category = decision.Reason switch
-                {
-                    "Preserve" => OpacityCategory.Excluded,
-                    "Minions" => OpacityCategory.Minions,
-                    "Pets" => OpacityCategory.Pets,
-                    "LightPets" => OpacityCategory.LightPets,
-                    "AccessoryOrbitals" => OpacityCategory.AccessoryOrbitals,
-                    "AuraEffects" => OpacityCategory.AuraEffects,
-                    "OwnProjectiles" => OpacityCategory.OwnProjectiles,
-                    "OtherProjectiles" => OpacityCategory.OtherProjectiles,
-                    _ => ExtendedDrawRegistry.Describe(compatibility).DefaultMode switch
-                    {
-                        ExtendedDrawMode.Minions => OpacityCategory.Minions,
-                        ExtendedDrawMode.AccessoryOrbitals => OpacityCategory.AccessoryOrbitals,
-                        ExtendedDrawMode.AuraEffects => OpacityCategory.AuraEffects,
-                        _ => p.owner == Main.myPlayer ? OpacityCategory.OwnProjectiles : OpacityCategory.OtherProjectiles
-                    }
-                };
+                category = ProjectileOpacityCategoryPolicy.ForSpecial(compatibility, decision, p.owner == Main.myPlayer);
                 return decision.Opacity;
             }
         }
@@ -114,6 +104,7 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (p.aiStyle == ProjAIStyleID.Hook || OpacityRuleCache.IsHookProjectile(p.type))
         {
             category = OpacityCategory.GrapplingHooks;
+            nativeZeroGate = true;
             return c.EffectiveOpacity(c.GrapplingHooks);
         }
         bool held = p.owner >= 0 && p.owner < Main.maxPlayers &&
@@ -132,6 +123,7 @@ public sealed class OpacityProjectile : GlobalProjectile
                     return 100;
                 }
                 category = OpacityCategory.WeaponAppearance;
+                nativeZeroGate = true;
                 return c.EffectiveOpacity(c.WeaponAppearance);
             }
         }
@@ -179,8 +171,8 @@ public sealed class OpacityProjectile : GlobalProjectile
         // Native chains bypass GetAlpha. Zero can suppress their native extras
         // without replacing chain geometry or mutating lighting.
         return !config.Enabled || config.EffectiveOpacity(config.GrapplingHooks) > 0 ||
-            Resolve(projectile, config, out var category) > 0 ||
-            category != OpacityCategory.GrapplingHooks;
+            Resolve(projectile, config, out var category, out bool nativeZeroGate) > 0 ||
+            !nativeZeroGate || category != OpacityCategory.GrapplingHooks;
     }
 
     public override bool PreDraw(Projectile projectile, ref Color lightColor)
@@ -191,15 +183,15 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (config.Enabled && GuardianDrawControl.TryTarget(projectile, out var guardian) &&
             (config.AutoExtendedDrawing || ExtendedDrawRegistry.FindRule(guardian, config) != null) &&
             Resolve(projectile, config, out var guardianCategory) == 0 &&
-            guardianCategory == OpacityCategory.Minions)
+            guardianCategory != OpacityCategory.Excluded)
         {
             GuardianDrawControl.ObserveZero(config, guardian);
             return false;
         }
         if (!config.Enabled || (config.EffectiveOpacity(config.GrapplingHooks) > 0 && config.EffectiveOpacity(config.WeaponAppearance) > 0))
             return true;
-        int opacity = Resolve(projectile, config, out var category);
-        bool draw = opacity > 0 || category is not (OpacityCategory.GrapplingHooks or OpacityCategory.WeaponAppearance);
+        int opacity = Resolve(projectile, config, out var category, out bool nativeZeroGate);
+        bool draw = opacity > 0 || !nativeZeroGate || category is not (OpacityCategory.GrapplingHooks or OpacityCategory.WeaponAppearance);
         if (!draw && config.DebugMode)
             OpacityDiagnostics.ObserveProjectile(category, projectile.type, 0);
         return draw;

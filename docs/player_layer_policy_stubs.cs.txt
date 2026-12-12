@@ -1,6 +1,14 @@
 using System;
 using System.Collections.Generic;
-namespace Terraria { public static class Main { public static ulong GameUpdateCount; public static bool dedServ, gameMenu; } }
+namespace Terraria
+{
+    public static class Main { public static ulong GameUpdateCount; public static bool dedServ, gameMenu; }
+    public sealed class Player
+    {
+        public int back, backpack, tail, front, handon, handoff, shield, waist, neck,
+            face, faceHead, faceFlower, balloon, balloonFront, shoe, head, body, legs;
+    }
+}
 namespace Terraria.ModLoader
 {
     public class Mod { public string Name { get; set; } = "Test"; public TestLogger Logger { get; } = new(); }
@@ -12,8 +20,11 @@ namespace Terraria.ModLoader
         public virtual void OnWorldUnload() { }
         public virtual void Unload() { }
     }
+    public enum EquipType { Back, Front, HandsOn, HandsOff, Shield, Waist, Neck, Face, Balloon, Shoes, Head, Body, Legs }
     public class PlayerDrawLayer
     {
+        public List<PlayerDrawLayer> ChildrenBefore { get; } = new();
+        public List<PlayerDrawLayer> ChildrenAfter { get; } = new();
         public string Name { get; set; }
         public Mod Mod { get; set; }
     }
@@ -24,6 +35,7 @@ namespace Terraria.ModLoader
     public static class PlayerDrawLayerLoader
     {
         public static IReadOnlyList<PlayerDrawLayer> Layers { get; set; } = Array.Empty<PlayerDrawLayer>();
+        public static IReadOnlyList<PlayerDrawLayer> DrawOrder => Layers;
     }
     public static class ModContent
     {
@@ -38,9 +50,47 @@ namespace Terraria.DataStructures
         public static readonly PlayerDrawLayer SolarShield = new() { Name = "SolarShield" };
         public static readonly PlayerDrawLayer ForbiddenSetRing = new() { Name = "ForbiddenSetRing" };
         public static readonly PlayerDrawLayer BeetleBuff = new() { Name = "BeetleBuff" };
+        public static readonly PlayerDrawLayer BackAcc = new() { Name = "BackAcc" };
+        public static readonly PlayerDrawLayer Tails = new() { Name = "Tails" };
+        public static readonly PlayerDrawLayer FrontAccBack = new() { Name = "FrontAccBack" };
+        public static readonly PlayerDrawLayer FrontAccFront = new() { Name = "FrontAccFront" };
+        public static readonly PlayerDrawLayer HandOnAcc = new() { Name = "HandOnAcc" };
+        public static readonly PlayerDrawLayer OffhandAcc = new() { Name = "OffhandAcc" };
+        public static readonly PlayerDrawLayer Shield = new() { Name = "Shield" };
+        public static readonly PlayerDrawLayer WaistAcc = new() { Name = "WaistAcc" };
+        public static readonly PlayerDrawLayer NeckAcc = new() { Name = "NeckAcc" };
+        public static readonly PlayerDrawLayer FaceAcc = new() { Name = "FaceAcc" };
+        public static readonly PlayerDrawLayer BalloonAcc = new() { Name = "BalloonAcc" };
+        public static readonly PlayerDrawLayer Shoes = new() { Name = "Shoes" };
+        public static readonly PlayerDrawLayer Head = new() { Name = "Head" };
+        public static readonly PlayerDrawLayer HeadBack = new() { Name = "HeadBack" };
+        public static readonly PlayerDrawLayer Torso = new() { Name = "Torso" };
+        public static readonly PlayerDrawLayer ArmorLongCoat = new() { Name = "ArmorLongCoat" };
+        public static readonly PlayerDrawLayer ArmOverItem = new() { Name = "ArmOverItem" };
+        public static readonly PlayerDrawLayer Robe = new() { Name = "Robe" };
+        public static readonly PlayerDrawLayer Leggings = new() { Name = "Leggings" };
     }
 }
 namespace ProjectileEffectOpacity
 {
     public sealed class ProjectileEffectOpacity : Terraria.ModLoader.Mod { }
+}
+
+namespace ProjectileEffectOpacity.Common.Rendering
+{
+    using Terraria.ModLoader;
+    // Only native dependencies are simulated; the actual anchor policy is compiled.
+    internal enum AppearanceKind { Accessory, Shoes, Head, Body, Legs }
+    internal static class EquipmentAppearancePlayer
+    {
+        internal static int TestMultiplier = 100;
+        internal static int Multiplier(OpacityConfig config, AppearanceKind kind) => TestMultiplier;
+    }
+    internal static class OpacityRuleCache
+    {
+        internal static readonly HashSet<(EquipType Type, int Slot)> Excluded = new();
+        internal static void Invalidate() { }
+        internal static void PrepareEquipment(OpacityConfig config) { }
+        internal static bool IsExcludedEquipment(EquipType type, int slot) => Excluded.Contains((type, slot));
+    }
 }

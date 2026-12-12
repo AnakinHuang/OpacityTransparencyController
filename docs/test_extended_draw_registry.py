@@ -44,6 +44,7 @@ with tempfile.TemporaryDirectory(prefix="otc_extended_draw_registry_") as direct
         ("Common/Rendering/ExtendedDrawPolicy.cs", "ExtendedDrawPolicy.cs"),
         ("Common/Rendering/MetaballOpacityPolicy.cs", "MetaballOpacityPolicy.cs"),
         ("Common/Rendering/ExtendedDrawRegistry.cs", "ExtendedDrawRegistry.cs"),
+        ("Common/Diagnostics/ProjectileOpacityCategoryPolicy.cs", "ProjectileOpacityCategoryPolicy.cs"),
         ("docs/extended_draw_registry_tests.cs.txt", "Program.cs"),
     ):
         shutil.copyfile(root / source, p / target)

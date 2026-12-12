@@ -108,5 +108,47 @@ Check("Ice Barrier explicit preserve", LayerValue("Terraria/IceBarrier") == 100)
 Set(Rule("CalamityMod/GemTechGemLayer", PlayerLayerMode.Custom, 80));
 Check("GemTech explicit override", LayerValue("CalamityMod/GemTechGemLayer") == 80);
 Check("no fuzzy matching", LayerValue("OtherMod/GemTechGemLayer") == null);
-if (passed != 39) throw new Exception($"Unexpected cases {passed}/39");
-Console.WriteLine($"OTC player layer policy: {passed}/39 PASS");
+// E.4-r1: each known slot independently protects an explicit draw layer.
+void CheckAnchor(ExtendedAppearanceLayers.Anchor anchor, EquipType equip, Terraria.Player player, string field)
+{
+    OpacityRuleCache.Excluded.Clear();
+    OpacityRuleCache.Excluded.Add((equip, 7));
+    EquipmentAppearancePlayer.TestMultiplier = 100;
+    Check("neutral but excluded " + field,
+        ExtendedAppearanceLayers.IsEquipmentExcluded(anchor, player, c) &&
+        !ExtendedAppearanceLayers.CanCapture(anchor, player, c));
+    EquipmentAppearancePlayer.TestMultiplier = 20;
+    Check("non-neutral but excluded " + field,
+        !ExtendedAppearanceLayers.CanCapture(anchor, player, c));
+    OpacityRuleCache.Excluded.Clear();
+    Check("not excluded " + field, !ExtendedAppearanceLayers.IsEquipmentExcluded(anchor, player, c) &&
+        ExtendedAppearanceLayers.CanCapture(anchor, player, c));
+}
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Back, EquipType.Back, new Terraria.Player { back = 7 }, "back");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Back, EquipType.Back, new Terraria.Player { backpack = 7 }, "backpack");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Back, EquipType.Back, new Terraria.Player { tail = 7 }, "tail");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Front, EquipType.Front, new Terraria.Player { front = 7 }, "front");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.HandsOn, EquipType.HandsOn, new Terraria.Player { handon = 7 }, "handon");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.HandsOff, EquipType.HandsOff, new Terraria.Player { handoff = 7 }, "handoff");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Shield, EquipType.Shield, new Terraria.Player { shield = 7 }, "shield");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Waist, EquipType.Waist, new Terraria.Player { waist = 7 }, "waist");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Neck, EquipType.Neck, new Terraria.Player { neck = 7 }, "neck");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Face, EquipType.Face, new Terraria.Player { face = 7 }, "face");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Face, EquipType.Face, new Terraria.Player { faceHead = 7 }, "faceHead");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Face, EquipType.Face, new Terraria.Player { faceFlower = 7 }, "faceFlower");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Balloon, EquipType.Balloon, new Terraria.Player { balloon = 7 }, "balloon");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Balloon, EquipType.Balloon, new Terraria.Player { balloonFront = 7 }, "balloonFront");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Shoes, EquipType.Shoes, new Terraria.Player { shoe = 7 }, "shoe");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Head, EquipType.Head, new Terraria.Player { head = 7 }, "head");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Body, EquipType.Body, new Terraria.Player { body = 7 }, "body");
+CheckAnchor(ExtendedAppearanceLayers.Anchor.Legs, EquipType.Legs, new Terraria.Player { legs = 7 }, "legs");
+OpacityRuleCache.Excluded.Add((EquipType.Head, 0));
+Check("empty head slot is not an excluded item",
+    !ExtendedAppearanceLayers.IsEquipmentExcluded(ExtendedAppearanceLayers.Anchor.Head, new Terraria.Player(), c) &&
+    !ExtendedAppearanceLayers.CanCapture(ExtendedAppearanceLayers.Anchor.Head, new Terraria.Player(), c));
+Check("unknown anchor is not captured",
+    !ExtendedAppearanceLayers.IsEquipmentExcluded((ExtendedAppearanceLayers.Anchor)999, new Terraria.Player(), c) &&
+    !ExtendedAppearanceLayers.CanCapture((ExtendedAppearanceLayers.Anchor)999, new Terraria.Player(), c));
+OpacityRuleCache.Excluded.Clear();
+if (passed != 95) throw new Exception($"Unexpected cases {passed}/95");
+Console.WriteLine($"OTC player layer policy: {passed}/95 PASS");

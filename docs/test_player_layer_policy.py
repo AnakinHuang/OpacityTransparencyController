@@ -41,6 +41,7 @@ with tempfile.TemporaryDirectory(prefix="otc_player_layer_policy_") as directory
         ("OpacityConfig.cs", "OpacityConfig.cs"),
         ("Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"),
         ("Common/Rendering/PlayerLayerControl.cs", "PlayerLayerControl.cs"),
+        ("Common/Rendering/ExtendedAppearanceLayers.cs", "ExtendedAppearanceLayers.cs"),
         ("docs/player_layer_policy_stubs.cs.txt", "LayerStubs.cs"),
         ("docs/player_layer_policy_tests.cs.txt", "Program.cs"),
     ):
@@ -49,6 +50,9 @@ with tempfile.TemporaryDirectory(prefix="otc_player_layer_policy_") as directory
     marker = "    internal static class PlayerLayerControl { internal static void Invalidate() { } }\n"
     if config_stubs.count(marker) != 1:
         raise SystemExit("Expected one test-only PlayerLayerControl stub.")
-    (p / "NativeStubs.cs").write_text(config_stubs.replace(marker, ""), encoding="utf-8")
+    cache_marker = "    internal static class OpacityRuleCache { internal static void Invalidate() { } }\n"
+    if config_stubs.count(cache_marker) != 1:
+        raise SystemExit("Expected one test-only OpacityRuleCache stub.")
+    (p / "NativeStubs.cs").write_text(config_stubs.replace(marker, "").replace(cache_marker, ""), encoding="utf-8")
     subprocess.run([dotnet, "run", "--project", str(p / "Tests.csproj"),
                     "--configuration", "Release"], check=True, cwd=p)

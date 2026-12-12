@@ -5,23 +5,6 @@ using Terraria.ModLoader;
 
 namespace ProjectileEffectOpacity.Common.Diagnostics;
 
-internal enum OpacityCategory
-{
-    Minions,
-    Pets,
-    LightPets,
-    OwnProjectiles,
-    OtherProjectiles,
-    AccessoryOrbitals,
-    AuraEffects,
-    HostileProjectiles,
-    GrapplingHooks,
-    WeaponAppearance,
-    Excluded,
-    Unclassified,
-    Count
-}
-
 // First observation per category per config revision, never one log per draw.
 // The draw hooks record numbers only; bounded automatic evidence is log-only.
 public sealed class OpacityDiagnostics : ModSystem

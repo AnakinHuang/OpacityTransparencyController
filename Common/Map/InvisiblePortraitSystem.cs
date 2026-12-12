@@ -248,19 +248,33 @@ public sealed class InvisiblePortraitSystem : ModSystem
     private void Uninstall()
     {
         installed = false;
-        for (int i = hooks.Count - 1; i >= 0; i--) hooks[i].Dispose();
-        hooks.Clear();
+        capturePlayer = null;
         var old = content;
         content = null;
+        for (int i = hooks.Count - 1; i >= 0; i--)
+        {
+            try { hooks[i].Dispose(); }
+            catch (Exception ex) { Mod.Logger.Warn("OTC native map portrait hook dispose: " + ex.GetType().Name); }
+        }
+        hooks.Clear();
         if (old != null)
         {
-            Main.RunOnMainThread(() =>
+            try
             {
-                Main.ContentThatNeedsRenderTargets.Remove(old);
-                old.Dispose();
-            }).GetAwaiter().GetResult();
+                Main.RunOnMainThread(() =>
+                {
+                    capturePlayer = null;
+                    try { Main.ContentThatNeedsRenderTargets.Remove(old); }
+                    catch (Exception ex) { Mod.Logger.Warn("OTC native map portrait scheduler removal: " + ex.GetType().Name); }
+                    old.Dispose();
+                }).GetAwaiter().GetResult();
+            }
+            catch (Exception ex)
+            {
+                // Never dispose graphics resources on an arbitrary worker thread.
+                Mod.Logger.Warn("OTC native map portrait main-thread cleanup: " + ex.GetType().Name);
+            }
         }
-        capturePlayer = null;
     }
 
     // Own exactly two lazy small targets, scheduled alongside native targets.
@@ -430,14 +444,25 @@ public sealed class InvisiblePortraitSystem : ModSystem
 
         public void Dispose()
         {
+            Faulted = true;
             Reset();
-            if (portrait != null) portrait.ContentLost -= TargetContentLost;
-            if (border != null) border.ContentLost -= TargetContentLost;
-            portrait?.Dispose();
-            border?.Dispose();
-            erase?.Dispose();
+            var oldPortrait = portrait;
+            var oldBorder = border;
+            var oldErase = erase;
             portrait = border = null;
             erase = null;
+            void ReleaseTarget(RenderTarget2D target, string label)
+            {
+                if (target == null) return;
+                try { target.ContentLost -= TargetContentLost; }
+                catch (Exception ex) { warn(label + " event detach: " + ex.GetType().Name); }
+                try { target.Dispose(); }
+                catch (Exception ex) { warn(label + " dispose: " + ex.GetType().Name); }
+            }
+            ReleaseTarget(oldPortrait, "portrait");
+            ReleaseTarget(oldBorder, "border");
+            try { oldErase?.Dispose(); }
+            catch (Exception ex) { warn("outline blend dispose: " + ex.GetType().Name); }
         }
     }
 }

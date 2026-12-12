@@ -1,6 +1,7 @@
 using System;
 using ProjectileEffectOpacity;
 using ProjectileEffectOpacity.Common.Rendering;
+using ProjectileEffectOpacity.Common.Diagnostics;
 int passed = 0;
 void Check(bool condition) { if (!condition) throw new Exception($"Case {passed+1}"); passed++; }
 var c = new OpacityConfig { Minions = 20, AccessoryOrbitals = 35, AuraEffects = 60 };
@@ -270,8 +271,46 @@ Check(nativePending.AutoExtendedDrawing && nativePending.ExtendedDrawRules.Count
     c.InvisibleMapBorderColor.Equals(new Microsoft.Xna.Framework.Color(12, 34, 56)));
 Check(new ExtendedDrawRule { Target = a }.ToString().EndsWith("ExtendedDrawTarget.Ares.Label") &&
     new ExtendedDrawRule { Target = (ExtendedDrawTarget)999 }.ToString() == "-");
-if (passed != 128) throw new Exception($"Unexpected cases {passed}/128");
-Console.WriteLine($"Extended draw registry and migration policy: {passed}/128 PASS");
+// E.4-r1: use the real registry and public multiplier classification.
+var categoryConfig = new OpacityConfig { Minions = 20, ArmorSetEffects = 35, GrapplingHooks = 0, WeaponAppearance = 0 };
+var categoryTarget = ExtendedDrawTarget.GodKiller;
+var categoryRule = new ExtendedDrawRule { Target = categoryTarget };
+categoryConfig.ExtendedDrawRules.Add(categoryRule);
+OpacityCategory Category(ExtendedDrawTarget target, bool own = true) =>
+    ProjectileOpacityCategoryPolicy.ForSpecial(target, ExtendedDrawRegistry.Resolve(target, categoryConfig), own);
+Check(Category(categoryTarget) == OpacityCategory.ArmorSetEffects &&
+    ExtendedDrawRegistry.Resolve(categoryTarget, categoryConfig).Opacity == 35);
+Check(Category(categoryTarget, false) == OpacityCategory.ArmorSetEffects);
+categoryRule.Mode = ExtendedDrawMode.Minions; Check(Category(categoryTarget) == OpacityCategory.Minions);
+categoryRule.Mode = ExtendedDrawMode.Pets; Check(Category(categoryTarget) == OpacityCategory.Pets);
+categoryRule.Mode = ExtendedDrawMode.LightPets; Check(Category(categoryTarget) == OpacityCategory.LightPets);
+categoryRule.Mode = ExtendedDrawMode.AccessoryOrbitals; Check(Category(categoryTarget) == OpacityCategory.AccessoryOrbitals);
+categoryRule.Mode = ExtendedDrawMode.AuraEffects; Check(Category(categoryTarget) == OpacityCategory.AuraEffects);
+categoryRule.Mode = ExtendedDrawMode.OwnProjectiles; Check(Category(categoryTarget) == OpacityCategory.OwnProjectiles);
+categoryRule.Mode = ExtendedDrawMode.OtherProjectiles; Check(Category(categoryTarget) == OpacityCategory.OtherProjectiles);
+categoryRule.Mode = ExtendedDrawMode.ArmorSetEffects; Check(Category(categoryTarget) == OpacityCategory.ArmorSetEffects);
+categoryRule.Mode = ExtendedDrawMode.EquipmentAppearance; Check(Category(categoryTarget) == OpacityCategory.EquipmentAppearance);
+categoryRule.Mode = ExtendedDrawMode.HeadAppearance; Check(Category(categoryTarget) == OpacityCategory.HeadAppearance);
+categoryRule.Mode = ExtendedDrawMode.BodyAppearance; Check(Category(categoryTarget) == OpacityCategory.BodyAppearance);
+categoryRule.Mode = ExtendedDrawMode.LegAppearance; Check(Category(categoryTarget) == OpacityCategory.LegAppearance);
+categoryRule.Mode = ExtendedDrawMode.WingAppearance; Check(Category(categoryTarget) == OpacityCategory.WingAppearance);
+categoryRule.Mode = ExtendedDrawMode.ShoeAppearance; Check(Category(categoryTarget) == OpacityCategory.ShoeAppearance);
+categoryRule.Mode = ExtendedDrawMode.WeaponAppearance; Check(Category(categoryTarget) == OpacityCategory.WeaponAppearance);
+categoryRule.Mode = ExtendedDrawMode.MountAppearance; Check(Category(categoryTarget) == OpacityCategory.MountAppearance);
+categoryRule.Mode = ExtendedDrawMode.GrapplingHooks; Check(Category(categoryTarget) == OpacityCategory.GrapplingHooks);
+categoryRule.Mode = ExtendedDrawMode.Custom; categoryRule.Opacity = 40;
+Check(Category(categoryTarget) == OpacityCategory.ArmorSetEffects &&
+    ExtendedDrawRegistry.Resolve(categoryTarget, categoryConfig).Opacity == 40);
+categoryRule.Mode = ExtendedDrawMode.Preserve;
+Check(Category(categoryTarget) == OpacityCategory.Excluded &&
+    ExtendedDrawRegistry.Resolve(categoryTarget, categoryConfig).Opacity == 100);
+categoryConfig.ExtendedDrawRules.Clear();
+Check(Category(ExtendedDrawTarget.StardustGuardian) == OpacityCategory.Minions);
+categoryConfig.ExtendedDrawRules.Add(new ExtendedDrawRule { Target = ExtendedDrawTarget.StardustGuardian, Mode = ExtendedDrawMode.GrapplingHooks });
+Check(Category(ExtendedDrawTarget.StardustGuardian) == OpacityCategory.GrapplingHooks &&
+    ExtendedDrawRegistry.Resolve(ExtendedDrawTarget.StardustGuardian, categoryConfig).Opacity == 0);
+if (passed != 151) throw new Exception($"Unexpected cases {passed}/151");
+Console.WriteLine($"Extended draw registry and migration policy: {passed}/151 PASS");
 
 // Narrow test stand-in for the list defaults restored by tML's
 // ReferenceDefaultsPreservingResolver. No production migration logic here.
