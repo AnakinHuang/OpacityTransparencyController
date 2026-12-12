@@ -237,26 +237,70 @@ c = Read("{\"PreferFinalOpacity\":true,\"AresDrawMode\":\"Preserve\"}");
 Check(c.DrawingMode == OpacityDrawMode.FinalRelative && D(a).Reason == "Preserve");
 c = Read("{\"AutoExtendedDrawing\":true,\"ExtendedDrawRules\":[{\"Target\":999,\"Mode\":\"Custom\",\"Opacity\":0}],\"Minions\":20}");
 Check(D(a).Opacity == 20 && D((ExtendedDrawTarget)999).Reason == "Unsupported");
-// Match the native serializer's public settings. tML's reference-default
-// resolver and actual config UI remain a separate local integration gate.
+// Match native public serializer settings and the list-default behavior.
+// Test-only Color converter models the TypeDescriptor default-value conversion.
+// The full tML resolver and actual config UI remain local integration gates.
 var nativeSettings = new Newtonsoft.Json.JsonSerializerSettings
 {
     DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.IgnoreAndPopulate,
     ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace,
-    NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore
+    NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore,
+    ContractResolver = new TestListDefaultsResolver()
 };
 c = new OpacityConfig();
 Newtonsoft.Json.JsonConvert.PopulateObject("{\"AresDrawMode\":2,\"AresDrawOpacity\":25,\"Minions\":0}", c, nativeSettings);
-Check(c.AutoExtendedDrawing && c.ExtendedDrawRules.Count == 1 && D(a).Opacity == 25);
+Check(c.AutoExtendedDrawing && c.ExtendedDrawRules.Count == 1 && D(a).Opacity == 25 &&
+    c.InvisibleMapBorderColor.R == 189 && c.InvisibleMapBorderColor.G == 163 &&
+    c.InvisibleMapBorderColor.B == 245 && c.InvisibleMapBorderColor.A == 255 &&
+    c.VisibleMapBorderColor.Equals(Microsoft.Xna.Framework.Color.White) && c.ExcludedTypes != null);
+c.InvisibleMapBorderColor = new Microsoft.Xna.Framework.Color(12, 34, 56);
+c.ExcludedTypes.Add(new Terraria.ModLoader.Config.ProjectileDefinition());
 var nativeSaved = Newtonsoft.Json.JsonConvert.SerializeObject(c, nativeSettings);
 Check(!nativeSaved.Contains("AresDrawMode") && !nativeSaved.Contains("AresDrawOpacity") && nativeSaved.Contains("ExtendedDrawRules"));
 var nativePending = (OpacityConfig)c.Clone();
 Newtonsoft.Json.JsonConvert.PopulateObject(nativeSaved, nativePending, nativeSettings);
-Check(nativePending.ExtendedDrawRules.Count == 1 && !ReferenceEquals(nativePending.ExtendedDrawRules, c.ExtendedDrawRules));
+Check(nativePending.ExtendedDrawRules.Count == 1 && !ReferenceEquals(nativePending.ExtendedDrawRules, c.ExtendedDrawRules) &&
+    nativePending.InvisibleMapBorderColor.Equals(c.InvisibleMapBorderColor) &&
+    nativePending.ExcludedTypes.Count == 1 && !ReferenceEquals(nativePending.ExcludedTypes, c.ExcludedTypes));
 Check(ExtendedDrawRegistry.Resolve(a, nativePending).Opacity == 25);
 Newtonsoft.Json.JsonConvert.PopulateObject("{}", nativePending, nativeSettings);
-Check(nativePending.AutoExtendedDrawing && nativePending.ExtendedDrawRules.Count == 0 && c.ExtendedDrawRules.Count == 1);
+Check(nativePending.AutoExtendedDrawing && nativePending.ExtendedDrawRules.Count == 0 && c.ExtendedDrawRules.Count == 1 &&
+    nativePending.InvisibleMapBorderColor.Equals(new Microsoft.Xna.Framework.Color(189, 163, 245)) &&
+    nativePending.ExcludedTypes.Count == 0 && c.ExcludedTypes.Count == 1 &&
+    c.InvisibleMapBorderColor.Equals(new Microsoft.Xna.Framework.Color(12, 34, 56)));
 Check(new ExtendedDrawRule { Target = a }.ToString().EndsWith("ExtendedDrawTarget.Ares.Label") &&
     new ExtendedDrawRule { Target = (ExtendedDrawTarget)999 }.ToString() == "-");
 if (passed != 128) throw new Exception($"Unexpected cases {passed}/128");
 Console.WriteLine($"Extended draw registry and migration policy: {passed}/128 PASS");
+
+// Narrow test stand-in for the list defaults restored by tML's
+// ReferenceDefaultsPreservingResolver. No production migration logic here.
+sealed class TestListDefaultsResolver : Newtonsoft.Json.Serialization.DefaultContractResolver
+{
+    protected override System.Collections.Generic.IList<Newtonsoft.Json.Serialization.JsonProperty>
+        CreateProperties(Type type, Newtonsoft.Json.MemberSerialization memberSerialization)
+    {
+        var properties = base.CreateProperties(type, memberSerialization);
+        var ctor = type.GetConstructor(Type.EmptyTypes);
+        if (ctor == null) return properties;
+        foreach (var property in properties)
+        {
+            if (!property.Readable || !property.Writable || property.PropertyType == null ||
+                !property.PropertyType.IsGenericType ||
+                property.PropertyType.GetGenericTypeDefinition() != typeof(System.Collections.Generic.List<>)) continue;
+            var provider = property.ValueProvider;
+            property.ValueProvider = new ListDefaultProvider(provider, () => provider.GetValue(ctor.Invoke(null)));
+        }
+        return properties;
+    }
+
+    private sealed class ListDefaultProvider : Newtonsoft.Json.Serialization.IValueProvider
+    {
+        private readonly Newtonsoft.Json.Serialization.IValueProvider original;
+        private readonly Func<object> freshDefault;
+        internal ListDefaultProvider(Newtonsoft.Json.Serialization.IValueProvider original, Func<object> freshDefault)
+        { this.original = original; this.freshDefault = freshDefault; }
+        public object GetValue(object target) => original.GetValue(target);
+        public void SetValue(object target, object value) => original.SetValue(target, value ?? freshDefault());
+    }
+}

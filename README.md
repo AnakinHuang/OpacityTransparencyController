@@ -40,7 +40,7 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 
 ### 🎮 Getting started
 
-Open Mod Configuration -> Opacity & Transparency Controller -> Opacity settings. Start in Normal mode. Try minions at 50% and enemy projectiles at 100%. This halves the color multiplier for your minions while keeping enemy shots unchanged. At 0%, supported effects disappear. Above 100%, colors brighten until they saturate. Be careful with global controls, since they also affect enemy attacks.
+Open Mod Configuration -> Opacity & Transparency Controller -> Local Settings. Start in Normal mode. Try minions at 50% and enemy projectiles at 100%. This halves the color multiplier for your minions while keeping enemy shots unchanged. At 0%, supported effects disappear. Above 100%, colors brighten until they saturate. Be careful with global controls, since they also affect enemy attacks.
 
 | Control | Default | Range / behavior |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ### 🎮 使用方式
 
-打开模组配置 -> 透明度控制器 -> 不透明度设置。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。这样召唤物的颜色倍率减半，敌方弹幕保持原样。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。用全局调整时要留意，敌方弹幕也会一起变。
+打开模组配置 -> 透明度控制器 -> 本地设置。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。这样召唤物的颜色倍率减半，敌方弹幕保持原样。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。用全局调整时要留意，敌方弹幕也会一起变。
 
 | 设置 | 默认值 | 范围及行为 |
 | --- | --- | --- |

@@ -18,7 +18,7 @@ In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo'
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-In Mod Configuration -> Opacity settings, try Normal with minions at 50% and enemy shots at 100%. At 0%, supported effects disappear. Above 100%, colors can brighten until they saturate. Sync overwrites individual settings. Scaling keeps them. Turn it on to edit the multiplier. Right-click the Status Buff for stats. The map and buff have separate switches.
+In Mod Configuration -> Local Settings, try Normal with minions at 50% and enemy shots at 100%. At 0%, supported effects disappear. Above 100%, colors can brighten until they saturate. Sync overwrites individual settings. Scaling keeps them. Turn it on to edit the multiplier. Right-click the Status Buff for stats. The map and buff have separate switches.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the same. Some custom effects can stay visible. Exclusions take priority. Stats show settings, not measured opacity.
@@ -46,7 +46,7 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 [/list]
 
 [h2]🎮 使用方式[/h2]
-在模组配置里打开「不透明度设置」。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。0% 隐藏支持的特效，超过 100% 会增强颜色，直到饱和。全局同步会改写各项数值，全局倍率保留原值，开启后才能调。右键状态 Buff 查看统计。地图头像和状态 Buff 都有独立开关。
+在模组配置里打开「本地设置」。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。0% 隐藏支持的特效，超过 100% 会增强颜色，直到饱和。全局同步会改写各项数值，全局倍率保留原值，开启后才能调。右键状态 Buff 查看统计。地图头像和状态 Buff 都有独立开关。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 只需自己装，无前置。伤害、AI、碰撞判定、Buff 和照明都不变。部分粒子、着色器和自定义特效可能依然可见。排除名单优先。统计显示的是设置值和支持情况，实际画面可能有差别。

@@ -149,9 +149,9 @@ try:
     import hjson
 except ImportError:
     hjson = None
-    require(not args.final, "Final release requires HJSON parser: python -m pip install -r docs/requirements-release.txt")
+    require(not args.final, "Final release requires HJSON parser: python -m pip install -r docs/requirements_release.txt")
     if not args.final:
-        print("HJSON grammar audit skipped (install docs/requirements-release.txt for the full gate).")
+        print("HJSON grammar audit skipped (install docs/requirements_release.txt for the full gate).")
 
 def unique_pairs(pairs):
     result = {}

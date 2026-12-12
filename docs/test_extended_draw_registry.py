@@ -1,6 +1,6 @@
 """Compile actual OTC config, formal registry and migration with test-only tML stubs.
-Uses SDK Json.NET, including lists and the native serializer's public settings.
-No network package restore; tML's real resolver, UI and runtime remain local integration gates.
+Uses SDK Json.NET, test Color conversion, and a narrow native list-default stand-in.
+No network package restore; tML's full resolver, UI and runtime remain local integration gates.
 """
 import argparse
 from pathlib import Path
