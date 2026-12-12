@@ -141,6 +141,135 @@ Configs: {
 		}
 	}
 
+	ExtendedDrawTarget: {
+		Tooltip: 仅提供经过专项适配的特效。未加载或未匹配的目标不会生效。
+
+		None: {
+			Label: 请选择特效
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		Ares: {
+			Label: 连线：阿瑞斯骨架
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		Tesla: {
+			Label: 自绘：特斯拉电圈
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		Inferno: {
+			Label: 原版：火圈
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		VoidField: {
+			Label: 融合特效：虚无箭袋
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		ProfanedShield: {
+			Label: 护盾：渎魂神物与神晶
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		StardustGuardian: {
+			Label: 原版：星尘守卫
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		ZenithGuardian: {
+			Label: 本体：天顶守卫
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		EndogenesisGlow: {
+			Label: 发光：源生寒晶
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		NebulaStar: {
+			Label: 发光：星云之核
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		BlunderBoosterAura: {
+			Label: 自绘：Blunder Booster
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		AmuletEnergy: {
+			Label: 自绘：海灵护身符
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		PlaguePulse: {
+			Label: 自绘：Toxic Heart
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		CosmicViperSummon: {
+			Label: 发光：宙极毒蝰引擎
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		BlackHawkSummon: {
+			Label: 发光：Black Hawk Remote
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		GodKiller: {
+			Label: 发光：弑神者反击
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		DiamondOfTheDeepProjectile: {
+			Label: 自绘：渊洋晶钻
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		TransformerAura: {
+			Label: 自绘：变压器光环
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		TransformerBlob: {
+			Label: 自绘：变压器能量体
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		LiliesOfFinalityAriane: {
+			Label: 自绘：终焉百合（Ariane）
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+
+		LiliesOfFinalityElster: {
+			Label: 自绘：终焉百合（Elster）
+			Tooltip: 专项适配目标；仅在对应绘制入口匹配时生效。
+		}
+	}
+
+	ExtendedDrawRule: {
+		Label: 特殊绘制规则
+		Tooltip: 按需添加特效并设置控制方式。
+
+		Target: {
+			Label: 适配目标
+			Tooltip: 从专项适配名单中选择。
+		}
+
+		Mode: {
+			Label: 控制方式
+			Tooltip: 跟随默认分类、保留原样、指定分类或独立倍率。
+		}
+
+		Opacity: {
+			Label: 独立倍率（%）
+			Tooltip: 仅在独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。受全局倍率影响，不参与全局同步。
+		}
+	}
+
 	PlayerLayerMode: {
 		Tooltip: 选择此绘制层的控制方式。
 
@@ -811,6 +940,16 @@ Configs: {
 		EndogenesisGlowDrawOpacity: {
 			Label: 源生寒晶发光特效独立倍率 (%)
 			Tooltip: 独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。仍受全局倍率影响。
+		}
+
+		AutoExtendedDrawing: {
+			Label: 自动适配特殊绘制
+			Tooltip: 默认开启，自动将已适配的特效归入对应分类。关闭后仅应用手动规则，普通弹幕控制不变。
+		}
+
+		ExtendedDrawRules: {
+			Label: 手动特殊绘制规则
+			Tooltip: 仅提供专项适配名单。手动规则优先于自动适配及旧版单项设置；重复项以保留原样优先，否则使用第一项。在原生模组配置中编辑。
 		}
 
 		ExperimentalMetaballEnabled: {

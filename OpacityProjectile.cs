@@ -50,9 +50,41 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (GuardianDrawControl.TryTarget(p, out var guardian))
         {
             var decision = ExtendedDrawRegistry.Resolve(guardian, c);
-            // Preserve also bypasses the existing optional absolute pass.
-            category = decision.Reason == "Preserve" ? OpacityCategory.Excluded : OpacityCategory.Minions;
-            return decision.Opacity;
+            if (decision.Reason != "AutoDisabled")
+            {
+                // Preserve also bypasses the existing optional absolute pass.
+                category = decision.Reason == "Preserve" ? OpacityCategory.Excluded : OpacityCategory.Minions;
+                return decision.Opacity;
+            }
+        }
+        // A successfully matched compatibility target uses the same basis for
+        // its ordinary sprite and the independent draw color. Auto-off without
+        // an explicit rule restores ordinary classification, not gameplay.
+        if (ExtendedDrawHooks.TryCompatibilityTarget(p, out var compatibility))
+        {
+            var decision = ExtendedDrawRegistry.Resolve(compatibility, c);
+            if (decision.Reason != "AutoDisabled")
+            {
+                category = decision.Reason switch
+                {
+                    "Preserve" => OpacityCategory.Excluded,
+                    "Minions" => OpacityCategory.Minions,
+                    "Pets" => OpacityCategory.Pets,
+                    "LightPets" => OpacityCategory.LightPets,
+                    "AccessoryOrbitals" => OpacityCategory.AccessoryOrbitals,
+                    "AuraEffects" => OpacityCategory.AuraEffects,
+                    "OwnProjectiles" => OpacityCategory.OwnProjectiles,
+                    "OtherProjectiles" => OpacityCategory.OtherProjectiles,
+                    _ => ExtendedDrawRegistry.Describe(compatibility).DefaultMode switch
+                    {
+                        ExtendedDrawMode.Minions => OpacityCategory.Minions,
+                        ExtendedDrawMode.AccessoryOrbitals => OpacityCategory.AccessoryOrbitals,
+                        ExtendedDrawMode.AuraEffects => OpacityCategory.AuraEffects,
+                        _ => p.owner == Main.myPlayer ? OpacityCategory.OwnProjectiles : OpacityCategory.OtherProjectiles
+                    }
+                };
+                return decision.Opacity;
+            }
         }
         if (p.type < ProjectileID.Sets.LightPet.Length && ProjectileID.Sets.LightPet[p.type])
         {
@@ -164,6 +196,7 @@ public sealed class OpacityProjectile : GlobalProjectile
         // Exact guardian bodies only. Do not scale lightColor (GetAlpha already
         // consumes the registered policy); zero skips ordinary body drawing.
         if (config.Enabled && GuardianDrawControl.TryTarget(projectile, out var guardian) &&
+            (config.AutoExtendedDrawing || ExtendedDrawRegistry.FindRule(guardian, config) != null) &&
             Resolve(projectile, config, out var guardianCategory) == 0 &&
             guardianCategory == OpacityCategory.Minions)
         {

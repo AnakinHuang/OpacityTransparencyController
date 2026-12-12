@@ -15,6 +15,7 @@ public sealed class OpacityAdjustmentElement : ConfigElement
     private readonly Dictionary<UIElement, bool> originalMouse = new();
     private bool Editable => MemberInfo.CanWrite &&
         (Item is not PlayerLayerRule rule || rule.Mode == PlayerLayerMode.Custom) &&
+        (Item is not ExtendedDrawRule extended || extended.Mode == ExtendedDrawMode.Custom) &&
         (MemberInfo.Name != nameof(OpacityConfig.GlobalOpacityScale) ||
             Item is OpacityConfig config && config.ScaleGlobalOpacity);
 

@@ -141,6 +141,135 @@ Configs: {
 		}
 	}
 
+	ExtendedDrawTarget: {
+		Tooltip: Only reviewed effects are listed. Missing or unmatched targets have no effect.
+
+		None: {
+			Label: Select an effect
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		Ares: {
+			Label: "Lines: Ares skeleton"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		Tesla: {
+			Label: "Direct: Tesla aura"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		Inferno: {
+			Label: "Native: Inferno ring"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		VoidField: {
+			Label: "Metaball: Quiver of Nihility"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		ProfanedShield: {
+			Label: "Shader: Profaned soul shields"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		StardustGuardian: {
+			Label: "Native: Stardust Guardian"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		ZenithGuardian: {
+			Label: "Native: Zenith guardian"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		EndogenesisGlow: {
+			Label: "Glow: Endogenesis"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		NebulaStar: {
+			Label: "Glow: Nebulous Core"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		BlunderBoosterAura: {
+			Label: "Direct: Blunder Booster"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		AmuletEnergy: {
+			Label: "Direct: Sea Spirit Amulet"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		PlaguePulse: {
+			Label: "Direct: Toxic Heart"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		CosmicViperSummon: {
+			Label: "Glow: Cosmic Viper Engine"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		BlackHawkSummon: {
+			Label: "Glow: Black Hawk Remote"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		GodKiller: {
+			Label: "Glow: God Slayer retaliation"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		DiamondOfTheDeepProjectile: {
+			Label: "Direct: Diamond of the Deep"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		TransformerAura: {
+			Label: "Direct: Transformer aura"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		TransformerBlob: {
+			Label: "Direct: Transformer blobs"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		LiliesOfFinalityAriane: {
+			Label: "Direct: Lilies of Finality (Ariane)"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+
+		LiliesOfFinalityElster: {
+			Label: "Direct: Lilies of Finality (Elster)"
+			Tooltip: Reviewed target; applies only when its drawing entry is supported.
+		}
+	}
+
+	ExtendedDrawRule: {
+		Label: Special drawing rule
+		Tooltip: Add an effect and choose how to control it.
+
+		Target: {
+			Label: Supported effect
+			Tooltip: Choose an effect from the reviewed whitelist.
+		}
+
+		Mode: {
+			Label: Control mode
+			Tooltip: Follow default, keep original, choose a category or use an independent value.
+		}
+
+		Opacity: {
+			Label: Independent opacity (%)
+			Tooltip: Used in independent mode. 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite it.
+		}
+	}
+
 	PlayerLayerMode: {
 		Tooltip: Choose how to control this drawing layer.
 
@@ -812,6 +941,16 @@ Configs: {
 		EndogenesisGlowDrawOpacity: {
 			Label: Endogenesis glow custom opacity (%)
 			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
+		}
+
+		AutoExtendedDrawing: {
+			Label: Automatically adapt special drawing
+			Tooltip: On by default. Supported effects follow their default categories. Off applies only explicit rules; ordinary projectile control remains available.
+		}
+
+		ExtendedDrawRules: {
+			Label: Manual special drawing rules
+			Tooltip: Reviewed targets only. Manual rules override automatic adaptation and legacy settings; keep original wins duplicates, otherwise the first valid rule wins. Edit in native Mod Configuration.
 		}
 
 		ExperimentalMetaballEnabled: {

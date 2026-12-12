@@ -22,6 +22,16 @@ public sealed class ExtendedDrawHooks : ModSystem
     private readonly List<ILHook> hooks = new();
     private readonly Dictionary<(ExtendedDrawTarget Target, string Reason, string Site), (ExtendedDrawDecision Value, ulong Tick)> samples = new();
     private readonly HashSet<int> guardianTypes = new();
+    // Populated only after a reviewed method matched and its hook installed.
+    private static readonly Dictionary<int, ExtendedDrawTarget> compatibilityTypes = new();
+
+    internal static bool TryCompatibilityTarget(Projectile p, out ExtendedDrawTarget target)
+    {
+        target = ExtendedDrawTarget.None;
+        return p != null && p.active && p.friendly && !p.hostile &&
+            p.owner >= 0 && p.owner < Main.maxPlayers && Main.player[p.owner].active &&
+            compatibilityTypes.TryGetValue(p.type, out target);
+    }
     private ulong lastGuardianScan;
     private bool guardianScanned;
 
@@ -54,6 +64,180 @@ public sealed class ExtendedDrawHooks : ModSystem
         }, EditTesla);
         InstallEndogenesis("EndoCooperBody");
         InstallEndogenesis("EndoCooperLimbs");
+        InstallCompatibility();
+    }
+
+    // Exact type, declared callback, expected draw inventory, source anchors,
+    // and recognized signature. No global drawing detour. Each callback is
+    // all-or-nothing: validate every site before changing a single instruction.
+    private void InstallCompatibility()
+    {
+        const string particles = "CalamityMod/Particles/";
+        const string typeless = "CalamityMod/Projectiles/Typeless/";
+        const string summon = "CalamityMod/Projectiles/Summon/";
+        const string eye1 = "CalamityMod/ExtraTextures/ArianeAndElsterBlink_FirstEye";
+        const string eye2 = "CalamityMod/ExtraTextures/ArianeAndElsterBlink_SecondEye";
+        InstallColorSites(ExtendedDrawTarget.NebulaStar, "Typeless", "NebulaStar", true, 1, false, typeless + "NebulaStarGlow");
+        InstallColorSites(ExtendedDrawTarget.BlunderBoosterAura, "Typeless", "BlunderBoosterAura", false, 1, false);
+        InstallColorSites(ExtendedDrawTarget.AmuletEnergy, "Typeless", "AmuletEnergy", false, 1, false, particles + "BloomCircle");
+        InstallColorSites(ExtendedDrawTarget.PlaguePulse, "Typeless", "PlaguePulse", false, 3, false, particles + "SoftRoundExplosion", particles + "BloomCircle");
+        InstallColorSites(ExtendedDrawTarget.CosmicViperSummon, "Summon", "CosmicViperSummon", true, 1, false, summon + "CosmicViperGlow");
+        InstallColorSites(ExtendedDrawTarget.BlackHawkSummon, "Summon", "BlackHawkSummon", true, 1, false, summon + "BlackHawkGlow");
+        InstallColorSites(ExtendedDrawTarget.GodKiller, "Typeless", "GodKiller", true, 1, false, typeless + "GodKillerGlow");
+        InstallColorSites(ExtendedDrawTarget.DiamondOfTheDeepProjectile, "Typeless", "DiamondOfTheDeepProjectile", false, 8, false, particles + "BloomCircle", particles + "BloomRing");
+        InstallColorSites(ExtendedDrawTarget.TransformerAura, "Typeless", "TransformerAura", false, 5, false, particles + "BloomRingThinLarge", particles + "BloomCircle", particles + "Light");
+        InstallColorSites(ExtendedDrawTarget.TransformerBlob, "Typeless", "TransformerBlob", false, 3, false, "CalamityMod/Items/Accessories/TheTransformer", particles + "BloomCircle");
+        InstallColorSites(ExtendedDrawTarget.LiliesOfFinalityAriane, "Summon", "LiliesOfFinalityAriane", false, 4, true, eye1, eye2);
+        InstallColorSites(ExtendedDrawTarget.LiliesOfFinalityElster, "Summon", "LiliesOfFinalityElster", false, 3, true, eye1, eye2);
+    }
+
+    private void InstallColorSites(ExtendedDrawTarget target, string group, string name, bool post,
+        int expectedDraws, bool skipNativeFirst, params string[] anchors)
+    {
+        string methodName = post ? "PostDraw" : "PreDraw";
+        try
+        {
+            if (!ModContent.TryFind<ModProjectile>("CalamityMod", name, out var projectile) ||
+                projectile.GetType().FullName != "CalamityMod.Projectiles." + group + "." + name)
+            { Unavailable(target, "target unavailable"); return; }
+            var method = projectile.GetType().GetMethod(methodName, Methods, null,
+                new[] { post ? typeof(Color) : typeof(Color).MakeByRefType() }, null);
+            if (method == null || method.IsStatic || method.ReturnType != (post ? typeof(void) : typeof(bool)))
+            { Unavailable(target, "callback unavailable"); return; }
+            bool matched = false, installed = false;
+            void PublishMatch()
+            {
+                if (!matched)
+                {
+                    compatibilityTypes.Remove(projectile.Type);
+                    return;
+                }
+                compatibilityTypes[projectile.Type] = target;
+                Mod.Logger.Info("[OTC][COMPAT] status=Matched target=" + name + "." + methodName +
+                    " sites=" + (expectedDraws - (skipNativeFirst ? 1 : 0)) + " id=" + ExtendedDrawRegistry.Describe(target).Id);
+            }
+            var hook = new ILHook(method, il =>
+            {
+                matched = EditColorSites(il, target, expectedDraws, skipNativeFirst, anchors);
+                // RuntimeDetour can reapply manipulators when another hook
+                // changes. Never retain a stale matched classification.
+                if (installed) PublishMatch();
+            });
+            hooks.Add(hook);
+            installed = true;
+            PublishMatch();
+        }
+        catch (Exception ex) { Unavailable(target, "hook unavailable: " + ex.GetType().Name); }
+    }
+
+    private static bool SupportedSpriteDraw(Instruction instruction, out MethodReference method)
+    {
+        method = instruction.Operand as MethodReference;
+        if (method == null || instruction.OpCode != OpCodes.Call || method.HasThis ||
+            method.DeclaringType.FullName != "Terraria.Main" || method.Name != "EntitySpriteDraw" ||
+            method.ReturnType.FullName != "System.Void" || method.Parameters.Count is not (8 or 9)) return false;
+        string P(int i) => ((MethodReference)instruction.Operand).Parameters[i].ParameterType.FullName;
+        return P(0) == "Microsoft.Xna.Framework.Graphics.Texture2D" &&
+            P(1) == "Microsoft.Xna.Framework.Vector2" &&
+            P(2) == "System.Nullable`1<Microsoft.Xna.Framework.Rectangle>" &&
+            P(3) == ColorType && P(4) == "System.Single" &&
+            P(5) == "Microsoft.Xna.Framework.Vector2" &&
+            (P(6) is "System.Single" or "Microsoft.Xna.Framework.Vector2") &&
+            P(7) == "Microsoft.Xna.Framework.Graphics.SpriteEffects" &&
+            (method.Parameters.Count == 8 || P(8) is "System.Single" or "System.Int32");
+    }
+
+    private bool EditColorSites(ILContext il, ExtendedDrawTarget target, int expectedDraws,
+        bool skipNativeFirst, string[] anchors)
+    {
+        var body = il.Body.Instructions;
+        var draws = new List<Instruction>();
+        var nativeAlpha = new List<int>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        if (il.Body.ExceptionHandlers.Count != 0)
+        { Unavailable(target, "unexpected exception regions"); return false; }
+        for (int i = 0; i < body.Count; i++)
+        {
+            var instruction = body[i];
+            if (instruction.OpCode == OpCodes.Ldstr && instruction.Operand is string asset) seen.Add(asset);
+            if (instruction.Operand is not MethodReference m) continue;
+            if (m.DeclaringType.FullName == "Terraria.Projectile" && m.Name == "GetAlpha")
+            {
+                if (!m.HasThis || m.ReturnType.FullName != ColorType || m.Parameters.Count != 1 ||
+                    m.Parameters[0].ParameterType.FullName != ColorType)
+                { Unavailable(target, "unexpected GetAlpha signature"); return false; }
+                nativeAlpha.Add(i);
+            }
+            if (m.DeclaringType.FullName == "Terraria.Main" && m.Name == "EntitySpriteDraw")
+            {
+                if (!SupportedSpriteDraw(instruction, out _))
+                { Unavailable(target, "unexpected sprite draw overload"); return false; }
+                draws.Add(instruction);
+            }
+            else if ((m.DeclaringType.FullName == "Microsoft.Xna.Framework.Graphics.SpriteBatch" && m.Name == "Draw") ||
+                m.Name == "DrawAfterimagesCentered" || m.Name == "RenderTrail")
+            { Unavailable(target, "additional draw path"); return false; }
+        }
+        if (draws.Count != expectedDraws || nativeAlpha.Count != (skipNativeFirst ? 1 : 0) ||
+            (skipNativeFirst && nativeAlpha[0] >= body.IndexOf(draws[0])))
+        { Unavailable(target, "unexpected draw inventory"); return false; }
+        foreach (var asset in anchors)
+            if (!seen.Contains(asset))
+            { Unavailable(target, "missing texture anchor"); return false; }
+        // The one target without a literal asset has the same source shape as
+        // TeslaAura: white multiplied by the native visibility scalar.
+        if (target == ExtendedDrawTarget.BlunderBoosterAura)
+        {
+            int white = 0, multiply = 0;
+            foreach (var instruction in body)
+            {
+                if (Call(instruction, ColorType, "get_White", ColorType)) white++;
+                if (Call(instruction, ColorType, "op_Multiply", ColorType, ColorType, "System.Single")) multiply++;
+            }
+            if (white != 1 || multiply != 1)
+            { Unavailable(target, "unexpected aura color"); return false; }
+        }
+        // ILContext normally exposes incoming branches as ILLabels. Raw
+        // branch operands are not retargetable by the cursor label API.
+        // Accept normal labeled joins, but fail closed for raw branch targets.
+        foreach (var instruction in body)
+        {
+            if (instruction.Operand is Instruction raw && draws.Contains(raw))
+            { Unavailable(target, "raw branch directly into draw"); return false; }
+            if (instruction.Operand is Instruction[] raws)
+                foreach (var rawTarget in raws)
+                    if (draws.Contains(rawTarget))
+                    { Unavailable(target, "raw switch directly into draw"); return false; }
+        }
+
+        // At this exact call site all arguments have already been evaluated.
+        // Spill ONLY the typed suffix following Color; transform Color, then
+        // reload in original order. The texture, geometry, random calls, branch
+        // flow, and original call instruction are unchanged. Skip the already
+        // GetAlpha-scaled first sprite in each of the two Lilies callbacks.
+        for (int i = draws.Count - 1; i >= (skipNativeFirst ? 1 : 0); i--)
+        {
+            var draw = draws[i];
+            var method = (MethodReference)draw.Operand;
+            var suffix = new VariableDefinition[method.Parameters.Count - 4];
+            for (int p = 4; p < method.Parameters.Count; p++)
+            {
+                var local = new VariableDefinition(il.Body.Method.Module.ImportReference(method.Parameters[p].ParameterType));
+                il.Body.Variables.Add(local);
+                suffix[p - 4] = local;
+            }
+            // Every incoming labeled branch must execute the same color edit,
+            // including ternary SpriteEffects arguments in Diamond of the Deep.
+            var cursor = new ILCursor(il);
+            cursor.Goto(draw, MoveType.AfterLabel);
+            for (int p = suffix.Length - 1; p >= 0; p--) cursor.Emit(OpCodes.Stloc, suffix[p]);
+            cursor.Emit(OpCodes.Ldarg_0);
+            cursor.EmitDelegate<Func<Color, ModProjectile, Color>>((original, projectile) =>
+                TryCompatibilityTarget(projectile?.Projectile, out var current) && current == target
+                    ? ScaleProjectile(original, projectile, target) : original);
+            foreach (var local in suffix) cursor.Emit(OpCodes.Ldloc, local);
+        }
+        return true;
     }
 
     // Each exact projectile owns its own glow draw and exclusion decision.
@@ -365,6 +549,7 @@ public sealed class ExtendedDrawHooks : ModSystem
             catch (Exception ex) { Mod.Logger.Warn("[OTC][EXT] dispose: " + ex.GetType().Name); }
         }
         hooks.Clear();
+        compatibilityTypes.Clear();
         ResetSamples();
     }
 }

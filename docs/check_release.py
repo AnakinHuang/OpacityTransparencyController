@@ -129,7 +129,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "GuardianDrawProbe", "ExperimentalHideStardustGuardian", "ExperimentalMetaballEnabled", "ExperimentalVoidFieldOpacity", "VoidFieldDrawMode", "VoidFieldDrawOpacity", "ProfanedShieldDrawMode", "ProfanedShieldDrawOpacity", "StardustGuardianDrawMode", "StardustGuardianDrawOpacity", "ZenithGuardianDrawMode", "ZenithGuardianDrawOpacity", "EndogenesisGlowDrawMode", "EndogenesisGlowDrawOpacity"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "GuardianDrawProbe", "ExperimentalHideStardustGuardian", "ExperimentalMetaballEnabled", "ExperimentalVoidFieldOpacity", "VoidFieldDrawMode", "VoidFieldDrawOpacity", "ProfanedShieldDrawMode", "ProfanedShieldDrawOpacity", "StardustGuardianDrawMode", "StardustGuardianDrawOpacity", "ZenithGuardianDrawMode", "ZenithGuardianDrawOpacity", "EndogenesisGlowDrawMode", "EndogenesisGlowDrawOpacity", "AutoExtendedDrawing", "ExtendedDrawRules"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -210,6 +210,30 @@ require(all(t in extended for t in ('InstallEndogenesis("EndoCooperBody")', 'Ins
     "E.0 exact glow anchors and shared protected scaling")
 require("EndogenesisGlow" in read("docs/extended_draw_registry_tests.cs.txt"),
     "E.0 registry fixture")
+# E.0-r1: exact callback inventory and color-only stack edits.
+compat_sites = re.findall(r'InstallColorSites\(ExtendedDrawTarget\.(\w+), "(?:Typeless|Summon)", "\w+", (true|false), (\d+), (true|false)', extended)
+require(len(compat_sites) == 12 and len({x[0] for x in compat_sites}) == 12 and
+    sum(int(x[2]) - (x[3] == "true") for x in compat_sites) == 30,
+    "E.0-r1 exact twelve callbacks / 30 independent colors")
+require(all(t in extended for t in ("SupportedSpriteDraw", "draws.Count != expectedDraws",
+    "nativeAlpha.Count != (skipNativeFirst ? 1 : 0)", "missing texture anchor",
+    "MoveType.AfterLabel", "new VariableDefinition(", "OpCodes.Stloc", "OpCodes.Ldloc",
+    "compatibilityTypes.Remove(projectile.Type)", "compatibilityTypes.Clear()",
+    "TryCompatibilityTarget(projectile?.Projectile", "[OTC][COMPAT]")),
+    "E.0-r1 signature validation, branch joins and lifecycle")
+require("ExtendedDrawHooks.TryCompatibilityTarget" in read("OpacityProjectile.cs") and
+    'decision.Reason != "AutoDisabled"' in read("OpacityProjectile.cs"),
+    "E.0-r1 ordinary color shares matched rule; auto off fallback")
+# E.0-r1: whitelist, automatic control and native manual rules.
+require("public bool AutoExtendedDrawing { get; set; } = true;" in config and
+    "public List<ExtendedDrawRule> ExtendedDrawRules" in config and
+    "FindRule(target, c)" in registry and '"AutoDisabled"' in registry and
+    "if (isolate && rule == null)" in registry, "E.0-r1 manual priority / automatic switch")
+for target, category in (("NebulaStar", "AccessoryOrbitals"), ("BlunderBoosterAura", "AccessoryOrbitals"), ("AmuletEnergy", "AccessoryOrbitals"), ("PlaguePulse", "AuraEffects"), ("CosmicViperSummon", "Minions"), ("BlackHawkSummon", "Minions"), ("GodKiller", "ArmorSetEffects"), ("DiamondOfTheDeepProjectile", "AccessoryOrbitals"), ("TransformerAura", "AccessoryOrbitals"), ("TransformerBlob", "AccessoryOrbitals"), ("LiliesOfFinalityAriane", "Minions"), ("LiliesOfFinalityElster", "Minions")):
+    require(re.search(r"ExtendedDrawTarget\." + target + r' => new\("[^"]+", ExtendedDrawMode\.' + category + r"\)", registry) is not None,
+        "E.0-r1 reviewed default " + target)
+    for lang in ("en-US", "zh-Hans"):
+        require("Configs.ExtendedDrawTarget." + target + ".Label" in keys(lang), lang + ": E.0-r1 target " + target)
 # VI-D2-r2b: target-reviewed native portrait, local invisible self only.
 map_layer = read("Common/Map/InvisiblePortraitSystem.cs")
 map_policy = read("Common/Map/InvisibleMapPolicy.cs")
@@ -400,7 +424,7 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 34 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 35 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
         "All 33 native integer editors and independent default-off switches")

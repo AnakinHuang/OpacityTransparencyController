@@ -380,6 +380,15 @@ public sealed class OpacityConfig : ModConfig
     [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int EndogenesisGlowDrawOpacity { get; set; } = 100;
 
+    // The whitelist is data-only. LMC exposes the scalar automatic switch;
+    // edit the nested rules in the native Mod Configuration menu.
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool AutoExtendedDrawing { get; set; } = true;
+
+    [BackgroundColor(81, 65, 111, 224)]
+    public List<ExtendedDrawRule> ExtendedDrawRules { get; set; } = new();
+
     // C.1 independent isolation retained until Phase E.
     [DefaultValue(false)]
     [BackgroundColor(81, 65, 111, 224)]
@@ -532,4 +541,38 @@ public sealed class PlayerLayerRule
     public int Opacity { get; set; } = 100;
 
     public override string ToString() => string.IsNullOrEmpty(Layer) ? "-" : Layer;
+}
+
+// Append-only identities: existing ordinals are stable across development builds.
+public enum ExtendedDrawTarget
+{
+    None = -1, Ares, Tesla, Inferno, VoidField, ProfanedShield, StardustGuardian, ZenithGuardian, EndogenesisGlow,
+    NebulaStar,
+    BlunderBoosterAura,
+    AmuletEnergy,
+    PlaguePulse,
+    CosmicViperSummon,
+    BlackHawkSummon,
+    GodKiller,
+    DiamondOfTheDeepProjectile,
+    TransformerAura,
+    TransformerBlob,
+    LiliesOfFinalityAriane,
+    LiliesOfFinalityElster
+}
+
+public sealed class ExtendedDrawRule
+{
+    [DefaultValue(ExtendedDrawTarget.None)]
+    public ExtendedDrawTarget Target { get; set; } = ExtendedDrawTarget.None;
+
+    [DefaultValue(ExtendedDrawMode.FollowDefault)]
+    public ExtendedDrawMode Mode { get; set; } = ExtendedDrawMode.FollowDefault;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int Opacity { get; set; } = 100;
+
+    public override string ToString() => Target.ToString();
 }
