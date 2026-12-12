@@ -1,6 +1,7 @@
 """Local OTC/SBM v4.3.0 preflight; never changes Git refs or publishes packages."""
 from pathlib import Path
 import argparse
+import re
 import subprocess
 import sys
 
@@ -71,6 +72,25 @@ def check_hjson(root, hjson):
     print(root.name + ": real HJSON grammar and key parity PASS", flush=True)
 
 
+def check_shared_compatibility(roots):
+    otc = roots[0][0] / "docs" / "compatibility.md"
+    sbm = roots[1][0] / "docs" / "compatibility.md"
+    require(otc.is_file() and sbm.is_file(), "Missing mirrored compatibility guide")
+    left = otc.read_text(encoding="utf-8-sig")
+    right = sbm.read_text(encoding="utf-8-sig")
+    require(left == right, "OTC/SBM compatibility guides must remain identical")
+    rows = re.findall(
+        r"(?m)^\\| \\d+ \\| \\[[^\\n]+?\\]\\(https://steamcommunity\\.com/sharedfiles/filedetails/\\?id=(\\d+)\\) \\| (\\d+) \\|$",
+        left)
+    ids = [a for a, b in rows]
+    additions = {"2567580488", "2782337219", "2906451681", "2982372319",
+                 "3044249615", "3055383223", "3449149200", "3449158983"}
+    require(len(rows) == 93 and len(set(ids)) == 93 and all(a == b for a, b in rows)
+            and ids == sorted(ids) and additions.issubset(set(ids)),
+            "Shared compatibility guide must contain 93 unique, sorted, linked Workshop IDs")
+    print("OTC/SBM compatibility guide: identical 93-entry catalog PASS", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
@@ -95,6 +115,7 @@ def main():
         require(build.get("version") == "4.3.0", label + ": expected build version 4.3.0")
         print(f"{label} source: {head}", flush=True)
         roots.append((root, label, tests))
+    check_shared_compatibility(roots)
     for root, label, tests in roots:
         check_hjson(root, hjson)
         for test in tests + ("check_release.py",):

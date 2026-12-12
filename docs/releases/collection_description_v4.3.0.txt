@@ -15,7 +15,7 @@ I made MSL when one tap sent me halfway across the arena. I wanted to keep my ge
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [*][b]Opacity & Transparency Controller (OTC)[/b] - Fade your minions and projectiles so you can see the boss. Leave enemy attacks alone and make exceptions for effects you want to keep. Includes 20 supported special drawing targets. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Right-click SBM's Status Buff to toggle HUD grouping. Install on both client and server.
+[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Right-click SBM's Status Buff to toggle HUD grouping. Its HUD whitelist now contains 93 reviewed entries; this list applies only to SBM's HUD integration. See the [compatibility guide](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) for the full list. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 [*][b]Equipment & Vanity Switch (EVS)[/b] - Hide your helmet without losing its defense. You can also let vanity gear grant bonuses if the server allows it. Extra effects are off by default. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
@@ -45,7 +45,7 @@ LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. Th
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [*][b]透明度控制器 (OTC)[/b] - 别让你的召唤物把 Boss 挡住了。可以单独调淡召唤物和自己的弹幕，保留敌方弹幕的原样，也能把想看清的特效加入排除名单，支持 20 个特殊绘制目标。只需自己安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。右键 SBM 状态 Buff 开关 HUD 整理。联机时客户端和服务端都要装。
+[*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。右键 SBM 状态 Buff 开关 HUD 整理。HUD 白名单现有 93 项，只用于 SBM 自身的 HUD 兼容判断。完整名单见[兼容说明](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md)。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 [*][b]装备与时装切换器 (EVS)[/b] - 隐藏头盔也能保留防御。服务端允许时，还可以让时装栏里的装备提供属性和套装奖励。额外效果默认关闭。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
@@ -58,7 +58,7 @@ LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. Th
 LMC 和 OTC 只需自己装。MSL、SBM 和 EVS 要和服务端装同一版本，玩法设置由服务端决定。SBM 默认自动整理 Buff 栏并开启实验性强制容量。调低上限前请备份角色和世界。改完重载，确认联机双方实际容量一致。试用实验性功能前请先看风险提示。
 
 [hr][/hr]
-🧩 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md]Artwork / 美术[/url]
+🧩 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md]Artwork / 美术[/url]
 
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]
 Bugs or ideas? See each GitHub repo for feedback, source, licenses, credits and docs. / 遇到 Bug 或有新点子？欢迎反馈。源码、协议、致谢及文档见各模组 GitHub 仓库。
