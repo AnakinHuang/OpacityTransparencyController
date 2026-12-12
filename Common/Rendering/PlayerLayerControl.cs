@@ -13,18 +13,18 @@ internal static class PlayerLayerControl
     private static OpacityConfig prepared;
     private static readonly Dictionary<string, PlayerLayerRule> rules = new(StringComparer.Ordinal);
     private static readonly Dictionary<PlayerDrawLayer, string> ids = new(ReferenceEqualityComparer.Instance);
-    private static readonly HashSet<(string Id, string Reason, int Opacity)> observed = new();
+    private static readonly Dictionary<(string Id, string Reason), (int Opacity, ulong Tick)> observed = new();
 
     internal static void Invalidate()
     {
         prepared = null;
         rules.Clear();
-        observed.Clear();
     }
 
     internal static void Clear()
     {
         Invalidate();
+        ResetObservations();
         ids.Clear();
     }
 
@@ -66,11 +66,21 @@ internal static class PlayerLayerControl
             config.EffectiveOpacity(config.ArmorSetEffects) != 100;
     }
 
-    internal static (int Opacity, string Reason)? Resolve(PlayerDrawLayer layer, OpacityConfig config)
+    internal static (int Opacity, string Reason)? Resolve(PlayerDrawLayer layer, OpacityConfig config) =>
+        !config.Enabled ? null : ResolveId(Id(layer), config,
+            ReferenceEquals(layer, PlayerDrawLayers.SolarShield) ||
+            ReferenceEquals(layer, PlayerDrawLayers.ForbiddenSetRing) ||
+            ReferenceEquals(layer, PlayerDrawLayers.BeetleBuff));
+
+    // Exact names verified in the author's A.2/B.1 combined front/back test.
+    internal static bool KnownArmorSetLayer(string id) =>
+        id is "ZenithArmor/ZenithShield_Back" or "ZenithArmor/ZenithShield";
+
+    internal static (int Opacity, string Reason)? ResolveId(string id, OpacityConfig config, bool nativeArmorSet = false)
     {
         if (!config.Enabled) return null;
         Prepare(config);
-        if (rules.TryGetValue(Id(layer), out var rule))
+        if (rules.TryGetValue(id, out var rule))
         {
             int basis = rule.Mode switch
             {
@@ -90,18 +100,33 @@ internal static class PlayerLayerControl
             };
             return (rule.Mode == PlayerLayerMode.Preserve ? 100 : config.EffectiveOpacity(basis), rule.Mode.ToString());
         }
-        if (ReferenceEquals(layer, PlayerDrawLayers.SolarShield) ||
-            ReferenceEquals(layer, PlayerDrawLayers.ForbiddenSetRing) ||
-            ReferenceEquals(layer, PlayerDrawLayers.BeetleBuff))
+        if (nativeArmorSet || KnownArmorSetLayer(id))
             return (config.EffectiveOpacity(config.ArmorSetEffects), "ArmorSet");
         return null;
     }
 
+    internal static void ResetObservations() => observed.Clear();
+
+    // Config changes invalidate rules, not observation history. Keep one
+    // last value per layer/reason; a slider drag cannot flood the log.
+    internal static bool ShouldObserve(string id, string reason, int opacity, ulong now)
+    {
+        var key = (id, reason);
+        if (observed.TryGetValue(key, out var last))
+        {
+            if (last.Opacity == opacity || (now >= last.Tick && now - last.Tick < 120))
+                return false;
+        }
+        else if (observed.Count >= 256) return false;
+        observed[key] = (opacity, now);
+        return true;
+    }
+
     internal static void Observe(PlayerDrawLayer layer, string reason, int opacity)
     {
-        if (layer == null || observed.Count >= 256) return;
+        if (layer == null) return;
         string id = Id(layer);
-        if (observed.Add((id, reason, opacity)))
+        if (ShouldObserve(id, reason, opacity, Main.GameUpdateCount))
             ModContent.GetInstance<global::ProjectileEffectOpacity.ProjectileEffectOpacity>().Logger.Info(
                 "[OTC][LAYER] " + id + " decision=" + reason + " effective=" + opacity + "%");
     }
@@ -109,7 +134,17 @@ internal static class PlayerLayerControl
 
 public sealed class PlayerLayerLifecycle : ModSystem
 {
-    public override void OnWorldLoad() => PlayerLayerControl.Invalidate();
-    public override void OnWorldUnload() => PlayerLayerControl.Invalidate();
+    private static void ResetWorld()
+    {
+        PlayerLayerControl.Invalidate();
+        PlayerLayerControl.ResetObservations();
+    }
+    public override void OnWorldLoad() => ResetWorld();
+    public override void OnWorldUnload() => ResetWorld();
+    public override void PostUpdateEverything()
+    {
+        if (!Main.dedServ && !Main.gameMenu && !ModContent.GetInstance<OpacityConfig>().DebugMode)
+            PlayerLayerControl.ResetObservations();
+    }
     public override void Unload() => PlayerLayerControl.Clear();
 }

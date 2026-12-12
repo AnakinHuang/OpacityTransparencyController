@@ -129,7 +129,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "GuardianDrawProbe", "ExperimentalHideStardustGuardian"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -166,6 +166,20 @@ require(re.search(r'\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 
         "B.1 isolation opt-in within B.2 extended section")
 extended = read("Common/Rendering/ExtendedDrawHooks.cs")
 require(all(t in extended for t in ("new ILHook(", "DrawLimbs", "DrawLineBetter", "TeslaAura", "DrawInfernoRings", "ExtendedDrawRegistry.Resolve", "IsExcludedProjectile", "hook.Dispose()", "Main.dedServ", "matches.Count != 1")), "B.1 hook and fallback contract")
+# B.2-r1: verified defaults, exact diagnostics, guarded opt-in native probe.
+layers = read("Common/Rendering/PlayerLayerControl.cs")
+probe = read("Common/Rendering/GuardianDrawProbe.cs")
+for token in ("ZenithArmor/ZenithShield_Back", "ZenithArmor/ZenithShield", "KnownArmorSetLayer(id)", "ShouldObserve", "now - last.Tick < 120"):
+    require(token in layers, "B.2-r1 layer " + token)
+require(layers.index("rules.TryGetValue(id") < layers.index("nativeArmorSet || KnownArmorSetLayer(id)"),
+        "B.2-r1 manual rules before verified defaults")
+for field in ("GuardianDrawProbe", "ExperimentalHideStardustGuardian"):
+    require(re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool " + field + r" \{ get; set; \}", config) is not None,
+            "B.2-r1 opt-in " + field)
+require(all(t in probe for t in ("p.type != ProjectileID.StardustGuardian", "ZenithArmor/ZenithWorld", "p.hostile || !p.friendly", "global.Resolve(p, c, out var category) == 0", "OpacityCategory.Minions", "c.DebugMode && c.GuardianDrawProbe")),
+        "B.2-r1 exact local native zero test and Zenith observation")
+require(all(t in extended for t in ("decision.Basis", "decision.GlobalScale", "decision.ScaleApplied", "GuardianDrawProbe.Reset()")),
+        "B.2-r1 coherent draw sample and lifecycle")
 # VI-D2-r2b: target-reviewed native portrait, local invisible self only.
 map_layer = read("Common/Map/InvisiblePortraitSystem.cs")
 map_policy = read("Common/Map/InvisibleMapPolicy.cs")

@@ -659,7 +659,7 @@ Configs: {
 			Label: Custom drawing layer controls
 			Tooltip:
 				'''
-				Select vanilla or mod drawing layers to follow a category, use independent opacity or preserve their appearance.
+				Select vanilla or mod drawing layers to follow a category, use independent opacity or preserve their appearance. The two Zenith armor gem layers follow armor set effects by default; this list overrides them.
 				One layer may contain several visuals. Excluded equipment textures remain protected.
 				Debug mode lists observed drawing layers in client.log.
 				'''
@@ -752,6 +752,16 @@ Configs: {
 		ExperimentalInfernoOpacity: {
 			Label: Vanilla inferno ring (%)
 			Tooltip: Only vanilla inferno ring opacity; does not change the buff or Calamity's independent drawing. Range 0–200%, default 100%, step 1%.
+		}
+
+		GuardianDrawProbe: {
+			Label: Guardian draw diagnostics
+			Tooltip: Off by default. With Debug Mode on, record draw callbacks for the vanilla and Zenith guardians without changing appearance.
+		}
+
+		ExperimentalHideStardustGuardian: {
+			Label: Vanilla guardian zero-opacity test
+			Tooltip: Off by default. Only with Debug Mode, guardian diagnostics and the master switch on, skip the local vanilla guardian body draw at effective minion opacity 0%. Exclusions are respected; attacks and the Zenith guardian are unaffected.
 		}
 
 		ShowStatusBuff: {

@@ -6,7 +6,7 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 internal enum ExtendedDrawTarget { Ares, Tesla, Inferno }
 
 internal readonly record struct ExtendedDrawDescriptor(string Id, ExtendedDrawMode DefaultMode);
-internal readonly record struct ExtendedDrawDecision(int Opacity, string Reason);
+internal readonly record struct ExtendedDrawDecision(int Opacity, string Reason, int Basis = 100, int GlobalScale = 100, bool ScaleApplied = false);
 
 internal static class ExtendedDrawRegistry
 {
@@ -35,7 +35,7 @@ internal static class ExtendedDrawRegistry
         if (!Enum.IsDefined(mode) || mode == ExtendedDrawMode.Preserve)
             return new(100, "Preserve");
         if (c.ExperimentalDrawingEnabled)
-            return new(ExtendedDrawPolicy.Resolve(true, true, false, experimental), "Isolation");
+            return new(ExtendedDrawPolicy.Resolve(true, true, false, experimental), "Isolation", GlobalOpacityPolicy.Clamp(experimental));
         if (mode == ExtendedDrawMode.FollowDefault) mode = descriptor.DefaultMode;
         int basis = mode switch
         {
@@ -61,6 +61,7 @@ internal static class ExtendedDrawRegistry
         };
         // Only the selected basis is scaled; the original custom draw color
         // has not passed through OTC's existing GetAlpha hook at these sites.
-        return new(c.EffectiveOpacity(basis), mode.ToString());
+        return new(c.EffectiveOpacity(basis), mode.ToString(), GlobalOpacityPolicy.Clamp(basis),
+            c.ScaleGlobalOpacity ? GlobalOpacityPolicy.Clamp(c.GlobalOpacityScale) : 100, c.ScaleGlobalOpacity);
     }
 }

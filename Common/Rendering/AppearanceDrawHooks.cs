@@ -161,6 +161,7 @@ public sealed class AppearanceDrawHooks : ModSystem
     {
         Color result = orig(projectile, color);
         var config = ModContent.GetInstance<OpacityConfig>();
+        GuardianDrawProbe.Observe(projectile, config, "NativeGetAlpha");
         if (!WantsFinalPass(config) || !config.Enabled ||
             !projectile.TryGetGlobalProjectile<OpacityProjectile>(out var global))
             return result;
@@ -175,9 +176,18 @@ public sealed class AppearanceDrawHooks : ModSystem
         ExtendedAppearanceLayers.Clear();
         PlayerLayerControl.Clear();
         FinalPlayerAvailable = FinalProjectileAvailable = false;
-        finalProjectileHook?.Dispose();
-        finalPlayerHook?.Dispose();
-        layerHook?.Dispose();
-        finalProjectileHook = finalPlayerHook = layerHook = null;
+        // One failing detach must not prevent the remaining owned hooks
+        // from being disposed or their instance references being released.
+        DisposeHook(ref finalProjectileHook);
+        DisposeHook(ref finalPlayerHook);
+        DisposeHook(ref layerHook);
+    }
+
+    private void DisposeHook(ref Hook hook)
+    {
+        var owned = hook;
+        hook = null;
+        try { owned?.Dispose(); }
+        catch (Exception ex) { Mod.Logger.Warn("OTC: appearance hook dispose: " + ex.GetType().Name); }
     }
 }

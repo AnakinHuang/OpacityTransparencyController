@@ -20,7 +20,7 @@ public sealed class ExtendedDrawHooks : ModSystem
         BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
     private const string ColorType = "Microsoft.Xna.Framework.Color";
     private readonly List<ILHook> hooks = new();
-    private readonly Dictionary<(ExtendedDrawTarget Target, string Reason), (int Value, ulong Tick)> samples = new();
+    private readonly Dictionary<(ExtendedDrawTarget Target, string Reason), (ExtendedDrawDecision Value, ulong Tick)> samples = new();
     private readonly HashSet<int> guardianTypes = new();
     private ulong lastGuardianScan;
     private bool guardianScanned;
@@ -196,10 +196,12 @@ public sealed class ExtendedDrawHooks : ModSystem
         ulong tick = Main.GameUpdateCount;
         var key = (target, decision.Reason);
         if (samples.TryGetValue(key, out var last) &&
-            (last.Value == decision.Opacity || (tick >= last.Tick && tick - last.Tick < 120))) return;
-        samples[key] = (decision.Opacity, tick);
+            (last.Value == decision || (tick >= last.Tick && tick - last.Tick < 120))) return;
+        samples[key] = (decision, tick);
         Mod.Logger.Info("[OTC][EXT] " + target + " status=Matched id=" + ExtendedDrawRegistry.Describe(target).Id +
-            " decision=" + decision.Reason + " effective=" + decision.Opacity + "% (relative; matched draw site)");
+            " decision=" + decision.Reason + " basis=" + decision.Basis + "% globalScale=" + decision.GlobalScale +
+            "% scaleApplied=" + decision.ScaleApplied + " syncEnabled=" + config.SyncGlobalOpacity +
+            " effective=" + decision.Opacity + "% tick=" + tick + " (relative; matched draw site)");
     }
 
     // Identity-only investigation: no draw interception, texture matching, or
@@ -209,6 +211,7 @@ public sealed class ExtendedDrawHooks : ModSystem
     {
         if (Main.dedServ || Main.gameMenu) return;
         var config = ModContent.GetInstance<OpacityConfig>();
+        if (!config.DebugMode || !config.GuardianDrawProbe) GuardianDrawProbe.Reset();
         if (!config.DebugMode)
         {
             samples.Clear();
@@ -250,6 +253,7 @@ public sealed class ExtendedDrawHooks : ModSystem
         guardianTypes.Clear();
         guardianScanned = false;
         lastGuardianScan = 0;
+        GuardianDrawProbe.Reset();
     }
 
     public override void OnWorldLoad() => ResetSamples();

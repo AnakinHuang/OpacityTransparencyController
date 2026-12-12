@@ -322,6 +322,14 @@ public sealed class OpacityConfig : ModConfig
     [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int ExperimentalInfernoOpacity { get; set; } = 100;
 
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool GuardianDrawProbe { get; set; }
+
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ExperimentalHideStardustGuardian { get; set; }
+
     [Header("StatusDisplay")]
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]

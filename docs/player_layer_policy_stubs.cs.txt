@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
-namespace Terraria { }
+namespace Terraria { public static class Main { public static ulong GameUpdateCount; public static bool dedServ, gameMenu; } }
 namespace Terraria.ModLoader
 {
     public class Mod { public string Name { get; set; } = "Test"; public TestLogger Logger { get; } = new(); }
     public sealed class TestLogger { public void Info(string value) { } }
     public abstract class ModSystem
     {
+        public virtual void PostUpdateEverything() { }
         public virtual void OnWorldLoad() { }
         public virtual void OnWorldUnload() { }
         public virtual void Unload() { }
