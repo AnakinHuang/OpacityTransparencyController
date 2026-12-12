@@ -146,10 +146,7 @@ Configs: {
 
 		None: {
 			Label: Select an effect
-			Tooltip:
-				'''
-				Select a supported effect first.
-				'''
+			Tooltip: Select a supported effect first.
 		}
 
 		Ares: {

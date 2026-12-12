@@ -146,10 +146,7 @@ Configs: {
 
 		None: {
 			Label: 请选择特效
-			Tooltip:
-				'''
-				请先选择一项已适配的特效。
-				'''
+			Tooltip: 请先选择一项已适配的特效。
 		}
 
 		Ares: {
