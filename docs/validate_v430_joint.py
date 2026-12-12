@@ -90,7 +90,7 @@ def check_shared_compatibility(roots):
             "Shared compatibility guide must contain 93 unique, sorted, linked Workshop IDs")
     print("OTC/SBM compatibility guide: identical 93-entry catalog PASS", flush=True)
     collection = (roots[0][0] / "docs" / "releases" / "collection_description_v4.3.0.txt").read_text(encoding="utf-8-sig")
-    collection_bytes = len(collection.replace("\\n", "\\r\\n").encode("utf-8-sig"))
+    collection_bytes = len(collection.replace("\n", "\r\n").encode("utf-8-sig"))
     require(collection_bytes < 8000 and "93 entries" in collection and
             "OpacityTransparencyController/blob/main/docs/compatibility.md" in collection,
             "Collection description compatibility summary and UTF-8 budget")
