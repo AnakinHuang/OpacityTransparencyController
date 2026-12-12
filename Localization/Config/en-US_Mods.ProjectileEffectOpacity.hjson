@@ -42,67 +42,67 @@ Configs: {
 
 		Preserve: {
 			Label: Keep original
-			Tooltip:  Leave this drawing layer unchanged.
+			Tooltip: Leave this drawing layer unchanged.
 		}
 
 		Custom: {
 			Label: Independent opacity
-			Tooltip:  Use this rule's own multiplier.
+			Tooltip: Use this rule's own multiplier.
 		}
 
 		ArmorSet: {
 			Label: Armor set effects
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Accessories: {
 			Label: Accessory appearance
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Aura: {
 			Label: Aura effects
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Orbitals: {
 			Label: Accessory orbitals
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Head: {
 			Label: Head armor
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Body: {
 			Label: Body armor
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Legs: {
 			Label: Leg armor
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Wings: {
 			Label: Wings
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Shoes: {
 			Label: Footwear
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Weapon: {
 			Label: Held weapon
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 
 		Mount: {
 			Label: Mount
-			Tooltip:  Follow the effective multiplier of this category.
+			Tooltip: Follow the effective multiplier of this category.
 		}
 	}
 
