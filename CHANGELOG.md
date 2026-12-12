@@ -1,5 +1,15 @@
 # 📋 Changelog
 
+## 4.2.1 - Stable Maintenance Release
+
+- Updated the description to include Fargo's Souls, Calamity and Thorium. All three have been tested in play.
+- Opacity settings and rendering behavior are unchanged.
+
+### 🇨🇳 中文更新日志
+
+- 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
+- 透明度设置和绘制效果保持不变。
+
 ## 4.2.0 - Refined Appearance Controls
 
 - Choose Normal (default), Final relative or Force opacity from one menu. Upgrading keeps the behavior of your old settings.

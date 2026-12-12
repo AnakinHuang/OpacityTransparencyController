@@ -1,4 +1,4 @@
-# Opacity & Transparency Controller v4.2.0 - Refined Appearance Controls
+# Opacity & Transparency Controller v4.2.1 - Stable Maintenance Release
 
 **Your effects. Your control.**
 
@@ -6,17 +6,13 @@
 
 ## ✨ What's new
 
-- Choose Normal (default), Final relative or Force opacity from one menu. Upgrading keeps the behavior of your old settings.
-- Turn on scaling before editing the multiplier. Turning it off preserves your multiplier and each individual opacity setting.
-- Live Mod Config v4.2.0 follows the same rule when you edit the multiplier.
-- English and Chinese tooltips explain drawing modes, attached effects and projectile groups, including performance costs and experimental risks.
+- Updated the description to include Fargo's Souls, Calamity and Thorium. All three have been tested in play.
+- Opacity settings and rendering behavior are unchanged.
 
 ## 🇨🇳 中文更新日志
 
-- 普通模式（默认）、最终绘制和强制透明度现在从同一个菜单选择。升级后会沿用旧设置的实际效果。
-- 开启整体倍率后才能修改倍率值。关闭时，倍率和每项不透明度都会保留。
-- 在 Live Mod Config v4.2.0 中修改倍率也遵循相同规则。
-- 中英文提示补充了绘制模式、附带特效和弹幕分类的用法，保留性能提醒和实验性功能的风险说明。
+- 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
+- 透明度设置和绘制效果保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
