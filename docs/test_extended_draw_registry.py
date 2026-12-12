@@ -42,6 +42,7 @@ with tempfile.TemporaryDirectory(prefix="otc_extended_draw_registry_") as direct
         ("Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"),
         ("docs/config_lifecycle_stubs.cs.txt", "NativeStubs.cs"),
         ("Common/Rendering/ExtendedDrawPolicy.cs", "ExtendedDrawPolicy.cs"),
+        ("Common/Rendering/MetaballOpacityPolicy.cs", "MetaballOpacityPolicy.cs"),
         ("Common/Rendering/ExtendedDrawRegistry.cs", "ExtendedDrawRegistry.cs"),
         ("docs/extended_draw_registry_tests.cs.txt", "Program.cs"),
     ):

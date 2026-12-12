@@ -29,7 +29,7 @@ public sealed class MetaballDrawHooks : ModSystem
     private Type exactType;
     private int generatorType = -1;
     private bool sampled;
-    private int lastOpacity;
+    private ExtendedDrawDecision lastDecision;
     private string lastReason;
     private ulong lastTick;
 
@@ -229,9 +229,9 @@ public sealed class MetaballDrawHooks : ModSystem
     {
         if (Main.gameMenu || exactType == null || instance?.GetType() != exactType) return original;
         var c = ModContent.GetInstance<OpacityConfig>();
-        if (!c.Enabled || !c.ExperimentalMetaballEnabled)
+        if (!c.Enabled)
         {
-            Observe(c, 100, "Disabled");
+            Observe(c, new(100, "Disabled"));
             return original;
         }
         bool excluded = generatorType <= 0 || generatorType >= ProjectileLoader.ProjectileCount;
@@ -240,23 +240,28 @@ public sealed class MetaballDrawHooks : ModSystem
             OpacityRuleCache.PrepareProjectiles(c);
             excluded = OpacityRuleCache.IsExcludedProjectile(generatorType);
         }
-        int opacity = MetaballOpacityPolicy.Resolve(c, true, excluded);
-        Observe(c, opacity, excluded ? "Excluded" : "Isolation");
+        var decision = ExtendedDrawRegistry.Resolve(ExtendedDrawTarget.VoidField, c, excluded ? "Excluded" : null);
+        int opacity = decision.Opacity;
+        Observe(c, decision);
         return opacity == 100 ? original : opacity == 0 ? Color.Transparent : original * (opacity / 100f);
     }
 
-    private void Observe(OpacityConfig c, int opacity, string reason)
+    private void Observe(OpacityConfig c, ExtendedDrawDecision decision)
     {
+        int opacity = decision.Opacity;
+        string reason = decision.Reason;
         if (!c.DebugMode) { Reset(); return; }
         ulong now = Main.GameUpdateCount;
-        if (sampled && lastOpacity == opacity && lastReason == reason) return;
+        if (sampled && lastDecision == decision) return;
         if (sampled && now >= lastTick && now - lastTick < 120 && lastReason == reason) return;
         sampled = true;
-        lastOpacity = opacity;
+        lastDecision = decision;
         lastReason = reason;
         lastTick = now;
         Mod.Logger.Info("[OTC][META] status=Matched id=" + MetaballOpacityPolicy.StableId +
-            " decision=" + reason + " effective=" + opacity + "% tick=" + now +
+            " decision=" + reason + " basis=" + decision.Basis + "% globalScale=" + decision.GlobalScale +
+            "% scaleApplied=" + decision.ScaleApplied + " syncEnabled=" + c.SyncGlobalOpacity +
+            " effective=" + opacity + "% tick=" + now +
             " scope=AllVoidFields (relative composite tint; not final pixels)");
     }
 

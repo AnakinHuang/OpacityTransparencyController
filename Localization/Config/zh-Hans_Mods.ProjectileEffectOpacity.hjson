@@ -763,6 +763,46 @@ Configs: {
 			Tooltip: 默认关闭。仅在调试模式、守卫绘制诊断及透明度总开关均开启，召唤物实际倍率为 0% 时，跳过本地原版守卫本体的常规绘制。保留排除规则，不影响攻击弹幕或天顶守卫。
 		}
 
+		VoidFieldDrawMode: {
+			Label: 虚无箭袋力场控制模式
+			Tooltip: 默认跟随饰品环绕特效。作用于屏幕上全部同类虚无力场。
+		}
+
+		VoidFieldDrawOpacity: {
+			Label: 虚无箭袋力场独立倍率 (%)
+			Tooltip: 独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。仍受全局倍率影响。
+		}
+
+		ProfanedShieldDrawMode: {
+			Label: 渎魂系列护盾控制模式
+			Tooltip: 默认跟随饰品环绕特效。仅控制护盾内部及外圈，不影响召唤物或护盾功能。
+		}
+
+		ProfanedShieldDrawOpacity: {
+			Label: 渎魂系列护盾独立倍率 (%)
+			Tooltip: 独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。仍受全局倍率影响。
+		}
+
+		StardustGuardianDrawMode: {
+			Label: 原版星尘守卫控制模式
+			Tooltip: 默认跟随召唤物。只控制守卫本体，零倍率时跳过常规绘制。
+		}
+
+		StardustGuardianDrawOpacity: {
+			Label: 原版星尘守卫独立倍率 (%)
+			Tooltip: 独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。仍受全局倍率影响。
+		}
+
+		ZenithGuardianDrawMode: {
+			Label: 天顶套装守卫控制模式
+			Tooltip: 默认跟随召唤物。只控制已确认版本的守卫本体，零倍率时跳过常规绘制。
+		}
+
+		ZenithGuardianDrawOpacity: {
+			Label: 天顶套装守卫独立倍率 (%)
+			Tooltip: 独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。仍受全局倍率影响。
+		}
+
 		ExperimentalMetaballEnabled: {
 			Label: 启用虚无箭袋特效测试
 			Tooltip: 默认关闭。仅测试灾厄虚无箭袋的环绕虚无力场最终绘制，不改变伤害、粒子或箭矢效果。独立于全局倍率及 B.1 隔离测试。

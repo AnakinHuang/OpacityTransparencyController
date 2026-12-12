@@ -47,6 +47,13 @@ public sealed class OpacityProjectile : GlobalProjectile
             category = OpacityCategory.HostileProjectiles;
             return c.EffectiveOpacity(c.HostileProjectiles);
         }
+        if (GuardianDrawControl.TryTarget(p, out var guardian))
+        {
+            var decision = ExtendedDrawRegistry.Resolve(guardian, c);
+            // Preserve also bypasses the existing optional absolute pass.
+            category = decision.Reason == "Preserve" ? OpacityCategory.Excluded : OpacityCategory.Minions;
+            return decision.Opacity;
+        }
         if (p.type < ProjectileID.Sets.LightPet.Length && ProjectileID.Sets.LightPet[p.type])
         {
             category = OpacityCategory.LightPets;
@@ -152,6 +159,15 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (GuardianDrawProbe.ShouldHideNative(projectile, config))
         {
             GuardianDrawProbe.Observe(projectile, config, "NativeBodySkipped");
+            return false;
+        }
+        // Exact guardian bodies only. Do not scale lightColor (GetAlpha already
+        // consumes the registered policy); zero skips ordinary body drawing.
+        if (config.Enabled && GuardianDrawControl.TryTarget(projectile, out var guardian) &&
+            Resolve(projectile, config, out var guardianCategory) == 0 &&
+            guardianCategory == OpacityCategory.Minions)
+        {
+            GuardianDrawControl.ObserveZero(config, guardian);
             return false;
         }
         if (!config.Enabled || (config.EffectiveOpacity(config.GrapplingHooks) > 0 && config.EffectiveOpacity(config.WeaponAppearance) > 0))

@@ -3,7 +3,7 @@ using System;
 namespace ProjectileEffectOpacity.Common.Rendering;
 
 // Stable source identities, not localized names, projectile indices or textures.
-internal enum ExtendedDrawTarget { Ares, Tesla, Inferno }
+internal enum ExtendedDrawTarget { Ares, Tesla, Inferno, VoidField, ProfanedShield, StardustGuardian, ZenithGuardian }
 
 internal readonly record struct ExtendedDrawDescriptor(string Id, ExtendedDrawMode DefaultMode);
 internal readonly record struct ExtendedDrawDecision(int Opacity, string Reason, int Basis = 100, int GlobalScale = 100, bool ScaleApplied = false);
@@ -15,6 +15,10 @@ internal static class ExtendedDrawRegistry
         ExtendedDrawTarget.Ares => new("CalamityMod/ExoskeletonCannon.DrawLimbs.CyanLine", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.Tesla => new("CalamityMod/TeslaAura.PreDraw.Color", ExtendedDrawMode.AccessoryOrbitals),
         ExtendedDrawTarget.Inferno => new("Terraria/Main.DrawInfernoRings.Alpha", ExtendedDrawMode.AuraEffects),
+        ExtendedDrawTarget.VoidField => new("CalamityMod/VoidGeneratorMetaball.CompositeColor", ExtendedDrawMode.AccessoryOrbitals),
+        ExtendedDrawTarget.ProfanedShield => new("CalamityMod/ProfanedSoulArtifact.DrawProfanedSoulShields", ExtendedDrawMode.AccessoryOrbitals),
+        ExtendedDrawTarget.StardustGuardian => new("Terraria/StardustGuardian.Body", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.ZenithGuardian => new("ZenithArmor/ZenithWorld.Body", ExtendedDrawMode.Minions),
         _ => new("Unknown", ExtendedDrawMode.Preserve)
     };
 
@@ -29,13 +33,20 @@ internal static class ExtendedDrawRegistry
             ExtendedDrawTarget.Ares => (c.AresDrawMode, c.AresDrawOpacity, c.ExperimentalAresOpacity),
             ExtendedDrawTarget.Tesla => (c.TeslaDrawMode, c.TeslaDrawOpacity, c.ExperimentalTeslaOpacity),
             ExtendedDrawTarget.Inferno => (c.InfernoDrawMode, c.InfernoDrawOpacity, c.ExperimentalInfernoOpacity),
+            ExtendedDrawTarget.VoidField => (c.VoidFieldDrawMode, c.VoidFieldDrawOpacity, c.ExperimentalVoidFieldOpacity),
+            ExtendedDrawTarget.ProfanedShield => (c.ProfanedShieldDrawMode, c.ProfanedShieldDrawOpacity, 100),
+            ExtendedDrawTarget.StardustGuardian => (c.StardustGuardianDrawMode, c.StardustGuardianDrawOpacity, 100),
+            ExtendedDrawTarget.ZenithGuardian => (c.ZenithGuardianDrawMode, c.ZenithGuardianDrawOpacity, 100),
             _ => (ExtendedDrawMode.Preserve, 100, 100)
         };
         // Explicit preserve and invalid saved modes always win, even in isolation.
         if (!Enum.IsDefined(mode) || mode == ExtendedDrawMode.Preserve)
             return new(100, "Preserve");
-        if (c.ExperimentalDrawingEnabled)
-            return new(ExtendedDrawPolicy.Resolve(true, true, false, experimental), "Isolation", GlobalOpacityPolicy.Clamp(experimental));
+        bool isolate = target == ExtendedDrawTarget.VoidField ? c.ExperimentalMetaballEnabled :
+            (target is ExtendedDrawTarget.Ares or ExtendedDrawTarget.Tesla or ExtendedDrawTarget.Inferno) && c.ExperimentalDrawingEnabled;
+        if (isolate)
+            return new(target == ExtendedDrawTarget.VoidField ? MetaballOpacityPolicy.Resolve(c, true, false) :
+                ExtendedDrawPolicy.Resolve(true, true, false, experimental), "Isolation", GlobalOpacityPolicy.Clamp(experimental));
         if (mode == ExtendedDrawMode.FollowDefault) mode = descriptor.DefaultMode;
         int basis = mode switch
         {

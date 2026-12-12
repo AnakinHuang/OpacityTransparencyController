@@ -63,7 +63,7 @@ internal static class PlayerLayerControl
     {
         if (!config.Enabled) return false;
         return config.DebugMode || (config.PlayerLayerRules?.Count ?? 0) != 0 ||
-            config.EffectiveOpacity(config.ArmorSetEffects) != 100;
+            config.EffectiveOpacity(config.ArmorSetEffects) != 100 || config.EffectiveOpacity(config.AuraEffects) != 100;
     }
 
     internal static (int Opacity, string Reason)? Resolve(PlayerDrawLayer layer, OpacityConfig config) =>
@@ -74,7 +74,8 @@ internal static class PlayerLayerControl
 
     // Exact names verified in the author's A.2/B.1 combined front/back test.
     internal static bool KnownArmorSetLayer(string id) =>
-        id is "ZenithArmor/ZenithShield_Back" or "ZenithArmor/ZenithShield";
+        id is "ZenithArmor/ZenithShield_Back" or "ZenithArmor/ZenithShield" or
+            "CalamityMod/GemTechGemLayer" or "CalamityMod/ForbiddenSignLayer";
 
     internal static (int Opacity, string Reason)? ResolveId(string id, OpacityConfig config, bool nativeArmorSet = false)
     {
@@ -102,6 +103,8 @@ internal static class PlayerLayerControl
         }
         if (nativeArmorSet || KnownArmorSetLayer(id))
             return (config.EffectiveOpacity(config.ArmorSetEffects), "ArmorSet");
+        if (id == "Terraria/IceBarrier")
+            return (config.EffectiveOpacity(config.AuraEffects), "Aura");
         return null;
     }
 

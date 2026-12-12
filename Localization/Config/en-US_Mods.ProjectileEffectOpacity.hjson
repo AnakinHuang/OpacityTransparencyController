@@ -764,6 +764,46 @@ Configs: {
 			Tooltip: Off by default. Only with Debug Mode, guardian diagnostics and the master switch on, skip the local vanilla guardian body draw at effective minion opacity 0%. Exclusions are respected; attacks and the Zenith guardian are unaffected.
 		}
 
+		VoidFieldDrawMode: {
+			Label: Quiver of Nihility fields mode
+			Tooltip: Follows accessory orbitals by default. Applies to all fields of this type on screen.
+		}
+
+		VoidFieldDrawOpacity: {
+			Label: Quiver of Nihility fields custom opacity (%)
+			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
+		}
+
+		ProfanedShieldDrawMode: {
+			Label: Profaned soul shields mode
+			Tooltip: Follows accessory orbitals by default. Controls shield interior and rings, not summons or shield mechanics.
+		}
+
+		ProfanedShieldDrawOpacity: {
+			Label: Profaned soul shields custom opacity (%)
+			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
+		}
+
+		StardustGuardianDrawMode: {
+			Label: Vanilla Stardust Guardian mode
+			Tooltip: Follows minions by default. Controls the guardian body only; skips its normal drawing at zero.
+		}
+
+		StardustGuardianDrawOpacity: {
+			Label: Vanilla Stardust Guardian custom opacity (%)
+			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
+		}
+
+		ZenithGuardianDrawMode: {
+			Label: Zenith guardian mode
+			Tooltip: Follows minions by default. Controls the body in the reviewed version only; skips its normal drawing at zero.
+		}
+
+		ZenithGuardianDrawOpacity: {
+			Label: Zenith guardian custom opacity (%)
+			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
+		}
+
 		ExperimentalMetaballEnabled: {
 			Label: Enable void field visual test
 			Tooltip: Off by default. Tests only the final drawing of Calamity's orbiting void fields, without changing damage, particles or arrow effects. Independent of global scaling and B.1 isolation.
