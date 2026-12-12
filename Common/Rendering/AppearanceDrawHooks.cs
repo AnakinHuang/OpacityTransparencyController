@@ -69,9 +69,13 @@ public sealed class AppearanceDrawHooks : ModSystem
     {
         // Track every nested layer while needed, including unclassified children.
         // A parent must not claim records already attributed to a child.
+        if (Main.gameMenu || info.headOnlyRender || info.drawPlayer == null || !layer.Visible)
+        {
+            CaptureLayerCore(orig, layer, ref info);
+            return;
+        }
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (Main.gameMenu || info.headOnlyRender || info.drawPlayer == null ||
-            !layer.Visible || !PlayerLayerControl.NeedsCapture(config) ||
+        if (!PlayerLayerControl.NeedsCapture(config) ||
             !info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var player))
         {
             CaptureLayerCore(orig, layer, ref info);

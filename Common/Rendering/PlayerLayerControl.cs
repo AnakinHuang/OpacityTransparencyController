@@ -13,7 +13,7 @@ internal static class PlayerLayerControl
     private static OpacityConfig prepared;
     private static readonly Dictionary<string, PlayerLayerRule> rules = new(StringComparer.Ordinal);
     private static readonly Dictionary<PlayerDrawLayer, string> ids = new(ReferenceEqualityComparer.Instance);
-    private static readonly HashSet<string> observed = new(StringComparer.Ordinal);
+    private static readonly HashSet<(string Id, string Reason, int Opacity)> observed = new();
 
     internal static void Invalidate()
     {
@@ -68,6 +68,7 @@ internal static class PlayerLayerControl
 
     internal static (int Opacity, string Reason)? Resolve(PlayerDrawLayer layer, OpacityConfig config)
     {
+        if (!config.Enabled) return null;
         Prepare(config);
         if (rules.TryGetValue(Id(layer), out var rule))
         {
@@ -96,13 +97,13 @@ internal static class PlayerLayerControl
         return null;
     }
 
-    internal static void Observe(PlayerDrawLayer layer, string reason)
+    internal static void Observe(PlayerDrawLayer layer, string reason, int opacity)
     {
-        if (observed.Count >= 256) return;
+        if (layer == null || observed.Count >= 256) return;
         string id = Id(layer);
-        if (observed.Add(id))
+        if (observed.Add((id, reason, opacity)))
             ModContent.GetInstance<global::ProjectileEffectOpacity.ProjectileEffectOpacity>().Logger.Info(
-                "[OTC][LAYER] " + id + " decision=" + reason);
+                "[OTC][LAYER] " + id + " decision=" + reason + " effective=" + opacity + "%");
     }
 }
 

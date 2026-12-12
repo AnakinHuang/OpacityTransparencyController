@@ -380,6 +380,7 @@ public sealed class PlayerLayerRule
 
     [DefaultValue(100), Range(0, 200), Increment(1)]
     [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int Opacity { get; set; } = 100;
 
     public override string ToString() => string.IsNullOrEmpty(Layer) ? "-" : Layer;

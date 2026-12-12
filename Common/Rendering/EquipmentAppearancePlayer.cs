@@ -219,22 +219,30 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         bool wingExcluded = OpacityRuleCache.IsExcludedEquipment(EquipType.Wings, player.wings);
         bool mountProtected = player.mount != null && player.mount.Active &&
             OpacityRuleCache.IsExcludedMount(player.mount.Type);
+        bool diagnose = config.DebugMode && ReferenceEquals(player, Main.LocalPlayer) && drawInfo.shadow == 0f;
         for (int i = 0; i < data.Count; i++)
         {
             DrawData entry = data[i];
             if (entry.texture == null)
                 continue;
+            PlayerDrawLayer actualLayer = null;
             // Existing texture exclusions always win. Explicit layer rules
             // precede ordinary classification; each record is changed once.
             if (ReferenceEquals(layerList, data) && layerRecords != null &&
                 layerRecords.TryGetValue(i, out var layerRecord) &&
                 ReferenceEquals(layerRecord.Texture, entry.texture))
             {
-                var decision = PlayerLayerControl.Resolve(layerRecord.Layer, config);
+                actualLayer = layerRecord.Layer;
+                var decision = PlayerLayerControl.Resolve(actualLayer, config);
                 bool protectedTexture = preserved.Contains(entry.texture);
-                if (config.DebugMode && ReferenceEquals(player, Main.LocalPlayer) && drawInfo.shadow == 0f)
-                    PlayerLayerControl.Observe(layerRecord.Layer, protectedTexture ? "EquipmentExcluded" :
-                        decision.HasValue ? decision.Value.Reason : "NativeOrAttached");
+                if (useAttached && attached != null && attached.TryGetValue(i, out var legacyOrigin) &&
+                    ReferenceEquals(legacyOrigin.Texture, entry.texture))
+                    protectedTexture |= (legacyOrigin.Kind == AppearanceKind.Wings && wingExcluded) ||
+                        (legacyOrigin.Kind == AppearanceKind.Mount && mountProtected) ||
+                        (legacyOrigin.Kind == AppearanceKind.Weapon && !weapon);
+                if (diagnose && (protectedTexture || decision.HasValue))
+                    PlayerLayerControl.Observe(actualLayer, protectedTexture ? "EquipmentExcluded" :
+                        decision.Value.Reason, protectedTexture ? 100 : decision.Value.Opacity);
                 if (protectedTexture || decision.HasValue)
                 {
                     if (protectedTexture || decision.Value.Opacity == 100)
@@ -279,6 +287,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                 else if (kind != origin.Kind)
                 {
                     // Different texture and layer ownership: preserve it.
+                    if (diagnose) PlayerLayerControl.Observe(actualLayer, "Ambiguous", 100);
                     excluded++;
                     continue;
                 }
@@ -293,14 +302,19 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                 known = newlyAttached = true;
             }
             if (!known)
+            {
+                if (diagnose) PlayerLayerControl.Observe(actualLayer, "Unclassified", 100);
                 continue;
+            }
             if (preserved.Contains(entry.texture))
             {
+                if (diagnose) PlayerLayerControl.Observe(actualLayer, "EquipmentExcluded", 100);
                 excluded++;
                 continue;
             }
 
             int opacity = Multiplier(config, kind);
+            if (diagnose) PlayerLayerControl.Observe(actualLayer, kind.ToString(), opacity);
             if (opacity == 100 && (!forceAbsolute || newlyAttached))
                 continue;
             if (forceAbsolute)
