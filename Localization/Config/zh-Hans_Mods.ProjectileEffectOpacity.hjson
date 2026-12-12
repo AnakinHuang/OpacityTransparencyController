@@ -803,6 +803,16 @@ Configs: {
 			Tooltip: 独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。仍受全局倍率影响。
 		}
 
+		EndogenesisGlowDrawMode: {
+			Label: 源生寒晶发光特效控制模式
+			Tooltip: 默认跟随召唤物。仅控制核心和肢体额外的发光特效，不影响攻击或召唤物行为。
+		}
+
+		EndogenesisGlowDrawOpacity: {
+			Label: 源生寒晶发光特效独立倍率 (%)
+			Tooltip: 独立倍率模式下生效，范围 0–200%，默认 100%，步长 1%。仍受全局倍率影响。
+		}
+
 		ExperimentalMetaballEnabled: {
 			Label: 启用虚无箭袋特效测试
 			Tooltip: 默认关闭。仅测试灾厄虚无箭袋的环绕虚无力场最终绘制，不改变伤害、粒子或箭矢效果。独立于全局倍率及 B.1 隔离测试。

@@ -20,7 +20,7 @@ public sealed class ExtendedDrawHooks : ModSystem
         BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
     private const string ColorType = "Microsoft.Xna.Framework.Color";
     private readonly List<ILHook> hooks = new();
-    private readonly Dictionary<(ExtendedDrawTarget Target, string Reason), (ExtendedDrawDecision Value, ulong Tick)> samples = new();
+    private readonly Dictionary<(ExtendedDrawTarget Target, string Reason, string Site), (ExtendedDrawDecision Value, ulong Tick)> samples = new();
     private readonly HashSet<int> guardianTypes = new();
     private ulong lastGuardianScan;
     private bool guardianScanned;
@@ -34,6 +34,8 @@ public sealed class ExtendedDrawHooks : ModSystem
         {
             Unavailable(ExtendedDrawTarget.Ares, "mod not loaded");
             Unavailable(ExtendedDrawTarget.Tesla, "mod not loaded");
+            EndogenesisUnavailable("EndoCooperBody", "mod not loaded");
+            EndogenesisUnavailable("EndoCooperLimbs", "mod not loaded");
             return;
         }
         Install(ExtendedDrawTarget.Ares, () =>
@@ -50,6 +52,101 @@ public sealed class ExtendedDrawHooks : ModSystem
             if (type.FullName != "CalamityMod.Projectiles.Typeless.TeslaAura") return null;
             return type.GetMethod("PreDraw", Methods, null, new[] { typeof(Color).MakeByRefType() }, null);
         }, EditTesla);
+        InstallEndogenesis("EndoCooperBody");
+        InstallEndogenesis("EndoCooperLimbs");
+    }
+
+    // Each exact projectile owns its own glow draw and exclusion decision.
+    private void InstallEndogenesis(string site)
+    {
+        try
+        {
+            if (!ModContent.TryFind<ModProjectile>("CalamityMod", site, out var projectile) ||
+                projectile.GetType().FullName != "CalamityMod.Projectiles.Summon." + site)
+            { EndogenesisUnavailable(site, "target unavailable"); return; }
+            var method = projectile.GetType().GetMethod("PostDraw", Methods,
+                null, new[] { typeof(Color) }, null);
+            if (method == null || method.IsStatic || method.ReturnType != typeof(void))
+            { EndogenesisUnavailable(site, "method unavailable"); return; }
+            hooks.Add(new ILHook(method, il => EditEndogenesis(il, site)));
+        }
+        catch (Exception ex) { EndogenesisUnavailable(site, "hook unavailable: " + ex.GetType().Name); }
+    }
+
+    private void EndogenesisUnavailable(string site, string detail) =>
+        Mod.Logger.Warn("[OTC][ENDO] status=Unsupported target=" + site + ".PostDraw " +
+            detail + "; original drawing retained.");
+
+    private static bool BranchTargets(Instruction instruction, Instruction target)
+    {
+        if (instruction.Operand is ILLabel label) return ReferenceEquals(label.Target, target);
+        if (instruction.Operand is Instruction raw) return ReferenceEquals(raw, target);
+        if (instruction.Operand is ILLabel[] labels)
+            foreach (var l in labels) { if (ReferenceEquals(l.Target, target)) return true; }
+        if (instruction.Operand is Instruction[] raws)
+            foreach (var r in raws) { if (ReferenceEquals(r, target)) return true; }
+        return false;
+    }
+
+    private void EditEndogenesis(ILContext il, string site)
+    {
+        var body = il.Body.Instructions;
+        int glow = -1, color = -1, draw = -1, glowCount = 0, colorCount = 0, drawCount = 0;
+        for (int i = 0; i < body.Count; i++)
+        {
+            if (body[i].OpCode == OpCodes.Ldstr && Equals(body[i].Operand,
+                "CalamityMod/Projectiles/Summon/" + site + "_Glow"))
+            { glow = i; glowCount++; }
+            if (Call(body[i], ColorType, "get_LightSkyBlue", ColorType))
+            { color = i; colorCount++; }
+            if (body[i].Operand is MethodReference m &&
+                m.DeclaringType.FullName == "Terraria.Main" && m.Name == "EntitySpriteDraw")
+            {
+                if (!Call(body[i], "Terraria.Main", "EntitySpriteDraw", "System.Void",
+                    "Microsoft.Xna.Framework.Graphics.Texture2D", "Microsoft.Xna.Framework.Vector2",
+                    "System.Nullable`1<Microsoft.Xna.Framework.Rectangle>", ColorType, "System.Single",
+                    "Microsoft.Xna.Framework.Vector2", "System.Single",
+                    "Microsoft.Xna.Framework.Graphics.SpriteEffects", "System.Single") &&
+                    !Call(body[i], "Terraria.Main", "EntitySpriteDraw", "System.Void",
+                    "Microsoft.Xna.Framework.Graphics.Texture2D", "Microsoft.Xna.Framework.Vector2",
+                    "System.Nullable`1<Microsoft.Xna.Framework.Rectangle>", ColorType, "System.Single",
+                    "Microsoft.Xna.Framework.Vector2", "System.Single",
+                    "Microsoft.Xna.Framework.Graphics.SpriteEffects", "System.Int32"))
+                { EndogenesisUnavailable(site, "unexpected draw overload"); return; }
+                draw = i; drawCount++;
+            }
+        }
+        if (glowCount != 1 || colorCount != 1 || drawCount != 1 ||
+            glow >= color || color >= draw || il.Body.ExceptionHandlers.Count != 0)
+        { EndogenesisUnavailable(site, "unexpected glow/color/draw anchors"); return; }
+
+        // Remaining arguments are rotation, origin, scale, effects and depth.
+        // Reject alternate color flow, stores or jumps into these arguments.
+        for (int i = color + 1; i < draw; i++)
+        {
+            var instruction = body[i];
+            if (instruction.OpCode.FlowControl == FlowControl.Branch ||
+                instruction.OpCode.FlowControl == FlowControl.Cond_Branch ||
+                instruction.OpCode.FlowControl == FlowControl.Return ||
+                instruction.OpCode.FlowControl == FlowControl.Throw ||
+                instruction.OpCode == OpCodes.Pop || instruction.OpCode == OpCodes.Dup ||
+                instruction.OpCode.Name.StartsWith("st", StringComparison.Ordinal) ||
+                (instruction.Operand is MethodReference m &&
+                    (m.ReturnType.FullName == ColorType || m.DeclaringType.FullName == ColorType)))
+            { EndogenesisUnavailable(site, "unexpected color flow"); return; }
+        }
+        foreach (var instruction in body)
+            for (int i = color + 1; i <= draw; i++)
+                if (BranchTargets(instruction, body[i]))
+                { EndogenesisUnavailable(site, "unexpected branch into draw"); return; }
+
+        // The original limb ai[0] == 2 early return stays untouched.
+        var cursor = new ILCursor(il) { Index = color + 1 };
+        cursor.Emit(OpCodes.Ldarg_0);
+        cursor.EmitDelegate<Func<Color, ModProjectile, Color>>((original, projectile) =>
+            ScaleProjectile(original, projectile, ExtendedDrawTarget.EndogenesisGlow, site));
+        Mod.Logger.Info("[OTC][ENDO] status=Matched target=" + site + ".PostDraw id=" +
+            ExtendedDrawRegistry.Describe(ExtendedDrawTarget.EndogenesisGlow).Id);
     }
 
     private void Install(ExtendedDrawTarget target, Func<MethodInfo> find, ILContext.Manipulator edit)
@@ -169,13 +266,13 @@ public sealed class ExtendedDrawHooks : ModSystem
     private Color ScaleTesla(Color original, ModProjectile projectile) =>
         ScaleProjectile(original, projectile, ExtendedDrawTarget.Tesla);
 
-    private Color ScaleProjectile(Color original, ModProjectile projectile, ExtendedDrawTarget target)
+    private Color ScaleProjectile(Color original, ModProjectile projectile, ExtendedDrawTarget target, string site = null)
     {
         if (Main.gameMenu) return original;
         var config = ModContent.GetInstance<OpacityConfig>();
         if (!config.Enabled) return original;
         var decision = ExtendedDrawRegistry.Resolve(target, config, Protection(projectile, config));
-        Observe(config, target, decision);
+        Observe(config, target, decision, site);
         int opacity = decision.Opacity;
         return opacity == 100 ? original : opacity == 0 ? Color.Transparent : original * (opacity / 100f);
     }
@@ -190,15 +287,16 @@ public sealed class ExtendedDrawHooks : ModSystem
         return ExtendedDrawPolicy.Scale(original, decision.Opacity);
     }
 
-    private void Observe(OpacityConfig config, ExtendedDrawTarget target, ExtendedDrawDecision decision)
+    private void Observe(OpacityConfig config, ExtendedDrawTarget target, ExtendedDrawDecision decision, string site = null)
     {
         if (!config.DebugMode) return;
         ulong tick = Main.GameUpdateCount;
-        var key = (target, decision.Reason);
+        var key = (target, decision.Reason, site);
         if (samples.TryGetValue(key, out var last) &&
             (last.Value == decision || (tick >= last.Tick && tick - last.Tick < 120))) return;
         samples[key] = (decision, tick);
-        Mod.Logger.Info("[OTC][EXT] " + target + " status=Matched id=" + ExtendedDrawRegistry.Describe(target).Id +
+        string prefix = site == null ? "[OTC][EXT] " + target : "[OTC][ENDO] target=" + site + ".PostDraw";
+        Mod.Logger.Info(prefix + " status=Matched id=" + ExtendedDrawRegistry.Describe(target).Id +
             " decision=" + decision.Reason + " basis=" + decision.Basis + "% globalScale=" + decision.GlobalScale +
             "% scaleApplied=" + decision.ScaleApplied + " syncEnabled=" + config.SyncGlobalOpacity +
             " effective=" + decision.Opacity + "% tick=" + tick + " (relative; matched draw site)");

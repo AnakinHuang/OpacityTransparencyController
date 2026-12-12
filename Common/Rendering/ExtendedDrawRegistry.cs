@@ -3,7 +3,7 @@ using System;
 namespace ProjectileEffectOpacity.Common.Rendering;
 
 // Stable source identities, not localized names, projectile indices or textures.
-internal enum ExtendedDrawTarget { Ares, Tesla, Inferno, VoidField, ProfanedShield, StardustGuardian, ZenithGuardian }
+internal enum ExtendedDrawTarget { Ares, Tesla, Inferno, VoidField, ProfanedShield, StardustGuardian, ZenithGuardian, EndogenesisGlow }
 
 internal readonly record struct ExtendedDrawDescriptor(string Id, ExtendedDrawMode DefaultMode);
 internal readonly record struct ExtendedDrawDecision(int Opacity, string Reason, int Basis = 100, int GlobalScale = 100, bool ScaleApplied = false);
@@ -19,6 +19,7 @@ internal static class ExtendedDrawRegistry
         ExtendedDrawTarget.ProfanedShield => new("CalamityMod/ProfanedSoulArtifact.DrawProfanedSoulShields", ExtendedDrawMode.AccessoryOrbitals),
         ExtendedDrawTarget.StardustGuardian => new("Terraria/StardustGuardian.Body", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.ZenithGuardian => new("ZenithArmor/ZenithWorld.Body", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.EndogenesisGlow => new("CalamityMod/Endogenesis.PostDraw.Glow", ExtendedDrawMode.Minions),
         _ => new("Unknown", ExtendedDrawMode.Preserve)
     };
 
@@ -37,6 +38,7 @@ internal static class ExtendedDrawRegistry
             ExtendedDrawTarget.ProfanedShield => (c.ProfanedShieldDrawMode, c.ProfanedShieldDrawOpacity, 100),
             ExtendedDrawTarget.StardustGuardian => (c.StardustGuardianDrawMode, c.StardustGuardianDrawOpacity, 100),
             ExtendedDrawTarget.ZenithGuardian => (c.ZenithGuardianDrawMode, c.ZenithGuardianDrawOpacity, 100),
+            ExtendedDrawTarget.EndogenesisGlow => (c.EndogenesisGlowDrawMode, c.EndogenesisGlowDrawOpacity, 100),
             _ => (ExtendedDrawMode.Preserve, 100, 100)
         };
         // Explicit preserve and invalid saved modes always win, even in isolation.

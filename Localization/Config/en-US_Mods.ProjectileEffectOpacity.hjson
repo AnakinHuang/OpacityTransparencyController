@@ -804,6 +804,16 @@ Configs: {
 			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
 		}
 
+		EndogenesisGlowDrawMode: {
+			Label: Endogenesis glow mode
+			Tooltip: Follows minions by default. Controls the extra glow on the core and limbs, without changing attacks or summon behavior.
+		}
+
+		EndogenesisGlowDrawOpacity: {
+			Label: Endogenesis glow custom opacity (%)
+			Tooltip: Used in Custom mode. Range 0–200%, default 100%, step 1%. Global scale still applies.
+		}
+
 		ExperimentalMetaballEnabled: {
 			Label: Enable void field visual test
 			Tooltip: Off by default. Tests only the final drawing of Calamity's orbiting void fields, without changing damage, particles or arrow effects. Independent of global scaling and B.1 isolation.

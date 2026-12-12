@@ -370,6 +370,16 @@ public sealed class OpacityConfig : ModConfig
     [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int ZenithGuardianDrawOpacity { get; set; } = 100;
 
+    [DefaultValue(ExtendedDrawMode.FollowDefault)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public ExtendedDrawMode EndogenesisGlowDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int EndogenesisGlowDrawOpacity { get; set; } = 100;
+
     // C.1 independent isolation retained until Phase E.
     [DefaultValue(false)]
     [BackgroundColor(81, 65, 111, 224)]
