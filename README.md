@@ -24,48 +24,48 @@
 
 ## 🌐 English
 
-### 💡 Why we made this mod
+### 💡 Why I made this mod
 
-In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, summons, pets, orbiting accessories and projectiles can obscure enemies and incoming attacks. We wanted clearer combat without giving up equipment or summons. Adjust how supported effects are drawn, not what they do. Keep the effects that matter visible while reducing visual clutter from the rest; independent categories and exclusions let you choose rather than apply one blanket opacity setting.
+In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072), I kept losing sight of the boss behind my own minions. I wanted to turn them down and leave incoming attacks easy to see. With OTC you can fade one group of effects, keep another at full strength and make exceptions for individual items or projectiles.
 
 ### ✨ Features
 
-- **Independent appearance:** 17 draw multipliers (0-200%, default 100%, step 1%) for projectile categories, armor and vanity, accessories, wings, footwear, held weapons, mounts and grappling hooks.
-- **Global control:** Synchronize all 18 base values (17 draw multipliers plus invisible portrait) or scale them without overwriting the saved bases. Separate master switch for drawing adjustments.
-- **Local map portraits:** See your own native head portrait while invisible; independent visible-state override, custom RGB outlines and optional invisible portrait pulse on supported builds.
-- **Flexible classification:** Four manual projectile lists, equipment/weapon/mount and projectile exclusions, optional attached-layer control and best-effort animated picker previews.
-- **Rendering policy:** Three drawing modes: Normal (default), Final relative (performance warning) and Force opacity (experimental).
-- **Statistics and integration:** Default-on native Status Buff, independent movable statistics window, 42 read-only statistics, optional LMC scalar editing/read-only panels and SBM Status Panel integration. Existing Opacity V1 API retained.
-- **Quality of life:** Native precise input, bilingual tooltips, optional welcome guide and bounded opt-in local diagnostics. Client-only; no additional mod dependencies.
+- **17 opacity settings** - Adjust projectiles, armor and vanity gear, accessories, wings, footwear, held weapons, mounts and grappling hooks separately. Each slider goes from 0 to 200% in steps of 1% and starts at 100%.
+- **Global controls** - Sync writes the same value to all 17 sliders and your invisible map portrait, within their individual limits. Scaling keeps the values you saved. A separate switch turns the visual adjustments on or off.
+- **Map portrait** - See yourself on the map while invisible on supported versions. Choose outline colors, add a pulse or change how your portrait looks when you're visible.
+- **Exceptions** - Use four lists to classify projectiles manually. Exclude equipment, weapons, mounts or projectiles. You can include attached effects and preview animations where available.
+- **Three modes** - Normal is the default. Final relative may lower your frame rate. Force opacity is experimental.
+- **Stats and integrations** - Right-click the Status Buff to see 42 stats in a movable window. The Status Buff is on by default. You can also use LMC or SBM. The Opacity V1 API still works.
+- **Other options** - Type exact values, read bilingual tooltips or open the welcome guide. Local diagnostic logging is optional and limited. No other mods required.
 
 ### 🎮 Getting started
 
-Open Mod Configuration -> Opacity & Transparency Controller -> Opacity settings. Start with the ordinary relative mode. At 100% the multiplier is neutral; 0% hides supported draws, 50% halves their draw-color multiplier and values above 100% amplify supported colors up to saturation. Keep hostile projectile visibility in mind when using global controls. These are requested draw multipliers, not measured pixel alpha.
+Open Mod Configuration -> Opacity & Transparency Controller -> Opacity settings. Start in Normal mode. Try minions at 50% and enemy projectiles at 100%. This halves the color multiplier for your minions while keeping enemy shots unchanged. At 0%, supported effects disappear. Above 100%, colors brighten until they saturate. Be careful with global controls, since they also affect enemy attacks.
 
 | Control | Default | Range / behavior |
 | --- | --- | --- |
 | Opacity master | On | Drawing adjustments only; map and Status Buff have independent switches |
 | 17 drawing categories | 100% | 0-200%, step 1% |
-| Global synchronization | Off; 100% | Writes 18 bases, each clamped to its own range; individual edit exits sync |
-| Overall scaling | Off; 100% | 0-200%, step 1%; editable only when enabled; bases unchanged |
+| Global synchronization | Off, 100% | Updates all 18 values within their own ranges. Changing one exits sync |
+| Overall scaling | Off, 100% | 0-200% in 1% steps. Turn it on to edit. Saved values stay the same |
 | Invisible map portrait | On; 55% interior | 20-100%, step 1%; outline on, #BDA3F5 inner color, pulse off |
 | Visible map portrait override | Off | Full-opacity portrait, black outer / #FFFFFF inner outline; independent of invisible setting |
 | Attached draw layers | On | Include supported children of wings, held items and mounts |
 | Appearance drawing mode | Normal | Final relative or Force opacity; subject to availability and warnings |
 
-The eight projectile categories are minions/sentries, pets, light pets, own friendly projectiles, other players' friendly projectiles, accessory orbitals, aura/shield projectiles and hostile projectiles. The other nine controls are head/body/leg armor and vanity, accessories, wings, footwear, held weapons, mounts and hooks. Use native manual classification and exclusions for supported custom effects; exclusions take priority. Save to apply without a reload.
+The eight projectile groups cover minions and sentries, pets, light pets, your friendly projectiles, other players' friendly projectiles, accessory orbitals, auras and shields, and hostile projectiles. The other nine settings cover head, body and leg armor including vanity gear, accessories, wings, footwear, held weapons, mounts and hooks. If OTC groups a projectile incorrectly, assign it manually. Exclusions take priority. Save to apply changes without reloading.
 
-Right-click the Status Buff to toggle statistics or bind the print/toggle shortcuts in Controls. The Buff waits for a free native slot, grants no gameplay bonuses and is independent of the opacity master. With [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384), eligible scalars can be edited live and registered statistics viewed read-only. Complex lists and unregistered custom RGB editors remain native in Safe mode.
+Right-click the Status Buff to toggle stats or bind the print and toggle shortcuts in Controls. The buff waits for a free slot, gives no bonuses and works even with opacity adjustments off. Use [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) to change supported settings during play and see read-only stats. In Safe mode, edit complex lists and unregistered RGB controls in the original menu.
 
 ### 🛠️ Stability & Compatibility
 
-- **Relative mode:** Affects supported drawing colors only, not damage, AI, collision, Buffs, emitted light or equipment function. 101-200% does not mean alpha above 100%. Other mods, lighting, blend state and shaders can change the visible result.
-- **Performance warning - Prefer final opacity pass / invisible portrait pulse:** Both default off. Final relative opacity runs after native hook dispatch where available; it cannot restore missing draws or control independent drawing. Both options may affect performance.
-- **Use at your own risk - Force absolute opacity:** Default off. Replaces recognized draw alpha even at 100%, caps alpha above 100% while amplifying RGB, and bypasses dye shaders on matched primary player records. Can disrupt glow, dyes, invisibility and fades; exclusions win. Automatically selects the final path when available; otherwise falls back to relative mode.
-- **Map portraits:** Living local non-ghost player only, based on actual native invisibility. Minimap, overlay and fullscreen map use the supported native-head capture; visible override includes self on the overlay map. No remote-player reveal, world invisibility change or gameplay/network change. Exact reviewed game assembly and hook validation are required; unsupported builds or capture failures retain native behavior. No arbitrary shader-only invisibility support. See [map implementation and historical review](docs/invisible_self_map.md).
-- **Compatibility limits:** Classification is heuristic; remote spawn provenance can be missing. Independent particles, custom shaders and unsupported draw layers may remain visible. Hidden skin/hair is not reconstructed. Native hook chains hide at 0%; intermediate opacity is not guaranteed. Other opacity mods may conflict. Statistics and APIs report configuration, effective requests and observed hook/cache availability, not final GPU alpha. No universal compatibility or zero-overhead claim.
+- **Relative mode** - Only the visuals change. Damage, AI, hitboxes, buffs, emitted light and equipment effects stay the same. Above 100%, alpha still caps at 100%. Lighting, shaders, blending and other mods affect what you see.
+- **Performance warning - Prefer final opacity pass / invisible portrait pulse** - Both options start off and may lower frame rates. Where supported, Final relative applies after the usual drawing hooks. It can't bring back missing effects or reach ones drawn separately.
+- **Use at your own risk - Force absolute opacity** - Off by default. This can replace the original alpha even at 100% and bypass dyes on recognized player layers. Values above 100% amplify RGB while alpha stays capped. Glows, dyes, invisibility and fades may look wrong. Exclusions still apply. OTC uses the final pass if available and falls back to relative mode otherwise.
+- **Map portraits** - Only your own living, non-ghost character is affected. OTC checks Terraria's invisibility state on the minimap, overlay and fullscreen map. The visible override includes your own portrait on the overlay. Other players, world visibility and networking are unchanged. Shader-only invisibility may go undetected. OTC checks the exact game build and hooks. If those checks or portrait capture fail, the usual map stays in place. See [map implementation and historical review](docs/invisible_self_map.md).
+- **Compatibility** - OTC may misidentify a projectile, especially when another player fired it. Particles, custom shaders or separate layers may stay visible. Hidden hair and skin stay hidden. Hook chains disappear at 0% but may ignore intermediate values. Other opacity mods may conflict. Stats and APIs report settings, requested multipliers and available hooks and cache data. Final pixel opacity and performance depend on your setup.
 
-Client-only: other players and the server need not install OTC. No custom network packets or additional mod dependencies.
+Only your client needs OTC. It sends no custom packets and requires no other mods.
 
 <a id="simplified-chinese"></a>
 <a name="中文介绍"></a>
@@ -77,52 +77,52 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ### 💡 开发初衷
 
-在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型整合包后期，召唤物、宠物、饰品环绕物与弹幕常遮挡敌人及来袭攻击。我们希望不舍弃装备或召唤物，也能拥有更清晰的战斗画面。调整受支持特效的绘制方式，而非改变其功能。通过独立分类及排除规则，保留重要特效的可见性并减少其他视觉干扰，无需对所有特效使用同一个倍率。
+打[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。OTC 允许你按类别分开调，也能让指定物品或弹幕保持原样。
 
 ### ✨ 主要功能
 
-- **独立外观控制：** 17 项绘制倍率（0-200%，默认 100%，步长 1%），涵盖弹幕分类、盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。
-- **全局控制：** 同步 18 项基准值（17 项绘制倍率及隐身头像），或在保留已保存基准的前提下进行整体倍率缩放。不透明度绘制调整拥有独立总开关。
-- **自身地图头像：** 在受支持的版本中，隐身时显示自身原生头像；非隐身地图覆盖独立可选，支持自定义 RGB 描边和可选隐身头像呼吸效果。
-- **灵活分类：** 四项手动弹幕列表，装备、武器、坐骑及弹幕排除，可选附属绘制层控制及尽力提供的动画纹理预览。
-- **绘制策略：** 三种绘制模式：普通模式（默认）、最终绘制（性能警告）、强制透明度（实验性）。
-- **统计及联动：** 默认开启的原生状态 Buff、独立可移动统计窗口、42 项只读统计、可选 LMC 标量编辑与只读面板及 SBM 状态面板联动，保留 Opacity V1 协议。
-- **体验优化：** 原生精确输入、双语悬停提示、可选欢迎语及默认关闭的有界本地诊断。纯客户端，无额外前置依赖。
+- **17 项不透明度设置** - 弹幕、盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪可以分开调。每项范围 0-200%，每次调 1%，默认 100%。
+- **全局调整** - 同步会一起改写 17 项设置和隐身地图头像的不透明度，各项仍受自身范围限制。整体倍率保留各项原值。外观调整另有总开关。
+- **地图头像** - 支持的版本里，隐身时也能在地图上找到自己。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
+- **分类和排除** - 有四份列表可以手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。
+- **三种绘制模式** - 默认使用普通模式。最终绘制可能降低帧率，强制透明度仍是实验性功能。
+- **统计与联动** - 状态 Buff 默认开启，右键可在独立窗口里查看 42 项统计，窗口可以移动。支持 LMC 和 SBM 联动，保留 Opacity V1 接口。
+- **其他选项** - 可以直接输入数值、查看中英双语提示或打开欢迎指南。本地诊断日志默认关闭，记录量有上限。无需其他前置模组。
 
 ### 🎮 使用方式
 
-进入模组配置 -> 透明度控制器 -> 不透明度设置。建议先使用普通相对倍率。100% 为中性倍率，0% 隐藏受支持的绘制，50% 将绘制颜色倍率减半，高于 100% 时增强受支持的颜色直至饱和。使用全局控制时注意保留敌方弹幕可见性。这些是请求的绘制倍率，不是测量得到的像素 Alpha。
+打开模组配置 -> 透明度控制器 -> 不透明度设置。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。这样召唤物的颜色倍率减半，敌方弹幕保持原样。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。用全局调整时要留意，敌方弹幕也会一起变。
 
 | 设置 | 默认值 | 范围及行为 |
 | --- | --- | --- |
 | 不透明度控制总开关 | 开启 | 仅控制绘制调整；地图头像及状态 Buff 拥有独立开关 |
 | 17 项绘制分类 | 100% | 0-200%，步长 1% |
-| 全局同步调整 | 关闭；100% | 写入 18 项基准值，各自保留范围；修改单项退出同步 |
-| 整体倍率缩放 | 关闭；100% | 0-200%，步长 1%；开启后才可编辑，基准值不变 |
+| 全局同步调整 | 关闭，100% | 同时修改 18 项数值，各项仍受自身范围限制。单独改一项会退出同步 |
+| 整体倍率缩放 | 关闭，100% | 0-200%，每次调 1%。开启后才能改，各项原值保留 |
 | 隐身地图头像 | 开启；本体 55% | 20-100%，步长 1%；描边开启，内描边 #BDA3F5，呼吸效果关闭 |
 | 非隐身地图头像覆盖 | 关闭 | 全不透明头像，黑色外描边及 #FFFFFF 内描边，独立于隐身设置 |
 | 附属绘制层控制 | 开启 | 包含受支持的翅膀、手持物品及坐骑子绘制层 |
 | 外观绘制模式 | 普通模式 | 可选最终绘制或强制透明度，受兼容性及风险提示约束 |
 
-八项弹幕分类：召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。其他九项分别为头部、身体、腿部盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑及钩爪。自定义特效可通过原生手动分类与排除列表辅助识别，排除规则优先。保存即时生效，无需重载。
+八类弹幕分别是召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家的友方弹幕、饰品环绕物、光环与护盾弹幕、敌方弹幕。另外九项是头、胸、腿三处盔甲与时装，以及饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。弹幕分错类时可以手动指定类别。排除名单优先。保存后立即生效，无需重载。
 
-右键状态 Buff 切换统计窗口，或在控制设置绑定输出及切换统计窗口快捷键。状态 Buff 等待原生空闲栏位，不提供额外属性，独立于不透明度总开关。通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 可实时编辑符合条件的标量设置并查看已注册的只读统计；安全模式下复杂列表及未注册自定义 RGB 控件仍在原生设置中编辑。
+右键状态 Buff 开关统计窗口，也可以在控制设置里绑定输出和切换统计的快捷键。状态 Buff 有空位时才显示，不加属性，关掉不透明度总开关也能用。用 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 可以边玩边调、查看只读统计。安全模式下，复杂列表和未注册的自定义 RGB 控件仍要在原配置页里改。
 
 ### 🛠️ 稳定性与兼容性
 
-- **相对倍率：** 仅影响受支持绘制颜色，不改变伤害、AI、碰撞、Buff、照明或装备功能。101-200% 并非 Alpha 超过 100%。其他模组、光照、混合状态及 Shader 均可能影响实际画面。
-- **性能警告 - 优先应用最终倍率 / 隐身头像呼吸效果：** 均默认关闭。最终相对倍率在可用时于原生 Hook 调度之后应用，不能恢复缺失绘制或控制独立自绘；两项设置均可能影响性能。
-- **后果自负 - 强制绝对不透明度：** 默认关闭。即使 100% 也覆盖已识别绘制的 Alpha，高于 100% 时仅增强 RGB、Alpha 仍受上限限制；已识别的玩家本体绘制记录绕过染料 Shader。可能破坏发光、染料、隐身与渐变，排除规则优先。可用时自动采用最终倍率路径，否则回退相对倍率。
-- **地图头像：** 仅针对存活且非幽灵的本地玩家，以实际原生隐身状态为依据。受支持的原生头像捕获适用于小地图、覆盖地图及全屏地图，开启非隐身覆盖时覆盖地图也显示自身头像。不揭示其他玩家，不改变世界隐身、游戏机制或网络。要求精确已审查的游戏程序集及 Hook 验证，版本不支持或捕获失败时保留原版地图行为。不支持任意仅由 Shader 实现的隐身。参阅[地图实现与历史审查](docs/invisible_self_map.md)。
-- **兼容性限制：** 分类为近似判断，远端生成来源可能缺失；独立粒子、自定义 Shader 和不受支持的绘制层可能仍可见。不重绘隐藏皮肤或头发。原版钩爪链条在 0% 隐藏，中间倍率不保证。同类透明度模组可能冲突。统计及 API 展示配置、有效请求值和实际观察到的 Hook/缓存可用性，并非最终 GPU Alpha。不保证兼容所有模组或零性能开销。
+- **相对倍率** - 只改画面，伤害、AI、碰撞判定、Buff、照明和装备效果都不变。倍率超过 100% 时，Alpha 上限仍是 100%。实际画面还会受到光照、着色器、颜色混合方式和其他模组影响。
+- **性能提醒 - 优先应用最终倍率 / 隐身头像呼吸效果** - 两项默认关闭，都可能降低帧率。支持时，最终绘制会等常规绘制钩子执行完再调整倍率。已经跳过的画面无法补回，单独绘制的特效也可能不受影响。
+- **风险提示 - 强制绝对不透明度** - 默认关闭。即使设为 100%，也会覆盖能识别的绘制层原有的 Alpha，部分玩家外观还会跳过染料效果。超过 100% 时只增强 RGB，Alpha 仍有上限。发光、染料、隐身和渐变可能显示异常。排除名单优先。能在最终绘制时应用就自动采用，否则退回相对倍率。
+- **地图头像** - 只影响本机存活且非幽灵状态的角色。小地图、覆盖地图和全屏地图都按游戏判定的隐身状态显示。启用非隐身覆盖后，覆盖地图也会显示自己的头像。不会显示其他隐身玩家，也不改世界中的隐身效果或联网行为。单靠着色器实现的隐身可能识别不到。游戏版本或钩子检查未通过、头像读取失败时，地图保持原样。详见[地图实现与历史审查](docs/invisible_self_map.md)。
+- **兼容性** - 其他玩家发出的弹幕有时缺少来源信息，分类可能有误。部分粒子、自定义着色器和独立绘制层仍会显示。已隐藏的头发和皮肤不会重画。原版钩爪链条在 0% 时会隐藏，中间值可能无效。同类模组可能冲突。统计和接口显示设置、实际请求的倍率以及钩子和缓存是否可用，最终画面和性能取决于游戏环境。
 
-纯客户端：其他玩家及服务器无需安装 OTC，无自定义网络包或额外前置依赖。
+只需在自己的客户端安装 OTC。无需其他前置模组，也不会发送自定义数据包。
 
 <a id="screenshots"></a>
 
 ## 📸 Screenshots / 游戏截图
 
-> Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
+> Screenshots span several versions. Some icons and setting names have changed. New screenshots have only been cropped. / 截图来自不同版本，部分旧图中的图标和设置名称与当前版本有出入。新增截图只做了裁切。
 
 ### Minion opacity in gameplay / 召唤物不透明度实际效果
 
@@ -144,10 +144,10 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 ## 📦 Installation / 安装
 
-- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
-- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
-- 🛠️ Source / 源码：place the source in `ModSources/ProjectileEffectOpacity` (the original native internal name, not the repository name), keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将源码放入原有内部名称对应的目录，保留原生 targets 文件，构建并重载。
-- Multiplayer / 联机：client-only; other players and the server need not install this mod / 纯客户端，其他玩家及服务器无需安装本模组。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - Subscribe, then enable the mod in tModLoader. / 订阅后，在 tModLoader 中启用模组。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) - Download the matching `.tmod` file and put it in your Mods folder. / 下载对应版本的 `.tmod` 文件，放入 Mods 文件夹。
+- 🛠️ Source / 源码 - Put the source in `ModSources/ProjectileEffectOpacity` and keep `tModLoader.targets`. In tModLoader, choose Workshop -> Develop Mods -> Build + Reload. / 将源码放入 `ModSources/ProjectileEffectOpacity`，保留 `tModLoader.targets`，然后在创意工坊的模组开发页面构建并重载。 OTC still uses its original internal name. / OTC 沿用原来的内部名称。
+- Multiplayer / 联机 - Only you need to install OTC. / 只需在自己的客户端安装 OTC。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
@@ -163,8 +163,8 @@ Client-only: other players and the server need not install OTC. No custom networ
 
 **Your game. Your control. / 你的游戏，由你掌控。**
 
-*Five independent quality-of-life mods. One consistent experience.*  
-*五个独立的体验优化模组，一套统一的游玩体验。*
+*Five standalone Terraria mods. Pick the ones you want.*<br>
+*五个模组都能单独用，挑喜欢的装就好。*
 
 [🎮 View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
@@ -175,7 +175,7 @@ Client-only: other players and the server need not install OTC. No custom networ
 - <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/summon_buff_manager/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/summon_buff_manager/title_light.svg"><img src="docs/assets/summon_buff_manager/title_light.svg" width="331" height="30" alt="Summon &amp; Buff Manager 召唤与Buff管理器"></picture> - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) / [💻 GitHub](https://github.com/AnakinHuang/SummonBuffManager)
 - <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/equipment_vanity_switch/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/equipment_vanity_switch/title_light.svg"><img src="docs/assets/equipment_vanity_switch/title_light.svg" width="349" height="30" alt="Equipment &amp; Vanity Switch 装备与时装切换器"></picture> - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) / [💻 GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch)
 
-All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
+Integrations are optional. / 联动功能按需使用。
 
 ## 💬 Feedback & credits / 反馈与致谢
 

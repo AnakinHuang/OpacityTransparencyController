@@ -4,26 +4,26 @@
 
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
-[h2]💡 Why We Made This Mod[/h2]
-Sometimes the hardest part of a late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] fight is seeing the boss through your own effects. We like the spectacle, but we'd also like to see what we're dodging! OTC changes visuals, not what your gear or summons do.
+[h2]💡 Why I Made This Mod[/h2]
+In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], I kept losing sight of the boss behind my own minions. OTC lets me fade my minions and leave enemy attacks alone. My summons keep fighting as usual.
 
 [h2]✨ Features[/h2]
 [list]
-[*][b]17 independent drawing multipliers:[/b] minions/sentries, pets, light pets, own/other friendly projectiles, orbitals, auras/shields, hostile projectiles, three armor/vanity parts, accessories, wings, footwear, held weapons, mounts and hooks.
-[*][b]Fine-tune it:[/b] 0-200%, default 100%, step 1%, native precision input; global synchronization and overall scaling also include the invisible portrait within its own range.
-[*][b]Local map head portraits[/b] on supported builds: invisible self display (default on), optional visible override, separate RGB outlines and optional pulse.
-[*][b]Four manual projectile classification lists[/b], equipment/weapon/mount and projectile exclusions, supported attached layers and best-effort animated picker previews.
-[*][b]Three drawing modes[/b]: Normal (default), Final relative and experimental Force opacity.
-[*][b]Default-on Status Buff[/b], 42 read-only statistics, independent statistics window, optional LMC and SBM integration.
+[*][b]17 separate sliders[/b] cover minions and sentries, pets, light pets, your friendly projectiles, other players' friendly projectiles, orbitals, auras and shields, hostile projectiles, three armor and vanity slots, accessories, wings, footwear, held weapons, mounts and hooks.
+[*][b]Set each value[/b] from 0 to 200% in 1% steps or type a number. The default is 100%. Sync and scaling include the invisible map portrait within its own limits.
+[*][b]Find yourself on the map[/b] while invisible. On supported versions this is on by default. Customize outlines, add a pulse or override your visible portrait separately.
+[*][b]Make exceptions.[/b] Use four lists to classify projectiles manually. Exclude specific projectiles, equipment, weapons or mounts. Some effects follow the item, and some previews are animated.
+[*][b]Choose a mode.[/b] Start with Normal (default), or try Final relative or the experimental Force opacity mode.
+[*][b]View 42 stats[/b] in a separate window. The Status Buff is on by default. LMC and SBM are optional.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Open Mod Configuration -> Opacity settings. In relative mode, 100% is neutral, 0% hides supported drawing and above 100% amplifies supported colors up to saturation, not alpha beyond 100%. Keep enemy attacks visible! Sync changes saved bases; scaling preserves them. Enable scaling before editing its multiplier. Right-click the Status Buff to open statistics. Map and Status Buff switches are independent of the drawing master.
+Open Mod Configuration -> Opacity settings. In Normal mode, try setting minions to 50% and leaving enemy shots at 100%. At 0%, supported effects disappear. Above 100%, colors can brighten until they saturate. Sync overwrites individual settings. Scaling keeps them. Turn it on to edit the multiplier. Right-click the Status Buff for stats. The map and buff have separate switches.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only, no extra dependencies; other players and servers need not install it. Visual only: damage, AI, collision, Buffs and emitted light stay unchanged. Some custom particles, shaders and drawing layers may remain visible. Exclusions take priority. Stats show requested values and support, not measured pixel alpha.
-[b]Performance warning:[/b] Final relative and invisible portrait pulse may affect performance.
-[b]Use at your own risk:[/b] Force opacity can change alpha even at 100%, bypass recognized player dyes and disrupt glow, fades or invisibility; relative fallback if final hooks are unavailable. Map portraits affect only your own local map display; unsupported builds keep normal rendering.
+Client-only. No other mods required. Damage, AI, hitboxes, buffs and emitted light stay the same. Custom particles, shaders or layers may stay visible. Exclusions take priority. Stats show settings and support, so the final image can look different.
+[b]Performance warning.[/b] Final relative and the invisible portrait pulse can lower your frame rate.
+[b]Use at your own risk.[/b] Force opacity may override transparency even at 100%, bypass some dyes or break glows, fades and invisibility. OTC falls back to relative mode if it can't apply the final pass. Map changes affect only your own portrait on your screen. Unsupported builds keep the original map.
 
 [hr][/hr]
 [h1]🇨🇳 透明度控制器[/h1]
@@ -33,25 +33,25 @@ Client-only, no extra dependencies; other players and servers need not install i
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后期，有时最难的不是打 Boss，而是从自己的特效里找到 Boss。特效很帅，但也得看清自己在躲什么啊！OTC 只调画面，不改变装备或召唤物的功能。
+打[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。这样看得清要躲什么，召唤物也照常打。
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*][b]17 项独立绘制倍率：[/b]召唤物与哨兵、普通宠物、光照宠物、自身及其他玩家友方弹幕、饰品环绕物、光环与护盾、敌方弹幕、三部位盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑及钩爪。
-[*][b]想淡多少自己调：[/b]0-200%，默认 100%，步长 1%，支持原生精确输入；全局同步及整体倍率缩放还包含独立范围的隐身头像。
-[*][b]地图上也能找到自己：受支持版本的自身头像[/b]隐身显示默认开启，可选非隐身覆盖、独立 RGB 描边及可选呼吸效果。
-[*][b]手动分类与排除[/b]，可指定四类弹幕，排除装备、武器、坐骑和弹幕；支持附带外观特效及部分动画预览。
-[*][b]三种绘制模式[/b]：普通模式（默认）、最终绘制及实验性强制透明度。
-[*][b]默认开启状态 Buff[/b]、42 项只读统计、独立统计窗口及可选 LMC 与 SBM 联动。
+[*][b]17 项可以分开调[/b]，包括召唤物和哨兵、普通宠物、光照宠物、自己和其他玩家各自的友方弹幕、饰品环绕物、光环和护盾、敌方弹幕、头胸腿三处盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。
+[*][b]每项可调到 0-200%[/b]，默认 100%，每次调 1%，也可以直接输入。隐身地图头像会跟着全局同步和整体倍率一起调，仍受自身范围限制。
+[*][b]隐身时也能在地图上找到自己。[/b]支持的版本默认开启。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
+[*][b]想保留原样的就加进排除名单。[/b]可以排除装备、武器、坐骑和弹幕，用四份列表手动给弹幕分类。部分附带特效也能跟着调，部分图标支持动画预览。
+[*][b]三种绘制模式[/b]可选，默认用普通模式，另有最终绘制和实验性的强制透明度。
+[*][b]独立窗口可查看 42 项统计。[/b]状态 Buff 默认开启，LMC 和 SBM 都是可选联动。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-在模组配置中找到不透明度设置。普通模式下，100% 保持原样，0% 隐藏受支持的外观，超过 100% 增强颜色而不是让 Alpha 超过上限。敌方攻击记得留着看！同步会统一数值，倍率则保留单项设置。右键状态 Buff 查看统计。地图和状态 Buff 可以独立开关。
+在模组配置里打开「不透明度设置」。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。全局同步会改写各项数值，整体倍率保留原值，开启后才能调。右键状态 Buff 查看统计。地图头像和状态 Buff 都有独立开关。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-纯客户端，无额外前置依赖，其他玩家及服务器无需安装。仅影响视觉，不改变伤害、AI、碰撞、Buff 或照明。部分模组的独立粒子、Shader 或自定义外观可能无法识别。排除名单优先；统计显示设置和实际支持状态，不测量最终像素 Alpha。
-[b]性能警告：[/b]最终绘制及隐身头像呼吸效果可能影响性能。
-[b]风险自负：[/b]强制透明度在 100% 时也可能改变原有外观，绕过已识别染料，影响发光、渐变或隐身。不支持时恢复相对倍率。地图头像只影响自己，需游戏版本支持。
+只需自己安装，无需其他前置模组。伤害、AI、碰撞判定、Buff 和照明都不变。部分粒子、着色器和自定义特效可能依然可见。排除名单优先。统计显示的是设置值和支持情况，实际画面可能有差别。
+[b]性能提醒。[/b]最终绘制和隐身头像的呼吸效果可能降低帧率。
+[b]开启前请注意风险。[/b]强制透明度即使设为 100%，也可能覆盖原有透明度、跳过部分染料，影响发光、渐变或隐身效果。无法在最终绘制时应用就会退回相对倍率。只会改变你在自己地图上看到的角色头像，版本不支持时保持原样。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
@@ -68,7 +68,7 @@ Client-only, no extra dependencies; other players and servers need not install i
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 
-All five mods work independently; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
+Integrations are optional. / 联动功能按需使用。
 
 Thanks to the tModLoader community and Fargo Team ([url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url]) for inspiration and the MIT-licensed rendering approach.
 感谢 tModLoader 社区与 Fargo Team 带来的启发及 MIT 开源渲染实现。
