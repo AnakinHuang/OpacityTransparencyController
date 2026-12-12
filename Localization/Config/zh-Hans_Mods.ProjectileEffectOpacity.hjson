@@ -139,6 +139,7 @@ Configs: {
 			WeaponsAndTravel: "[i:24] 武器、坐骑与钩爪"
 			ManualClassification: "[i:149] 手动弹幕分类"
 			Exclusions: "[i:156] 外观与弹幕排除"
+			ExperimentalDrawing: "[i:3123] 实验性绘制控制（B.1）"
 			StatusDisplay: "[i:395] 状态显示"
 			Diagnostics: "[i:3123] 调试模式"
 		}
@@ -596,6 +597,26 @@ Configs: {
 				包括敌方、宠物、召唤物、钩爪及持握弹幕。
 				并非仅限未分类弹幕。
 				'''
+		}
+
+		ExperimentalDrawingEnabled: {
+			Label: 启用实验性绘制控制
+			Tooltip: 默认关闭。以下三项独立于全局同步、全局倍率和绘制模式，关闭时保留数值。
+		}
+
+		ExperimentalAresOpacity: {
+			Label: 阿瑞斯骨骼连线 (%)
+			Tooltip: 仅控制四种阿瑞斯炮台的青色连线，炮台和机械臂纹理仍使用召唤物倍率。 范围 0–200%，默认 100%，步长 1%。
+		}
+
+		ExperimentalTeslaOpacity: {
+			Label: 特斯拉电圈 (%)
+			Tooltip: 仅控制灾厄特斯拉电圈的自定义绘制颜色，保留灾厄原有视觉设置。 范围 0–200%，默认 100%，步长 1%。
+		}
+
+		ExperimentalInfernoOpacity: {
+			Label: 原版狱火圈 (%)
+			Tooltip: 仅控制原版狱火圈透明度，不改变狱火 Buff 或灾厄独立绘制。 范围 0–200%，默认 100%，步长 1%。
 		}
 
 		ShowStatusBuff: {

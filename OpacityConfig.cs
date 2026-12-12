@@ -267,6 +267,30 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public List<ProjectileDefinition> ExcludedTypes { get; set; } = new();
 
+    // B.1 independent isolation controls, outside global sync/scale.
+    [Header("ExperimentalDrawing")]
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ExperimentalDrawingEnabled { get; set; }
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int ExperimentalAresOpacity { get; set; } = 100;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int ExperimentalTeslaOpacity { get; set; } = 100;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int ExperimentalInfernoOpacity { get; set; } = 100;
+
     [Header("StatusDisplay")]
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]

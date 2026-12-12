@@ -139,6 +139,7 @@ Configs: {
 			WeaponsAndTravel: "[i:24] Weapons, mounts and grappling hooks"
 			ManualClassification: "[i:149] Manual projectile classification"
 			Exclusions: "[i:156] Appearance and projectile exclusions"
+			ExperimentalDrawing: "[i:3123] Experimental drawing (B.1)"
 			StatusDisplay: "[i:395] Status display"
 			Diagnostics: "[i:3123] Debug Mode"
 		}
@@ -597,6 +598,26 @@ Configs: {
 				including hostile, pets, minions, hooks and holdouts.
 				This is not limited to unclassified types.
 				'''
+		}
+
+		ExperimentalDrawingEnabled: {
+			Label: Enable experimental drawing control
+			Tooltip: Off by default. The three controls below are independent of global sync, scale and drawing mode; values are retained when disabled.
+		}
+
+		ExperimentalAresOpacity: {
+			Label: Ares skeleton lines (%)
+			Tooltip: Only the cyan lines of the four Ares cannons. Cannon and arm textures still follow minion opacity. Range 0–200%, default 100%, step 1%.
+		}
+
+		ExperimentalTeslaOpacity: {
+			Label: Tesla aura (%)
+			Tooltip: Only the custom draw color of Calamity Tesla aura; preserves Calamity's own visual setting. Range 0–200%, default 100%, step 1%.
+		}
+
+		ExperimentalInfernoOpacity: {
+			Label: Vanilla inferno ring (%)
+			Tooltip: Only vanilla inferno ring opacity; does not change the buff or Calamity's independent drawing. Range 0–200%, default 100%, step 1%.
 		}
 
 		ShowStatusBuff: {
