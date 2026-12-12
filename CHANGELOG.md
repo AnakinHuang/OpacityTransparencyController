@@ -10,7 +10,7 @@
 - 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
 - 透明度设置和绘制效果保持不变。
 
-[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility_and_artwork.md)
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)
 
 ## 4.2.0 - Refined Appearance Controls
 

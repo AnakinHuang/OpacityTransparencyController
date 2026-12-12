@@ -26,4 +26,4 @@ OTC 只在自己的客户端生效。普通模式的 100% 保留原样。最终�
 
 Subscribe on the Workshop or install the released `.tmod` on your client. No other mods are required. / 在创意工坊订阅，或在自己的客户端安装发行版 `.tmod`。无需其他前置模组。
 
-[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility_and_artwork.md)
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)
