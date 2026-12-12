@@ -37,6 +37,110 @@ Configs: {
 		}
 	}
 
+	ExtendedDrawMode: {
+		Tooltip: 选择已适配绘制效果的控制方式。
+
+		FollowDefault: {
+			Label: 跟随默认分类
+			Tooltip: 跟随此效果的默认分类。
+		}
+
+		Preserve: {
+			Label: 保留原样
+			Tooltip: 保持原样，隔离测试也不会覆盖。
+		}
+
+		Custom: {
+			Label: 独立倍率
+			Tooltip: 使用独立倍率，受全局倍率影响。
+		}
+
+		Minions: {
+			Label: 召唤物和哨兵
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		Pets: {
+			Label: 宠物
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		LightPets: {
+			Label: 照明宠物
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		OwnProjectiles: {
+			Label: 自身弹幕
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		OtherProjectiles: {
+			Label: 其他玩家弹幕
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		AccessoryOrbitals: {
+			Label: 饰品环绕特效
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		AuraEffects: {
+			Label: 光环特效
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		ArmorSetEffects: {
+			Label: 套装特效
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		EquipmentAppearance: {
+			Label: 饰品外观
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		HeadAppearance: {
+			Label: 头部盔甲
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		BodyAppearance: {
+			Label: 身体盔甲
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		LegAppearance: {
+			Label: 腿部盔甲
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		WingAppearance: {
+			Label: 翅膀
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		ShoeAppearance: {
+			Label: 鞋靴
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		WeaponAppearance: {
+			Label: 手持武器
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		MountAppearance: {
+			Label: 坐骑
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+
+		GrapplingHooks: {
+			Label: 钩爪
+			Tooltip: 跟随对应分类的实际倍率。
+		}
+	}
+
 	PlayerLayerMode: {
 		Tooltip: 选择此绘制层的控制方式。
 
@@ -139,7 +243,7 @@ Configs: {
 			WeaponsAndTravel: "[i:24] 武器、坐骑与钩爪"
 			ManualClassification: "[i:149] 手动弹幕分类"
 			Exclusions: "[i:156] 外观与弹幕排除"
-			ExperimentalDrawing: "[i:1344] 实验性绘制控制（B.1）"
+			ExperimentalDrawing: "[i:1344] 特殊绘制控制（B.2）"
 			StatusDisplay: "[i:395] 状态显示"
 			Diagnostics: "[i:3123] 调试模式"
 		}
@@ -599,9 +703,39 @@ Configs: {
 				'''
 		}
 
+		AresDrawMode: {
+			Label: 阿瑞斯骨骼连线控制方式
+			Tooltip: 默认跟随召唤物。可保留原样、选择其他分类或使用独立倍率。
+		}
+
+		AresDrawOpacity: {
+			Label: 阿瑞斯骨骼连线独立倍率 (%)
+			Tooltip: 仅在独立倍率模式生效。范围 0–200%，默认 100%，步长 1%。全局倍率生效，全局同步不会覆盖此数值。
+		}
+
+		TeslaDrawMode: {
+			Label: 特斯拉电圈控制方式
+			Tooltip: 默认跟随饰品环绕特效。可保留原样、选择其他分类或使用独立倍率。
+		}
+
+		TeslaDrawOpacity: {
+			Label: 特斯拉电圈独立倍率 (%)
+			Tooltip: 仅在独立倍率模式生效。范围 0–200%，默认 100%，步长 1%。全局倍率生效，全局同步不会覆盖此数值。
+		}
+
+		InfernoDrawMode: {
+			Label: 原版狱火圈控制方式
+			Tooltip: 默认跟随光环特效。可保留原样、选择其他分类或使用独立倍率。
+		}
+
+		InfernoDrawOpacity: {
+			Label: 原版狱火圈独立倍率 (%)
+			Tooltip: 仅在独立倍率模式生效。范围 0–200%，默认 100%，步长 1%。全局倍率生效，全局同步不会覆盖此数值。
+		}
+
 		ExperimentalDrawingEnabled: {
-			Label: 启用实验性绘制控制
-			Tooltip: 默认关闭。以下三项独立于全局同步、全局倍率和绘制模式，关闭时保留数值。
+			Label: 启用 B.1 隔离测试
+			Tooltip: 默认关闭。开启后，以下三个测试倍率代替正式分类倍率，独立于全局同步、全局倍率和绘制模式。保留原样及排除仍优先。关闭时保留数值。
 		}
 
 		ExperimentalAresOpacity: {

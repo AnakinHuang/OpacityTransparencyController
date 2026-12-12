@@ -67,8 +67,8 @@ def precision_prefix(default, low, high):
 
 ordinary_prefix = precision_prefix(100, 0, 200)
 ordinary_members = re.findall(ordinary_prefix + r"public int (\w+)\b", config)
-require(sorted(ordinary_members) == sorted(fields + ("GlobalOpacity", "GlobalOpacityScale", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity")),
-        "Expected category/global ranges and three B.1 independent ranges")
+require(sorted(ordinary_members) == sorted(fields + ("GlobalOpacity", "GlobalOpacityScale", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity")),
+        "Expected category/global ranges and six extended ranges")
 for field in fields:
     backing = field[0].lower() + field[1:]
     require(re.search(ordinary_prefix + r"public int " + field +
@@ -129,7 +129,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -141,12 +141,31 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+registry = read("Common/Rendering/ExtendedDrawRegistry.cs")
+for target, category in (("Ares", "Minions"), ("Tesla", "AccessoryOrbitals"), ("Inferno", "AuraEffects")):
+    require(re.search(ordinary_prefix + r"public int " + target + r"DrawOpacity \{ get; set; \} = 100;", config) is not None,
+            "B.2 custom range/default " + target)
+    require("public ExtendedDrawMode " + target + "DrawMode { get; set; } = ExtendedDrawMode.FollowDefault;" in config,
+            "B.2 default mode " + target)
+    require(re.search(r"ExtendedDrawTarget\." + target + r' => new\("[^"]+", ExtendedDrawMode\.' + category + r"\)", registry) is not None,
+            "B.2 default category " + target)
+for mode in ("FollowDefault", "Preserve", "Custom", "Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles", "AccessoryOrbitals", "AuraEffects", "ArmorSetEffects", "EquipmentAppearance", "HeadAppearance", "BodyAppearance", "LegAppearance", "WingAppearance", "ShoeAppearance", "WeaponAppearance", "MountAppearance", "GrapplingHooks"):
+    for lang in ("en-US", "zh-Hans"):
+        for suffix in ("Label", "Tooltip"):
+            require("Configs.ExtendedDrawMode." + mode + "." + suffix in keys(lang), lang + ": B.2 mode " + mode)
+require("c.EffectiveOpacity(basis)" in registry and "c.ExperimentalDrawingEnabled" in registry and "ExtendedDrawMode.Preserve" in registry,
+        "B.2 single scaled basis with preserve and isolation")
+require("ProjectileID.StardustGuardian" in read("Common/Rendering/ExtendedDrawHooks.cs") and
+        "[OTC][GUARDIAN]" in read("Common/Rendering/ExtendedDrawHooks.cs"), "B.2 guardian identity diagnostics")
 for field in ("ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity"):
     require(re.search(ordinary_prefix + r"public int " + field + r" \{ get; set; \} = 100;", config) is not None,
             "B.1 independent range/default " + field)
-require(re.search(r'\[Header\("ExperimentalDrawing"\)\]\s+\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ExperimentalDrawingEnabled \{ get; set; \}', config) is not None, "B.1 opt-in")
+require(re.search(r'\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ExperimentalDrawingEnabled \{ get; set; \}', config) is not None and
+        re.search(r'\[Header\("ExperimentalDrawing"\)\]\s+\[DefaultValue\(ExtendedDrawMode.FollowDefault\)\]', config) is not None and
+        config.index('[Header("ExperimentalDrawing")]') < config.index("public bool ExperimentalDrawingEnabled") < config.index('[Header("StatusDisplay")]'),
+        "B.1 isolation opt-in within B.2 extended section")
 extended = read("Common/Rendering/ExtendedDrawHooks.cs")
-require(all(t in extended for t in ("new ILHook(", "DrawLimbs", "DrawLineBetter", "TeslaAura", "DrawInfernoRings", "ExtendedDrawPolicy.Resolve", "IsExcludedProjectile", "hook.Dispose()", "Main.dedServ", "matches.Count != 1")), "B.1 hook and fallback contract")
+require(all(t in extended for t in ("new ILHook(", "DrawLimbs", "DrawLineBetter", "TeslaAura", "DrawInfernoRings", "ExtendedDrawRegistry.Resolve", "IsExcludedProjectile", "hook.Dispose()", "Main.dedServ", "matches.Count != 1")), "B.1 hook and fallback contract")
 # VI-D2-r2b: target-reviewed native portrait, local invisible self only.
 map_layer = read("Common/Map/InvisiblePortraitSystem.cs")
 map_policy = read("Common/Map/InvisibleMapPolicy.cs")
@@ -337,7 +356,7 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 25 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 28 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
         "All twenty native integer editors and independent default-off switches")

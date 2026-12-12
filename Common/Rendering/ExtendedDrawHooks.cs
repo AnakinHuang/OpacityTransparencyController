@@ -7,6 +7,7 @@ using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace ProjectileEffectOpacity.Common.Rendering;
@@ -19,22 +20,30 @@ public sealed class ExtendedDrawHooks : ModSystem
         BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
     private const string ColorType = "Microsoft.Xna.Framework.Color";
     private readonly List<ILHook> hooks = new();
-    private readonly Dictionary<string, (int Value, ulong Tick)> samples = new();
+    private readonly Dictionary<(ExtendedDrawTarget Target, string Reason), (int Value, ulong Tick)> samples = new();
+    private readonly HashSet<int> guardianTypes = new();
+    private ulong lastGuardianScan;
+    private bool guardianScanned;
 
     public override void PostSetupContent()
     {
         if (Main.dedServ) return;
-        Install("Inferno", () => typeof(Main).GetMethod("DrawInfernoRings", Methods,
+        Install(ExtendedDrawTarget.Inferno, () => typeof(Main).GetMethod("DrawInfernoRings", Methods,
             null, Type.EmptyTypes, null), EditInferno);
-        if (!ModLoader.TryGetMod("CalamityMod", out _)) return;
-        Install("Ares", () =>
+        if (!ModLoader.TryGetMod("CalamityMod", out _))
+        {
+            Unavailable(ExtendedDrawTarget.Ares, "mod not loaded");
+            Unavailable(ExtendedDrawTarget.Tesla, "mod not loaded");
+            return;
+        }
+        Install(ExtendedDrawTarget.Ares, () =>
         {
             if (!ModContent.TryFind<ModProjectile>("CalamityMod", "ExoskeletonTeslaCannon", out var cannon)) return null;
             Type type = cannon.GetType().BaseType;
             if (type?.FullName != "CalamityMod.Projectiles.Summon.SmallAresArms.ExoskeletonCannon") return null;
             return type.GetMethod("DrawLimbs", Methods, null, Type.EmptyTypes, null);
         }, EditAres);
-        Install("Tesla", () =>
+        Install(ExtendedDrawTarget.Tesla, () =>
         {
             if (!ModContent.TryFind<ModProjectile>("CalamityMod", "TeslaAura", out var aura)) return null;
             Type type = aura.GetType();
@@ -43,21 +52,21 @@ public sealed class ExtendedDrawHooks : ModSystem
         }, EditTesla);
     }
 
-    private void Install(string name, Func<MethodInfo> find, ILContext.Manipulator edit)
+    private void Install(ExtendedDrawTarget target, Func<MethodInfo> find, ILContext.Manipulator edit)
     {
         try
         {
             MethodInfo method = find();
             if (method == null)
             {
-                Mod.Logger.Warn("[OTC][EXT] " + name + " target unavailable; original drawing retained.");
+                Unavailable(target, "target unavailable");
                 return;
             }
             hooks.Add(new ILHook(method, il => edit(il)));
         }
         catch (Exception ex)
         {
-            Mod.Logger.Warn("[OTC][EXT] " + name + " hook unavailable: " + ex.GetType().Name);
+            Unavailable(target, "hook unavailable: " + ex.GetType().Name);
         }
     }
 
@@ -84,11 +93,11 @@ public sealed class ExtendedDrawHooks : ModSystem
                     "Microsoft.Xna.Framework.Graphics.SpriteBatch", "Microsoft.Xna.Framework.Vector2",
                     "Microsoft.Xna.Framework.Vector2", ColorType, "System.Single"))
                 matches.Add(i);
-        if (matches.Count != 1) { Unmatched("Ares", matches.Count); return; }
+        if (matches.Count != 1) { Unmatched(ExtendedDrawTarget.Ares, matches.Count); return; }
         var cursor = new ILCursor(il) { Index = matches[0] + 1 };
         cursor.Emit(OpCodes.Ldarg_0);
         cursor.EmitDelegate<Func<Color, ModProjectile, Color>>(ScaleAres);
-        Mod.Logger.Info("[OTC][EXT] Ares exact color site matched.");
+        Mod.Logger.Info("[OTC][EXT] Ares exact color site matched. status=Matched id=" + ExtendedDrawRegistry.Describe(ExtendedDrawTarget.Ares).Id);
     }
 
     private void EditTesla(ILContext il)
@@ -107,11 +116,11 @@ public sealed class ExtendedDrawHooks : ModSystem
             { draw = i; drawCount++; }
         }
         if (matches.Count != 1 || white != 1 || drawCount != 1 || matches[0] >= draw)
-        { Unmatched("Tesla", matches.Count); return; }
+        { Unmatched(ExtendedDrawTarget.Tesla, matches.Count); return; }
         var cursor = new ILCursor(il) { Index = matches[0] + 1 };
         cursor.Emit(OpCodes.Ldarg_0);
         cursor.EmitDelegate<Func<Color, ModProjectile, Color>>(ScaleTesla);
-        Mod.Logger.Info("[OTC][EXT] Tesla exact color site matched.");
+        Mod.Logger.Info("[OTC][EXT] Tesla exact color site matched. status=Matched id=" + ExtendedDrawRegistry.Describe(ExtendedDrawTarget.Tesla).Id);
     }
 
     private static bool LoadLocal(Instruction i) => i.OpCode == OpCodes.Ldloc ||
@@ -131,63 +140,120 @@ public sealed class ExtendedDrawHooks : ModSystem
                 Call(body[i + 8], "Microsoft.Xna.Framework.MathHelper", "Lerp", "System.Single",
                     "System.Single", "System.Single", "System.Single"))
                 matches.Add(i + 8);
-        if (matches.Count != 1) { Unmatched("Inferno", matches.Count); return; }
+        if (matches.Count != 1) { Unmatched(ExtendedDrawTarget.Inferno, matches.Count); return; }
         // Only scale vanilla's interpolated alpha; do not wrap the method.
         var cursor = new ILCursor(il) { Index = matches[0] + 1 };
         cursor.EmitDelegate<Func<float, float>>(ScaleInferno);
-        Mod.Logger.Info("[OTC][EXT] Inferno exact alpha site matched.");
+        Mod.Logger.Info("[OTC][EXT] Inferno exact alpha site matched. status=Matched id=" + ExtendedDrawRegistry.Describe(ExtendedDrawTarget.Inferno).Id);
     }
 
-    private void Unmatched(string name, int count) =>
-        Mod.Logger.Warn("[OTC][EXT] " + name + " unexpected IL (matches=" + count + "); original drawing retained.");
+    private void Unavailable(ExtendedDrawTarget target, string detail) =>
+        Mod.Logger.Warn("[OTC][EXT] " + target + " status=Unsupported id=" +
+            ExtendedDrawRegistry.Describe(target).Id + " " + detail + "; original drawing retained.");
 
-    private static bool Protected(ModProjectile projectile, OpacityConfig config)
+    private void Unmatched(ExtendedDrawTarget target, int count) =>
+        Unavailable(target, "unexpected IL (matches=" + count + ")");
+
+    private static string Protection(ModProjectile projectile, OpacityConfig config)
     {
         var p = projectile?.Projectile;
         if (p == null || !p.active || p.hostile || !p.friendly ||
-            p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount) return true;
+            p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount) return "Protected";
         OpacityRuleCache.PrepareProjectiles(config);
-        return OpacityRuleCache.IsExcludedProjectile(p.type);
+        return OpacityRuleCache.IsExcludedProjectile(p.type) ? "Excluded" : null;
     }
 
     private Color ScaleAres(Color original, ModProjectile projectile) =>
-        ScaleProjectile(original, projectile, true);
+        ScaleProjectile(original, projectile, ExtendedDrawTarget.Ares);
 
     private Color ScaleTesla(Color original, ModProjectile projectile) =>
-        ScaleProjectile(original, projectile, false);
+        ScaleProjectile(original, projectile, ExtendedDrawTarget.Tesla);
 
-    private Color ScaleProjectile(Color original, ModProjectile projectile, bool ares)
+    private Color ScaleProjectile(Color original, ModProjectile projectile, ExtendedDrawTarget target)
     {
+        if (Main.gameMenu) return original;
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (Main.gameMenu || !config.Enabled || !config.ExperimentalDrawingEnabled) return original;
-        int opacity = ExtendedDrawPolicy.Resolve(config.Enabled, config.ExperimentalDrawingEnabled,
-            Protected(projectile, config), ares ? config.ExperimentalAresOpacity : config.ExperimentalTeslaOpacity);
-        Observe(config, ares ? "Ares" : "Tesla", opacity);
+        if (!config.Enabled) return original;
+        var decision = ExtendedDrawRegistry.Resolve(target, config, Protection(projectile, config));
+        Observe(config, target, decision);
+        int opacity = decision.Opacity;
         return opacity == 100 ? original : opacity == 0 ? Color.Transparent : original * (opacity / 100f);
     }
 
     private float ScaleInferno(float original)
     {
+        if (Main.gameMenu) return original;
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (Main.gameMenu || !config.Enabled || !config.ExperimentalDrawingEnabled) return original;
-        int opacity = ExtendedDrawPolicy.Resolve(config.Enabled, config.ExperimentalDrawingEnabled, false,
-            config.ExperimentalInfernoOpacity);
-        Observe(config, "Inferno", opacity);
-        return ExtendedDrawPolicy.Scale(original, opacity);
+        if (!config.Enabled) return original;
+        var decision = ExtendedDrawRegistry.Resolve(ExtendedDrawTarget.Inferno, config);
+        Observe(config, ExtendedDrawTarget.Inferno, decision);
+        return ExtendedDrawPolicy.Scale(original, decision.Opacity);
     }
 
-    private void Observe(OpacityConfig config, string name, int opacity)
+    private void Observe(OpacityConfig config, ExtendedDrawTarget target, ExtendedDrawDecision decision)
     {
-        if (!config.DebugMode) { samples.Clear(); return; }
+        if (!config.DebugMode) return;
         ulong tick = Main.GameUpdateCount;
-        if (samples.TryGetValue(name, out var last) &&
-            (last.Value == opacity || (tick >= last.Tick && tick - last.Tick < 120))) return;
-        samples[name] = (opacity, tick);
-        Mod.Logger.Info("[OTC][EXT] " + name + " effective=" + opacity + "% (relative; matched draw site)");
+        var key = (target, decision.Reason);
+        if (samples.TryGetValue(key, out var last) &&
+            (last.Value == decision.Opacity || (tick >= last.Tick && tick - last.Tick < 120))) return;
+        samples[key] = (decision.Opacity, tick);
+        Mod.Logger.Info("[OTC][EXT] " + target + " status=Matched id=" + ExtendedDrawRegistry.Describe(target).Id +
+            " decision=" + decision.Reason + " effective=" + decision.Opacity + "% (relative; matched draw site)");
     }
 
-    public override void OnWorldLoad() => samples.Clear();
-    public override void OnWorldUnload() => samples.Clear();
+    // Identity-only investigation: no draw interception, texture matching, or
+    // change to the guardian's gameplay or classification. Inspect only local
+    // active projectiles from the two relevant sources, once per type/world.
+    public override void PostUpdateEverything()
+    {
+        if (Main.dedServ || Main.gameMenu) return;
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (!config.DebugMode)
+        {
+            samples.Clear();
+            guardianTypes.Clear();
+            guardianScanned = false;
+            return;
+        }
+        ulong now = Main.GameUpdateCount;
+        if (guardianScanned && now >= lastGuardianScan && now - lastGuardianScan < 120) return;
+        guardianScanned = true;
+        lastGuardianScan = now;
+        if (guardianTypes.Count >= 64) return;
+        for (int i = 0; i < Main.maxProjectiles && guardianTypes.Count < 64; i++)
+        {
+            var p = Main.projectile[i];
+            if (p == null || !p.active || p.owner != Main.myPlayer ||
+                p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount) continue;
+            bool native = p.type == ProjectileID.StardustGuardian || p.type == ProjectileID.StardustGuardianExplosion;
+            var modProjectile = p.ModProjectile;
+            if (!native && modProjectile?.Mod.Name != "ZenithArmor") continue;
+            if (!guardianTypes.Add(p.type)) continue;
+            string id = native ? (p.type == ProjectileID.StardustGuardian ?
+                "Terraria/StardustGuardian" : "Terraria/StardustGuardianExplosion") : modProjectile.FullName;
+            string classification = "Unavailable";
+            if (p.TryGetGlobalProjectile<OpacityProjectile>(out var global))
+            {
+                int opacity = global.Resolve(p, config, out var category);
+                classification = category + " effective=" + opacity + "%";
+            }
+            Mod.Logger.Info("[OTC][GUARDIAN] candidate=" + id + " type=" + p.type +
+                " minion=" + p.minion + " friendly=" + p.friendly + " hostile=" + p.hostile +
+                " category=" + classification + " (identity only; not final draw)");
+        }
+    }
+
+    private void ResetSamples()
+    {
+        samples.Clear();
+        guardianTypes.Clear();
+        guardianScanned = false;
+        lastGuardianScan = 0;
+    }
+
+    public override void OnWorldLoad() => ResetSamples();
+    public override void OnWorldUnload() => ResetSamples();
     public override void Unload()
     {
         for (int i = hooks.Count - 1; i >= 0; i--)
@@ -197,6 +263,6 @@ public sealed class ExtendedDrawHooks : ModSystem
             catch (Exception ex) { Mod.Logger.Warn("[OTC][EXT] dispose: " + ex.GetType().Name); }
         }
         hooks.Clear();
-        samples.Clear();
+        ResetSamples();
     }
 }

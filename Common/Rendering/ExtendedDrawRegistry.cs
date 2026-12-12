@@ -1,0 +1,66 @@
+using System;
+
+namespace ProjectileEffectOpacity.Common.Rendering;
+
+// Stable source identities, not localized names, projectile indices or textures.
+internal enum ExtendedDrawTarget { Ares, Tesla, Inferno }
+
+internal readonly record struct ExtendedDrawDescriptor(string Id, ExtendedDrawMode DefaultMode);
+internal readonly record struct ExtendedDrawDecision(int Opacity, string Reason);
+
+internal static class ExtendedDrawRegistry
+{
+    internal static ExtendedDrawDescriptor Describe(ExtendedDrawTarget target) => target switch
+    {
+        ExtendedDrawTarget.Ares => new("CalamityMod/ExoskeletonCannon.DrawLimbs.CyanLine", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.Tesla => new("CalamityMod/TeslaAura.PreDraw.Color", ExtendedDrawMode.AccessoryOrbitals),
+        ExtendedDrawTarget.Inferno => new("Terraria/Main.DrawInfernoRings.Alpha", ExtendedDrawMode.AuraEffects),
+        _ => new("Unknown", ExtendedDrawMode.Preserve)
+    };
+
+    internal static ExtendedDrawDecision Resolve(ExtendedDrawTarget target, OpacityConfig c, string protection = null)
+    {
+        if (!c.Enabled) return new(100, "Disabled");
+        if (protection != null) return new(100, protection);
+        var descriptor = Describe(target);
+        if (descriptor.DefaultMode == ExtendedDrawMode.Preserve) return new(100, "Unsupported");
+        var (mode, custom, experimental) = target switch
+        {
+            ExtendedDrawTarget.Ares => (c.AresDrawMode, c.AresDrawOpacity, c.ExperimentalAresOpacity),
+            ExtendedDrawTarget.Tesla => (c.TeslaDrawMode, c.TeslaDrawOpacity, c.ExperimentalTeslaOpacity),
+            ExtendedDrawTarget.Inferno => (c.InfernoDrawMode, c.InfernoDrawOpacity, c.ExperimentalInfernoOpacity),
+            _ => (ExtendedDrawMode.Preserve, 100, 100)
+        };
+        // Explicit preserve and invalid saved modes always win, even in isolation.
+        if (!Enum.IsDefined(mode) || mode == ExtendedDrawMode.Preserve)
+            return new(100, "Preserve");
+        if (c.ExperimentalDrawingEnabled)
+            return new(ExtendedDrawPolicy.Resolve(true, true, false, experimental), "Isolation");
+        if (mode == ExtendedDrawMode.FollowDefault) mode = descriptor.DefaultMode;
+        int basis = mode switch
+        {
+            ExtendedDrawMode.Custom => custom,
+            ExtendedDrawMode.Minions => c.Minions,
+            ExtendedDrawMode.Pets => c.Pets,
+            ExtendedDrawMode.LightPets => c.LightPets,
+            ExtendedDrawMode.OwnProjectiles => c.OwnProjectiles,
+            ExtendedDrawMode.OtherProjectiles => c.OtherProjectiles,
+            ExtendedDrawMode.AccessoryOrbitals => c.AccessoryOrbitals,
+            ExtendedDrawMode.AuraEffects => c.AuraEffects,
+            ExtendedDrawMode.ArmorSetEffects => c.ArmorSetEffects,
+            ExtendedDrawMode.EquipmentAppearance => c.EquipmentAppearance,
+            ExtendedDrawMode.HeadAppearance => c.HeadAppearance,
+            ExtendedDrawMode.BodyAppearance => c.BodyAppearance,
+            ExtendedDrawMode.LegAppearance => c.LegAppearance,
+            ExtendedDrawMode.WingAppearance => c.WingAppearance,
+            ExtendedDrawMode.ShoeAppearance => c.ShoeAppearance,
+            ExtendedDrawMode.WeaponAppearance => c.WeaponAppearance,
+            ExtendedDrawMode.MountAppearance => c.MountAppearance,
+            ExtendedDrawMode.GrapplingHooks => c.GrapplingHooks,
+            _ => 100
+        };
+        // Only the selected basis is scaled; the original custom draw color
+        // has not passed through OTC's existing GetAlpha hook at these sites.
+        return new(c.EffectiveOpacity(basis), mode.ToString());
+    }
+}

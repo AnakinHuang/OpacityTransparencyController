@@ -37,6 +37,110 @@ Configs: {
 		}
 	}
 
+	ExtendedDrawMode: {
+		Tooltip: Choose how to control a supported drawing effect.
+
+		FollowDefault: {
+			Label: Follow default category
+			Tooltip: Follow this effect's default category.
+		}
+
+		Preserve: {
+			Label: Keep original
+			Tooltip: Keep the original drawing, including during isolation tests.
+		}
+
+		Custom: {
+			Label: Independent opacity
+			Tooltip: Use the independent value; global scaling applies.
+		}
+
+		Minions: {
+			Label: Minions and sentries
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		Pets: {
+			Label: Pets
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		LightPets: {
+			Label: Light pets
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		OwnProjectiles: {
+			Label: Own projectiles
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		OtherProjectiles: {
+			Label: Other players' projectiles
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		AccessoryOrbitals: {
+			Label: Accessory orbitals
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		AuraEffects: {
+			Label: Aura effects
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		ArmorSetEffects: {
+			Label: Armor set effects
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		EquipmentAppearance: {
+			Label: Accessory appearance
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		HeadAppearance: {
+			Label: Head armor
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		BodyAppearance: {
+			Label: Body armor
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		LegAppearance: {
+			Label: Leg armor
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		WingAppearance: {
+			Label: Wings
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		ShoeAppearance: {
+			Label: Footwear
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		WeaponAppearance: {
+			Label: Held weapon
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		MountAppearance: {
+			Label: Mounts
+			Tooltip: Follow the effective multiplier of this category.
+		}
+
+		GrapplingHooks: {
+			Label: Grappling hooks
+			Tooltip: Follow the effective multiplier of this category.
+		}
+	}
+
 	PlayerLayerMode: {
 		Tooltip: Choose how to control this drawing layer.
 
@@ -139,7 +243,7 @@ Configs: {
 			WeaponsAndTravel: "[i:24] Weapons, mounts and grappling hooks"
 			ManualClassification: "[i:149] Manual projectile classification"
 			Exclusions: "[i:156] Appearance and projectile exclusions"
-			ExperimentalDrawing: "[i:1344] Experimental drawing (B.1)"
+			ExperimentalDrawing: "[i:1344] Extended drawing (B.2)"
 			StatusDisplay: "[i:395] Status display"
 			Diagnostics: "[i:3123] Debug Mode"
 		}
@@ -600,9 +704,39 @@ Configs: {
 				'''
 		}
 
+		AresDrawMode: {
+			Label: Ares skeleton lines control mode
+			Tooltip: Default: Minions and sentries; preserve the original, choose another category or use an independent value.
+		}
+
+		AresDrawOpacity: {
+			Label: Ares skeleton lines independent opacity (%)
+			Tooltip: Only used in independent mode. Range 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite this value.
+		}
+
+		TeslaDrawMode: {
+			Label: Tesla aura control mode
+			Tooltip: Default: Accessory orbitals; preserve the original, choose another category or use an independent value.
+		}
+
+		TeslaDrawOpacity: {
+			Label: Tesla aura independent opacity (%)
+			Tooltip: Only used in independent mode. Range 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite this value.
+		}
+
+		InfernoDrawMode: {
+			Label: Vanilla inferno ring control mode
+			Tooltip: Default: Aura effects; preserve the original, choose another category or use an independent value.
+		}
+
+		InfernoDrawOpacity: {
+			Label: Vanilla inferno ring independent opacity (%)
+			Tooltip: Only used in independent mode. Range 0–200%, default 100%, step 1%. Global scaling applies; global sync does not overwrite this value.
+		}
+
 		ExperimentalDrawingEnabled: {
-			Label: Enable experimental drawing control
-			Tooltip: Off by default. The three controls below are independent of global sync, scale and drawing mode; values are retained when disabled.
+			Label: Enable B.1 isolation testing
+			Tooltip: Off by default. The three test values below replace normal category multipliers, independently of global sync, global scale and drawing mode. Preserve and exclusions still take priority. Values are retained when disabled.
 		}
 
 		ExperimentalAresOpacity: {

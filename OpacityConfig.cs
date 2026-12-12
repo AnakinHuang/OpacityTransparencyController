@@ -267,8 +267,39 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public List<ProjectileDefinition> ExcludedTypes { get; set; } = new();
 
-    // B.1 independent isolation controls, outside global sync/scale.
+    // B.2 verified drawing policies; B.1 remains an isolation override.
     [Header("ExperimentalDrawing")]
+    [DefaultValue(ExtendedDrawMode.FollowDefault)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public ExtendedDrawMode AresDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int AresDrawOpacity { get; set; } = 100;
+
+    [DefaultValue(ExtendedDrawMode.FollowDefault)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public ExtendedDrawMode TeslaDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int TeslaDrawOpacity { get; set; } = 100;
+
+    [DefaultValue(ExtendedDrawMode.FollowDefault)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public ExtendedDrawMode InfernoDrawMode { get; set; } = ExtendedDrawMode.FollowDefault;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int InfernoDrawOpacity { get; set; } = 100;
+
+    // B.1 independent isolation controls, outside global sync/scale.
     [DefaultValue(false)]
     [BackgroundColor(81, 65, 111, 224)]
     public bool ExperimentalDrawingEnabled { get; set; }
@@ -385,6 +416,30 @@ public sealed class OpacityConfig : ModConfig
         OpacityDiagnostics.SettingsChanged();
         OpacityStatistics.Invalidate();
     }
+}
+
+public enum ExtendedDrawMode
+{
+    FollowDefault,
+    Preserve,
+    Custom,
+    Minions,
+    Pets,
+    LightPets,
+    OwnProjectiles,
+    OtherProjectiles,
+    AccessoryOrbitals,
+    AuraEffects,
+    ArmorSetEffects,
+    EquipmentAppearance,
+    HeadAppearance,
+    BodyAppearance,
+    LegAppearance,
+    WingAppearance,
+    ShoeAppearance,
+    WeaponAppearance,
+    MountAppearance,
+    GrapplingHooks
 }
 
 public enum PlayerLayerMode
