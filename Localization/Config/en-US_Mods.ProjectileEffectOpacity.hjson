@@ -150,102 +150,102 @@ Configs: {
 		}
 
 		Ares: {
-			Label: "Lines: Ares skeleton"
+			Label: Lines: Ares skeleton
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		Tesla: {
-			Label: "Direct: Tesla aura"
+			Label: Direct: Tesla aura
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		Inferno: {
-			Label: "Native: Inferno ring"
+			Label: Native: Inferno ring
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		VoidField: {
-			Label: "Metaball: Quiver of Nihility"
+			Label: Metaball: Quiver of Nihility
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		ProfanedShield: {
-			Label: "Shader: Profaned soul shields"
+			Label: Shader: Profaned soul shields
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		StardustGuardian: {
-			Label: "Native: Stardust Guardian"
+			Label: Native: Stardust Guardian
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		ZenithGuardian: {
-			Label: "Native: Zenith guardian"
+			Label: Native: Zenith guardian
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		EndogenesisGlow: {
-			Label: "Glow: Endogenesis"
+			Label: Glow: Endogenesis
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		NebulaStar: {
-			Label: "Glow: Nebulous Core"
+			Label: Glow: Nebulous Core
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		BlunderBoosterAura: {
-			Label: "Direct: Blunder Booster"
+			Label: Direct: Blunder Booster
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		AmuletEnergy: {
-			Label: "Direct: Sea Spirit Amulet"
+			Label: Direct: Sea Spirit Amulet
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		PlaguePulse: {
-			Label: "Direct: Toxic Heart"
+			Label: Direct: Toxic Heart
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		CosmicViperSummon: {
-			Label: "Glow: Cosmic Viper Engine"
+			Label: Glow: Cosmic Viper Engine
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		BlackHawkSummon: {
-			Label: "Glow: Black Hawk Remote"
+			Label: Glow: Black Hawk Remote
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		GodKiller: {
-			Label: "Glow: God Slayer retaliation"
+			Label: Glow: God Slayer retaliation
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		DiamondOfTheDeepProjectile: {
-			Label: "Direct: Diamond of the Deep"
+			Label: Direct: Diamond of the Deep
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		TransformerAura: {
-			Label: "Direct: Transformer aura"
+			Label: Direct: Transformer aura
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		TransformerBlob: {
-			Label: "Direct: Transformer blobs"
+			Label: Direct: Transformer blobs
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		LiliesOfFinalityAriane: {
-			Label: "Direct: Lilies of Finality (Ariane)"
+			Label: Direct: Lilies of Finality (Ariane)
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 
 		LiliesOfFinalityElster: {
-			Label: "Direct: Lilies of Finality (Elster)"
+			Label: Direct: Lilies of Finality (Elster)
 			Tooltip: Reviewed target; applies only when its drawing entry is supported.
 		}
 	}
