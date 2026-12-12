@@ -139,7 +139,7 @@ Configs: {
 			WeaponsAndTravel: "[i:24] Weapons, mounts and grappling hooks"
 			ManualClassification: "[i:149] Manual projectile classification"
 			Exclusions: "[i:156] Appearance and projectile exclusions"
-			ExperimentalDrawing: "[i:3123] Experimental drawing (B.1)"
+			ExperimentalDrawing: "[i:1344] Experimental drawing (B.1)"
 			StatusDisplay: "[i:395] Status display"
 			Diagnostics: "[i:3123] Debug Mode"
 		}

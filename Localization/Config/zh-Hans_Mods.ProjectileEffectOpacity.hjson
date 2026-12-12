@@ -139,7 +139,7 @@ Configs: {
 			WeaponsAndTravel: "[i:24] 武器、坐骑与钩爪"
 			ManualClassification: "[i:149] 手动弹幕分类"
 			Exclusions: "[i:156] 外观与弹幕排除"
-			ExperimentalDrawing: "[i:3123] 实验性绘制控制（B.1）"
+			ExperimentalDrawing: "[i:1344] 实验性绘制控制（B.1）"
 			StatusDisplay: "[i:395] 状态显示"
 			Diagnostics: "[i:3123] 调试模式"
 		}

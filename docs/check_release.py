@@ -418,7 +418,7 @@ for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "4d823604dc55adc60d6
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
 from native_section_contract import audit_native_sections
 contract_raw = (root / "docs/native_section_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "47d67acd677d7478562d829e75b70b7d373bc0b3", "Canonical native section contract")
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "66076573887185a69c3fc6066b0aab0321cb4f18", "Canonical native section contract")
 errors.extend(audit_native_sections(root, "ProjectileEffectOpacity"))
 # Icon v3 publication assets: exact original bytes, including sibling documentation copies.
 for rel, expected_blob in {
