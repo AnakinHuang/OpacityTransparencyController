@@ -1,0 +1,79 @@
+using System;
+using ProjectileEffectOpacity;
+using ProjectileEffectOpacity.Common.Rendering;
+using Terraria.ModLoader;
+using Terraria.DataStructures;
+
+int passed = 0;
+void Check(string name, bool ok)
+{
+    if (!ok) throw new Exception("FAIL " + name);
+    passed++;
+}
+var c = new OpacityConfig();
+var solar = PlayerDrawLayers.SolarShield;
+var forbidden = PlayerDrawLayers.ForbiddenSetRing;
+var beetle = PlayerDrawLayers.BeetleBuff;
+var other = new PlayerDrawLayer { Name = "Other" };
+var slot = new PlayerDrawLayerSlot { Layer = solar };
+int? Value(PlayerDrawLayer l) => PlayerLayerControl.Resolve(l, c)?.Opacity;
+void Set(params PlayerLayerRule[] rules)
+{
+    c.PlayerLayerRules = new(rules);
+    PlayerLayerControl.Invalidate();
+}
+PlayerLayerRule Rule(string id, PlayerLayerMode mode, int value = 100) =>
+    new() { Layer = id, Mode = mode, Opacity = value };
+
+Check("defaults", c.ArmorSetEffects == 100 && !PlayerLayerControl.NeedsCapture(c));
+Check("native neutral", Value(solar) == 100 && Value(forbidden) == 100 && Value(beetle) == 100);
+Check("unknown untouched", Value(other) == null);
+Check("stable ID", PlayerLayerControl.Id(solar) == "Terraria/SolarShield");
+Check("slot unwrap", PlayerLayerControl.Id(slot) == PlayerLayerControl.Id(solar));
+c.ArmorSetEffects = 20;
+Check("native capture", PlayerLayerControl.NeedsCapture(c) && Value(solar) == 20 && Value(beetle) == 20);
+c.IncludeAttachedDrawLayers = false;
+Check("independent of attached", Value(forbidden) == 20);
+Set(Rule("Terraria/SolarShield", PlayerLayerMode.Custom, 30));
+Check("manual overrides native", Value(solar) == 30);
+Set(Rule("Terraria/SolarShield", PlayerLayerMode.Aura));
+c.AuraEffects = 42;
+Check("follow category", Value(solar) == 42);
+Set(Rule("Terraria/SolarShield", PlayerLayerMode.Custom, 35),
+    Rule("Terraria/SolarShield", PlayerLayerMode.Custom, 75));
+Check("first rule wins", Value(solar) == 35);
+Set(Rule("Terraria/SolarShield", PlayerLayerMode.Custom, 35),
+    Rule("Terraria/SolarShield", PlayerLayerMode.Preserve));
+Check("preserve wins later", Value(solar) == 100);
+Set(Rule("Terraria/SolarShield", PlayerLayerMode.Preserve),
+    Rule("Terraria/SolarShield", PlayerLayerMode.Custom, 35));
+Check("preserve wins earlier", Value(solar) == 100);
+Set(Rule("terraria/SolarShield", PlayerLayerMode.Custom, 0));
+Check("case exact", Value(solar) == 20);
+Set(Rule("Terraria/SolarShield", (PlayerLayerMode)999, 0));
+Check("invalid ignored", Value(solar) == 20);
+Set(Rule("Terraria/Other", PlayerLayerMode.Custom, 50));
+c.ScaleGlobalOpacity = true;
+c.GlobalOpacityScale = 50;
+Check("custom scales", Value(other) == 25);
+c.SyncGlobalOpacity = true;
+c.GlobalOpacity = 80;
+Check("sync not overwrite custom", c.PlayerLayerRules[0].Opacity == 50 && Value(other) == 25);
+Check("sync set multiplier", Value(solar) == 40);
+Set(Rule("Terraria/Other", PlayerLayerMode.Preserve));
+Check("preserve bypasses scaling", Value(other) == 100);
+c.Enabled = false;
+Check("disabled", !PlayerLayerControl.NeedsCapture(c) && Value(other) == null);
+c.Enabled = true;
+c.ScaleGlobalOpacity = false;
+c.SyncGlobalOpacity = false;
+c.ArmorSetEffects = 100;
+Set();
+c.DebugMode = true;
+Check("diagnostic capture", PlayerLayerControl.NeedsCapture(c));
+PlayerDrawLayerLoader.Layers = new[] { solar, beetle, forbidden, solar };
+Check("catalog distinct", PlayerLayerControl.AvailableIds().Length == 3);
+PlayerLayerControl.Clear();
+Check("clear and reprepare", Value(solar) == 100 && Value(other) == null);
+if (passed != 22) throw new Exception($"Unexpected cases {passed}/22");
+Console.WriteLine($"OTC player layer policy: {passed}/22 PASS");

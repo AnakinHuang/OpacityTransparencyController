@@ -43,3 +43,9 @@ Each row contains `ID`, `Section`, `Label`, `Value`, `Tooltip` and `ValueState`,
 旧模组不认识版本查询时可能抛出异常，只在探测版本时捕获并尝试 V1。已声明支持 V2 却返回错误格式时，应拒绝这份结果。合法空数组表示暂无数据。MSL 旧版专用接口保留不可用提示行。MSL、OTC 和 EVS 仍通过 V1 注册，再单独协商状态行版本。LMC 的状态 Buff 打开编辑器，不发布面板行。联动不会改变权限。
 
 V2 shipped with the v4.1.1 series. The [Core Freeze receipt](https://github.com/AnakinHuang/SummonBuffManager/blob/5c032bc99497c95d462da96e9368b3db2d48c607/docs/core_freeze_v4.1.0_20261210.md) describes earlier Joint III-F validation. See the [current release notes](../RELEASE_NOTES.md) for this version.
+
+## v4.3 OTC candidate / OTC 开发版
+
+The A.2 OTC candidate has 44 rows (two additive IDs); the table above is the published v4.2 series baseline. No other provider changes are implied.
+
+A.2 OTC 开发版共有 44 项（新增两个 ID）。上表为已发行版本基线，不代表其他模组已有变动。

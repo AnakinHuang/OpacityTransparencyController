@@ -26,3 +26,9 @@ No new public map surface or per-cell visibility claim. Other map appearance pre
 
 ## Statistics V2 / 统计接口 V2
 The 42 existing V1 rows and all five opacity domain query methods are retained. See [Statistics V2](api_statistics_v2.md). Typed states describe configuration and observed hook/cache readiness, without claiming final GPU alpha or changing the rendering policy. The V2 contract shipped in the v4.1.1 series.
+
+## v4.3 development candidate / 开发分支
+
+The A.2 candidate adds `Armor.ArmorSetEffects` and `Classification.PlayerLayerRules`, for 44 rows. Existing 42 IDs and V1/V2 schemas are unchanged. The catalog above describes the published stable series; match by ID instead of expecting a fixed count.
+
+A.2 开发版新增套装特效倍率和绘制层规则数量，共 44 项，原有 42 个 ID 与接口格式不变。上方为已发行版本记录；请按 ID 读取，不依赖固定行数。

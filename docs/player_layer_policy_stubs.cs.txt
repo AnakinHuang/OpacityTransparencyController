@@ -1,0 +1,45 @@
+using System;
+using System.Collections.Generic;
+namespace Terraria { }
+namespace Terraria.ModLoader
+{
+    public class Mod { public string Name { get; set; } = "Test"; public TestLogger Logger { get; } = new(); }
+    public sealed class TestLogger { public void Info(string value) { } }
+    public abstract class ModSystem
+    {
+        public virtual void OnWorldLoad() { }
+        public virtual void OnWorldUnload() { }
+        public virtual void Unload() { }
+    }
+    public class PlayerDrawLayer
+    {
+        public string Name { get; set; }
+        public Mod Mod { get; set; }
+    }
+    public sealed class PlayerDrawLayerSlot : PlayerDrawLayer
+    {
+        public PlayerDrawLayer Layer { get; set; }
+    }
+    public static class PlayerDrawLayerLoader
+    {
+        public static IReadOnlyList<PlayerDrawLayer> Layers { get; set; } = Array.Empty<PlayerDrawLayer>();
+    }
+    public static class ModContent
+    {
+        public static T GetInstance<T>() where T : new() => new T();
+    }
+}
+namespace Terraria.DataStructures
+{
+    using Terraria.ModLoader;
+    public static class PlayerDrawLayers
+    {
+        public static readonly PlayerDrawLayer SolarShield = new() { Name = "SolarShield" };
+        public static readonly PlayerDrawLayer ForbiddenSetRing = new() { Name = "ForbiddenSetRing" };
+        public static readonly PlayerDrawLayer BeetleBuff = new() { Name = "BeetleBuff" };
+    }
+}
+namespace ProjectileEffectOpacity
+{
+    public sealed class ProjectileEffectOpacity : Terraria.ModLoader.Mod { }
+}

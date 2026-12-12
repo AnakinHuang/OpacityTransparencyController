@@ -7,3 +7,9 @@ Right-click the Status Buff to open OTC statistics. When SBM handles the icon, t
 Register the panel through V1 at preferred index 3. During setup, check `GetStatusBuffRowsApiVersionV2` and publish typed rows if supported. The V1 registration still works with older providers. See [Statistics V2](api_statistics_v2.md) and the [release notes](../RELEASE_NOTES.md). Earlier test results below apply to the builds named there.
 
 Same policy and Panel Mode as accepted MSL, pin index 3. Default-on ShowStatusBuff independent of render master, exact root small icon, real local ModBuff, no save/time/gameplay, inherited native drawing, native right-click toggles independent Statistics with input guard. Native quiet AddBuff 180, refresh <=60, retry 30; last free slot allowed, existing full retained, exact native array bounds, remove own on death/disable. No direct array writes or new network protocol (native sync remains possible). Native overflow remains possible. Debug membership evidence at most once per 120 ticks, not per-cell draw proof. Load-scoped optional registration; publish 42 rows only on actual SBM open demand at first observation and six ticks, opt out/unregister on rejected or throwing publish, native fallback/independent keys. EN/ZH full name, seven compact facts: enabled, separate player/projectile effective policy, minions, own/other friendly, hostile. Requested percentages include scaling. Gold labels, provider-accent values and neutral native action hint; no self footer or admission marker. No expanded rows or rule preparation on hover. The initial implementation changed no SBM/MSL/LMC source. Historical target acceptance is recorded in the joint evidence.
+
+## v4.3 candidate / 开发版
+
+A.2 extends OTC Statistics to 44 rows; all 42 existing rows, publish lifecycle, native/SBM actions and seven hover facts remain unchanged. The above is the stable baseline.
+
+A.2 开发版统计增加至 44 项，原有 42 项、发布生命周期、右键行为及七项悬停信息不变。

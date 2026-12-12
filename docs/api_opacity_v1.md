@@ -28,3 +28,9 @@ Category identifiers: Minions, Pets, LightPets, OwnProjectiles, OtherProjectiles
 All five percentage-query paths include the current global scaling policy: synchronization writes saved bases; scaling multiplies the base, rounds half up and clamps to 0-200, without modifying it. Disabled master and applicable entity exclusions remain neutral 100. A category query still does not include entity-specific exclusions. This is the effective requested percentage, not the saved unscaled value. No new V1 signatures or negotiation requirements.
 
 The experimental Force opacity drawing mode (`DrawingMode = Absolute`) changes OTC's own recognized final draw paths only. The legacy boolean fields migrate to a single mode; the public percentage query contract is unchanged. / 强制透明度模式只影响 OTC 自身识别的绘制路径，旧布尔设置迁移为单一模式，公开百分比查询接口不变。 API v1 still returns requested percentages, not GPU alpha or a promise of absolute replacement. Consumers using their own drawing code remain responsible for its blend/shader behavior. At 100% force mode may change identified draw colors; ordinary relative mode remains neutral. Exclusions still return 100; do not use that result as an instruction to override another renderer's alpha.
+
+## v4.3 development candidate / 开发分支
+
+`GetCategoryOpacityV1` additionally accepts `ArmorSetEffects`. This reports the requested effective category multiplier, not final opacity of any specific layer. Existing queries are unchanged.
+
+A.2 开发版增加 `ArmorSetEffects` 分类查询，返回套装特效有效倍率，不代表某一绘制层最终画面透明度。原有接口不变。
