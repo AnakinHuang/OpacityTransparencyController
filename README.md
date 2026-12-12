@@ -30,7 +30,7 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 
 ### ✨ Features
 
-- **18 opacity settings** - Adjust projectiles, armor and vanity gear, accessories, wings, footwear, held weapons, mounts and grappling hooks separately. Each slider goes from 0 to 200% in steps of 1% and starts at 100%.
+- **18 opacity settings** - Adjust projectiles, armor and vanity gear, armor set effects, accessories, wings, footwear, held weapons, mounts and grappling hooks separately. Each slider goes from 0 to 200% in steps of 1% and starts at 100%.
 - **Global controls** - Sync writes the same value to all 18 sliders and your invisible map portrait, within their individual limits. Scaling keeps the values you saved. A separate switch turns the visual adjustments on or off.
 - **Map portrait** - See yourself on the map while invisible on supported versions. Choose outline colors, add a pulse or change how your portrait looks when you're visible.
 - **Exceptions** - Use four lists to classify projectiles manually. Exclude equipment, weapons, mounts or projectiles. You can include attached effects and preview animations where available.
@@ -83,7 +83,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ### ✨ 主要功能
 
-- **18 项不透明度设置** - 弹幕、盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪可以分开调。每项范围 0-200%，每次调 1%，默认 100%。
+- **18 项不透明度设置** - 弹幕、盔甲与时装、套装特效、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪可以分开调。每项范围 0-200%，每次调 1%，默认 100%。
 - **全局调整** - 同步会一起改写 18 项设置和隐身地图头像的不透明度，各项仍受自身范围限制。全局倍率保留各项原值。外观调整另有总开关。
 - **地图头像** - 支持的版本里，隐身时也能在地图上找到自己。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
 - **分类和排除** - 有四份列表可以手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。

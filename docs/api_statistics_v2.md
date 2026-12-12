@@ -44,7 +44,7 @@ Each row contains `ID`, `Section`, `Label`, `Value`, `Tooltip` and `ValueState`,
 
 V2 shipped with the v4.1.1 series. The [Core Freeze receipt](https://github.com/AnakinHuang/SummonBuffManager/blob/5c032bc99497c95d462da96e9368b3db2d48c607/docs/core_freeze_v4.1.0_20261210.md) describes earlier Joint III-F validation. See the [current release notes](../RELEASE_NOTES.md) for this version.
 
-## v4.3 OTC candidate / OTC 开发版
+## v4.3.0 additions / 本版新增
 
 OTC v4.3.0 has 44 rows (two additive IDs); the other providers remain at their v4.2 series versions. No other provider changes are implied.
 

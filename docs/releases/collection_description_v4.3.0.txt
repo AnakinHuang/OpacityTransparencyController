@@ -1,0 +1,70 @@
+[h1]Anakin's QoL Collection[/h1]
+[b]Your game. Your control.[/b]
+[i]Five standalone Terraria mods. Pick the ones you want.[/i]
+
+Terraria / tModLoader 1.4.4 Stable / English / 简体中文
+
+[h2]💡 About the Collection[/h2]
+I made MSL when one tap sent me halfway across the arena. I wanted to keep my gear and slow down. Four more mods followed. All five have been tested with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url].
+
+[h2]🧩 The Five Mods[/h2]
+[list]
+[*][b]Movement Speed Limiter (MSL)[/b] - Keep your gear and dial back your speed. Adjust running, jumping and flight separately or together. Check the results in the stats window. Install on both client and server.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+[*][b]Live Mod Config (LMC)[/b] - Spend less time in menus. Search across mods, star settings you change often and try them out while you play. Client-only.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+[*][b]Opacity & Transparency Controller (OTC)[/b] - Fade your minions and projectiles so you can see the boss. Leave enemy attacks alone and make exceptions for effects you want to keep. Includes 20 supported special drawing targets. Client-only.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Right-click SBM's Status Buff to toggle HUD grouping. Install on both client and server.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Hide your helmet without losing its defense. You can also let vanity gear grant bonuses if the server allows it. Extra effects are off by default. Install on both client and server.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[/list]
+
+[h2]✨ Better Together[/h2]
+Use LMC to adjust OTC while you play. Right-click the MSL, OTC or EVS Status Buff to see stats in SBM. Right-click LMC to open its editor or SBM to toggle HUD grouping. All five have bilingual interfaces. Available data depends on your setup.
+
+[h2]🛠️ Stability & Compatibility[/h2]
+LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. The server controls gameplay settings. SBM starts with automatic grouping and experimental exact capacity on. Back up characters and worlds before lowering the limit. Reload after changes and match active limits on all clients and the server. Read the warnings before trying experimental options.
+
+[hr][/hr]
+[h1]🇨🇳 Anakin's QoL Collection / Anakin的自制模组合集[/h1]
+[b]你的游戏，由你掌控。[/b]
+[i]五个模组都能单独用，挑喜欢的装就好。[/i]
+
+适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
+
+[h2]💡 关于合集[/h2]
+灾厄玩到后期，一按方向键就冲出去老远。我舍不得换装备，就做了移动速度限制器。后来又做了四个。五个模组都搭配 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 测过。
+
+[h2]🧩 五个模组[/h2]
+[list]
+[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。跑、跳、飞可以分开调，也能一起调。调完打开统计窗口就能看数值。联机时客户端和服务端都要装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+[*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。可以跨模组搜索设置，把常调的几项收藏起来，边玩边试。只需自己安装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+[*][b]透明度控制器 (OTC)[/b] - 别让你的召唤物把 Boss 挡住了。可以单独调淡召唤物和自己的弹幕，保留敌方弹幕的原样，也能把想看清的特效加入排除名单，支持 20 个特殊绘制目标。只需自己安装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+[*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。右键 SBM 状态 Buff 开关 HUD 整理。联机时客户端和服务端都要装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+[*][b]装备与时装切换器 (EVS)[/b] - 隐藏头盔也能保留防御。服务端允许时，还可以让时装栏里的装备提供属性和套装奖励。额外效果默认关闭。联机时客户端和服务端都要装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[/list]
+
+[h2]✨ 可选联动[/h2]
+装了 LMC 和 OTC，就能一边看着召唤物，一边调它们的不透明度。装了 SBM，右键 MSL、OTC 或 EVS 的状态 Buff 就能看统计。右键 LMC 状态 Buff 打开实时配置，右键 SBM 状态 Buff 开关 HUD 整理。五个模组都有中英双语界面。能看到哪些数据，取决于游戏和已加载的模组。
+
+[h2]🛠️ 稳定性与兼容性[/h2]
+LMC 和 OTC 只需自己装。MSL、SBM 和 EVS 要和服务端装同一版本，玩法设置由服务端决定。SBM 默认自动整理 Buff 栏并开启实验性强制容量。调低上限前请备份角色和世界。改完重载，确认联机双方实际容量一致。试用实验性功能前请先看风险提示。
+
+[hr][/hr]
+🧩 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md]Artwork / 美术[/url]
+
+[h2]💬 Feedback & Credits / 反馈与致谢[/h2]
+Bugs or ideas? See each GitHub repo for feedback, source, licenses, credits and docs. / 遇到 Bug 或有新点子？欢迎反馈。源码、协议、致谢及文档见各模组 GitHub 仓库。
+
+Thanks to the Terraria and tModLoader communities, the authors whose work inspired these tools, and everyone who helps test them.
+感谢泰拉瑞亚和 tModLoader 社区、给我灵感的模组作者和帮忙测试的玩家。
+
+[b]Made for players who want to enjoy Terraria at their own pace.[/b]
+[b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]

@@ -547,7 +547,7 @@ require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.Populat
         '"Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"' in lifecycle_runner and
         "Newtonsoft.Json.dll" in lifecycle_runner and bool(read("docs/config_lifecycle_stubs.cs.txt")),
         "Actual config scalar lifecycle fixture, separate from native target acceptance")
-require("42 rows" in read("docs/api_public_v1.md") and "publish 42 rows" in read("docs/status_buff_consumer.md") and
+require("44 rows" in read("docs/api_public_v1.md") and "publish 44 rows" in read("docs/status_buff_consumer.md") and
         "All five percentage-query paths" in read("docs/api_opacity_v1.md"), "Current V1 documentation")
 require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
 require("ReadOnlyStatisticsLayout.GroupRows" in read("Common/UI/OpacityStatisticsUIState.cs") and "ReadOnlyStatisticsLayout.Section" in read("Common/UI/OpacityStatisticsUIState.cs") and "Height.Set(64, 0)" in stat_row, "F.2 full read-only layout")
@@ -598,8 +598,6 @@ from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "c00a987c2981699f4ed5dd39936993071e105861", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
-for error in errors:
-    print("ERROR:", error)
 # v4.3.0: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
 special_guide = read("docs/special_drawing_compatibility.md")
@@ -607,6 +605,8 @@ registry_ids = re.findall(r'ExtendedDrawTarget\.\w+ => new\("([^"]+)", ExtendedD
 require(len(registry_ids) == 20 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
         "Public special drawing list matches all 20 registry IDs")
 
+for error in errors:
+    print("ERROR:", error)
 if errors:
     raise SystemExit(1)
 print("Static checks passed; compilation, visual review and package inspection remain separate.")
