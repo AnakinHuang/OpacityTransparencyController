@@ -33,6 +33,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
     private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> attached;
     private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> extendedAttached;
     private List<DrawData> capturedList;
+    private Dictionary<int, (Texture2D Texture, PlayerDrawLayer Layer)> layerRecords;
+    private List<DrawData> layerList;
 
     public override ModPlayer Clone(Player newEntity)
     {
@@ -42,11 +44,15 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         clone.attached = null;
         clone.extendedAttached = null;
         clone.capturedList = null;
+        clone.layerRecords = null;
+        clone.layerList = null;
         return clone;
     }
 
     public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
     {
+        layerRecords?.Clear();
+        layerList = null;
         attached?.Clear();
         extendedAttached?.Clear();
         capturedList = null;
@@ -85,6 +91,21 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                 extendedAttached.TryAdd(i, (data[i].texture, kind));
     }
 
+    internal void RecordLayer(List<DrawData> data, int start, PlayerDrawLayer layer)
+    {
+        if (data == null || start < 0 || start >= data.Count)
+            return;
+        layerRecords ??= new();
+        if (!ReferenceEquals(layerList, data))
+        {
+            layerRecords.Clear();
+            layerList = data;
+        }
+        for (int i = start; i < data.Count; i++)
+            if (data[i].texture != null)
+                layerRecords.TryAdd(i, (data[i].texture, layer));
+    }
+
     public override void TransformDrawData(ref PlayerDrawSet drawInfo)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
@@ -105,6 +126,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             attached?.Clear();
             extendedAttached?.Clear();
             capturedList = null;
+            layerRecords?.Clear();
+            layerList = null;
         }
     }
 
@@ -113,7 +136,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null ||
             InvisiblePortraitSystem.IsCapture(ref drawInfo))
             return;
-        if (!forceAbsolute && config.EffectiveOpacity(config.EquipmentAppearance) == 100 && config.EffectiveOpacity(config.HeadAppearance) == 100 &&
+        if (!forceAbsolute && !PlayerLayerControl.NeedsCapture(config) && config.EffectiveOpacity(config.EquipmentAppearance) == 100 && config.EffectiveOpacity(config.HeadAppearance) == 100 &&
             config.EffectiveOpacity(config.BodyAppearance) == 100 && config.EffectiveOpacity(config.LegAppearance) == 100 &&
             config.EffectiveOpacity(config.WeaponAppearance) == 100 && config.EffectiveOpacity(config.MountAppearance) == 100 &&
             config.EffectiveOpacity(config.WingAppearance) == 100 && config.EffectiveOpacity(config.ShoeAppearance) == 100)
@@ -201,6 +224,42 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             DrawData entry = data[i];
             if (entry.texture == null)
                 continue;
+            // Existing texture exclusions always win. Explicit layer rules
+            // precede ordinary classification; each record is changed once.
+            if (ReferenceEquals(layerList, data) && layerRecords != null &&
+                layerRecords.TryGetValue(i, out var layerRecord) &&
+                ReferenceEquals(layerRecord.Texture, entry.texture))
+            {
+                var decision = PlayerLayerControl.Resolve(layerRecord.Layer, config);
+                bool protectedTexture = preserved.Contains(entry.texture);
+                if (config.DebugMode && ReferenceEquals(player, Main.LocalPlayer) && drawInfo.shadow == 0f)
+                    PlayerLayerControl.Observe(layerRecord.Layer, protectedTexture ? "EquipmentExcluded" :
+                        decision.HasValue ? decision.Value.Reason : "NativeOrAttached");
+                if (protectedTexture || decision.HasValue)
+                {
+                    if (protectedTexture || decision.Value.Opacity == 100)
+                    {
+                        if (protectedTexture || decision.Value.Reason == "Preserve") excluded++;
+                        continue;
+                    }
+                    int layerOpacity = decision.Value.Opacity;
+                    if (forceAbsolute)
+                    {
+                        entry.color = AbsoluteOpacity.Replace(entry.color, layerOpacity);
+                        entry.shader = 0;
+                    }
+                    else if (layerOpacity == 0)
+                    {
+                        entry.color = Color.Transparent;
+                        entry.shader = 0;
+                    }
+                    else
+                        entry.color *= layerOpacity / 100f;
+                    data[i] = entry;
+                    adjusted++;
+                    continue;
+                }
+            }
             bool known = textures.TryGetValue(entry.texture, out var kind);
             if (useAttached && attached != null && attached.TryGetValue(i, out var origin) &&
                 ReferenceEquals(origin.Texture, entry.texture))

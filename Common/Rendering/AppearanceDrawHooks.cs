@@ -67,6 +67,25 @@ public sealed class AppearanceDrawHooks : ModSystem
 
     private static void CaptureLayer(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info)
     {
+        // Track every nested layer while needed, including unclassified children.
+        // A parent must not claim records already attributed to a child.
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (Main.gameMenu || info.headOnlyRender || info.drawPlayer == null ||
+            !layer.Visible || !PlayerLayerControl.NeedsCapture(config) ||
+            !info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var player))
+        {
+            CaptureLayerCore(orig, layer, ref info);
+            return;
+        }
+        var data = info.DrawDataCache;
+        int start = data?.Count ?? 0;
+        CaptureLayerCore(orig, layer, ref info);
+        if (ReferenceEquals(data, info.DrawDataCache))
+            player.RecordLayer(data, start, layer);
+    }
+
+    private static void CaptureLayerCore(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info)
+    {
         bool wings = ReferenceEquals(layer, PlayerDrawLayers.Wings);
         bool held = ReferenceEquals(layer, PlayerDrawLayers.HeldItem);
         bool mount = ReferenceEquals(layer, PlayerDrawLayers.MountBack) ||
@@ -150,6 +169,7 @@ public sealed class AppearanceDrawHooks : ModSystem
     public override void Unload()
     {
         ExtendedAppearanceLayers.Clear();
+        PlayerLayerControl.Clear();
         FinalPlayerAvailable = FinalProjectileAvailable = false;
         finalProjectileHook?.Dispose();
         finalPlayerHook?.Dispose();

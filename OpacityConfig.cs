@@ -251,6 +251,9 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public List<ProjectileDefinition> GrapplingHookTypes { get; set; } = new();
 
+    [BackgroundColor(81, 65, 111, 224)]
+    public List<PlayerLayerRule> PlayerLayerRules { get; set; } = new();
+
     [Header("Exclusions")]
     [BackgroundColor(81, 65, 111, 224)]
     public List<ItemDefinition> ExcludedEquipment { get; set; } = new();
@@ -354,7 +357,30 @@ public sealed class OpacityConfig : ModConfig
     public override void OnChanged()
     {
         OpacityRuleCache.Invalidate();
+        PlayerLayerControl.Invalidate();
         OpacityDiagnostics.SettingsChanged();
         OpacityStatistics.Invalidate();
     }
+}
+
+public enum PlayerLayerMode
+{
+    Preserve, Custom, ArmorSet, Accessories, Aura, Orbitals,
+    Head, Body, Legs, Wings, Shoes, Weapon, Mount
+}
+
+public sealed class PlayerLayerRule
+{
+    [DefaultValue("")]
+    [CustomModConfigItem(typeof(PlayerLayerPicker))]
+    public string Layer { get; set; } = "";
+
+    [DefaultValue(PlayerLayerMode.Preserve)]
+    public PlayerLayerMode Mode { get; set; } = PlayerLayerMode.Preserve;
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [SliderColor(189, 163, 245)]
+    public int Opacity { get; set; } = 100;
+
+    public override string ToString() => string.IsNullOrEmpty(Layer) ? "-" : Layer;
 }
