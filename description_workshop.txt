@@ -12,16 +12,16 @@ In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo'
 [*][b]17 separate sliders[/b] cover minions and sentries, pets, light pets, your friendly projectiles, other players' friendly projectiles, orbitals, auras and shields, hostile projectiles, three armor and vanity slots, accessories, wings, footwear, held weapons, mounts and hooks.
 [*][b]Set each value[/b] from 0 to 200% in 1% steps or type a number. The default is 100%. Sync and scaling include the invisible map portrait within its own limits.
 [*][b]Find yourself on the map[/b] while invisible. On supported versions this is on by default. Customize outlines, add a pulse or override your visible portrait separately.
-[*][b]Make exceptions.[/b] Use four lists to classify projectiles manually. Exclude specific projectiles, equipment, weapons or mounts. Some effects follow the item, and some previews are animated.
+[*][b]Make exceptions.[/b] Sort projectiles with four lists. Exclude projectiles, gear, weapons or mounts. Some effects follow the item. Some previews are animated.
 [*][b]Choose a mode.[/b] Start with Normal (default), or try Final relative or the experimental Force opacity mode.
 [*][b]View 42 stats[/b] in a separate window. The Status Buff is on by default. LMC and SBM are optional.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Open Mod Configuration -> Opacity settings. In Normal mode, try setting minions to 50% and leaving enemy shots at 100%. At 0%, supported effects disappear. Above 100%, colors can brighten until they saturate. Sync overwrites individual settings. Scaling keeps them. Turn it on to edit the multiplier. Right-click the Status Buff for stats. The map and buff have separate switches.
+In Mod Configuration -> Opacity settings, try Normal with minions at 50% and enemy shots at 100%. At 0%, supported effects disappear. Above 100%, colors can brighten until they saturate. Sync overwrites individual settings. Scaling keeps them. Turn it on to edit the multiplier. Right-click the Status Buff for stats. The map and buff have separate switches.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only; no dependencies. Damage, AI, hitboxes, buffs and light stay unchanged. Custom particles, shaders or layers may remain visible. Exclusions win. Stats show settings and support, not final pixels.
+Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the same. Some custom effects can stay visible. Exclusions take priority. Stats show settings, not measured opacity.
 [b]Performance warning.[/b] Final relative and the invisible portrait pulse can lower your frame rate.
 [b]Use at your own risk.[/b] Force opacity may override transparency even at 100%, bypass some dyes or break glows, fades and invisibility. OTC falls back to relative mode if it can't apply the final pass. Map changes affect only your own portrait on your screen. Unsupported builds keep the original map.
 
@@ -33,25 +33,25 @@ Client-only; no dependencies. Damage, AI, hitboxes, buffs and light stay unchang
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-打 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls（魂灵）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 时，召唤物挡住 Boss？把它们调淡，敌方弹幕和伤害不变。
+打 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 时，召唤物挡住 Boss？把它们调淡，敌方弹幕和伤害不变。
 
 [h2]✨ 主要功能[/h2]
 [list]
 [*][b]17 项可以分开调[/b]，包括召唤物和哨兵、普通宠物、光照宠物、自己和其他玩家各自的友方弹幕、饰品环绕物、光环和护盾、敌方弹幕、头胸腿三处盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。
-[*][b]每项可调到 0-200%[/b]，默认 100%，每次调 1%，也可以直接输入。隐身地图头像会跟着全局同步和整体倍率一起调，仍受自身范围限制。
+[*][b]每项可调到 0-200%[/b]，默认 100%，每次调 1%，也可以直接输入。同步和全局倍率也影响隐身头像，但不会超出头像的范围。
 [*][b]隐身时也能在地图上找到自己。[/b]支持的版本默认开启。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
-[*][b]想保留原样的就加进排除名单。[/b]可以排除装备、武器、坐骑和弹幕，用四份列表手动给弹幕分类。部分附带特效也能跟着调，部分图标支持动画预览。
+[*][b]想保留原样？[/b]可以排除装备、武器、坐骑和弹幕，用四份列表手动给弹幕分类。部分附带特效也能跟着调，部分图标支持动画预览。
 [*][b]三种绘制模式[/b]可选，默认用普通模式，另有最终绘制和实验性的强制透明度。
 [*][b]独立窗口可查看 42 项统计。[/b]状态 Buff 默认开启，LMC 和 SBM 都是可选联动。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-在模组配置里打开「不透明度设置」。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。全局同步会改写各项数值，整体倍率保留原值，开启后才能调。右键状态 Buff 查看统计。地图头像和状态 Buff 都有独立开关。
+在模组配置里打开「不透明度设置」。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。0% 隐藏支持的特效，超过 100% 会增强颜色，直到饱和。全局同步会改写各项数值，全局倍率保留原值，开启后才能调。右键状态 Buff 查看统计。地图头像和状态 Buff 都有独立开关。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-只需自己安装，无需其他前置模组。伤害、AI、碰撞判定、Buff 和照明都不变。部分粒子、着色器和自定义特效可能依然可见。排除名单优先。统计显示的是设置值和支持情况，实际画面可能有差别。
+只需自己装，无前置。伤害、AI、碰撞判定、Buff 和照明都不变。部分粒子、着色器和自定义特效可能依然可见。排除名单优先。统计显示的是设置值和支持情况，实际画面可能有差别。
 [b]性能提醒。[/b]最终绘制和隐身头像的呼吸效果可能降低帧率。
-[b]开启前请注意风险。[/b]强制透明度即使设为 100%，也可能覆盖原有透明度、跳过部分染料，影响发光、渐变或隐身效果。无法在最终绘制时应用就会退回相对倍率。只会改变你在自己地图上看到的角色头像，版本不支持时保持原样。
+[b]开启前请注意风险。[/b]强制透明度即使设为 100%，也可能覆盖原有透明度、跳过部分染料，影响发光、渐变或隐身效果。无法在最终绘制时应用就会退回相对倍率。地图上的头像改动仅自己可见，不支持时保持原样。
 
 [hr][/hr]
 [h2]💬 Project Links / 项目链接[/h2]
@@ -64,12 +64,12 @@ Client-only; no dependencies. Damage, AI, hitboxes, buffs and light stay unchang
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 完整合集[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] / [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 
-Integrations are optional. / 联动功能按需使用。
+Each works on its own. / 都能单独使用。
 
 Thanks to tModLoader and Fargo Team ([url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url]) for inspiration and MIT-licensed rendering.
 感谢 tModLoader 社区与 Fargo Team 带来的启发及 MIT 开源渲染实现。

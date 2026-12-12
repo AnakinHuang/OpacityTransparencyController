@@ -26,7 +26,7 @@
 
 ### 💡 Why I made this mod
 
-Late in mods like [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), it can be hard to see the boss behind your own minions. I wanted to turn them down and leave incoming attacks easy to see. With OTC you can fade one group of effects, keep another at full strength and make exceptions for individual items or projectiles.
+By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) or [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), it can be hard to see the boss behind your own minions. I wanted to turn them down and leave incoming attacks easy to see. With OTC you can fade one group of effects, keep another at full strength and make exceptions for individual items or projectiles.
 
 ### ✨ Features
 
@@ -77,12 +77,12 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ### 💡 开发初衷
 
-打 [Fargo's Souls（魂灵）](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) 和 [Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 这类模组后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。OTC 允许你按类别分开调，也能让指定物品或弹幕保持原样。
+打 [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)、[Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 这类模组后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。OTC 允许你按类别分开调，也能让指定物品或弹幕保持原样。
 
 ### ✨ 主要功能
 
 - **17 项不透明度设置** - 弹幕、盔甲与时装、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪可以分开调。每项范围 0-200%，每次调 1%，默认 100%。
-- **全局调整** - 同步会一起改写 17 项设置和隐身地图头像的不透明度，各项仍受自身范围限制。整体倍率保留各项原值。外观调整另有总开关。
+- **全局调整** - 同步会一起改写 17 项设置和隐身地图头像的不透明度，各项仍受自身范围限制。全局倍率保留各项原值。外观调整另有总开关。
 - **地图头像** - 支持的版本里，隐身时也能在地图上找到自己。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
 - **分类和排除** - 有四份列表可以手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。
 - **三种绘制模式** - 默认使用普通模式。最终绘制可能降低帧率，强制透明度仍是实验性功能。
@@ -98,7 +98,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 | 不透明度控制总开关 | 开启 | 仅控制绘制调整；地图头像及状态 Buff 拥有独立开关 |
 | 17 项绘制分类 | 100% | 0-200%，步长 1% |
 | 全局同步调整 | 关闭，100% | 同时修改 18 项数值，各项仍受自身范围限制。单独改一项会退出同步 |
-| 整体倍率缩放 | 关闭，100% | 0-200%，每次调 1%。开启后才能改，各项原值保留 |
+| 全局倍率缩放 | 关闭，100% | 0-200%，每次调 1%。开启后才能改，各项原值保留 |
 | 隐身地图头像 | 开启；本体 55% | 20-100%，步长 1%；描边开启，内描边 #BDA3F5，呼吸效果关闭 |
 | 非隐身地图头像覆盖 | 关闭 | 全不透明头像，黑色外描边及 #FFFFFF 内描边，独立于隐身设置 |
 | 附属绘制层控制 | 开启 | 包含受支持的翅膀、手持物品及坐骑子绘制层 |

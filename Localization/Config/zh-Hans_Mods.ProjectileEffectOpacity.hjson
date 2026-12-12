@@ -546,8 +546,8 @@ Statistics: {
 	Unlock: 解锁
 	Configured: 配置值
 	FinalLabel: 优先应用最终倍率
-	SyncTip: 同步直接修改各项基准值；关闭后保留最后同步的值。
-	ScaleTip: 缩放仅改变有效倍率，基准值保持不变。
+	SyncTip: 同步会一起改动各项数值。关闭后保留最后一次同步的结果。
+	ScaleTip: 全局倍率会改变实际不透明度，各项滑块的原值会保留。
 	MapOpacityTip: 隐身头像请求的本体不透明度；不受绘制倍率总开关影响，呼吸与描边另行设置。
 	AbsoluteLabel: 强制绝对不透明度
 	AttachedAvailable: 附属绘制层 Hook 可用
@@ -562,14 +562,14 @@ Statistics: {
 	FinalRelative: 最终相对倍率
 	IgnoredProjectiles: 忽略的弹幕定义
 	IgnoredEquipment: 忽略的物品定义
-	EnabledTip: 总开关。禁用时各类别返回中性倍率。
+	EnabledTip: 关闭后各项外观都按 100% 显示，保留你设好的数值。
 	DebugTip: 可选的有界本地日志诊断，不主动准备规则缓存。
 	AttachedTip: 请求已支持的附属绘制层捕获；可用性单独显示。
-	FinalTip: 请求最终相对倍率；各 Hook 可独立回退。
+	FinalTip: OTC 会尽量在最后调整不透明度。某项效果无法这样绘制时，其他效果仍可照常调整。
 	AbsoluteTip: 实验性顶点颜色覆盖；即使 100% 也可能影响染料，不控制任意着色器。
-	HookTip: 已安装 Hook 的可用性，不保证具体绘制被处理。
-	PlayerModeTip: 已识别人物主绘制记录的生效策略；残影保持相对倍率。
-	ProjectileModeTip: 已识别弹幕颜色路径的生效策略；排除和未分类绘制不会强制覆盖。
+	HookTip: 这里显示 OTC 能调整哪些绘制步骤。部分特效有自己的画法，可能不受影响。
+	PlayerModeTip: 角色本体实际使用的绘制模式。残影仍按原有不透明度调整。
+	ProjectileModeTip: 可识别弹幕实际使用的绘制模式。强制透明度会跳过已排除和未分类的弹幕。
 	MultiplierTip: 类别请求倍率，而非最终 Alpha。排除项和未支持绘制可能不同；超过 100% 提升 RGB。
 	RuleTip: 已保存列表条目数，包含重复与未解析定义；不是匹配实体数。
 	IgnoredTip: 现有已准备缓存中的忽略定义数；准备前不可用。统计不会强制重建缓存。

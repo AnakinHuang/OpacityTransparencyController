@@ -2,12 +2,12 @@
 
 ## 4.2.1 - Stable Maintenance Release
 
-- Updated the description to include Fargo's Souls, Calamity and Thorium. All three have been tested in play.
+- Added notes on using OTC with Fargo's Souls, Calamity and Thorium after testing all three in game.
 - Opacity settings and rendering behavior are unchanged.
 
 ### 🇨🇳 中文更新日志
 
-- 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
+- 补充了 OTC 搭配 Fargo's Souls、灾厄和瑟银的说明。三种搭配都已在游戏里试过。
 - 透明度设置和绘制效果保持不变。
 
 [🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)

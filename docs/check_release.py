@@ -223,7 +223,7 @@ workshop_bytes = max(
     workshop_path.stat().st_size if workshop_path.is_file() else 0,
     len(workshop_text.replace("\n", "\r\n").encode("utf-8")) + 3,
 )
-require(workshop_bytes <= 8000, f"Workshop description exceeds 8000 UTF-8 bytes: {workshop_bytes}")
+require(workshop_bytes < 8000, f"Workshop description must stay below 8000 UTF-8 bytes: {workshop_bytes}")
 for p in root.rglob("*.cs"):
     if not any(x in (".git", "bin", "obj") for x in p.relative_to(root).parts):
         require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8-sig"), re.M), "Merge markers " + str(p))
@@ -445,7 +445,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "3e202dd34bb2b0fd5184e606e77b4303086a4199", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "9c88277f64a21df1ca162aba37542db254d14116", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 for error in errors:
     print("ERROR:", error)

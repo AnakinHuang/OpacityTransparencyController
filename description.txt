@@ -2,7 +2,7 @@ Opacity & Transparency Controller
 Your effects. Your control.
 Sometimes, less is more.
 
-Can't see the boss behind your minions? Turn them down and leave enemy shots at 100%. Adjust 17 categories separately from 0 to 200%. Sync writes individual settings. Scaling keeps them. Customize your map portrait on supported versions, assign projectiles to groups or exclude items. Right-click the Status Buff for 42 stats. LMC and SBM are optional.
+Can't see the boss behind your minions? Turn them down and leave enemy shots at 100%. Adjust 17 categories separately from 0 to 200%. Sync overwrites the individual values. Scaling leaves them intact. Customize your map portrait on supported versions, assign projectiles to groups or exclude items. Right-click the Status Buff for 42 stats. LMC and SBM are optional.
 
 Only the visuals change. Normal is the default. Final relative may lower your frame rate. Experimental Force opacity may override dyes or invisibility even at 100%. Only your client needs OTC. No other mods required. English and Simplified Chinese.
 
@@ -10,7 +10,7 @@ Only the visuals change. Normal is the default. Final relative may lower your fr
 你的特效，由你掌控。
 有时候，少一点反而更好。
 
-召唤物挡住了 Boss？先把它们调淡，敌方弹幕留在 100%。17 项外观各自可调到 0-200%。全局同步会改写各项设置，整体倍率保留原值。可以手动给弹幕分类、排除指定物品，在支持的版本里还能改自己的地图头像。右键状态 Buff 查看 42 项统计。可搭配 LMC 和 SBM。
+召唤物挡住了 Boss？先把它们调淡，敌方弹幕留在 100%。17 项外观各自可调到 0-200%。全局同步会改写各项设置，全局倍率保留原值。可以手动给弹幕分类、排除指定物品，在支持的版本里还能改自己的地图头像。右键状态 Buff 查看 42 项统计。可搭配 LMC 和 SBM。
 
 只改画面，默认使用普通模式。最终绘制可能降低帧率。实验性的强制透明度即使设为 100%，也可能影响染料或隐身。只需自己安装 OTC，无需其他前置模组，支持中英双语。
 

@@ -548,8 +548,8 @@ Statistics: {
 	Unlock: Unlock
 	Configured: Configured
 	FinalLabel: Prefer final opacity pass
-	SyncTip: Sync writes the base values; turning it off retains the last synchronized values.
-	ScaleTip: Scaling changes effective percentages only; base values remain intact.
+	SyncTip: Sync sets all sliders to the same value. Turning it off keeps the last values.
+	ScaleTip: Scaling changes how opaque things look without moving the individual sliders.
 	MapOpacityTip: Requested invisible portrait interior opacity; independent of the draw master, pulse and outline.
 	AbsoluteLabel: Force absolute opacity
 	AttachedAvailable: Attached-layer hook available
@@ -564,14 +564,14 @@ Statistics: {
 	FinalRelative: Final relative
 	IgnoredProjectiles: Ignored projectile definitions
 	IgnoredEquipment: Ignored item definitions
-	EnabledTip: Master switch. Disabled returns neutral category multipliers.
+	EnabledTip: Turn this off to return the appearance multipliers to 100% without changing your settings.
 	DebugTip: Optional bounded local log evidence; no forced rule preparation.
 	AttachedTip: Requests supported attached-layer capture; availability is separate.
-	FinalTip: Requests the final relative pass; each hook can fall back independently.
+	FinalTip: OTC tries to apply opacity last. If that fails for one effect, it can still work for others.
 	AbsoluteTip: Experimental vertex-color override; may affect dyes even at 100%. Does not control arbitrary shaders.
-	HookTip: Installed hook availability, not a guarantee that an individual draw is handled.
-	PlayerModeTip: Effective policy for recognized primary player draw records. Shadows remain relative.
-	ProjectileModeTip: Effective policy for recognized projectile color paths. Excluded and unclassified draws are not forced.
+	HookTip: Shows which drawing steps OTC can adjust. Some effects use their own drawing code.
+	PlayerModeTip: Drawing mode used for your character. Afterimages still use relative opacity.
+	ProjectileModeTip: Drawing mode for supported projectiles. Force opacity skips excluded and unclassified projectiles.
 	MultiplierTip: Requested category percentage, not final alpha. Exclusions and unsupported draws may differ; above 100% boosts RGB.
 	RuleTip: Serialized list entry count, including duplicates and unresolved definitions; not matched entities.
 	IgnoredTip: Ignored definitions from the existing prepared cache; unavailable before preparation. Statistics never forces a rebuild.
