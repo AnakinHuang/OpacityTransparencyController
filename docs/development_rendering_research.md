@@ -29,3 +29,13 @@ References:
 7. A.2 review: layer names, rules, exclusions and debug discovery.
 
 Source candidate only. No local compilation, runtime tests or final release checker executed.
+
+## 4. A.1 author acceptance (2026-12-12)
+
+The author reports 18/18 manual acceptance on candidate 7065215: Build + Reload and no new client.log exceptions, both languages, Aquatic Heart neutral/low/zero/high and switch/master recovery, other accessory/armor/shoe child layers, native skin/hair, existing wing/weapon/mount, all three modes, existing exclusions, LMC live edits, SBM/EVS, map portraits and dense-load performance sanity. The author supplied two screenshots and reported ice shield removal with other visuals unchanged. This is author-reported runtime evidence, not an independent run; strict HJSON, quantitative performance, full checker, and any unreported host/guest or lifecycle case are not inferred.
+
+Additional unresolved effects in the heavily modded test save: Zenith Armor orbiting gems, vanilla Solar Flare armor shield, Calamity Gem Tech armor gems, and other unidentified late-game effects. Previous unresolved Quiver of Nihility Metaball and Ares skeleton lines remain in C/B scope. Do not mark those effects as accepted. No blanket whitelist coverage claim; author reports testing mods in the existing whitelist, without a per-effect inventory.
+
+Source follow-up: Calamity's GemTechGemLayer attaches AfterParent(BackAcc) and adds DrawData; its detached GemTechArmorGem is a separate projectile with a primitive trail. A.1 should be capable of identifying the attached layer, but actual non-response may reflect slot exclusion, live layer graph, different runtime binary, another overlapping effect, or different draw path. Diagnose rather than assume. Vanilla SolarShield is a separate vanilla PlayerDrawLayer, not a child of Shield and not a registered equip texture. Zenith Armor gem implementation remains unverified. References: https://github.com/CalamityTeam/CalamityModPublic/blob/1.4.4/CalPlayer/DrawLayers/GemTechGemLayer.cs ; https://github.com/CalamityTeam/CalamityModPublic/blob/1.4.4/Projectiles/Typeless/GemTechArmorGem.cs ; https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/DataStructures/PlayerDrawLayers.tML.cs .
+
+Next: A.2 design approval before runtime changes. Proposed stable layer identities, active-layer diagnostics, user-selected layer classification/opacity/exclusion, explicit native effect layer support; no automatic claim of all player layers or item ownership. Preserve A.1 baseline and independent D branch.
