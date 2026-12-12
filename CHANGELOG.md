@@ -10,6 +10,8 @@
 - 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
 - 透明度设置和绘制效果保持不变。
 
+[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility_and_artwork.md)
+
 ## 4.2.0 - Refined Appearance Controls
 
 - Choose Normal (default), Final relative or Force opacity from one menu. Upgrading keeps the behavior of your old settings.
