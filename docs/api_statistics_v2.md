@@ -10,7 +10,7 @@ Call the provider on the game thread. Check `GetStatisticsApiVersionV2` before r
 | --- | ---: | --- |
 | MSL | 76 | `MovementSpeedLimiter` |
 | LMC | 24 | `LiveModConfig` |
-| OTC | 42 | `ProjectileEffectOpacity` |
+| OTC | 44 | `ProjectileEffectOpacity` |
 | SBM | 15 | `SummonBuffManager` |
 | EVS | 47 | `EquipmentVanitySwitch` |
 
@@ -46,6 +46,6 @@ V2 shipped with the v4.1.1 series. The [Core Freeze receipt](https://github.com/
 
 ## v4.3 OTC candidate / OTC 开发版
 
-The A.2 OTC candidate has 44 rows (two additive IDs); the table above is the published v4.2 series baseline. No other provider changes are implied.
+OTC v4.3.0 has 44 rows (two additive IDs); the other providers remain at their v4.2 series versions. No other provider changes are implied.
 
-A.2 OTC 开发版共有 44 项（新增两个 ID）。上表为已发行版本基线，不代表其他模组已有变动。
+OTC v4.3.0 共 44 项（新增两个 ID），其他模组仍为 v4.2 系列。

@@ -1,0 +1,48 @@
+# 🧩 OTC Special Drawing Support / 特殊绘制适配名单
+
+[Mod README / 模组介绍](../README.md) / [Series compatibility / 系列兼容](compatibility.md) / [Artwork / 美术设计](artwork.md)
+
+## English
+
+OTC v4.3.0 supports the following 20 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Complex lists are edited in native Mod Configuration, not LMC.
+
+## 简体中文
+
+OTC v4.3.0 支持下方 20 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。复杂列表请在游戏自带的模组配置里编辑。
+
+## Supported targets / 适配目标
+
+| Effect / 特效 | Default category / 默认分类 | Stable ID / 内部标识 |
+| --- | --- | --- |
+| Ares skeleton / 阿瑞斯骨架 | Minions / 召唤物 | `CalamityMod/ExoskeletonCannon.DrawLimbs.CyanLine` |
+| Tesla aura / 特斯拉电圈 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/TeslaAura.PreDraw.Color` |
+| Inferno ring / 原版火圈 | Aura effects / 光环特效 | `Terraria/Main.DrawInfernoRings.Alpha` |
+| Quiver of Nihility / 虚无箭袋 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/VoidGeneratorMetaball.CompositeColor` |
+| Profaned Soul Artifact & Crystal / 渎魂神物与神晶 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/ProfanedSoulArtifact.DrawProfanedSoulShields` |
+| Stardust Guardian / 星尘守卫 | Minions / 召唤物 | `Terraria/StardustGuardian.Body` |
+| Zenith guardian / 天顶守卫 | Minions / 召唤物 | `ZenithArmor/ZenithWorld.Body` |
+| Endogenesis / 源生寒晶 | Minions / 召唤物 | `CalamityMod/Endogenesis.PostDraw.Glow` |
+| Nebulous Core / 星云之核 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/NebulaStar.PostDraw.Glow` |
+| Blunder Booster | Accessory orbitals / 饰品环绕特效 | `CalamityMod/BlunderBoosterAura.PreDraw.Color` |
+| Sea Spirit Amulet / 海灵护身符 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/AmuletEnergy.PreDraw.Color` |
+| Toxic Heart | Aura effects / 光环特效 | `CalamityMod/PlaguePulse.PreDraw.Color` |
+| Cosmic Viper Engine / 宙极毒蝰引擎 | Minions / 召唤物 | `CalamityMod/CosmicViperSummon.PostDraw.Glow` |
+| Black Hawk Remote | Minions / 召唤物 | `CalamityMod/BlackHawkSummon.PostDraw.Glow` |
+| God Slayer / Auric Tesla melee retaliation / 弑神者、古圣金源近战反击 | Armor set effects / 套装特效 | `CalamityMod/GodKiller.PostDraw.Glow` |
+| Diamond of the Deep / 渊洋晶钻 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/DiamondOfTheDeepProjectile.PreDraw.Color` |
+| Transformer aura / 变压器光环 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/TransformerAura.PreDraw.Color` |
+| Transformer blobs / 变压器能量体 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/TransformerBlob.PreDraw.Color` |
+| Lilies of Finality: Ariane / 终焉百合 Ariane | Minions / 召唤物 | `CalamityMod/LiliesOfFinalityAriane.PreDraw.ExtraColor` |
+| Lilies of Finality: Elster / 终焉百合 Elster | Minions / 召唤物 | `CalamityMod/LiliesOfFinalityElster.PreDraw.ExtraColor` |
+
+## Drawing layers / 人物绘制层
+
+Manual drawing-layer rules are separate from the 20 targets above. Reviewed automatic layers include Calamity GemTech gems and Forbidden signs, vanilla IceBarrier, and supported Zenith Armor shield layers. User rules and equipment exclusions retain priority.
+
+手动绘制层规则与上方 20 项独立。已审查的自动分类包括灾厄天钻宝石与禁戒标记、原版寒冰盾及受支持的 Zenith Armor 护盾绘制层。手动规则及装备排除优先。
+
+## Limits / 使用边界
+
+The 20 targets are specific reviewed drawing methods, not a promise to hide every visual in a mod. Calamity 2.2.4 was used in local acceptance, with public 2.2.2 source as a reference. Changed or missing hooks may leave the original effect visible. Independent particles, lighting, arbitrary shaders and trails are not covered by this list. Supported drawing changes do not change damage, spawning, AI or Buffs. Other mods' hidden effects cannot be restored. Check enemy projectiles before using global controls.
+
+这 20 项是经过实机验收的指定绘制目标，不代表能隐藏整款模组的所有特效。本地验收使用灾厄 2.2.4，源码参考公开的 2.2.2。版本变化或绘制入口不匹配时，特效可能保持原样。独立粒子、照明、任意着色器及拖尾不在此名单内。不会改变伤害、生成、AI 或 Buff，也无法恢复其他模组已经隐藏的效果。使用全局调整后请确认敌方弹幕仍看得清。

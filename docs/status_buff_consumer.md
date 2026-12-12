@@ -2,7 +2,7 @@
 
 Right-click the Status Buff to open OTC statistics. When SBM handles the icon, the same action opens its read-only panel. SBM is optional. If the buff bar is full, OTC waits for a free slot and leaves existing buffs in place.
 
-右键状态 Buff 打开 OTC 的统计窗口。由 SBM 显示这个图标时，右键可打开对应的只读面板。没有空位时会等待，不挤掉已有 Buff。完整统计共 42 项。
+右键状态 Buff 打开 OTC 的统计窗口。由 SBM 显示这个图标时，右键可打开对应的只读面板。没有空位时会等待，不挤掉已有 Buff。v4.3.0 完整统计共 44 项。
 
 Register the panel through V1 at preferred index 3. During setup, check `GetStatusBuffRowsApiVersionV2` and publish typed rows if supported. The V1 registration still works with older providers. See [Statistics V2](api_statistics_v2.md) and the [release notes](../RELEASE_NOTES.md). Earlier test results below apply to the builds named there.
 
@@ -10,6 +10,6 @@ Same policy and Panel Mode as accepted MSL, pin index 3. Default-on ShowStatusBu
 
 ## v4.3 candidate / 开发版
 
-A.2 extends OTC Statistics to 44 rows; all 42 existing rows, publish lifecycle, native/SBM actions and seven hover facts remain unchanged. The above is the stable baseline.
+v4.3.0 extends OTC Statistics to 44 rows; all 42 existing rows, publish lifecycle, native/SBM actions and seven hover facts remain unchanged. The above is the stable baseline.
 
-A.2 开发版统计增加至 44 项，原有 42 项、发布生命周期、右键行为及七项悬停信息不变。
+v4.3.0 统计增加至 44 项，原有 42 项、发布生命周期、右键行为及七项悬停信息不变。

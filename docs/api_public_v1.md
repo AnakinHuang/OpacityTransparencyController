@@ -29,6 +29,6 @@ The 42 existing V1 rows and all five opacity domain query methods are retained. 
 
 ## v4.3 development candidate / 开发分支
 
-The A.2 candidate adds `Armor.ArmorSetEffects` and `Classification.PlayerLayerRules`, for 44 rows. Existing 42 IDs and V1/V2 schemas are unchanged. The catalog above describes the published stable series; match by ID instead of expecting a fixed count.
+v4.3.0 adds `Armor.ArmorSetEffects` and `Classification.PlayerLayerRules`, for 44 rows. Existing 42 IDs and V1/V2 schemas are unchanged. The catalog above describes the v4.2 baseline; match by ID instead of expecting a fixed count.
 
-A.2 开发版新增套装特效倍率和绘制层规则数量，共 44 项，原有 42 个 ID 与接口格式不变。上方为已发行版本记录；请按 ID 读取，不依赖固定行数。
+v4.3.0 新增套装特效倍率和绘制层规则数量，共 44 项，原有 42 个 ID 与接口格式不变。上方为 v4.2 历史记录；请按 ID 读取，不依赖固定行数。

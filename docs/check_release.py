@@ -596,10 +596,17 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "dd1ff9d64d4533eeab360be1c429bb1019b57678", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "c00a987c2981699f4ed5dd39936993071e105861", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 for error in errors:
     print("ERROR:", error)
+# v4.3.0: the public target list must match the actual registry, without
+# changing the shared whitelist or the canonical artwork checks.
+special_guide = read("docs/special_drawing_compatibility.md")
+registry_ids = re.findall(r'ExtendedDrawTarget\.\w+ => new\("([^"]+)", ExtendedDrawMode\.\w+\)', registry)
+require(len(registry_ids) == 20 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
+        "Public special drawing list matches all 20 registry IDs")
+
 if errors:
     raise SystemExit(1)
 print("Static checks passed; compilation, visual review and package inspection remain separate.")

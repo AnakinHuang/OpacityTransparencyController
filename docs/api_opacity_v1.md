@@ -33,4 +33,4 @@ The experimental Force opacity drawing mode (`DrawingMode = Absolute`) changes O
 
 `GetCategoryOpacityV1` additionally accepts `ArmorSetEffects`. This reports the requested effective category multiplier, not final opacity of any specific layer. Existing queries are unchanged.
 
-A.2 开发版增加 `ArmorSetEffects` 分类查询，返回套装特效有效倍率，不代表某一绘制层最终画面透明度。原有接口不变。
+v4.3.0 增加 `ArmorSetEffects` 分类查询，返回套装特效有效倍率，不代表某一绘制层最终画面透明度。原有接口不变。

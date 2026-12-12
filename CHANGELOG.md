@@ -1,5 +1,23 @@
 # 📋 Changelog
 
+## 4.3.0 - Special Drawing Compatibility
+
+- Fade 20 supported special effects, including Ares's lines, Endogenesis, Nebulous Core, Tesla aura, Quiver of Nihility and Profaned shields.
+- Automatic special drawing compatibility is on by default. Add manual rules to keep an effect original, follow a category or set an independent multiplier.
+- Adjust armor set effects separately and add manual drawing-layer rules. Includes 18 appearance multipliers and 44 statistics rows.
+- Simplified settings and bilingual tooltips. Existing settings carry over, with migration for non-default formal special drawing rules from development builds.
+
+### 🇨🇳 中文更新日志
+
+- 新增 20 个特殊绘制适配目标，包括阿瑞斯骨架、源生寒晶、星云之核、特斯拉电圈、虚无箭袋和渎魂护盾。
+- 默认自动适配特殊绘制。想单独调某项特效时，可以添加手动规则，保留原样、跟随分类或设置独立倍率。
+- 套装特效可以单独调节，绘制层也能手动指定规则。现有 18 项外观倍率及 44 项统计。
+- 精简设置及中英文提示，沿用原有配置。开发版非默认的正式特殊绘制规则按迁移规则保留。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)
+
+[Special drawing support / 特殊绘制适配名单](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/special_drawing_compatibility.md)
+
 ## 4.2.1 - Stable Maintenance Release
 
 - Added notes on using OTC with Fargo's Souls, Calamity and Thorium after testing all three in game.
