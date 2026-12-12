@@ -71,9 +71,14 @@ public sealed class AppearanceDrawHooks : ModSystem
         bool held = ReferenceEquals(layer, PlayerDrawLayers.HeldItem);
         bool mount = ReferenceEquals(layer, PlayerDrawLayers.MountBack) ||
             ReferenceEquals(layer, PlayerDrawLayers.MountFront);
-        if (Main.gameMenu || (!wings && !held && !mount))
+        if (Main.gameMenu)
         {
             orig(layer, ref info);
+            return;
+        }
+        if (!wings && !held && !mount)
+        {
+            CaptureExtendedLayer(orig, layer, ref info);
             return;
         }
 
@@ -97,6 +102,27 @@ public sealed class AppearanceDrawHooks : ModSystem
         if (kind.HasValue && ReferenceEquals(data, info.DrawDataCache) &&
             player.TryGetModPlayer<EquipmentAppearancePlayer>(out var modPlayer))
             modPlayer.RecordAttached(data, start, kind.Value);
+    }
+
+    private static void CaptureExtendedLayer(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info)
+    {
+        // Only custom descendants of known anchors, never a vanilla parent body.
+        var config = ModContent.GetInstance<OpacityConfig>();
+        var player = info.drawPlayer;
+        if (!config.Enabled || !config.IncludeAttachedDrawLayers || info.headOnlyRender ||
+            player == null || !layer.Visible ||
+            !ExtendedAppearanceLayers.TryGet(layer, out var anchor) ||
+            !ExtendedAppearanceLayers.CanCapture(anchor, player, config) ||
+            !player.TryGetModPlayer<EquipmentAppearancePlayer>(out var modPlayer))
+        {
+            orig(layer, ref info);
+            return;
+        }
+        var data = info.DrawDataCache;
+        int start = data?.Count ?? 0;
+        orig(layer, ref info);
+        if (ReferenceEquals(data, info.DrawDataCache))
+            modPlayer.RecordExtendedAttached(data, start, ExtendedAppearanceLayers.Kind(anchor));
     }
 
     private static void FinalPlayer(PlayerOrig orig, ref PlayerDrawSet info)
@@ -123,6 +149,7 @@ public sealed class AppearanceDrawHooks : ModSystem
 
     public override void Unload()
     {
+        ExtendedAppearanceLayers.Clear();
         FinalPlayerAvailable = FinalProjectileAvailable = false;
         finalProjectileHook?.Dispose();
         finalPlayerHook?.Dispose();

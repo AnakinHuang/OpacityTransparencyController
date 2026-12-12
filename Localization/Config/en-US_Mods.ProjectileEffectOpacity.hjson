@@ -121,8 +121,8 @@ Configs: {
 			Tooltip:
 				'''
 				Default on.
-				Include extra visual layers of wings, held items and mounts,
-				including some related effects.
+				Include extra visual layers of armor, accessories, shoes, wings, held items and mounts.
+				Some shields and other attached effects follow their drawing layer.
 				Turn off to match only registered textures.
 				'''
 		}

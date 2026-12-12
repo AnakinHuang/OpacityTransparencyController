@@ -31,6 +31,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
     private Dictionary<Texture2D, AppearanceKind> textures;
     private HashSet<Texture2D> preserved;
     private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> attached;
+    private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> extendedAttached;
     private List<DrawData> capturedList;
 
     public override ModPlayer Clone(Player newEntity)
@@ -39,6 +40,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         clone.textures = null;
         clone.preserved = null;
         clone.attached = null;
+        clone.extendedAttached = null;
         clone.capturedList = null;
         return clone;
     }
@@ -46,6 +48,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
     public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
     {
         attached?.Clear();
+        extendedAttached?.Clear();
         capturedList = null;
     }
 
@@ -57,11 +60,29 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         if (!ReferenceEquals(capturedList, data))
         {
             attached.Clear();
+            extendedAttached?.Clear();
             capturedList = data;
         }
         for (int i = start; i < data.Count; i++)
             if (data[i].texture != null)
                 attached[i] = (data[i].texture, kind);
+    }
+
+    internal void RecordExtendedAttached(List<DrawData> data, int start, AppearanceKind kind)
+    {
+        if (data == null || start < 0 || start >= data.Count)
+            return;
+        extendedAttached ??= new();
+        if (!ReferenceEquals(capturedList, data))
+        {
+            attached?.Clear();
+            extendedAttached.Clear();
+            capturedList = data;
+        }
+        // Nested calls finish first: keep their more specific provenance.
+        for (int i = start; i < data.Count; i++)
+            if (data[i].texture != null)
+                extendedAttached.TryAdd(i, (data[i].texture, kind));
     }
 
     public override void TransformDrawData(ref PlayerDrawSet drawInfo)
@@ -82,6 +103,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             textures?.Clear();
             preserved?.Clear();
             attached?.Clear();
+            extendedAttached?.Clear();
             capturedList = null;
         }
     }
@@ -180,7 +202,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             if (entry.texture == null)
                 continue;
             bool known = textures.TryGetValue(entry.texture, out var kind);
-            if (useAttached && attached.TryGetValue(i, out var origin) &&
+            if (useAttached && attached != null && attached.TryGetValue(i, out var origin) &&
                 ReferenceEquals(origin.Texture, entry.texture))
             {
                 if ((origin.Kind == AppearanceKind.Wings && wingExcluded) ||
@@ -202,6 +224,15 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                     continue;
                 }
             }
+            // Existing texture/attachment classification takes priority.
+            bool newlyAttached = false;
+            if (!known && useAttached && extendedAttached != null &&
+                extendedAttached.TryGetValue(i, out var extra) &&
+                ReferenceEquals(extra.Texture, entry.texture))
+            {
+                kind = extra.Kind;
+                known = newlyAttached = true;
+            }
             if (!known)
                 continue;
             if (preserved.Contains(entry.texture))
@@ -211,7 +242,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             }
 
             int opacity = Multiplier(config, kind);
-            if (!forceAbsolute && opacity == 100)
+            if (opacity == 100 && (!forceAbsolute || newlyAttached))
                 continue;
             if (forceAbsolute)
             {
