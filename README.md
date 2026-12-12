@@ -9,7 +9,7 @@
 **你的特效，由你掌控。**  
 *Sometimes, less is more.*
 
-![Source version](https://img.shields.io/badge/version-v4.2.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.2.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
