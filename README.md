@@ -9,7 +9,7 @@
 **你的特效，由你掌控。**  
 *Sometimes, less is more.*
 
-![Source version](https://img.shields.io/badge/version-v4.2.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.2.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
@@ -215,9 +215,15 @@ Integrations are optional. / 联动功能按需使用。
 
 [GitHub Issues](https://github.com/AnakinHuang/OpacityTransparencyController/issues). Thanks to the tModLoader community and Fargo Team ([Fargo's Mutant Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073)) for inspiration and the MIT-licensed projectile color calculation adapted from FargoGlobalProjectile.GetAlpha. / 感谢 tModLoader 社区及 Fargo Team 带来的启发与 MIT 开源弹幕颜色计算实现。See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) / 详见第三方声明。
 
-## 📜 License / 开源协议
+## 📜 License / 授权说明
 
-[MIT License](LICENSE) / [Third-party notices / 第三方声明](THIRD_PARTY_NOTICES.md).
+**MIT Code + Reserved Artwork + Reserved Branding.**
+
+[MIT License / 源码许可](LICENSE) / [Artwork & Branding Rights / 美术与品牌授权](ARTWORK_LICENSE.md) / [Third-party notices / 第三方声明](THIRD_PARTY_NOTICES.md)
+
+Code and technical docs remain open under MIT. Original artwork and official visual identity have separate permissions. Gameplay screenshots, videos, guides and ordinary development forks are welcome; valid prior grants remain intact.
+
+源码和技术文档继续采用 MIT，原创美术和官方视觉标识单独授权。欢迎分享截图、视频、攻略及正常开发 Fork，已有有效授权不变。
 
 ---
 
