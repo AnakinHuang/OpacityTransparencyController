@@ -763,6 +763,16 @@ Configs: {
 			Tooltip: 默认关闭。仅在调试模式、守卫绘制诊断及透明度总开关均开启，召唤物实际倍率为 0% 时，跳过本地原版守卫本体的常规绘制。保留排除规则，不影响攻击弹幕或天顶守卫。
 		}
 
+		ExperimentalMetaballEnabled: {
+			Label: 启用虚无箭袋特效测试
+			Tooltip: 默认关闭。仅测试灾厄虚无箭袋的环绕虚无力场最终绘制，不改变伤害、粒子或箭矢效果。独立于全局倍率及 B.1 隔离测试。
+		}
+
+		ExperimentalVoidFieldOpacity: {
+			Label: 虚无箭袋力场 (%)
+			Tooltip: 范围 0–200%，默认 100%，步长 1%。作用于屏幕上的全部同类力场，包括其他玩家和残留粒子。排除 VoidFieldGenerator 弹幕时保留原样。
+		}
+
 		ShowStatusBuff: {
 			Label: 显示状态 Buff
 			Tooltip:

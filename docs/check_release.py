@@ -67,8 +67,8 @@ def precision_prefix(default, low, high):
 
 ordinary_prefix = precision_prefix(100, 0, 200)
 ordinary_members = re.findall(ordinary_prefix + r"public int (\w+)\b", config)
-require(sorted(ordinary_members) == sorted(fields + ("GlobalOpacity", "GlobalOpacityScale", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity")),
-        "Expected category/global ranges and six extended ranges")
+require(sorted(ordinary_members) == sorted(fields + ("GlobalOpacity", "GlobalOpacityScale", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "ExperimentalVoidFieldOpacity")),
+        "Expected category/global ranges and seven extended ranges")
 for field in fields:
     backing = field[0].lower() + field[1:]
     require(re.search(ordinary_prefix + r"public int " + field +
@@ -129,7 +129,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "GuardianDrawProbe", "ExperimentalHideStardustGuardian"):
+    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "ExperimentalDrawingEnabled", "ExperimentalAresOpacity", "ExperimentalTeslaOpacity", "ExperimentalInfernoOpacity", "AresDrawMode", "TeslaDrawMode", "InfernoDrawMode", "AresDrawOpacity", "TeslaDrawOpacity", "InfernoDrawOpacity", "GuardianDrawProbe", "ExperimentalHideStardustGuardian", "ExperimentalMetaballEnabled", "ExperimentalVoidFieldOpacity"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -180,6 +180,18 @@ require(all(t in probe for t in ("p.type != ProjectileID.StardustGuardian", "Zen
         "B.2-r1 exact local native zero test and Zenith observation")
 require(all(t in extended for t in ("decision.Basis", "decision.GlobalScale", "decision.ScaleApplied", "GuardianDrawProbe.Reset()")),
         "B.2-r1 coherent draw sample and lifecycle")
+# C.1: independent exact-type composite experiment, no render state change.
+meta = read("Common/Rendering/MetaballDrawHooks.cs")
+meta_policy = read("Common/Rendering/MetaballOpacityPolicy.cs")
+require(re.search(ordinary_prefix + r"public int ExperimentalVoidFieldOpacity \{ get; set; \} = 100;", config) is not None and
+        re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ExperimentalMetaballEnabled \{ get; set; \}", config) is not None,
+        "C.1 independent opt-in and precision range")
+require(all(t in meta for t in ("DrawMetaballs", "PrepareShaderForTarget", "simple != 1", "flipped != 3", "writes != 1", "reads != 4", "instruction.Operand is ILLabel label", "conditionalEntries != 1", "instance?.GetType() != exactType", "IsExcludedProjectile(generatorType)", "cursor.EmitDelegate<Func<Color, object, Color>>", "owned?.Dispose()", "Main.dedServ")),
+        "C.1 guarded composite hook and exact target")
+require("VoidGeneratorMetaball" in meta_policy and "ExtendedDrawPolicy.Resolve" in meta_policy and "EffectiveOpacity" not in meta_policy,
+        "C.1 independent relative policy")
+require(not any(t in meta for t in ("new Hook(", "typeof(SpriteBatch)", "SetRenderTarget(", ".Begin(", ".End(", "SpawnParticle(", ".SetValue(")),
+        "C.1 no broad detour, shader or render state mutation")
 # VI-D2-r2b: target-reviewed native portrait, local invisible self only.
 map_layer = read("Common/Map/InvisiblePortraitSystem.cs")
 map_policy = read("Common/Map/InvisibleMapPolicy.cs")
@@ -370,10 +382,10 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 28 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 29 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
-        "All twenty native integer editors and independent default-off switches")
+        "All 29 native integer editors and independent default-off switches")
 for field in fields + ("InvisibleMapOpacity",):
     backing = field[0].lower() + field[1:]
     require(re.search(r"private int " + backing + r" = " + ("55" if field == "InvisibleMapOpacity" else "100") + ";", config) is not None and

@@ -764,6 +764,16 @@ Configs: {
 			Tooltip: Off by default. Only with Debug Mode, guardian diagnostics and the master switch on, skip the local vanilla guardian body draw at effective minion opacity 0%. Exclusions are respected; attacks and the Zenith guardian are unaffected.
 		}
 
+		ExperimentalMetaballEnabled: {
+			Label: Enable void field visual test
+			Tooltip: Off by default. Tests only the final drawing of Calamity's orbiting void fields, without changing damage, particles or arrow effects. Independent of global scaling and B.1 isolation.
+		}
+
+		ExperimentalVoidFieldOpacity: {
+			Label: Quiver of Nihility void fields (%)
+			Tooltip: Range 0–200%, default 100%, step 1%. Applies to all fields of this type on screen, including other players and lingering particles. Excluding VoidFieldGenerator preserves the original.
+		}
+
 		ShowStatusBuff: {
 			Label: Show status Buff
 			Tooltip:

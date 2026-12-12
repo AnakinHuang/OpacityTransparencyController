@@ -330,6 +330,17 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool ExperimentalHideStardustGuardian { get; set; }
 
+    // C.1 independent experiment; no global/category scaling until verified.
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ExperimentalMetaballEnabled { get; set; }
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int ExperimentalVoidFieldOpacity { get; set; } = 100;
+
     [Header("StatusDisplay")]
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
