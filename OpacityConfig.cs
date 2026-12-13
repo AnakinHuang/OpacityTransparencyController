@@ -553,7 +553,10 @@ public enum ExtendedDrawTarget
     LiliesOfFinalityElster,
     ProfanedGuardians,
     AresBody,
-    ProfanedArtifact
+    ProfanedArtifact,
+    ForbiddenSign,
+    ZenithShield,
+    GemTechGems
 }
 
 public sealed class ExtendedDrawRule

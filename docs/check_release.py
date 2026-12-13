@@ -224,9 +224,9 @@ extended = read("Common/Rendering/ExtendedDrawHooks.cs")
 require(all(t in extended for t in ("new ILHook(", "DrawLimbs", "DrawLineBetter", "TeslaAura", "DrawInfernoRings", "ExtendedDrawRegistry.Resolve", "IsExcludedProjectile", "hook.Dispose()", "Main.dedServ", "matches.Count != 1")), "B.1 hook and fallback contract")
 # B.2-r1: verified defaults, exact diagnostics, guarded opt-in native probe.
 layers = read("Common/Rendering/PlayerLayerControl.cs")
-for token in ("ZenithArmor/ZenithShield_Back", "ZenithArmor/ZenithShield", "KnownArmorSetLayer(id)", "ShouldObserve", "now - last.Tick < 120"):
+for token in ("ZenithArmor/ZenithShield_Back", "ZenithArmor/ZenithShield", "SetTarget(id)", "ShouldObserve", "now - last.Tick < 120"):
     require(token in layers, "B.2-r1 layer " + token)
-require(layers.index("rules.TryGetValue(id") < layers.index("nativeArmorSet || KnownArmorSetLayer(id)"),
+require(layers.index("rules.TryGetValue(id") < layers.index("var target = SetTarget(id)"),
         "B.2-r1 manual rules before verified defaults")
 require(not (root / "Common/Rendering/GuardianDrawProbe.cs").exists() and
         all("GuardianDrawProbe" not in read(path) for path in
@@ -665,8 +665,8 @@ errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # changing the shared whitelist or the canonical artwork checks.
 special_guide = read("docs/special_drawing_compatibility.md")
 registry_ids = re.findall(r'ExtendedDrawTarget\.\w+ => new\("([^"]+)", ExtendedDrawMode\.\w+\)', registry)
-require(len(set(registry_ids)) == len(registry_ids) == 23 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
-        "Public special drawing list matches all 23 registry IDs")
+require(len(set(registry_ids)) == len(registry_ids) == 26 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
+        "Public special drawing list matches all 26 registry IDs")
 
 require('ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions)' in registry and
         "guardian == ExtendedDrawTarget.ProfanedGuardians" in read("OpacityProjectile.cs") and
@@ -677,9 +677,21 @@ require('ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.G
 for lang in ("en-US", "zh-Hans"):
     require(all("Configs.ExtendedDrawTarget.ProfanedGuardians." + field in keys(lang) for field in ("Label", "Tooltip")),
             lang + ": mini guardian rule")
-for rel, en, zh in (("README.md", "23 supported targets", "23 个目标"),
-                    ("description_workshop.txt", "23 special effects", "23 项特殊绘制"),
-                    ("docs/releases/collection_description_v4.3.1.txt", "23 effects", "23 项特效")):
+for key, layer_ids in (
+        ("ForbiddenSign", ("Terraria/ForbiddenSetRing", "CalamityMod/ForbiddenSignLayer")),
+        ("ZenithShield", ("ZenithArmor/ZenithShield_Back", "ZenithArmor/ZenithShield")),
+        ("GemTechGems", ("CalamityMod/GemTechGemLayer",))):
+    require(all('"' + layer + '"' in layers for layer in layer_ids) and
+            "=> ExtendedDrawTarget." + key in layers and
+            any("ExtendedDrawTarget." + key + " =>" in line and "ExtendedDrawMode.ArmorSetEffects" in line
+                for line in registry.splitlines()), "Set effect mapping and category " + key)
+    for lang in ("en-US", "zh-Hans"):
+        require(all("Configs.ExtendedDrawTarget." + key + "." + part in keys(lang)
+                    for part in ("Label", "Tooltip")), lang + " set effect " + key)
+
+for rel, en, zh in (("README.md", "26 supported targets", "26 个目标"),
+                    ("description_workshop.txt", "26 special effects", "26 项特殊绘制"),
+                    ("docs/releases/collection_description_v4.3.1.txt", "26 effects", "26 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and

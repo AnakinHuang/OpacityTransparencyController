@@ -11,6 +11,7 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 internal static class PlayerLayerControl
 {
     private static OpacityConfig prepared;
+    private static bool hasSetRule;
     private static readonly Dictionary<string, PlayerLayerRule> rules = new(StringComparer.Ordinal);
     private static readonly Dictionary<PlayerDrawLayer, string> ids = new(ReferenceEqualityComparer.Instance);
     private static readonly Dictionary<(string Id, string Reason), (int Opacity, ulong Tick)> observed = new();
@@ -18,6 +19,7 @@ internal static class PlayerLayerControl
     internal static void Invalidate()
     {
         prepared = null;
+        hasSetRule = false;
         rules.Clear();
     }
 
@@ -56,13 +58,19 @@ internal static class PlayerLayerControl
                 if (rule.Mode == PlayerLayerMode.Preserve || !rules.ContainsKey(rule.Layer))
                     rules[rule.Layer] = rule;
             }
+        // This is also checked at layer entry, even when all category sliders
+        // are at 100%. Invalidate on config changes, never scan a list per layer.
+        hasSetRule = config.ExtendedDrawRules?.Exists(static rule => rule != null &&
+            (rule.Target is ExtendedDrawTarget.ForbiddenSign or ExtendedDrawTarget.ZenithShield
+                or ExtendedDrawTarget.GemTechGems) && Enum.IsDefined(rule.Mode)) == true;
         prepared = config;
     }
 
     internal static bool NeedsCapture(OpacityConfig config)
     {
         if (!config.Enabled) return false;
-        return config.DebugMode || (config.PlayerLayerRules?.Count ?? 0) != 0 ||
+        Prepare(config);
+        return hasSetRule || config.DebugMode || (config.PlayerLayerRules?.Count ?? 0) != 0 ||
             config.EffectiveOpacity(config.ArmorSetEffects) != 100 || config.EffectiveOpacity(config.AuraEffects) != 100;
     }
 
@@ -72,10 +80,15 @@ internal static class PlayerLayerControl
             ReferenceEquals(layer, PlayerDrawLayers.ForbiddenSetRing) ||
             ReferenceEquals(layer, PlayerDrawLayers.BeetleBuff));
 
-    // Exact names verified in the author's A.2/B.1 combined front/back test.
-    internal static bool KnownArmorSetLayer(string id) =>
-        id is "ZenithArmor/ZenithShield_Back" or "ZenithArmor/ZenithShield" or
-            "CalamityMod/GemTechGemLayer" or "CalamityMod/ForbiddenSignLayer";
+    // Match the complete layer ID, including the mod. Both sides of the
+    // Zenith shield and both implementations of the sign share one setting.
+    private static ExtendedDrawTarget SetTarget(string id) => id switch
+    {
+        "Terraria/ForbiddenSetRing" or "CalamityMod/ForbiddenSignLayer" => ExtendedDrawTarget.ForbiddenSign,
+        "ZenithArmor/ZenithShield_Back" or "ZenithArmor/ZenithShield" => ExtendedDrawTarget.ZenithShield,
+        "CalamityMod/GemTechGemLayer" => ExtendedDrawTarget.GemTechGems,
+        _ => ExtendedDrawTarget.None
+    };
 
     internal static (int Opacity, string Reason)? ResolveId(string id, OpacityConfig config, bool nativeArmorSet = false)
     {
@@ -101,7 +114,17 @@ internal static class PlayerLayerControl
             };
             return (rule.Mode == PlayerLayerMode.Preserve ? 100 : config.EffectiveOpacity(basis), rule.Mode.ToString());
         }
-        if (nativeArmorSet || KnownArmorSetLayer(id))
+        // A per-layer override above wins. These records already belonged to
+        // ArmorSetEffects before special rules existed. Keep that fallback
+        // even with automatic adaptation off, and never scale a record twice.
+        var target = SetTarget(id);
+        if (target != ExtendedDrawTarget.None && hasSetRule)
+        {
+            var decision = ExtendedDrawRegistry.Resolve(target, config);
+            if (decision.Reason != "AutoDisabled")
+                return (decision.Opacity, decision.Reason);
+        }
+        if (nativeArmorSet || target != ExtendedDrawTarget.None)
             return (config.EffectiveOpacity(config.ArmorSetEffects), "ArmorSet");
         if (id == "Terraria/IceBarrier")
             return (config.EffectiveOpacity(config.AuraEffects), "Aura");

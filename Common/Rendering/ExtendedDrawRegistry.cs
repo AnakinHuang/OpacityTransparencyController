@@ -34,6 +34,9 @@ internal static class ExtendedDrawRegistry
         ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.ProfanedArtifact => new("CalamityMod/ProfanedSoulArtifact.Group", ExtendedDrawMode.FollowDefault),
+        ExtendedDrawTarget.ForbiddenSign => new("Terraria/ForbiddenSetRing", ExtendedDrawMode.ArmorSetEffects),
+        ExtendedDrawTarget.ZenithShield => new("ZenithArmor/ZenithShield.Group", ExtendedDrawMode.ArmorSetEffects),
+        ExtendedDrawTarget.GemTechGems => new("CalamityMod/GemTechGemLayer", ExtendedDrawMode.ArmorSetEffects),
         _ => new("Unknown", ExtendedDrawMode.Preserve)
     };
 

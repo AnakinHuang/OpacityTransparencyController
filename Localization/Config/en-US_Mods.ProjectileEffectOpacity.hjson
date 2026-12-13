@@ -192,6 +192,7 @@ Configs: {
 			Tooltip:
 				'''
 				Calamity: shield interiors and rings, not shield mechanics or summons.
+				To hide orbiting rocks too, choose Accessory: Profaned Soul Artifact.
 				Follows accessory orbitals by default.
 				'''
 		}
@@ -359,6 +360,36 @@ Configs: {
 				Calamity: adjust the Profaned Soul Artifact without changing the Crystal.
 				By default, the shield and guardians keep their own settings.
 				Independent opacity controls both, including the guardians' attacks.
+				'''
+		}
+
+		ForbiddenSign: {
+			Label: Set: Forbidden sign
+			Tooltip:
+				'''
+				Adjust the Forbidden sign in Terraria and Calamity together.
+				Set it to 0% to hide the sign. Sandstorms stay visible.
+				Follows Armor set effects by default.
+				'''
+		}
+
+		ZenithShield: {
+			Label: Set: Zenith shield
+			Tooltip:
+				'''
+				Adjust the front and back of the Zenith Armor shield together.
+				The Zenith guardian has its own setting.
+				Follows Armor set effects by default.
+				'''
+		}
+
+		GemTechGems: {
+			Label: Set: Gem Tech gems
+			Tooltip:
+				'''
+				Adjust the orbiting gems and their trails on Calamity's Gem Tech armor.
+				Armor appearance and set bonuses stay the same.
+				Follows Armor set effects by default.
 				'''
 		}
 	}
@@ -1065,6 +1096,7 @@ Configs: {
 				'''
 				In the in-game mod config, add an effect and choose a control mode.
 				Only add effects you want to change. Auto mode can stay on.
+				Manual drawing-layer rules take priority for the layers they cover.
 				Exclusions take priority over manual rules, then automatic settings.
 				For duplicate rules, Keep original wins.
 				Otherwise, the first valid rule applies.

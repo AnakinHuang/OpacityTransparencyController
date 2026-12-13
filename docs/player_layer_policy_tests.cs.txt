@@ -150,5 +150,55 @@ Check("unknown anchor is not captured",
     !ExtendedAppearanceLayers.IsEquipmentExcluded((ExtendedAppearanceLayers.Anchor)999, new Terraria.Player(), c) &&
     !ExtendedAppearanceLayers.CanCapture((ExtendedAppearanceLayers.Anchor)999, new Terraria.Player(), c));
 OpacityRuleCache.Excluded.Clear();
-if (passed != 95) throw new Exception($"Unexpected cases {passed}/95");
-Console.WriteLine($"OTC player layer policy: {passed}/95 PASS");
+Check("stable saved identities", (int)ExtendedDrawTarget.ProfanedArtifact == 22 &&
+    (int)ExtendedDrawTarget.ForbiddenSign == 23 && (int)ExtendedDrawTarget.ZenithShield == 24 &&
+    (int)ExtendedDrawTarget.GemTechGems == 25);
+const string sign = "CalamityMod/ForbiddenSignLayer", gems = "CalamityMod/GemTechGemLayer";
+foreach (bool automatic in new[] { false, true })
+{
+    c = new OpacityConfig { AutoExtendedDrawing = automatic, IncludeAttachedDrawLayers = false };
+    Check("neutral no capture", !PlayerLayerControl.NeedsCapture(c));
+    var ring = new ExtendedDrawRule { Target = ExtendedDrawTarget.ForbiddenSign, Mode = ExtendedDrawMode.Custom, Opacity = 0 };
+    c.ExtendedDrawRules.Add(ring);
+    PlayerLayerControl.Invalidate();
+    Check("manual-only needs capture", PlayerLayerControl.NeedsCapture(c));
+    Check("vanilla and modded sign", Value(forbidden) == 0 && LayerValue(sign) == 0 &&
+        Value(new PlayerDrawLayerSlot { Layer = forbidden }) == 0);
+    Check("independent targets", LayerValue(front) == 100 && LayerValue(gems) == 100);
+    c.ArmorSetEffects = 25;
+    Check("original category still works", LayerValue(gems) == 25 && LayerValue(back) == 25 &&
+        Value(solar) == 25 && Value(beetle) == 25);
+    var shield = new ExtendedDrawRule { Target = ExtendedDrawTarget.ZenithShield, Mode = ExtendedDrawMode.Custom, Opacity = 50 };
+    var gem = new ExtendedDrawRule { Target = ExtendedDrawTarget.GemTechGems, Mode = ExtendedDrawMode.Custom, Opacity = 180 };
+    c.ExtendedDrawRules.AddRange(new[] { shield, gem });
+    PlayerLayerControl.Invalidate();
+    Check("front and back together", LayerValue(front) == 50 && LayerValue(back) == 50);
+    Check("independent gems", LayerValue(gems) == 180 && Value(forbidden) == 0);
+    Check("unrelated layers", LayerValue("OtherMod/ForbiddenSignLayer") == null &&
+        LayerValue("ZenithArmor/ZenithShieldExtra") == null && LayerValue("OtherMod/GemTechGemLayer") == null);
+    c.ScaleGlobalOpacity = true;
+    c.GlobalOpacityScale = 50;
+    Check("single scale", LayerValue(front) == 25 && LayerValue(gems) == 90);
+    Set(Rule(back, PlayerLayerMode.Preserve), Rule(sign, PlayerLayerMode.Custom, 70));
+    Check("existing layer priority", LayerValue(back) == 100 && LayerValue(front) == 25 &&
+        LayerValue(sign) == 35 && Value(forbidden) == 0);
+    c.ExtendedDrawRules.Add(new ExtendedDrawRule { Target = gem.Target, Mode = ExtendedDrawMode.Preserve });
+    PlayerLayerControl.Invalidate();
+    Check("duplicate preserve", LayerValue(gems) == 100);
+    shield.Mode = ExtendedDrawMode.Minions;
+    c.Minions = 12;
+    Check("follow alternate group", LayerValue(front) == 6);
+    ring.Mode = ExtendedDrawMode.FollowDefault;
+    c.ArmorSetEffects = 60;
+    Check("follow original category", Value(forbidden) == 30);
+    c.Enabled = false;
+    Check("master off", !PlayerLayerControl.NeedsCapture(c) && LayerValue(front) == null && Value(forbidden) == null);
+    c.Enabled = true;
+    c.ExtendedDrawRules.Clear();
+    c.ArmorSetEffects = 100;
+    c.ScaleGlobalOpacity = false;
+    Set();
+    Check("clear returns to neutral", !PlayerLayerControl.NeedsCapture(c) && LayerValue(gems) == 100);
+}
+if (passed != 126) throw new Exception($"Unexpected cases {passed}/126");
+Console.WriteLine($"OTC player layer policy: {passed}/126 PASS");

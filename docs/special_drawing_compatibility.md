@@ -4,11 +4,11 @@
 
 ## English
 
-OTC v4.3.1 supports the following 23 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Complex lists are edited in native Mod Configuration, not LMC.
+OTC v4.3.1 supports the following 26 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Complex lists are edited in native Mod Configuration, not LMC.
 
 ## 简体中文
 
-OTC v4.3.1 支持下方 23 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。复杂列表请在游戏自带的模组配置里编辑。
+OTC v4.3.1 支持下方 26 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。复杂列表请在游戏自带的模组配置里编辑。
 
 ## Supported targets / 适配目标
 
@@ -37,6 +37,9 @@ OTC v4.3.1 支持下方 23 个特殊绘制目标。默认自动跟随对应分�
 | Mini Profaned Guardians / 渎魂三守卫 | Minions / 召唤物 | `CalamityMod/MiniGuardian.Group` |
 | Ares chest piece / 阿瑞斯胸甲 | Minions / 召唤物 | `CalamityMod/AresExoskeleton.Body` |
 | Profaned Soul Artifact / 渎魂神物 | Shield and guardian settings / 沿用护盾和三守卫设置 | `CalamityMod/ProfanedSoulArtifact.Group` |
+| Forbidden sign (Terraria and Calamity) / 禁戒金箍（原版和灾厄） | Armor set effects / 套装特效 | `Terraria/ForbiddenSetRing` |
+| Zenith shield (front and back) / 天顶护盾（前后两层） | Armor set effects / 套装特效 | `ZenithArmor/ZenithShield.Group` |
+| Gem Tech gems and trails / 天钻宝石与残影 | Armor set effects / 套装特效 | `CalamityMod/GemTechGemLayer` |
 
 The Ares chest piece and arms follow Minions by default. A manual rule for the arms also controls all four cannons, connecting lines and the chest piece, even with automatic compatibility off. A separate chest rule takes priority. Turn it down to see your armor, vanity top or shirt underneath. At 0% only your outfit remains. To keep the arms and hide just the chest piece, leave Minions at 100% and set a custom 0% for the chest piece. Your outfit still uses its own opacity settings. If OTC can't match Calamity's body replacement or draw the extra layer, it keeps the mech visible.
 
@@ -52,9 +55,9 @@ To adjust the Profaned Soul Artifact alone, add its rule and choose a custom val
 
 ## Drawing layers / 人物绘制层
 
-Manual drawing-layer rules are separate from the 23 targets above. Reviewed automatic layers include Calamity GemTech gems and Forbidden signs, vanilla IceBarrier, and supported Zenith Armor shield layers. User rules and equipment exclusions retain priority.
+Use one rule for both Forbidden signs or both sides of the Zenith shield. Gem Tech gems and their trails share a third rule. These effects still follow Armor set effects when no rule is set, even with automatic adaptation off. A manual drawing-layer rule overrides the group for that layer alone. Equipment exclusions still take priority. Ice Barrier follows Aura effects.
 
-手动绘制层规则与上方 23 项独立。已审查的自动分类包括灾厄天钻宝石与禁戒标记、原版寒冰盾及受支持的 Zenith Armor 护盾绘制层。手动规则及装备排除优先。
+原版和灾厄的禁戒金箍共用一条规则，天顶护盾前后两层共用一条，天钻宝石和残影共用一条。没有设置规则时，即使关闭自动适配，这三种特效也仍跟随「套装特效」。想只调天顶护盾的某一面，可以用「手动绘制层规则」单独覆盖那一层。装备排除仍然优先。原版寒冰盾跟随光环特效。
 
 ## Limits / 使用边界
 

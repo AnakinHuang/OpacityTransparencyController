@@ -40,6 +40,7 @@ with tempfile.TemporaryDirectory(prefix="otc_player_layer_policy_") as directory
     for source, target in (
         ("OpacityConfig.cs", "OpacityConfig.cs"),
         ("Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"),
+        ("Common/Rendering/ExtendedDrawRegistry.cs", "ExtendedDrawRegistry.cs"),
         ("Common/Rendering/PlayerLayerControl.cs", "PlayerLayerControl.cs"),
         ("Common/Rendering/ExtendedAppearanceLayers.cs", "ExtendedAppearanceLayers.cs"),
         ("docs/player_layer_policy_stubs.cs.txt", "LayerStubs.cs"),

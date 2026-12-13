@@ -13,7 +13,7 @@ I made MSL to slow down without changing gear. Four more mods followed. I've tes
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
 [*][b]Live Mod Config (LMC)[/b] - Spend less time in menus. Search across mods, star settings you change often and try them out while you play. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]Opacity & Transparency Controller (OTC)[/b] - Fade minions to see the boss. Keep enemy shots clear. Adjust 23 effects, including Ares's lines and Tesla aura, or customize your map portrait. Client-only.
+[*][b]Opacity & Transparency Controller (OTC)[/b] - Fade minions to see the boss. Keep enemy shots clear. Adjust 26 effects, including Ares's lines and Tesla aura, or customize your map portrait. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 [*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Right-click SBM's Status Buff to toggle HUD grouping. The 93 entries on its whitelist cover HUD grouping only. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
@@ -43,7 +43,7 @@ LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. Th
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
 [*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。可以跨模组搜索设置，把常调的几项收藏起来，边玩边试。只需自己安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]透明度控制器 (OTC)[/b] - 召唤物挡住了 Boss？把它们调淡，敌方弹幕照常显示。阿瑞斯骨架、特斯拉电圈等 23 项特效也能调，地图头像可以单独设置。只需自己安装。
+[*][b]透明度控制器 (OTC)[/b] - 召唤物挡住了 Boss？把它们调淡，敌方弹幕照常显示。阿瑞斯骨架、特斯拉电圈等 26 项特效也能调，地图头像可以单独设置。只需自己安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 [*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。右键 SBM 状态 Buff 开关 HUD 整理。93 项白名单只用于 HUD 分组。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
