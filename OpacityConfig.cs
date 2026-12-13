@@ -525,6 +525,7 @@ public sealed class PlayerLayerRule
     public string Layer { get; set; } = "";
 
     [DefaultValue(PlayerLayerMode.Preserve)]
+    [CustomModConfigItem(typeof(RuleChoiceElement))]
     public PlayerLayerMode Mode { get; set; } = PlayerLayerMode.Preserve;
 
     [DefaultValue(100), Range(0, 200), Increment(1)]
@@ -562,9 +563,11 @@ public enum ExtendedDrawTarget
 public sealed class ExtendedDrawRule
 {
     [DefaultValue(ExtendedDrawTarget.None)]
+    [CustomModConfigItem(typeof(RuleChoiceElement))]
     public ExtendedDrawTarget Target { get; set; } = ExtendedDrawTarget.None;
 
     [DefaultValue(ExtendedDrawMode.FollowDefault)]
+    [CustomModConfigItem(typeof(RuleChoiceElement))]
     public ExtendedDrawMode Mode { get; set; } = ExtendedDrawMode.FollowDefault;
 
     [DefaultValue(100), Range(0, 200), Increment(1)]

@@ -79,6 +79,7 @@ namespace ProjectileEffectOpacity.Common.UI
 {
     public sealed class MapBorderColorElement { }
     public sealed class OpacityAdjustmentElement { }
+    public sealed class RuleChoiceElement { }
     public sealed class PlayerLayerPicker { }
 }
 namespace ProjectileEffectOpacity.Common.Diagnostics

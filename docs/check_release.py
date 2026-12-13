@@ -668,6 +668,14 @@ registry_ids = re.findall(r'ExtendedDrawTarget\.\w+ => new\("([^"]+)", ExtendedD
 require(len(set(registry_ids)) == len(registry_ids) == 26 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
         "Public special drawing list matches all 26 registry IDs")
 
+# Stock enum grids reserve four columns even when the nested list only fits
+# three. Keep both the target and the two mode fields on the same editor.
+choice_fields = re.findall(r"\[CustomModConfigItem\(typeof\(RuleChoiceElement\)\)\]\s+public (\w+) (\w+) ", config)
+require(sorted(choice_fields) == [("ExtendedDrawMode", "Mode"), ("ExtendedDrawTarget", "Target"), ("PlayerLayerMode", "Mode")],
+        "Nested rule selectors use the width-aware grid")
+require("Enum.GetValues(MemberInfo.Type)" in read("Common/UI/RuleChoiceElement.cs"),
+        "Show every rule choice, including None, without a separate target list")
+
 require('ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions)' in registry and
         "guardian == ExtendedDrawTarget.ProfanedGuardians" in read("OpacityProjectile.cs") and
         all('"MiniGuardian' + suffix + '"' in extended for suffix in
