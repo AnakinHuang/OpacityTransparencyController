@@ -1,21 +1,30 @@
 # Publishing checklist / 发布清单
 
-**Identity:** GitHub repository `OpacityTransparencyController`; tML source folder, namespace, project and package `ProjectileEffectOpacity`. Preserve existing Workshop 3850014669. Do not build or publish the abandoned renamed package.
+[Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · Workshop ID `3850014669` · [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController)
 
-1. Use the accepted integration commit; confirm build.txt matches the tested release version. Use the tModLoader 1.4.4 stable branch.
-2. Build + Reload and verify no errors or warnings; inspect both languages, icon rendering, default/disabled settings, seventeen sliders, absolute-mode risk/default/fallback tests, equipment exclusions, debug reports and native tooltip normalization.
-3. Inspect the generated ProjectileEffectOpacity.tmod: both MIT notices in LICENSE, both HJSON files, icons and description. Verify docs, IDE files, project files and previous .tmod files are excluded.
-4. Publish via Workshop -> Develop Mods -> Publish. Use icon_workshop.png and the bilingual description_workshop.txt; verify changelog.txt appears as Change Notes. Review visibility and tags before confirming.
-5. Create the matching version tag on the exact tested source commit and GitHub Release with RELEASE_NOTES.md; attach the exact tested ProjectileEffectOpacity.tmod. Do not publish an untested or stale binary.
-6. Verify Workshop subscription/download on a clean installation; check the published version and description. Keep existing Workshop ID 3850014669; verify release asset links.
+## Before publishing
 
-No server-side dependency or mod references should be declared. The mod is a client-side quality-of-life tool. Suggested Workshop tags: Quality of Life, Client-side (if available), English and Simplified Chinese where supported; use the actual publishing UI choices.
+1. Check the version in `build.txt` and the tested package. Keep `ProjectileEffectOpacity` as the source folder, project, namespace and internal name. OTC runs on the client and requires no other mods.
+2. Use the accepted `ProjectileEffectOpacity.tmod`. If a build input changes, rebuild on tModLoader 1.4.4 Stable, review errors and warnings and retest the affected features. Check both languages, defaults, exclusions, Force opacity and the last row of the special drawing selector.
+3. Check both MIT notices in `LICENSE`, the two HJSON files, icons, description and changelog in the package. Keep development files and older packages out.
+4. Tag the reviewed commit. Prepare the GitHub draft with `RELEASE_NOTES.md` and the accepted package. Verify its SHA-256.
+5. Update the existing item through Workshop → Develop Mods → Publish. Check `icon_workshop.png`, `description_workshop.txt`, change notes, visibility and tags. Open the public page and check the title, both sections of the description and the collection entry. Verify the installed version on a clean subscription.
+6. Publish the GitHub draft and verify the latest release and its download.
 
-## Check the public text / 核对公开正文
+## 发布前检查
 
-Open [OTC on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669). Check the first line of the body in each language as well as the page title. The current copy covers 17 categories, 0-200% and client-only installation. Eight groups describe projectiles alone. The older public name belongs in release history. Keep `ProjectileEffectOpacity` as the internal identity.
+1. 核对 `build.txt` 与验收包的版本。源码目录、项目、命名空间和内部名称均保留 `ProjectileEffectOpacity`。只需客户端安装，无需前置模组。
+2. 沿用已验收的 `ProjectileEffectOpacity.tmod`。打包内容有变化时，用 tModLoader 1.4.4 Stable 重新构建，检查错误和警告，复测受影响的功能。核对双语显示、默认设置、排除名单、强制透明度和特殊绘制选择器最后一行。
+3. 确认包内有 `LICENSE` 中的两份 MIT 声明、两份 HJSON、图标、模组说明和更新日志。排除开发文件和旧包。
+4. 给审查通过的提交打标签。用 `RELEASE_NOTES.md` 和验收包准备 GitHub 草稿，核对附件的 SHA-256。
+5. 在创意工坊的模组开发菜单中更新原条目。核对 `icon_workshop.png`、`description_workshop.txt`、改动说明、可见性和标签。提交后打开公开页，检查标题、双语正文和合集条目，再通过干净订阅核对安装版本。
+6. 发布 GitHub 草稿，核对最新版和下载文件。
 
-打开条目 3850014669，分别看页面标题、英文正文首行和中文正文首行。正文应写明 17 项、0-200% 和仅客户端安装。八类只指弹幕。旧公开名称保留在历史记录中，内部名称仍用 `ProjectileEffectOpacity`。
+## Public description / 公开正文
+
+Check both headings on item `3850014669` against `description_workshop.txt`. The mod has 18 opacity categories (0–200%) and 26 [special drawing targets](special_drawing_compatibility.md). The invisible character and map portrait have separate controls.
+
+打开条目 `3850014669`，对照 `description_workshop.txt` 检查中英文标题。18 项不透明度分类（0–200%）和 26 项[特殊绘制目标](special_drawing_compatibility.md)分开计数。隐身人物与地图头像可以分别设置。
 
 ## v1.0.0 publication record / 正式发布记录
 
