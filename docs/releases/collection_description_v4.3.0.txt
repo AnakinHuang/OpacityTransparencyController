@@ -15,7 +15,7 @@ I made MSL to slow down without changing gear. Four more mods followed. I've tes
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [*][b]Opacity & Transparency Controller (OTC)[/b] - Fade your minions and projectiles so you can see the boss. Leave enemy attacks alone and make exceptions for effects you want to keep. Includes 20 supported special drawing targets. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Right-click SBM's Status Buff to toggle HUD grouping. SBM's HUD whitelist has 93 entries and only controls when it can use its own Buff bar layout. Install on both client and server.
+[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Right-click SBM's Status Buff to toggle HUD grouping. SBM's HUD whitelist has 93 entries and only controls when it can use its grouped Buff bar layout. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 [*][b]Equipment & Vanity Switch (EVS)[/b] - Hide your helmet without losing its defense. You can also let vanity gear grant bonuses if the server allows it. Extra effects are off by default. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
@@ -45,7 +45,7 @@ LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. Th
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [*][b]透明度控制器 (OTC)[/b] - 别让你的召唤物把 Boss 挡住了。可以单独调淡召唤物和自己的弹幕，保留敌方弹幕的原样，也能把想看清的特效加入排除名单，支持 20 个特殊绘制目标。只需自己安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。右键 SBM 状态 Buff 开关 HUD 整理。SBM 的 HUD 白名单现有 93 项，只用于判断何时能使用自己的 Buff 栏布局。联机时客户端和服务端都要装。
+[*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。右键 SBM 状态 Buff 开关 HUD 整理。SBM 的 HUD 白名单现有 93 项，只用于判断何时能使用自己的 Buff 分组布局。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 [*][b]装备与时装切换器 (EVS)[/b] - 隐藏头盔也能保留防御。服务端允许时，还可以让时装栏里的装备提供属性和套装奖励。额外效果默认关闭。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
