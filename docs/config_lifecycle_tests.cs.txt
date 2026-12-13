@@ -112,8 +112,14 @@ body.GlobalOpacity = 125;
 Check("global sync does not change body", body.InvisiblePlayerOpacity == 0 && body.InvisibleMapOpacity == 100);
 body.InvisiblePlayerOpacity = 200;
 Check("body cannot break sync", body.SyncGlobalOpacity && body.GlobalOpacity == 125 && body.InvisiblePlayerOpacity == 200);
-if (passed != 28) throw new Exception($"Unexpected OTC config lifecycle cases: {passed}/28");
-Console.WriteLine($"OTC actual config scalar lifecycle: {passed}/28 PASS");
+Check("older saves enable character control", legacy.EnableInvisibleSelf && body.EnableInvisibleSelf);
+body.EnableInvisibleSelf = false;
+var disabledBody = Clone(body);
+Check("body bypass survives clone", !disabledBody.EnableInvisibleSelf && disabledBody.PreferOtcInvisibleSelf &&
+    disabledBody.InvisiblePlayerOpacity == 200 && !disabledBody.ShowInvisibleOutline);
+Check("map independent of body", disabledBody.ShowInvisibleSelfOnMap && disabledBody.InvisibleMapOpacity == 100);
+if (passed != 31) throw new Exception($"Unexpected OTC config lifecycle cases: {passed}/31");
+Console.WriteLine($"OTC actual config scalar lifecycle: {passed}/31 PASS");
 
 sealed class ScalarResolver : DefaultContractResolver
 {

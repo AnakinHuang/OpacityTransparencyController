@@ -97,6 +97,10 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool PreferOtcInvisibleSelf { get; set; }
 
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool EnableInvisibleSelf { get; set; } = true;
+
     [DefaultValue(65), Range(0, 200), Increment(5)]
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]

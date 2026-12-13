@@ -553,12 +553,22 @@ Configs: {
 		}
 
 		PreferOtcInvisibleSelf: {
-			Label: Prefer OTC for invisible characters
+			Label: Use OTC character settings with EVS
 			Tooltip:
 				'''
 				With a compatible EVS installed, its character settings take priority by default.
-				Enable this option and the OTC master to use the opacity, outline and color below.
+				With this option and the OTC master on, use the character switch, opacity, outline and color below.
 				OTC alone uses these settings automatically. Map portraits are independent.
+				'''
+		}
+
+		EnableInvisibleSelf: {
+			Label: Enable invisible character controls
+			Tooltip:
+				'''
+				On by default. Turn off to keep your settings and let the game or other mods draw your character.
+				Only affects your character on your screen. Map portraits and gameplay are unchanged.
+				Requires the OTC master switch. When OTC is selected, turning this off keeps EVS inactive.
 				'''
 		}
 
@@ -568,7 +578,7 @@ Configs: {
 				'''
 				Default 65%. Range 0-200%, in 5% steps.
 				Applies to invisibility potions, Vortex and Shroomite stealth on your screen only.
-				Independent of global sync and scale. With EVS installed, enable the priority option above.
+				Independent of global sync and scale. With EVS installed, select OTC character settings above.
 				At 0%, only the outline can show. At 100%, OTC keeps the original opacity.
 				Above 100%, OTC boosts partially visible layers. It cannot restore hidden layers.
 				'''

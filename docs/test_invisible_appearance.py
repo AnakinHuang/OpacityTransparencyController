@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(prefix="otc_invisibility_tests_") as directory:
         f'<TargetFramework>net{max(majors)}.0</TargetFramework>'
         '<RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>'
         '</PropertyGroup></Project>\n', encoding="utf-8")
-    for source in ("InvisibleAppearancePolicy.cs", "InvisibleOutlineMask.cs"):
+    for source in ("InvisibleAppearancePolicy.cs", "InvisibleOutlineMask.cs", "InvisibleOutlineCache.cs"):
         shutil.copyfile(root / "Common/Invisibility" / source, p / source)
     shutil.copyfile(root / "docs/invisible_appearance_tests.cs.txt", p / "Program.cs")
     subprocess.run([dotnet, "run", "--project", str(p / "Tests.csproj"),

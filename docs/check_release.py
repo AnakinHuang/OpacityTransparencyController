@@ -311,6 +311,12 @@ require('RegisterInvisibleSelfV1' in read("ProjectileEffectOpacity.cs") and
         'VortexDrawAnchor.Find(code, "shroomiteStealth")' in body_hooks and
         'player.shroomiteStealth' in map_layer and 'player.vortexStealthActive' in map_layer,
         "One local character renderer after equipment and both armor stealth branches on map")
+require('GetInvisibleSelfControlV1' in read("ProjectileEffectOpacity.cs") and
+        'UsesOtcSettings(config) ? config.EnableInvisibleSelf : null' in body_system and
+        '!StandaloneEnabled(ModContent.GetInstance<OpacityConfig>())' in body_system and
+        'config.Enabled && config.EnableInvisibleSelf' in body_system and
+        'EnableInvisibleSelf { get; set; } = true;' in config and
+        'EnableInvisibleSelf' not in map_layer, "Separate character master, explicit off and independent map")
 require(re.search(precision_prefix(65, 0, 200, 5) + r"public int InvisiblePlayerOpacity \{ get; set; \} = 65;", config) and
         'public bool ShowInvisibleOutline { get; set; } = true;' in config and
         'public Color InvisibleOutlineColor { get; set; } = new(189, 163, 245);' in config,
@@ -324,7 +330,7 @@ require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 2
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
 for lang in ("en-US", "zh-Hans"):
     loc = keys(lang)
-    for field in ("PreferOtcInvisibleSelf", "InvisiblePlayerOpacity", "ShowInvisibleOutline", "InvisibleOutlineColor",
+    for field in ("PreferOtcInvisibleSelf", "EnableInvisibleSelf", "InvisiblePlayerOpacity", "ShowInvisibleOutline", "InvisibleOutlineColor",
                   "ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapBorderColor", "InvisibleMapPulse", "OverrideVisibleMapIcon", "VisibleMapBorderColor"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in loc, lang + ": character or map setting " + field)
@@ -578,7 +584,7 @@ lifecycle = read("docs/config_lifecycle_tests.cs.txt")
 lifecycle_runner = read("docs/test_config_lifecycle.py")
 require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.PopulateObject", "JsonConvert.DeserializeObject<OpacityConfig>",
         "DefaultValueHandling.IgnoreAndPopulate", "ObjectCreationHandling.Replace", "NullValueHandling.Ignore",
-        "Unexpected OTC config lifecycle cases: {passed}/28")) and
+        "Unexpected OTC config lifecycle cases: {passed}/31")) and
         '"OpacityConfig.cs", "OpacityConfig.cs"' in lifecycle_runner and
         '"Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"' in lifecycle_runner and
         "Newtonsoft.Json.dll" in lifecycle_runner and bool(read("docs/config_lifecycle_stubs.cs.txt")),

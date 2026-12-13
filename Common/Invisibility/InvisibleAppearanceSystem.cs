@@ -40,6 +40,20 @@ public sealed class InvisibleAppearanceSystem : ModSystem
         return true;
     }
 
+    // Resolve the live source before EVS edits draw state. null selects EVS,
+    // false is an explicit bypass and must not fall back to the EVS switch.
+    internal static bool? GetControl()
+    {
+        var config = ModContent.GetInstance<OpacityConfig>();
+        return UsesOtcSettings(config) ? config.EnableInvisibleSelf : null;
+    }
+
+    private static bool UsesOtcSettings(OpacityConfig config) =>
+        config.Enabled && config.PreferOtcInvisibleSelf;
+
+    private static bool StandaloneEnabled(OpacityConfig config) =>
+        config.Enabled && config.EnableInvisibleSelf;
+
     internal static void ApplyFinal(ref PlayerDrawSet info, OpacityConfig config)
     {
         if (Main.gameMenu || info.drawPlayer == null || !ReferenceEquals(info.drawPlayer, Main.LocalPlayer) ||
@@ -47,9 +61,9 @@ public sealed class InvisibleAppearanceSystem : ModSystem
             return;
 
         if (evsRenderer != null)
-            evsRenderer(info, config.Enabled && config.PreferOtcInvisibleSelf, config.InvisiblePlayerOpacity,
+            evsRenderer(info, UsesOtcSettings(config), config.InvisiblePlayerOpacity,
                 config.ShowInvisibleOutline, config.InvisibleOutlineColor, config.DebugMode);
-        else if (installed && config.Enabled && info.drawPlayer.TryGetModPlayer(out InvisibleAppearancePlayer player))
+        else if (installed && StandaloneEnabled(config) && info.drawPlayer.TryGetModPlayer(out InvisibleAppearancePlayer player))
             player.ApplyBody(ref info);
     }
 
@@ -82,7 +96,7 @@ public sealed class InvisibleAppearanceSystem : ModSystem
         LegacyPlayerRenderer self, Camera camera, Player drawPlayer)
     {
         if (Main.gameMenu || drawPlayer == null || !ReferenceEquals(drawPlayer, Main.LocalPlayer) ||
-            !ModContent.GetInstance<OpacityConfig>().Enabled ||
+            !StandaloneEnabled(ModContent.GetInstance<OpacityConfig>()) ||
             !drawPlayer.active || drawPlayer.dead || drawPlayer.ghost || !drawPlayer.TryGetModPlayer(out InvisibleAppearancePlayer player))
         {
             orig(self, camera, drawPlayer);
