@@ -65,7 +65,7 @@ Right-click the Status Buff to toggle stats or bind the print and toggle shortcu
 
 ### 🛠️ Stability & Compatibility
 
-- **Using [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) and OTC together** - EVS handles your character by default. To use OTC instead, leave its master switch on and select **Use OTC character settings with EVS** in OTC. Turn off the character controls in the mod you chose to restore your usual view. OTC handles the map either way.
+- **Using [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) and OTC together** - EVS handles your character by default. To use OTC instead, leave its master switch on and select **Use OTC character settings** in OTC. Turn off the character controls in the mod you chose to restore your usual view. OTC handles the map either way.
 - **Above 100%** - Partly transparent layers can become easier to see. A layer the game skips entirely can't be brought back.
 - **Character outline** - The outline follows your character, armor and boots. Wings are on by default, held weapons are off. You can toggle each separately. Armor set effects stay out.
 - **Relative mode** - Only the visuals change. Damage, AI, hitboxes, buffs, emitted light and equipment effects stay the same. Above 100%, alpha still caps at 100%. Lighting, shaders, blending and other mods affect what you see.
@@ -125,7 +125,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ### 🛠️ 稳定性与兼容性
 
-- **同时使用 [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) 和 OTC** - 人物默认用 EVS 的设置。想改用 OTC，就打开 OTC 总开关，勾选「双装时使用 OTC 的人物设置」。想恢复原来的显示，关掉所选模组的「启用隐身人物控制」即可。地图头像始终由 OTC 管。
+- **同时使用 [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) 和 OTC** - 人物默认用 EVS 的设置。想改用 OTC，就打开 OTC 总开关，勾选「优先使用 OTC 的人物设置」。想恢复原来的显示，关掉所选模组的「启用隐身人物控制」即可。地图头像始终由 OTC 管。
 - **超过 100%** - 可以让半透明的部分更清楚。游戏完全没画出来的部分无法补回。
 - **人物描边** - 隐身时会勾勒人物、盔甲和鞋子的轮廓，套装特效不描边。翅膀和手持武器可以分别开关，默认只勾选翅膀。
 - **相对倍率** - 只改画面，伤害、AI、碰撞判定、Buff、照明和装备效果都不变。倍率超过 100% 时，Alpha 上限仍是 100%。实际画面还会受到光照、着色器、颜色混合方式和其他模组影响。
