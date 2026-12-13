@@ -75,8 +75,9 @@ public sealed class AppearanceDrawHooks : ModSystem
             return;
         }
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (!PlayerLayerControl.NeedsCapture(config) ||
-            !info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var player))
+        bool record = PlayerLayerControl.NeedsCapture(config);
+        bool mech = config.Enabled && AresBodyOverlay.IsAnchor(layer);
+        if ((!record && !mech) || !info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var player))
         {
             CaptureLayerCore(orig, layer, ref info);
             return;
@@ -84,8 +85,13 @@ public sealed class AppearanceDrawHooks : ModSystem
         var data = info.DrawDataCache;
         int start = data?.Count ?? 0;
         CaptureLayerCore(orig, layer, ref info);
-        if (ReferenceEquals(data, info.DrawDataCache))
+        if (data == null || !ReferenceEquals(data, info.DrawDataCache))
+            return;
+        if (record)
             player.RecordLayer(data, start, layer);
+        // Append outside the captured range so body and layer rules only affect the original outfit.
+        if (mech)
+            player.AresOverlay.Draw(layer, ref info, config);
     }
 
     private static void CaptureLayerCore(LayerOrig orig, PlayerDrawLayer layer, ref PlayerDrawSet info)

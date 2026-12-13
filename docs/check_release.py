@@ -676,13 +676,22 @@ require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment 
 require("ArtifactOwner(owner)" in shield and "ShieldExcluded(item.Name, artifact)" in shield and
         "UsesArtifactRule" in extended and "UsesArtifactRule" in read("OpacityProjectile.cs") and
         "ExtendedDrawTarget.ProfanedArtifact" in registry, "Artifact source override, shared shield and guardian fallback")
-require('ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.BodyAppearance)' in registry and
-        'FindRule(ExtendedDrawTarget.AresBody, config) == null' in registry and
-        'ares.Value.Opacity == 0' in equipment and
+overlay = read("Common/Rendering/AresBodyOverlay.cs")
+require('ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.Minions)' in registry and
+        'decision.Reason == "AutoDisabled" ? null : decision' in registry and
+        'ares.Value.Opacity < 100' in equipment and
         all(t in extended for t in ('nameof(ModPlayer.FrameEffects)', 'TryEditAresBody', 'SelectAresBody',
                                    'field.Name != "body"', 'BranchTargets(instruction, code[j])',
                                    'OpacityRuleCache.IsExcludedEquipment(EquipType.Body, proposed)', 'return player.body;')),
-        "Ares chest opt-in, guarded frame slot selection and visible fallback")
+        "Ares chest follows minions, guarded frame slot selection and visible fallback")
+appearance_hooks = read("Common/Rendering/AppearanceDrawHooks.cs")
+require('AresBodyOverlay.TryCreate' in extended and 'decision.Opacity == 0' in extended and
+        'ResetEffects() => AresOverlay = default' in equipment and
+        0 <= appearance_hooks.find("player.RecordLayer(") < appearance_hooks.find("player.AresOverlay.Draw(") and
+        all(t in overlay for t in ("ArmorBodyComposite", "info.headOnlyRender", "InvisiblePortraitSystem.IsCapture",
+            "PlayerDrawLayers.Skin", "PlayerDrawLayers.Torso", "PlayerDrawLayers.ArmOverItem",
+            "compBackArmFrame", "compFrontArmFrame", "info.cBody", "AbsoluteOpacity.Replace")) and
+        not re.search(r"\.body\s*=(?!=)", overlay), "Ares overlay preserves the selected outfit and native arm depth")
 for key in ("ProfanedArtifact", "AresBody"):
     for lang in ("en-US", "zh-Hans"):
         require(all("Configs.ExtendedDrawTarget." + key + "." + field in keys(lang) for field in ("Label", "Tooltip")),

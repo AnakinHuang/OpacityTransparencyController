@@ -342,8 +342,8 @@ Configs: {
 			Label: Mech: Ares chest piece
 			Tooltip:
 				'''
-				Calamity: the Ares chest piece follows Body armor and vanity. Lowering minion opacity leaves it alone.
-				Set a custom value of 0% to show your usual armor or vanity top. If unavailable, the mech stays visible.
+				Calamity: the Ares chest piece follows Minions by default. Your outfit shows through as the mech fades.
+				Set this rule to a custom 0% to hide just the chest piece and keep the arms.
 				'''
 		}
 

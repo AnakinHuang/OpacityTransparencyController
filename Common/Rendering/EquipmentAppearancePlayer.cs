@@ -28,6 +28,9 @@ internal enum AppearanceKind
 // record attached-layer provenance or move our pass after loader dispatch.
 public sealed class EquipmentAppearancePlayer : ModPlayer
 {
+    internal AresBodyOverlay AresOverlay;
+    public override void ResetEffects() => AresOverlay = default;
+
     private Dictionary<Texture2D, AppearanceKind> textures;
     private HashSet<Texture2D> preserved;
     private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> attached;
@@ -39,6 +42,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
     public override ModPlayer Clone(Player newEntity)
     {
         var clone = (EquipmentAppearancePlayer)base.Clone(newEntity);
+        clone.AresOverlay = default;
         clone.textures = null;
         clone.preserved = null;
         clone.attached = null;
@@ -328,9 +332,9 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             }
 
             bool isAres = kind == AppearanceKind.Body && ReferenceEquals(entry.texture, aresTexture);
-            // Zero is handled before Calamity swaps the body. If its hook
-            // did not match or the current frame is stale, never erase the torso.
-            if (isAres && (ares.Value.Opacity == 0 || ares.Value.Reason == "Preserve"))
+            // A faded mech is drawn separately. If Calamity still owns the slot,
+            // the overlay was unavailable. Never fade the only visible torso.
+            if (isAres && (ares.Value.Opacity < 100 || ares.Value.Reason == "Preserve"))
             {
                 excluded++;
                 continue;

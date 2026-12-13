@@ -35,7 +35,7 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 - **See yourself while invisible** - Pick a color that stands out against your arena. Set character opacity to 0% and leave the outline on to see just the edges. Works with Invisibility Potions, Vortex stealth and Shroomite stealth.
 - **Map portrait** - See yourself on the map while invisible on supported versions. Choose outline colors, add a pulse or change how your portrait looks when you're visible.
 - **Exceptions** - Use four lists to classify projectiles manually. Exclude equipment, weapons, mounts or projectiles. You can include attached effects and preview animations where available.
-- **Special drawing compatibility** - Choose from 23 supported targets. The Ares chest piece stays visible when you fade minions. Add manual special drawing rules or manual drawing-layer rules for individual effects. See the [supported effects](docs/special_drawing_compatibility.md).
+- **Special drawing compatibility** - Choose from 23 supported targets. Fade the Ares arms and the chest piece fades with them, revealing your outfit. Add manual special drawing rules or manual drawing-layer rules for individual effects. See the [supported effects](docs/special_drawing_compatibility.md).
 - **Three modes** - Normal is the default. Final relative may lower your frame rate. Force opacity is experimental.
 - **Stats and integrations** - Right-click the Status Buff to see 44 stats in a movable window. The Status Buff is on by default. You can also use LMC or SBM. The Opacity V1 API still works.
 - **Other options** - Type exact values, read bilingual tooltips or open the welcome guide. Local diagnostic logging is optional and limited. No other mods required.
@@ -95,7 +95,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 - **隐身时也能看见自己** - 选个和场地底色反差大的描边颜色。想只留轮廓，就把人物不透明度调到 0%，保持描边开启。隐身药水、星璇套和蘑菇套潜行都能用。
 - **地图头像** - 支持的版本里，隐身时也能在地图上找到自己。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
 - **分类和排除** - 有四份列表可以手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。
-- **特殊绘制兼容性** - 支持 23 个目标。调淡召唤物时，阿瑞斯胸甲不会跟着变淡。想单独调某项特效，可添加手动特殊绘制规则；部分人物绘制层也能单独指定规则。详见[适配名单](docs/special_drawing_compatibility.md)。
+- **特殊绘制兼容性** - 支持 23 个目标。调淡召唤物时，阿瑞斯胸甲会和手臂一起变淡，露出原来的盔甲或时装。想单独调某项特效，可添加手动特殊绘制规则；部分人物绘制层也能单独指定规则。详见[适配名单](docs/special_drawing_compatibility.md)。
 - **三种绘制模式** - 默认使用普通模式。最终绘制可能降低帧率，强制透明度仍是实验性功能。
 - **统计与联动** - 状态 Buff 默认开启，右键可在独立窗口里查看 44 项统计，窗口可以移动。支持 LMC 和 SBM 联动，保留 Opacity V1 接口。
 - **其他选项** - 可以直接输入数值、查看中英双语提示或打开欢迎指南。本地诊断日志默认关闭，记录量有上限。无需其他前置模组。

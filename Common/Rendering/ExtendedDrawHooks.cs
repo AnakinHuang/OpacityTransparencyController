@@ -434,8 +434,8 @@ public sealed class ExtendedDrawHooks : ModSystem
         i.Operand is float f && f == value;
 
     // Calamity chooses the Ares body after the game has selected armor/vanity.
-    // Keep that frame's selection at zero. No equipment writes, slot caches or
-    // changes to ArmExists (also used for the summon itself).
+    // Keep that selection under a faded mech. Leave ArmExists and the actual
+    // equipment untouched. Only the proposed visual slot can change here.
     private void EditAresBody(ILContext il)
     {
         if (!TryEditAresBody(il))
@@ -497,14 +497,28 @@ public sealed class ExtendedDrawHooks : ModSystem
         if (Main.dedServ || Main.gameMenu || proposed <= 0 || source?.Player is not { active: true } player ||
             player.isDisplayDollOrInanimate) return proposed;
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (config == null || !config.Enabled || config.ExtendedDrawRules is not { Count: > 0 }) return proposed;
+        if (config == null || !config.Enabled || player.body == proposed) return proposed;
         var body = EquipLoader.GetEquipTexture(EquipType.Body, proposed);
         if (body?.Item is not { } item ||
-            ExtendedDrawRegistry.AresBody(config, item.Mod?.Name, item.Name, body.Name)?.Opacity != 0)
+            ExtendedDrawRegistry.AresBody(config, item.Mod?.Name, item.Name, body.Name) is not { Opacity: < 100 } decision)
             return proposed;
         OpacityRuleCache.PrepareEquipment(config);
         if (OpacityRuleCache.IsExcludedEquipment(EquipType.Body, proposed) || OpacityRuleCache.IsExcludedWeapon(item.Type))
             return proposed;
+        // Vanity previews can evaluate the frame more than once between updates.
+        if (decision.Opacity == 0)
+        {
+            if (player.TryGetModPlayer<EquipmentAppearancePlayer>(out var previous))
+                previous.AresOverlay = default;
+            return player.body;
+        }
+
+        if (ModContent.GetInstance<AppearanceDrawHooks>()?.AttachedAvailable != true ||
+            !player.TryGetModPlayer<EquipmentAppearancePlayer>(out var appearance) ||
+            !AresBodyOverlay.TryCreate(proposed, player.body, decision.Opacity, out var overlay))
+            return proposed;
+
+        appearance.AresOverlay = overlay;
         return player.body;
     }
 

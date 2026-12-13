@@ -345,17 +345,29 @@ var chest = ExtendedDrawTarget.AresBody;
 var relic = ExtendedDrawTarget.ProfanedArtifact;
 ExtendedDrawDecision? Chest() => ExtendedDrawRegistry.AresBody(c, "CalamityMod", "AresExoskeleton", "AresExoskeleton");
 Check((int)chest == 21 && (int)relic == 22);
-Check(Chest() == null);
-Check(D(chest).Opacity == 90);
+Check(Chest()?.Opacity == 30 && Chest()?.Reason == "Minions");
+Check(D(chest) == D(a));
+foreach (var value in new[] { 0, 1, 25, 50, 75, 99, 100, 200 })
+{
+    c.Minions = value;
+    Check(Chest()?.Opacity == value && Chest() == D(a) && c.BodyAppearance == 90);
+}
+c.ScaleGlobalOpacity = true; c.GlobalOpacityScale = 50;
+Check(Chest()?.Opacity == 100 && Chest() == D(a));
+Rule(chest).Mode = ExtendedDrawMode.Custom; Rule(chest).Opacity = 50;
+Check(Chest()?.Opacity == 25 && D(a).Opacity == 100);
+Rule(chest).Mode = ExtendedDrawMode.BodyAppearance;
+Check(Chest()?.Opacity == 45 && D(a).Opacity == 100);
+c.ExtendedDrawRules.Clear(); c.ScaleGlobalOpacity = false;
 c.Minions = 0;
-Check(Chest() == null && D(chest).Opacity == 90);
+Check(Chest()?.Opacity == 0 && D(chest).Opacity == 0);
 Check(ExtendedDrawRegistry.AresBody(c, "Other", "AresExoskeleton", "AresExoskeleton") == null);
 Check(ExtendedDrawRegistry.AresBody(c, "CalamityMod", "Other", "AresExoskeleton") == null);
 Check(ExtendedDrawRegistry.AresBody(c, "CalamityMod", "AresExoskeleton", "Other") == null);
 Rule(a).Mode = ExtendedDrawMode.Custom; Rule(a).Opacity = 80;
-Check(Chest() == null && D(a).Opacity == 80);
+Check(Chest()?.Opacity == 0 && D(a).Opacity == 80);
 Rule(chest).Mode = ExtendedDrawMode.FollowDefault;
-Check(Chest()?.Opacity == 90);
+Check(Chest()?.Opacity == 0 && Chest()?.Reason == "Minions");
 Rule(chest).Mode = ExtendedDrawMode.Minions;
 Check(Chest()?.Opacity == 0);
 Rule(chest).Mode = ExtendedDrawMode.Custom; Rule(chest).Opacity = 45;
@@ -363,7 +375,7 @@ Check(Chest()?.Opacity == 45 && D(a).Opacity == 80);
 Rule(chest).Opacity = 0;
 Check(Chest()?.Opacity == 0);
 c.ExtendedDrawRules.Remove(Rule(chest));
-Check(Chest() == null);
+Check(Chest()?.Opacity == 0);
 c.AutoExtendedDrawing = false;
 Check(Chest() == null);
 Rule(chest).Mode = ExtendedDrawMode.Custom; Rule(chest).Opacity = 0;
@@ -400,7 +412,7 @@ Check(Relic(s).Opacity == 95 && Relic(mini).Opacity == 35);
 Rule(relic).Mode = ExtendedDrawMode.Custom; Rule(relic).Opacity = 0;
 Check(Relic(s).Opacity == 0 && Relic(mini).Opacity == 0);
 Check(D(s).Opacity == 95 && D(mini).Opacity == 35);
-Check(Relic(chest).Opacity == c.BodyAppearance);
+Check(Relic(chest).Opacity == c.Minions);
 Check(Relic(s, "Excluded").Opacity == 100 && Relic(mini, "Protected").Opacity == 100);
 Rule(relic).Opacity = 55;
 c.ScaleGlobalOpacity = true; c.GlobalOpacityScale = 50;
@@ -416,8 +428,8 @@ c.ScaleGlobalOpacity = false;
 Check(Relic(s).Opacity == 200 && Relic(mini).Opacity == 200);
 c.Enabled = false;
 Check(Relic(s).Reason == "Disabled" && Relic(mini).Reason == "Disabled");
-if (passed != 210) throw new Exception($"Unexpected cases {passed}/210");
-Console.WriteLine($"Extended draw registry and migration policy: {passed}/210 PASS");
+if (passed != 221) throw new Exception($"Unexpected cases {passed}/221");
+Console.WriteLine($"Extended draw registry and migration policy: {passed}/221 PASS");
 
 // Narrow test stand-in for the list defaults restored by tML's
 // ReferenceDefaultsPreservingResolver. No production migration logic here.

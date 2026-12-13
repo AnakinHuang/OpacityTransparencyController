@@ -32,7 +32,7 @@ internal static class ExtendedDrawRegistry
         ExtendedDrawTarget.LiliesOfFinalityAriane => new("CalamityMod/LiliesOfFinalityAriane.PreDraw.ExtraColor", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.LiliesOfFinalityElster => new("CalamityMod/LiliesOfFinalityElster.PreDraw.ExtraColor", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions),
-        ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.BodyAppearance),
+        ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.ProfanedArtifact => new("CalamityMod/ProfanedSoulArtifact.Group", ExtendedDrawMode.FollowDefault),
         _ => new("Unknown", ExtendedDrawMode.Preserve)
     };
@@ -41,9 +41,9 @@ internal static class ExtendedDrawRegistry
     {
         if (!config.Enabled || mod != "CalamityMod" || item != "AresExoskeleton" || texture != "AresExoskeleton")
             return null;
-        // Opt in explicitly. Ordinary body opacity still works with no rule.
-        if (FindRule(ExtendedDrawTarget.AresBody, config) == null) return null;
-        return Resolve(ExtendedDrawTarget.AresBody, config);
+        var decision = Resolve(ExtendedDrawTarget.AresBody, config);
+        // Without automatic adaptation or a rule, leave the normal body category in charge.
+        return decision.Reason == "AutoDisabled" ? null : decision;
     }
 
     // Both items set the first flag. Unknown or vanity-only states must
