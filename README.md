@@ -67,7 +67,7 @@ Right-click the Status Buff to toggle stats or bind the print and toggle shortcu
 
 - **Using [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) and OTC together** - EVS handles your character by default. To use OTC instead, leave its master switch on and select **Use OTC character settings with EVS** in OTC. Turn off the character controls in the mod you chose to restore your usual view. OTC handles the map either way.
 - **Above 100%** - Partly transparent layers can become easier to see. A layer the game skips entirely can't be brought back.
-- **Character outline** - The outline follows your character, armor, boots and wings. Weapons and armor set effects get no outline.
+- **Character outline** - The outline follows your character, armor and boots. Wings are on by default, held weapons are off. You can toggle each separately. Armor set effects stay out.
 - **Relative mode** - Only the visuals change. Damage, AI, hitboxes, buffs, emitted light and equipment effects stay the same. Above 100%, alpha still caps at 100%. Lighting, shaders, blending and other mods affect what you see.
 - **Performance warning - Prefer final opacity pass / invisible portrait pulse** - Both options start off and may lower frame rates. Where supported, Final relative applies after the usual drawing hooks. It can't bring back missing effects or reach arbitrary separate draws. Supported special effects always use relative controls.
 - **Use at your own risk - Force absolute opacity** - Off by default. This can replace the original alpha even at 100% and bypass dyes on recognized player layers. Values above 100% amplify RGB while alpha stays capped. Glows, dyes, invisibility and fades may look wrong. Exclusions still apply. OTC uses the final pass if available and falls back to relative mode otherwise.
@@ -127,7 +127,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 - **同时使用 [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) 和 OTC** - 人物默认用 EVS 的设置。想改用 OTC，就打开 OTC 总开关，勾选「双装时使用 OTC 的人物设置」。想恢复原来的显示，关掉所选模组的「启用隐身人物控制」即可。地图头像始终由 OTC 管。
 - **超过 100%** - 可以让半透明的部分更清楚。游戏完全没画出来的部分无法补回。
-- **人物描边** - 描边只勾勒角色本体、盔甲、鞋子和翅膀，武器和套装特效不描边。
+- **人物描边** - 隐身时会勾勒人物、盔甲和鞋子的轮廓，套装特效不描边。翅膀和手持武器可以分别开关，默认只勾选翅膀。
 - **相对倍率** - 只改画面，伤害、AI、碰撞判定、Buff、照明和装备效果都不变。倍率超过 100% 时，Alpha 上限仍是 100%。实际画面还会受到光照、着色器、颜色混合方式和其他模组影响。
 - **性能提醒 - 优先应用最终倍率 / 隐身头像呼吸效果** - 两项默认关闭，都可能降低帧率。支持时，最终绘制会等常规绘制钩子执行完再调整倍率。已经跳过的画面无法补回，未适配的独立绘制也可能不受影响。已适配的特殊绘制使用相对倍率。
 - **风险提示 - 强制绝对不透明度** - 默认关闭。即使设为 100%，也会覆盖能识别的绘制层原有的 Alpha，部分玩家外观还会跳过染料效果。超过 100% 时只增强 RGB，Alpha 仍有上限。发光、染料、隐身和渐变可能显示异常。排除名单优先。能在最终绘制时应用就自动采用，否则退回相对倍率。

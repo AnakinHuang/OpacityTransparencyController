@@ -150,10 +150,10 @@ Configs: {
 		}
 
 		Ares: {
-			Label: Lines: Ares skeleton
+			Label: Mech: Ares arms and frame
 			Tooltip:
 				'''
-				Calamity: the cyan lines connecting Ares's four cannons.
+				Calamity: adjust all four cannons, the arms, the connecting lines and the chest piece together. You can set the chest piece separately.
 				Follows minions by default.
 				'''
 		}
@@ -342,7 +342,7 @@ Configs: {
 			Label: Mech: Ares chest piece
 			Tooltip:
 				'''
-				Calamity: the Ares chest piece follows Minions by default. Your outfit shows through as the mech fades.
+				Calamity: the chest piece follows the arms by default. Your outfit shows through as the mech fades.
 				Set this rule to a custom 0% to hide just the chest piece and keep the arms.
 				'''
 		}
@@ -616,8 +616,18 @@ Configs: {
 			Tooltip:
 				'''
 				Default on. Draw a 1-pixel outline around your character while invisible.
-				Works even at 0% opacity. Includes armor, boots and wings, but skips weapons and armor set effects.
+				Outlines your character, armor and boots even at 0% opacity. Leaves out armor set effects.
 				'''
+		}
+
+		OutlineInvisibleWings: {
+			Label: Outline wings while invisible
+			Tooltip: On by default. Turn this off to remove the outline without hiding your wings.
+		}
+
+		OutlineInvisibleWeapon: {
+			Label: Outline held weapons while invisible
+			Tooltip: Off by default. Only outlines the weapon in your hand. Projectiles and effects are left out.
 		}
 
 		InvisibleOutlineColor: {

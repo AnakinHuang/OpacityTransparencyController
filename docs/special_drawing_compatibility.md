@@ -14,7 +14,7 @@ OTC v4.3.1 支持下方 23 个特殊绘制目标。默认自动跟随对应分�
 
 | Effect / 特效 | Default category / 默认分类 | Stable ID / 内部标识 |
 | --- | --- | --- |
-| Ares skeleton / 阿瑞斯骨架 | Minions / 召唤物 | `CalamityMod/ExoskeletonCannon.DrawLimbs.CyanLine` |
+| Ares arms and frame / 阿瑞斯手臂与骨架 | Minions / 召唤物 | `CalamityMod/ExoskeletonCannon.DrawLimbs.CyanLine` |
 | Tesla aura / 特斯拉电圈 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/TeslaAura.PreDraw.Color` |
 | Inferno ring / 原版火圈 | Aura effects / 光环特效 | `Terraria/Main.DrawInfernoRings.Alpha` |
 | Quiver of Nihility / 虚无箭袋 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/VoidGeneratorMetaball.CompositeColor` |
@@ -38,9 +38,9 @@ OTC v4.3.1 支持下方 23 个特殊绘制目标。默认自动跟随对应分�
 | Ares chest piece / 阿瑞斯胸甲 | Minions / 召唤物 | `CalamityMod/AresExoskeleton.Body` |
 | Profaned Soul Artifact / 渎魂神物 | Shield and guardian settings / 沿用护盾和三守卫设置 | `CalamityMod/ProfanedSoulArtifact.Group` |
 
-The Ares chest piece and arms follow Minions by default. Turn it down to see your armor, vanity top or shirt underneath. At 0% only your outfit remains. To keep the arms and hide just the chest piece, leave Minions at 100% and set a custom 0% for the chest piece. Your outfit still uses its own opacity settings. If OTC can't match Calamity's body replacement or draw the extra layer, it keeps the mech visible.
+The Ares chest piece and arms follow Minions by default. A manual rule for the arms also controls all four cannons, connecting lines and the chest piece, even with automatic compatibility off. A separate chest rule takes priority. Turn it down to see your armor, vanity top or shirt underneath. At 0% only your outfit remains. To keep the arms and hide just the chest piece, leave Minions at 100% and set a custom 0% for the chest piece. Your outfit still uses its own opacity settings. If OTC can't match Calamity's body replacement or draw the extra layer, it keeps the mech visible.
 
-阿瑞斯胸甲和手臂默认一起跟随「召唤物」。往下调就能透过机甲看到自己的盔甲、时装或上衣，调到 0% 就只剩原来的穿着。只想隐藏胸甲、保留手臂，可以把「召唤物」留在 100%，再给「机甲：阿瑞斯胸甲」单独设置 0% 的独立倍率。原来的衣服仍按自己的不透明度显示。若无法识别灾厄的胸甲替换逻辑或绘制叠加层，OTC 会保留机甲。
+阿瑞斯胸甲和手臂默认一起跟随「召唤物」。关闭自动适配后，原来的骨架规则也能一起控制四门炮、手臂、连线和胸甲。单独设置胸甲时，胸甲优先用自己的规则。往下调就能透过机甲看到自己的盔甲、时装或上衣，调到 0% 就只剩原来的穿着。只想隐藏胸甲、保留手臂，可以把「召唤物」留在 100%，再给「机甲：阿瑞斯胸甲」单独设置 0% 的独立倍率。原来的衣服仍按自己的不透明度显示。若无法识别灾厄的胸甲替换逻辑或绘制叠加层，OTC 会保留机甲。
 
 The three guardians from the Profaned Soul Artifact and Crystal share one rule with their afterimages, rocks, spears, fireballs and healing guardian's beam. The shield has its own setting. Dust and lighting may remain visible at 0%.
 

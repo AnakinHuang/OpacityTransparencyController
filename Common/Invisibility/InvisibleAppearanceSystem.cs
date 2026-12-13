@@ -26,6 +26,7 @@ public sealed class InvisibleAppearanceSystem : ModSystem
 
         On_LegacyPlayerRenderer.DrawPlayerFull += DrawPlayerFull;
         installed = true;
+        InvisibleOutline.LoadWingSource(Mod);
         VortexDrawHook.Install(Mod);
     }
 
@@ -46,6 +47,12 @@ public sealed class InvisibleAppearanceSystem : ModSystem
     {
         var config = ModContent.GetInstance<OpacityConfig>();
         return UsesOtcSettings(config) ? config.EnableInvisibleSelf : null;
+    }
+
+    internal static (bool Wings, bool Weapon) GetOutlineParts()
+    {
+        var config = ModContent.GetInstance<OpacityConfig>();
+        return (config.OutlineInvisibleWings, config.OutlineInvisibleWeapon);
     }
 
     private static bool UsesOtcSettings(OpacityConfig config) =>
@@ -87,6 +94,7 @@ public sealed class InvisibleAppearanceSystem : ModSystem
             finally
             {
                 InvisibleAppearanceCompatibility.Reset();
+                InvisibleOutline.UnloadWingSource();
                 InvisibleOutline.Release();
             }
         }

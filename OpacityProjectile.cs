@@ -180,17 +180,18 @@ public sealed class OpacityProjectile : GlobalProjectile
     public override bool PreDraw(Projectile projectile, ref Color lightColor)
     {
         var config = ModContent.GetInstance<OpacityConfig>();
-        // Exact guardian bodies only. Do not scale lightColor (GetAlpha already
-        // consumes the registered policy); zero skips ordinary body drawing.
+        // Skip only matched bodies at zero. Their positive values go through
+        // GetAlpha, so the lighting input must not be scaled here.
         if (config.Enabled && (GuardianDrawControl.TryTarget(projectile, out var guardian) ||
             (ExtendedDrawHooks.TryCompatibilityTarget(projectile, out guardian) &&
-             guardian == ExtendedDrawTarget.ProfanedGuardians)) &&
+             guardian is ExtendedDrawTarget.ProfanedGuardians or ExtendedDrawTarget.Ares)) &&
             (config.AutoExtendedDrawing || ExtendedDrawRegistry.FindRule(guardian, config) != null ||
              (guardian == ExtendedDrawTarget.ProfanedGuardians && ProfanedShieldDrawHooks.UsesArtifactRule(projectile.owner, config))) &&
             Resolve(projectile, config, out var guardianCategory) == 0 &&
             guardianCategory != OpacityCategory.Excluded)
         {
-            GuardianDrawControl.ObserveZero(config, guardian);
+            if (guardian != ExtendedDrawTarget.Ares)
+                GuardianDrawControl.ObserveZero(config, guardian);
             return false;
         }
         if (!config.Enabled || (config.EffectiveOpacity(config.GrapplingHooks) > 0 && config.EffectiveOpacity(config.WeaponAppearance) > 0))

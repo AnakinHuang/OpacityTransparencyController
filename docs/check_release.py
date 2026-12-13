@@ -309,10 +309,16 @@ outline = read("Common/Invisibility/InvisibleOutline.cs")
 require(all("TextureAssets." + name in outline for name in (
     "Players", "PlayerHair", "PlayerHairAlt", "ArmorHead", "ArmorBody", "ArmorBodyComposite",
     "ArmorArm", "FemaleBody", "ArmorLeg", "AccShoes", "Wings")) and
-    not any("TextureAssets." + name in outline for name in ("Item", "Projectile", "Extra", "GlowMask")) and
-    "silhouette.Clear()" in outline and "CollectSources(ref info)" in outline and
+    not any("TextureAssets." + name in outline for name in ("Projectile", "Extra", "GlowMask")) and
+    "silhouette.Clear()" in outline and "CollectSources(ref info, wings, weapon)" in outline and
     0 <= outline.find("!silhouette.Contains(item.texture)") < outline.find("GetAlpha(texture)"),
-    "Only sample the current character, armor, boots and wings for the invisible outline")
+    "Only sample approved visual slots for the invisible outline")
+require("OutlineInvisibleWings { get; set; } = true;" in config and
+        "[DefaultValue(false)]" in config.split("public bool OutlineInvisibleWings", 1)[1].split("public bool OutlineInvisibleWeapon", 1)[0] and
+        "GetInvisibleOutlinePartsV1" in read("ProjectileEffectOpacity.cs") and
+        all(t in outline for t in ("if (wings)", "player.wings == rebirthSlot", "WingsofRebirth_Wings_Real",
+            "if (weapon && info.heldItem is { type: > 0, damage: > 0 } held)", "IncludeSlot(TextureAssets.Item, held.type)")),
+        "Live outline options for wings, Wings of Rebirth and held weapons")
 require('RegisterInvisibleSelfV1' in read("ProjectileEffectOpacity.cs") and
         'config.Enabled && config.PreferOtcInvisibleSelf' in body_system and 'HasRenderer(evs)' in body_system and
         'InvisibleAppearanceSystem.ApplyFinal(ref info, config)' in read("Common/Rendering/AppearanceDrawHooks.cs") and
@@ -338,7 +344,7 @@ require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 2
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
 for lang in ("en-US", "zh-Hans"):
     loc = keys(lang)
-    for field in ("PreferOtcInvisibleSelf", "EnableInvisibleSelf", "InvisiblePlayerOpacity", "ShowInvisibleOutline", "InvisibleOutlineColor",
+    for field in ("PreferOtcInvisibleSelf", "EnableInvisibleSelf", "InvisiblePlayerOpacity", "ShowInvisibleOutline", "OutlineInvisibleWings", "OutlineInvisibleWeapon", "InvisibleOutlineColor",
                   "ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapBorderColor", "InvisibleMapPulse", "OverrideVisibleMapIcon", "VisibleMapBorderColor"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in loc, lang + ": character or map setting " + field)
@@ -676,6 +682,11 @@ require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment 
 require("ArtifactOwner(owner)" in shield and "ShieldExcluded(item.Name, artifact)" in shield and
         "UsesArtifactRule" in extended and "UsesArtifactRule" in read("OpacityProjectile.cs") and
         "ExtendedDrawTarget.ProfanedArtifact" in registry, "Artifact source override, shared shield and guardian fallback")
+require(all("Exoskeleton" + cannon + "Cannon" in extended for cannon in ("Plasma", "Laser", "GaussNuke", "Tesla")) and
+        "compatibilityTypes[cannon.Type] = ExtendedDrawTarget.Ares;" in extended and
+        "FindRule(ExtendedDrawTarget.Ares, c) ?? rule" in registry and
+        "or ExtendedDrawTarget.Ares" in read("OpacityProjectile.cs"),
+        "Manual Ares rules cover all four arms, their default chest and zero draw suppression")
 overlay = read("Common/Rendering/AresBodyOverlay.cs")
 require('ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.Minions)' in registry and
         'decision.Reason == "AutoDisabled" ? null : decision' in registry and

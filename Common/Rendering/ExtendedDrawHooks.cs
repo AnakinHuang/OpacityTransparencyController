@@ -48,6 +48,7 @@ public sealed class ExtendedDrawHooks : ModSystem
             EndogenesisUnavailable("EndoCooperLimbs", "mod not loaded");
             return;
         }
+        RegisterAresArms();
         Install(ExtendedDrawTarget.Ares, () =>
         {
             if (!ModContent.TryFind<ModProjectile>("CalamityMod", "ExoskeletonTeslaCannon", out var cannon)) return null;
@@ -93,6 +94,23 @@ public sealed class ExtendedDrawHooks : ModSystem
         InstallColorSites(ExtendedDrawTarget.TransformerBlob, "Typeless", "TransformerBlob", false, 3, false, "CalamityMod/Items/Accessories/TheTransformer", particles + "BloomCircle");
         InstallColorSites(ExtendedDrawTarget.LiliesOfFinalityAriane, "Summon", "LiliesOfFinalityAriane", false, 4, true, eye1, eye2);
         InstallColorSites(ExtendedDrawTarget.LiliesOfFinalityElster, "Summon", "LiliesOfFinalityElster", false, 3, true, eye1, eye2);
+    }
+
+    // DrawLimbs supplies only the cyan line color directly. Each cannon,
+    // shoulder, segment and glow gets its color through Projectile.GetAlpha.
+    private void RegisterAresArms()
+    {
+        const string prefix = "CalamityMod.Projectiles.Summon.SmallAresArms.";
+        foreach (string name in new[] { "ExoskeletonPlasmaCannon", "ExoskeletonTeslaCannon",
+            "ExoskeletonLaserCannon", "ExoskeletonGaussNukeCannon" })
+        {
+            if (ModContent.TryFind<ModProjectile>("CalamityMod", name, out var cannon) &&
+                cannon.GetType().FullName == prefix + name &&
+                cannon.GetType().BaseType?.FullName == prefix + "ExoskeletonCannon")
+                compatibilityTypes[cannon.Type] = ExtendedDrawTarget.Ares;
+            else
+                Unavailable(ExtendedDrawTarget.Ares, name + " unavailable");
+        }
     }
 
     // These six projectiles already use Projectile.GetAlpha for their sprites

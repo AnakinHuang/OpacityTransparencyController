@@ -60,7 +60,8 @@ public sealed class InvisibleAppearancePlayer : ModPlayer
         // Sample before fading, append after every original index. OTC records
         // layer identities by index and texture before this callback.
         bool outlined = config.ShowInvisibleOutline && config.InvisibleOutlineColor.A > 0 &&
-            InvisibleOutline.TryAppend(ref drawInfo, config.InvisibleOutlineColor, Mod);
+            InvisibleOutline.TryAppend(ref drawInfo, config.InvisibleOutlineColor, Mod,
+                config.OutlineInvisibleWings, config.OutlineInvisibleWeapon);
         if (percent != 100)
         {
             for (int i = 0; i < count; i++)

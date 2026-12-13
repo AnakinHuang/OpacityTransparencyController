@@ -29,6 +29,8 @@ public sealed class ProjectileEffectOpacity : Mod
         if (Main.dedServ || args == null || args.Length == 0)
             return null;
 
+        if (args is { Length: 1 } && args[0] is "GetInvisibleOutlinePartsV1")
+            return (Func<(bool, bool)>)InvisibleAppearanceSystem.GetOutlineParts;
         if (args is { Length: 1 } && args[0] is "GetInvisibleSelfControlV1")
             return (Func<bool?>)InvisibleAppearanceSystem.GetControl;
         if (args is { Length: 3 } && args[0] is "RegisterInvisibleSelfV1" && args[1] is Mod owner &&

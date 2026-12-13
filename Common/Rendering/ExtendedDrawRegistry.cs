@@ -77,6 +77,12 @@ internal static class ExtendedDrawRegistry
         var descriptor = Describe(target);
         if (descriptor.DefaultMode == ExtendedDrawMode.Preserve) return new(100, "Unsupported");
         var rule = FindRule(target, c);
+        // The chest follows the arms, including a manual rule when automatic
+        // adaptation is off. A specific chest override replaces that basis.
+        if (target == ExtendedDrawTarget.AresBody &&
+            (rule == null || rule.Mode == ExtendedDrawMode.FollowDefault))
+            rule = FindRule(ExtendedDrawTarget.Ares, c) ?? rule;
+
         // Keep the shared target's default and diagnostic category. A specific
         // Artifact rule replaces its basis, never multiplies the shared result.
         if (artifact && target is ExtendedDrawTarget.ProfanedShield or ExtendedDrawTarget.ProfanedGuardians)

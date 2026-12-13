@@ -111,6 +111,14 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     public bool ShowInvisibleOutline { get; set; } = true;
 
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool OutlineInvisibleWings { get; set; } = true;
+
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool OutlineInvisibleWeapon { get; set; }
+
     [DefaultValue(typeof(Color), "189, 163, 245, 255")]
     [BackgroundColor(81, 65, 111, 224)]
     [ColorNoAlpha]
