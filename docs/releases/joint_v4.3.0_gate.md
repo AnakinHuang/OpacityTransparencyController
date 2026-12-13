@@ -1,26 +1,35 @@
 # OTC & SBM v4.3.0 joint release gate / 联合发行门禁
 
-## Accepted evidence / 已有验收
+> Current candidate coordination record. Documentation review is complete; the remaining gates below have not been executed or accepted.  
+> 当前候选版本联合进度。文档审查已完成；下方剩余门禁尚未执行或验收。
 
-- OTC E.0-r1 compatibility: 26/26 after the Ares retest; E.1-E.3: 233/233 tests, 18/18 manual checks, real HJSON parsing and Build + Reload accepted by author. Author's normalized HJSON commit b80c3ec is retained.
-- SBM base status shortcut: 16/16 accepted by author at f37f56a. Subsequent tooltip change abda928 is NOT covered by that result: final visual acceptance was submitted 0/4 and remains pending.
-- Release preparation commits fed45a7 (OTC) and 6ba4d7d (SBM) update build metadata and docs only, not runtime C#.
+## Current candidate status / 当前候选状态 (2026-12-13)
+
+- **OTC E.4-r1:** R1-R3 are the reviewed source scope. R4-R8 remain deferred in this candidate. Do not describe relative-target expansion, projectile-source networking, broader map-version support, special-rule cache refactoring or SBM V2 rejection fallback as shipped. No new drawing target, network packet or dependency is claimed.
+- **SBM E.4-r1:** S1-S4 and W1 are implemented and received the user's Final Static Sign-off (8/8). Source candidate: `20c146c8299acf0e263847c63a81de257be0deac`. S5-S11 remain frozen and outside this scope.
+- **SBM HUD catalog:** 93 unique, sorted Workshop IDs. Eight new entries were added after maintainer verification and community playtesting. The ten confirmed mods include Fargo's Souls and Thorium (already listed) plus the eight additions. The catalog governs only SBM's reviewed HUD integration; it is not a blanket compatibility guarantee.
+- **Shared compatibility guide:** OTC and SBM copies are identical and contain the same 93 linked IDs. The SBM table order matches the runtime `TrustedCatalog` exactly. The guide distinguishes collection-wide compatibility notes from SBM's narrower HUD admission list.
+- **Documentation review:** README, in-game and Workshop descriptions, bilingual changelogs/release notes, the catalog history, compatibility pages, the collection description candidate, source-reference context and Checker contracts have been reviewed and updated. Historical test and research records remain historical; they have not been rewritten as current acceptance.
+- **Documentation commits:** OTC shared-guide/collection update `76afebad92feb3cb278eaf40afc03a6c5f6932c0`; SBM documentation update `2d7081dae0400fb663ee20434ccc418cd2374dd2`.
+- **Static readback:** 93/93 unique and ascending Workshop IDs; mirrored compatibility pages identical; runtime catalog order matches the public table; current SBM release bullets match across CHANGELOG.md, changelog.txt and RELEASE_NOTES.md. The collection description is 7,802/8,000 bytes and SBM's Workshop description is 7,771/8,000 bytes with CRLF and BOM budget included.
+- This is documentation and remote static readback only. No Checker, joint validator, policy suite or HJSON parser was executed in this session. No build, reload, package inspection, tooltip check, in-game test or publication is claimed.
+
+## Previously accepted evidence / 已有历史验收
+
+- OTC E.0-r1 compatibility: 26/26 after the Ares retest; E.1-E.3: 233/233 tests, 18/18 manual checks, real HJSON parsing and Build + Reload accepted by the author. The normalized HJSON commit b80c3ec is retained.
+- SBM base Status Buff shortcut: 16/16 accepted by the author at f37f56a. The later tooltip result was recorded as 0/4; this source sign-off and documentation update do not supersede that separate visual/runtime gate.
+- Earlier release-preparation commits fed45a7 (OTC) and 6ba4d7d (SBM) updated build metadata and docs only, not runtime C#.
 
 ## Focused source review / 定向源码审查
 
-- OTC registry: 20 fixed identities, explicit manual rules before auto adaptation, protection before either, one effective scaling call. Existing draw hooks own/dispose their IL hooks; diagnostic samples reset on world/load/unload. No global SpriteBatch hook added. The list lookup is linear in saved manual rules; no measured frame-time or allocation claim, no speculative cache refactor.
-- SBM: the status shortcut reuses the existing local HUD setting and native save path. No forced reattachment or retry logic. Core HUD and whitelist are unchanged; own status uses the existing approved small icon.
-- Shared compatibility and artwork files are unchanged; OTC adds a version-specific supported-effects page. Keep the 85-entry SBM whitelist unchanged.
+- **OTC:** 20 fixed special-drawing identities, explicit manual rules before automatic adaptation, protection before either, and one effective scaling call. Existing drawing hooks own and dispose their IL hooks; diagnostic samples reset at world/load/unload boundaries. No global SpriteBatch hook was added. Special-rule lookup remains a linear scan of saved manual rules; no frame-time or allocation improvement is claimed.
+- **SBM:** the Status Buff shortcut reuses the existing local HUD setting and native save path. E.4-r1 adds independent teardown guards, reliable summon-budget and active-Buff evidence, and separate rule-cache/capacity-check revisions. The 93-entry catalog remains exact-ID based and only widens the existing reviewed HUD ownership scope.
 
-## E.4-r1 final hardening / 最终代码修正
+## Remaining gates / 待完成门禁
 
-- R1: explicit layer rules also check excluded native equipment at known attachment anchors, independent of ordinary capture eligibility.
-- R2: independent exception guards for map hooks, scheduler removal, target event detachment and graphics disposal; main-thread graphics ownership and reviewed assembly gate retained.
-- R3: public projectile multiplier categories include special appearance/armor categories; native hook/holdout zero gates remain separate, guardian zero fallback retained.
-- R4-R8 deferred by author. New tests and final runtime acceptance remain pending; no new rendering targets, networking or dependency.
+1. Run both current release Checkers, the joint documentation validator, all applicable policy suites and real HJSON parsing. These are authored expectations, not executed evidence in this record.
+2. Build + Reload both v4.3.0 candidates. Inspect normalized localization, package versions and contents. Recheck the SBM Status Buff tooltip and native/HUD toggle separately from the source sign-off.
+3. Complete actual target-runtime acceptance, including matching SBM client/server versions and dedicated-server behavior. OTC remains client-only.
+4. Inspect final packages and publication metadata, then obtain explicit release approval. Do not create tags, GitHub releases, Workshop updates or publish the collection description before that approval.
 
-## Pending final gates / 待验收
-
-Run the two current release checkers, all relevant policy tests, actual HJSON parse, rebuild both v4.3.0 packages, confirm the last SBM tooltip and native/HUD toggle, inspect normalized localization changes and package versions. Preserve all original icons. For SBM verify matching version on host/client or dedicated server; OTC remains client-only. No new profiler or dedicated-server evidence is claimed for this candidate.
-
-The collection description candidate in this folder is for the collection listing, not an MSL runtime update. MSL/LMC/EVS remain v4.2.1. Do not publish tags, releases, Workshop updates or collection text before final approval. The historical SBM v4.1.0 joint runner is not a v4.3.0 publishing tool.
+The earlier SBM v4.1.0 joint manifest and validation contract are historical records, not v4.3.0 publishing tools. The collection description candidate in this folder is for the collection listing, not an MSL runtime update. MSL, LMC and EVS remain on their separately tracked versions.
