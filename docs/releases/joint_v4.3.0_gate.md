@@ -1,18 +1,24 @@
 # OTC & SBM v4.3.0 joint release gate / 联合发行门禁
 
-> Current candidate coordination record. Documentation review is complete; the remaining gates below have not been executed or accepted.  
-> 当前候选版本联合进度。文档审查已完成；下方剩余门禁尚未执行或验收。
+> Current candidate coordination record. Documentation and community writing review are complete; the remaining gates below have not been executed or accepted.  
+> 当前候选版本联合进度。文档内容与社区文案审查已完成；下方剩余门禁尚未执行或验收。
 
 ## Current candidate status / 当前候选状态 (2026-12-13)
 
 - **OTC E.4-r1:** R1-R3 are the reviewed source scope. R4-R8 remain deferred in this candidate. Do not describe relative-target expansion, projectile-source networking, broader map-version support, special-rule cache refactoring or SBM V2 rejection fallback as shipped. No new drawing target, network packet or dependency is claimed.
 - **SBM E.4-r1:** S1-S4 and W1 are implemented and received the user's Final Static Sign-off (8/8). Source candidate: `20c146c8299acf0e263847c63a81de257be0deac`. S5-S11 remain frozen and outside this scope.
-- **SBM HUD catalog:** 93 unique, sorted Workshop IDs. Eight new entries were added after maintainer verification and community playtesting. The ten confirmed Workshop entries include Fargo's Souls and Thorium (already listed) plus the eight additions. The catalog governs only SBM's reviewed HUD integration; it is not a blanket compatibility guarantee.
-- **Shared compatibility guide:** OTC and SBM copies are identical and contain the same 93 linked IDs. The SBM table order matches the runtime `TrustedCatalog` exactly. The guide distinguishes collection-wide compatibility notes from SBM's narrower HUD admission list.
-- **Documentation review:** README, in-game and Workshop descriptions, bilingual changelogs/release notes, the catalog history, compatibility pages, the collection description candidate, source-reference context and Checker contracts have been reviewed and updated. Historical test and research records remain historical; they have not been rewritten as current acceptance.
-- **Documentation commits:** OTC collection-description count wording `e65aae77ea3bbb3dba771f03c5f0f004f55172d1`; OTC shared-guide wording `bd56938ad6c7a03027b4ac209b16e82ebbd83e73`; joint-validator parity and byte-budget checks `bb24dc21ae0b4e9aa7dd8139d9ed87ce3514a8f6`; SBM final documentation candidate HEAD `15efcbfeca35b2bbd6195a55c7fbb73d6a6792bd`.
-- **Static readback:** 93/93 unique and ascending Workshop IDs; mirrored compatibility pages identical; runtime catalog order matches the public table; current SBM release bullets match across CHANGELOG.md, changelog.txt and RELEASE_NOTES.md. The collection description is 7,817/8,000 bytes and SBM's Workshop description is 7,819/8,000 bytes with CRLF and BOM budget included.
-- This is documentation and remote static readback only. No Checker, joint validator, policy suite or HJSON parser was executed in this session. No build, reload, package inspection, tooltip check, in-game test or publication is claimed.
+- **SBM HUD catalog:** 93 unique, sorted Workshop IDs. I checked the eight new Workshop items, and community players tested them in game too. The ten confirmed items include Fargo's Souls and Thorium (already listed) plus the eight additions. The whitelist only covers SBM's own Buff bar handling; it is not a blanket compatibility guarantee.
+- **Shared compatibility guide:** OTC and SBM copies are byte-for-byte identical and contain the same 93 linked IDs. The SBM table order matches the runtime `TrustedCatalog` exactly. Player-facing copy now explains the difference between collection-wide compatibility and SBM's narrower HUD whitelist in plain language.
+- **Documentation review:** OTC and SBM README files, in-game and Workshop descriptions, bilingual changelogs/release notes, the catalog history, both compatibility pages, the collection description candidate and Checker contracts have been reviewed. The OTC player-facing copy already matched the current series style and was retained apart from the compatibility and collection wording. SBM's player-facing copy was revised. Historical test and research records remain historical; they have not been rewritten as current acceptance.
+- **Documentation commits:** OTC compatibility/collection wording `0dcb551b205fb03edbc2f3f3617ca69d0d4c9f58`; SBM public copy and release notes `cc0b5187497256719d47351e2c15cf04670ade73`; SBM catalog and Checker contract `a6025dc652541aa3946a12ffa29ee19bac71ba02`; SBM compatibility mirror `9226204c501666a58c78c2c62b0ee965d9a50735`; final SBM player-copy refinements `97b3ece9d56f2c5291a4dc57d580e4321d2fc382`.
+- **Static readback:** 93/93 unique and ascending Workshop IDs; mirrored compatibility pages identical; runtime catalog order matches the public table; current SBM English and Chinese release bullets match across CHANGELOG.md, changelog.txt and RELEASE_NOTES.md. The collection description is 7,889/8,000 bytes and SBM's Workshop description is 7,964/8,000 bytes with CRLF and BOM budget included.
+- This is documentation and remote static readback only. The Checker contracts were updated but not executed. No joint validator, policy suite, automated test or HJSON parser was run in this pass. No build, reload, package inspection, tooltip check, in-game test or publication is claimed.
+
+## Community writing alignment / 社区文案对齐
+
+- Player-facing copy follows the current MSL/LMC/EVS style: first-person where it helps, familiar Terraria and tModLoader wording, short explanations and direct instructions.
+- The English and Chinese descriptions explain what players can expect without turning implementation details into marketing copy. The original Workshop title of the Thorium translation patch is preserved.
+- Technical terms remain in API, source-review, Checker and historical records where they are needed for accuracy. Compatibility limits, experimental warnings, installation requirements and multiplayer scope were not weakened.
 
 ## Previously accepted evidence / 已有历史验收
 
