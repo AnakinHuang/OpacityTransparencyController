@@ -1,7 +1,7 @@
 # OTC & SBM v4.3.0 joint release gate / 联合发行门禁
 
-> Current candidate coordination record. Documentation and community writing review are complete; the remaining gates below have not been executed or accepted.  
-> 当前候选版本联合进度。文档内容与社区文案审查已完成；下方剩余门禁尚未执行或验收。
+> Current candidate coordination record. Documentation and community writing review are complete; see the local validation round below for executed evidence and remaining gates.  
+> 当前候选版本联合进度。文档内容与社区文案审查已完成；实际验证结果及待完成项目见下方本地联合验证记录。
 
 ## Current candidate status / 当前候选状态 (2026-12-13)
 
@@ -31,9 +31,16 @@
 - **OTC:** 20 fixed special-drawing identities, explicit manual rules before automatic adaptation, protection before either, and one effective scaling call. Existing drawing hooks own and dispose their IL hooks; diagnostic samples reset at world/load/unload boundaries. No global SpriteBatch hook was added. Special-rule lookup remains a linear scan of saved manual rules; no frame-time or allocation improvement is claimed.
 - **SBM:** the Status Buff shortcut reuses the existing local HUD setting and native save path. E.4-r1 adds independent teardown guards, reliable summon-budget and active-Buff evidence, and separate rule-cache/capacity-check revisions. The 93-entry catalog remains exact-ID based and only widens the existing reviewed HUD ownership scope.
 
+## Local validation round / 本地联合验证（2026-12-13）
+
+- The author's local log covers OTC `6a204ae19b6e3d0a023e9931a1cae9ec6b7be7f1` and SBM `7d439c7f0fc3a0d3226d7e1954757e69bc75daea`. All 17 suites passed (OTC 413/413, SBM 1,122/1,122; total 1,535/1,535), including all 119 E.4-r1 regression cases. Both HJSON grammar/key-parity checks, shared 93-entry guide and OTC Checker passed.
+- The SBM Checker failed on five outdated source assertions and one missing artwork link in the current plain-text changelog. The final standalone PowerShell PASS message did not supersede the nonzero joint-runner exit.
+- SBM follow-up `90d0700a75c29e7ba11b0174438647292dbb152e` changes only the Checker and changelog: exact reviewed own-status lifecycle source and call counts, four independent cleanup delegate checks, and the current artwork link. All six targeted remote conditions now match; a fresh local Checker/joint-runner execution is still required.
+- The author reports running and rebuilding all mods twice after pulling the tested candidates, with no HJSON changes. The follow-up touches no runtime C# or localization. Final tooltip, actual in-game acceptance, client/server checks and package inspection remain separate.
+
 ## Remaining gates / 待完成门禁
 
-1. Run both current release Checkers, the joint documentation validator, all applicable policy suites and real HJSON parsing. These are authored expectations, not executed evidence in this record.
+1. Rerun the joint source/automated test gate on the updated Checker candidate. The prior 17 passing suites and HJSON checks are recorded above; the joint gate itself remains pending.
 2. Build + Reload both v4.3.0 candidates. Inspect normalized localization, package versions and contents. Recheck the SBM Status Buff tooltip and native/HUD toggle separately from the source sign-off.
 3. Complete actual target-runtime acceptance, including matching SBM client/server versions and dedicated-server behavior. OTC remains client-only.
 4. Inspect final packages and publication metadata, then obtain explicit release approval. Do not create tags, GitHub releases, Workshop updates or publish the collection description before that approval.
