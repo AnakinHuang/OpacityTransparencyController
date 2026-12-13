@@ -31,6 +31,7 @@ internal static class ExtendedDrawRegistry
         ExtendedDrawTarget.TransformerBlob => new("CalamityMod/TransformerBlob.PreDraw.Color", ExtendedDrawMode.AccessoryOrbitals),
         ExtendedDrawTarget.LiliesOfFinalityAriane => new("CalamityMod/LiliesOfFinalityAriane.PreDraw.ExtraColor", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.LiliesOfFinalityElster => new("CalamityMod/LiliesOfFinalityElster.PreDraw.ExtraColor", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions),
         _ => new("Unknown", ExtendedDrawMode.Preserve)
     };
 

@@ -542,7 +542,8 @@ public enum ExtendedDrawTarget
     TransformerAura,
     TransformerBlob,
     LiliesOfFinalityAriane,
-    LiliesOfFinalityElster
+    LiliesOfFinalityElster,
+    ProfanedGuardians
 }
 
 public sealed class ExtendedDrawRule

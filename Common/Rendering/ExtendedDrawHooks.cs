@@ -22,7 +22,7 @@ public sealed class ExtendedDrawHooks : ModSystem
     private readonly List<ILHook> hooks = new();
     private readonly Dictionary<(ExtendedDrawTarget Target, string Reason, string Site), (ExtendedDrawDecision Value, ulong Tick)> samples = new();
     private readonly HashSet<int> guardianTypes = new();
-    // Populated only after a reviewed method matched and its hook installed.
+    // Exact registered types. Custom color targets also require a matched callback.
     private static readonly Dictionary<int, ExtendedDrawTarget> compatibilityTypes = new();
 
     internal static bool TryCompatibilityTarget(Projectile p, out ExtendedDrawTarget target)
@@ -65,6 +65,7 @@ public sealed class ExtendedDrawHooks : ModSystem
         InstallEndogenesis("EndoCooperBody");
         InstallEndogenesis("EndoCooperLimbs");
         InstallCompatibility();
+        InstallProfanedGuardians();
     }
 
     // Exact type, declared callback, expected draw inventory, source anchors,
@@ -91,6 +92,66 @@ public sealed class ExtendedDrawHooks : ModSystem
         InstallColorSites(ExtendedDrawTarget.LiliesOfFinalityElster, "Summon", "LiliesOfFinalityElster", false, 3, true, eye1, eye2);
     }
 
+    // These six projectiles already use Projectile.GetAlpha for their sprites
+    // and trails. Only the orbiting rocks and the ray supply their own colors.
+    private void InstallProfanedGuardians()
+    {
+        const ExtendedDrawTarget group = ExtendedDrawTarget.ProfanedGuardians;
+        foreach (string name in new[] { "MiniGuardianAttack", "MiniGuardianDefense", "MiniGuardianHealer",
+            "MiniGuardianSpear", "MiniGuardianFireball", "MiniGuardianFireballSplit" })
+        {
+            if (ModContent.TryFind<ModProjectile>("CalamityMod", name, out var projectile) &&
+                projectile.GetType().FullName == "CalamityMod.Projectiles.Summon." + name)
+            {
+                compatibilityTypes[projectile.Type] = group;
+                Mod.Logger.Info("[OTC][COMPAT] status=Matched target=" + name + " source=GetAlpha");
+            }
+            else Unavailable(group, name + " unavailable");
+        }
+        InstallColorSites(group, "Summon", "MiniGuardianRock", false, 2, true);
+        InstallColorSites(group, "Summon", "MiniGuardianHolyRay", false, 3, false);
+    }
+
+    // A rock's flying trail already uses GetAlpha. Its other branch draws
+    // White * mult. The ray uses one color for all three segments. Edit the
+    // single color source in each callback, never the shared shader or batch.
+    private bool EditGuardianColor(ILContext il, bool rock)
+    {
+        var body = il.Body.Instructions;
+        int site = -1, sites = 0, alpha = -1, alphaCalls = 0, first = -1, last = -1, draws = 0;
+        for (int i = 0; i < body.Count; i++)
+        {
+            if (body[i].Operand is not MethodReference m) continue;
+            if (m.DeclaringType.FullName == "Terraria.Projectile" && m.Name == "GetAlpha")
+            { alpha = i; alphaCalls++; }
+            if (m.DeclaringType.FullName == "Microsoft.Xna.Framework.Graphics.SpriteBatch" && m.Name == "Draw")
+            {
+                if (!m.HasThis || m.Parameters.Count != 9 || m.Parameters[3].ParameterType.FullName != ColorType)
+                    return false;
+                if (draws++ == 0) first = i;
+                last = i;
+            }
+            if (i < 2 || !Call(body[i], ColorType, "op_Multiply", ColorType, ColorType, "System.Single")) continue;
+            if (rock ? Call(body[i - 2], ColorType, "get_White", ColorType) && LoadLocal(body[i - 1])
+                     : Float(body[i - 1], 0.9f) && body[i - 2].Operand is MethodReference source &&
+                       source.DeclaringType.FullName == "CalamityMod.NPCs.Providence.ProvUtils" &&
+                       source.Name == "GetColorBasedOnEnrage" && source.ReturnType.FullName == ColorType)
+            { site = i; sites++; }
+        }
+        if (il.Body.ExceptionHandlers.Count != 0 || sites != 1 ||
+            (rock ? draws != 2 || alphaCalls != 1 || alpha >= first || first >= site || site >= last
+                  : draws != 3 || alphaCalls != 0 || site >= first)) return false;
+        foreach (var instruction in body)
+            if (BranchTargets(instruction, body[site + 1])) return false;
+        var cursor = new ILCursor(il) { Index = site + 1 };
+        cursor.Emit(OpCodes.Ldarg_0);
+        cursor.EmitDelegate<Func<Color, ModProjectile, Color>>((color, modProjectile) =>
+            TryCompatibilityTarget(modProjectile?.Projectile, out var target) &&
+            target == ExtendedDrawTarget.ProfanedGuardians
+                ? ScaleProjectile(color, modProjectile, target, rock ? "Rock" : "Ray") : color);
+        return true;
+    }
+
     private void InstallColorSites(ExtendedDrawTarget target, string group, string name, bool post,
         int expectedDraws, bool skipNativeFirst, params string[] anchors)
     {
@@ -114,11 +175,16 @@ public sealed class ExtendedDrawHooks : ModSystem
                 }
                 compatibilityTypes[projectile.Type] = target;
                 Mod.Logger.Info("[OTC][COMPAT] status=Matched target=" + name + "." + methodName +
-                    " sites=" + (expectedDraws - (skipNativeFirst ? 1 : 0)) + " id=" + ExtendedDrawRegistry.Describe(target).Id);
+                    " sites=" + (target == ExtendedDrawTarget.ProfanedGuardians ? 1 : expectedDraws - (skipNativeFirst ? 1 : 0)) + " id=" + ExtendedDrawRegistry.Describe(target).Id);
             }
             var hook = new ILHook(method, il =>
             {
-                matched = EditColorSites(il, target, expectedDraws, skipNativeFirst, anchors);
+                if (target == ExtendedDrawTarget.ProfanedGuardians)
+                {
+                    matched = EditGuardianColor(il, name == "MiniGuardianRock");
+                    if (!matched) Unavailable(target, name + " unexpected color flow");
+                }
+                else matched = EditColorSites(il, target, expectedDraws, skipNativeFirst, anchors);
                 // RuntimeDetour can reapply manipulators when another hook
                 // changes. Never retain a stale matched classification.
                 if (installed) PublishMatch();

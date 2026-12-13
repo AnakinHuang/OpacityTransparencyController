@@ -328,6 +328,15 @@ Configs: {
 				Follows minions by default.
 				'''
 		}
+
+		ProfanedGuardians: {
+			Label: Minions: Mini Profaned Guardians
+			Tooltip:
+				'''
+				Calamity: the three guardians from the Profaned Soul Artifact and Crystal, their afterimages, rocks and attacks.
+				Follows minions by default. The shield has its own setting. Dust and lighting are unchanged.
+				'''
+		}
 	}
 
 	ExtendedDrawRule: {

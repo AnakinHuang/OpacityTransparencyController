@@ -180,7 +180,9 @@ public sealed class OpacityProjectile : GlobalProjectile
         var config = ModContent.GetInstance<OpacityConfig>();
         // Exact guardian bodies only. Do not scale lightColor (GetAlpha already
         // consumes the registered policy); zero skips ordinary body drawing.
-        if (config.Enabled && GuardianDrawControl.TryTarget(projectile, out var guardian) &&
+        if (config.Enabled && (GuardianDrawControl.TryTarget(projectile, out var guardian) ||
+            (ExtendedDrawHooks.TryCompatibilityTarget(projectile, out guardian) &&
+             guardian == ExtendedDrawTarget.ProfanedGuardians)) &&
             (config.AutoExtendedDrawing || ExtendedDrawRegistry.FindRule(guardian, config) != null) &&
             Resolve(projectile, config, out var guardianCategory) == 0 &&
             guardianCategory != OpacityCategory.Excluded)

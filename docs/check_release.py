@@ -640,12 +640,26 @@ from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "4943b6f05694a96ac8834f284ffecc98694ce7f4", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
-# v4.3.0: the public target list must match the actual registry, without
+# v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
 special_guide = read("docs/special_drawing_compatibility.md")
 registry_ids = re.findall(r'ExtendedDrawTarget\.\w+ => new\("([^"]+)", ExtendedDrawMode\.\w+\)', registry)
-require(len(registry_ids) == 20 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
-        "Public special drawing list matches all 20 registry IDs")
+require(len(set(registry_ids)) == len(registry_ids) == 21 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
+        "Public special drawing list matches all 21 registry IDs")
+
+require('ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions)' in registry and
+        "guardian == ExtendedDrawTarget.ProfanedGuardians" in read("OpacityProjectile.cs") and
+        all('"MiniGuardian' + suffix + '"' in extended for suffix in
+            ("Attack", "Defense", "Healer", "Spear", "Fireball", "FireballSplit", "Rock", "HolyRay")) and
+        "EditGuardianColor" in extended and "alpha >= first" in extended and "sites != 1" in extended,
+        "Mini Profaned Guardians, zero fallback and isolated rock/ray colors")
+for lang in ("en-US", "zh-Hans"):
+    require(all("Configs.ExtendedDrawTarget.ProfanedGuardians." + field in keys(lang) for field in ("Label", "Tooltip")),
+            lang + ": mini guardian rule")
+for rel, en, zh in (("README.md", "21 supported targets", "21 个目标"),
+                    ("description_workshop.txt", "21 special effects", "21 项特殊绘制"),
+                    ("docs/releases/collection_description_v4.3.1.txt", "21 effects", "21 项特效")):
+    require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 for error in errors:
     print("ERROR:", error)
