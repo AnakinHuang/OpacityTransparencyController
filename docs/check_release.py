@@ -638,7 +638,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "17e4a11633dfa12bf4b56e8661364ea8c3ed3441", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "4943b6f05694a96ac8834f284ffecc98694ce7f4", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.0: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.

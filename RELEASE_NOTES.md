@@ -1,4 +1,4 @@
-# Opacity & Transparency Controller v4.3.0 - Special Drawing Compatibility
+# Opacity & Transparency Controller v4.3.1 - Character and Map Visibility
 
 **Your effects. Your control.**
 
@@ -6,17 +6,17 @@
 
 ## ✨ What's new
 
-- Fade 20 supported special effects, including Ares's lines, Endogenesis, Nebulous Core, Tesla aura, Quiver of Nihility and Profaned shields.
-- Automatic special drawing compatibility is on by default. Add manual rules to keep an effect original, follow a category or set an independent multiplier.
-- Adjust armor set effects separately and add manual drawing-layer rules. Includes 18 appearance multipliers and 44 statistics rows.
-- Simplified settings and bilingual tooltips. Existing settings carry over, with migration for non-default formal special drawing rules from development builds.
+- Set your character opacity from 0 to 200% in 5% steps while invisible. Try the default 65%, or set it to 0% and keep just the outline.
+- Invisibility potions, Vortex stealth and Shroomite stealth now work with both the character controls and the map portrait.
+- Pick an outline color for your character without changing your map portrait. Global sync and scaling leave character opacity alone.
+- If you use both EVS and OTC, EVS handles your character by default. You can switch to OTC in its Local Settings.
 
 ## 🇨🇳 中文更新日志
 
-- 新增 20 个特殊绘制适配目标，包括阿瑞斯骨架、源生寒晶、星云之核、特斯拉电圈、虚无箭袋和渎魂护盾。
-- 默认自动适配特殊绘制。想单独调某项特效时，可以添加手动规则，保留原样、跟随分类或设置独立倍率。
-- 套装特效可以单独调节，绘制层也能手动指定规则。现有 18 项外观倍率及 44 项统计。
-- 精简设置及中英文提示，沿用原有配置。开发版非默认的正式特殊绘制规则按迁移规则保留。
+- 隐身时的人物不透明度可调到 0-200%，每次调 5%。可以先试试默认的 65%，想只留一圈描边就调到 0%。
+- 喝隐身药水、开星璇套潜行，或穿蘑菇套站着不动时，人物和地图头像都能分别调节。
+- 人物描边可以单独选颜色，不影响地图头像。全局同步和全局倍率也不会改动隐身人物的不透明度。
+- 同时装了 EVS 和 OTC 时，人物默认用 EVS 的设置。想用 OTC 的设置，可以在 OTC 的「本地设置」里切换。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

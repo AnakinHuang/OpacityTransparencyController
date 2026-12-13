@@ -1,5 +1,9 @@
 # Your map portrait / 自己的地图头像
 
+In v4.3.1, your map portrait also recognizes Vortex and Shroomite stealth. Your character and portrait have separate switches, colors and opacity. Global sync and scaling affect the portrait only. EVS can handle your character while OTC handles the map.
+
+从 v4.3.1 起，地图头像也能识别星璇套和蘑菇套潜行。人物和头像的开关、颜色与不透明度可以分开调。两者中只有头像跟随全局同步和全局倍率。即使人物交给 EVS，地图头像仍由 OTC 控制。
+
 In v4.2.0, `ShowInvisibleSelfOnMap` is on by default. While invisible, your own portrait starts at 55% with an outline. Sync and scaling respect its 20-100% range. The pulse and the separate visible override start off. These settings affect only your view of the map. Unsupported builds keep Terraria's normal map.
 
 v4.2.0 默认在隐身时显示自己的地图头像，本体不透明度为 55%，描边开启。全局同步和整体倍率仍受 20-100% 范围限制。呼吸效果和非隐身覆盖默认关闭。只有自己看到的地图会改变，版本不支持时保持原样。
