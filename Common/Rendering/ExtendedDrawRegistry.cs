@@ -32,8 +32,27 @@ internal static class ExtendedDrawRegistry
         ExtendedDrawTarget.LiliesOfFinalityAriane => new("CalamityMod/LiliesOfFinalityAriane.PreDraw.ExtraColor", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.LiliesOfFinalityElster => new("CalamityMod/LiliesOfFinalityElster.PreDraw.ExtraColor", ExtendedDrawMode.Minions),
         ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.ProfanedArtifact => new("CalamityMod/ProfanedSoulArtifact.Group", ExtendedDrawMode.FollowDefault),
         _ => new("Unknown", ExtendedDrawMode.Preserve)
     };
+
+    internal static ExtendedDrawDecision? AresBody(OpacityConfig config, string mod, string item, string texture)
+    {
+        if (!config.Enabled || mod != "CalamityMod" || item != "AresExoskeleton" || texture != "AresExoskeleton")
+            return null;
+        var decision = Resolve(ExtendedDrawTarget.AresBody, config);
+        return decision.Reason == "AutoDisabled" ? null : decision;
+    }
+
+    // Both items set the first flag. Unknown or vanity-only states must
+    // not opt the owner into the Artifact-specific override.
+    internal static bool? ArtifactSource(bool soulActive, bool crystalActive) =>
+        crystalActive ? false : soulActive ? true : null;
+
+    internal static bool ShieldExcluded(string name, bool? artifact) =>
+        (artifact != false && name == "ProfanedSoulArtifact") ||
+        (artifact != true && name == "ProfanedSoulCrystal");
 
     // Only reviewed enum identities are selectable. Preserve wins among
     // duplicates; otherwise first valid rule wins. No mutation of saved lists.
@@ -50,13 +69,21 @@ internal static class ExtendedDrawRegistry
         return first;
     }
 
-    internal static ExtendedDrawDecision Resolve(ExtendedDrawTarget target, OpacityConfig c, string protection = null)
+    internal static ExtendedDrawDecision Resolve(ExtendedDrawTarget target, OpacityConfig c, string protection = null, bool artifact = false)
     {
         if (!c.Enabled) return new(100, "Disabled");
         if (protection != null) return new(100, protection);
         var descriptor = Describe(target);
         if (descriptor.DefaultMode == ExtendedDrawMode.Preserve) return new(100, "Unsupported");
         var rule = FindRule(target, c);
+        // Keep the shared target's default and diagnostic category. A specific
+        // Artifact rule replaces its basis, never multiplies the shared result.
+        if (artifact && target is ExtendedDrawTarget.ProfanedShield or ExtendedDrawTarget.ProfanedGuardians)
+        {
+            var specific = FindRule(ExtendedDrawTarget.ProfanedArtifact, c);
+            if (specific != null && (specific.Mode != ExtendedDrawMode.FollowDefault || rule == null))
+                rule = specific;
+        }
         if (rule == null && !c.AutoExtendedDrawing) return new(100, "AutoDisabled");
         var mode = rule?.Mode ?? ExtendedDrawMode.FollowDefault;
         int custom = rule?.Opacity ?? 100;

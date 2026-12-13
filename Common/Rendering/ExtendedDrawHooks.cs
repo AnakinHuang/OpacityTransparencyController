@@ -521,7 +521,9 @@ public sealed class ExtendedDrawHooks : ModSystem
         if (Main.gameMenu) return original;
         var config = ModContent.GetInstance<OpacityConfig>();
         if (!config.Enabled) return original;
-        var decision = ExtendedDrawRegistry.Resolve(target, config, Protection(projectile, config));
+        bool artifact = target == ExtendedDrawTarget.ProfanedGuardians &&
+            ProfanedShieldDrawHooks.UsesArtifactRule(projectile.Projectile.owner, config);
+        var decision = ExtendedDrawRegistry.Resolve(target, config, Protection(projectile, config), artifact);
         Observe(config, target, decision, site);
         int opacity = decision.Opacity;
         return opacity == 100 ? original : opacity == 0 ? Color.Transparent : original * (opacity / 100f);

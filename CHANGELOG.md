@@ -5,7 +5,8 @@
 - Set your character opacity from 0 to 200% in 5% steps while invisible. Try the default 65%, or set it to 0% and keep just the outline.
 - Invisibility potions, Vortex stealth and Shroomite stealth now work with both the character controls and the map portrait.
 - Pick an outline color for your character without changing your map portrait. Global sync and scaling leave character opacity alone.
-- Adjust the three Mini Profaned Guardians and their attacks separately from the shield. They follow minion opacity by default.
+- Fade the Ares chest piece separately from the arms and cyan lines.
+- The three Mini Profaned Guardians and their attacks follow minion opacity. You can adjust them separately from the shield, or set one value for the Profaned Soul Artifact without affecting the Crystal.
 - If you use both EVS and OTC, EVS handles your character by default. You can switch to OTC in its Local Settings.
 
 ### 🇨🇳 中文更新日志
@@ -13,7 +14,8 @@
 - 隐身时的人物不透明度可调到 0-200%，每次调 5%。可以先试试默认的 65%，想只留一圈描边就调到 0%。
 - 喝隐身药水、开星璇套潜行，或穿蘑菇套站着不动时，人物和地图头像都能分别调节。
 - 人物描边可以单独选颜色，不影响地图头像。全局同步和全局倍率也不会改动隐身人物的不透明度。
-- 渎魂三守卫和它们的攻击特效默认跟随召唤物，也可以单独调整，不影响护盾。
+- 阿瑞斯胸甲可以和手臂、骨架连线分开调了。
+- 渎魂三守卫和攻击特效默认跟随召唤物，可以和护盾分开调。想只调渎魂神物，也有单独的规则，不影响神晶。
 - 同时装了 EVS 和 OTC 时，人物默认用 EVS 的设置。想用 OTC 的设置，可以在 OTC 的「本地设置」里切换。
 
 [🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)

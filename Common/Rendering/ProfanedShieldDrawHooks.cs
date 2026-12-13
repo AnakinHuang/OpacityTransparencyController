@@ -21,6 +21,10 @@ public sealed class ProfanedShieldDrawHooks : ModSystem
     private const string ParameterType = "Microsoft.Xna.Framework.Graphics.EffectParameter";
     private const string CollectionType = "Microsoft.Xna.Framework.Graphics.EffectParameterCollection";
     private const string BlendType = "Microsoft.Xna.Framework.Graphics.BlendState";
+    // Both items set pSoulArtifact. Only the Crystal also sets profanedCrystal.
+    // Query the owner (including modded slots), never the local player's inventory.
+    private static ModPlayer calamityPlayer;
+    private static FieldInfo soul, crystal;
     private ILHook hook;
     private ExtendedDrawDecision last;
     private bool sampled;
@@ -36,6 +40,18 @@ public sealed class ProfanedShieldDrawHooks : ModSystem
                 !ModContent.TryFind<ModItem>("CalamityMod", "ProfanedSoulArtifact", out var artifact) ||
                 artifact.GetType().FullName != Owner)
             { Unsupported("version or target unavailable"); return; }
+            foreach (var candidate in calamity.GetContent<ModPlayer>())
+            {
+                var type = candidate.GetType();
+                if (type.FullName != "CalamityMod.CalPlayer.CalamityPlayer") continue;
+                const BindingFlags fields = BindingFlags.Public | BindingFlags.Instance;
+                soul = type.GetField("pSoulArtifact", fields);
+                crystal = type.GetField("profanedCrystal", fields);
+                if (soul?.FieldType == typeof(bool) && crystal?.FieldType == typeof(bool))
+                    calamityPlayer = candidate;
+                break;
+            }
+            Mod.Logger.Info("[OTC][SHIELD] Artifact owner flags=" + (calamityPlayer == null ? "Unavailable" : "Matched"));
             var method = artifact.GetType().GetMethod("DrawProfanedSoulShields",
                 BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly,
                 null, new[] { typeof(int) }, null);
@@ -149,21 +165,36 @@ public sealed class ProfanedShieldDrawHooks : ModSystem
             ExtendedDrawRegistry.Describe(ExtendedDrawTarget.ProfanedShield).Id);
     }
 
+    // Missing/ambiguous state (including purely cosmetic effects) keeps
+    // the existing shared rules and conservative exclusions.
+    private static bool? ArtifactOwner(int owner)
+    {
+        if (calamityPlayer == null || owner < 0 || owner >= Main.maxPlayers ||
+            Main.player[owner] is not { active: true } player ||
+            !player.TryGetModPlayer(calamityPlayer, out ModPlayer state)) return null;
+        return ExtendedDrawRegistry.ArtifactSource(soul.GetValue(state) is true, crystal.GetValue(state) is true);
+    }
+
+    internal static bool UsesArtifactRule(int owner, OpacityConfig config) =>
+        ExtendedDrawRegistry.FindRule(ExtendedDrawTarget.ProfanedArtifact, config) != null &&
+        ArtifactOwner(owner) == true;
+
     private int ResolveOpacity(int owner)
     {
         if (Main.gameMenu) return 100;
         var c = ModContent.GetInstance<OpacityConfig>();
         string protection = null;
-        if (owner < 0 || owner >= Main.maxPlayers || !Main.player[owner].active)
+        if (owner < 0 || owner >= Main.maxPlayers || Main.player[owner] is not { active: true })
             protection = "Protected";
-        // Both items share the drawing method with no item argument.
-        // Preserve the entire shared effect if either item is explicitly excluded.
+        bool? artifact = protection == null && (c.ExcludedEquipment?.Count > 0 ||
+            ExtendedDrawRegistry.FindRule(ExtendedDrawTarget.ProfanedArtifact, c) != null)
+            ? ArtifactOwner(owner) : null;
         if (c.ExcludedEquipment != null)
             foreach (var item in c.ExcludedEquipment)
                 if (item != null && item.Mod == "CalamityMod" &&
-                    item.Name is "ProfanedSoulArtifact" or "ProfanedSoulCrystal")
+                    ExtendedDrawRegistry.ShieldExcluded(item.Name, artifact))
                     protection = "Excluded";
-        var decision = ExtendedDrawRegistry.Resolve(ExtendedDrawTarget.ProfanedShield, c, protection);
+        var decision = ExtendedDrawRegistry.Resolve(ExtendedDrawTarget.ProfanedShield, c, protection, artifact == true);
         if (c.DebugMode)
         {
             ulong now = Main.GameUpdateCount;
@@ -193,6 +224,7 @@ public sealed class ProfanedShieldDrawHooks : ModSystem
     public override void OnWorldUnload() => Reset();
     public override void Unload()
     {
+        calamityPlayer = null; soul = crystal = null;
         var owned = hook; hook = null; Reset();
         try { owned?.Dispose(); }
         catch (Exception ex) { Mod.Logger.Warn("[OTC][SHIELD] dispose: " + ex.GetType().Name); }

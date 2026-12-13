@@ -69,7 +69,9 @@ public sealed class OpacityProjectile : GlobalProjectile
         // an explicit rule restores ordinary classification, not gameplay.
         if (ExtendedDrawHooks.TryCompatibilityTarget(p, out var compatibility))
         {
-            var decision = ExtendedDrawRegistry.Resolve(compatibility, c);
+            bool artifact = compatibility == ExtendedDrawTarget.ProfanedGuardians &&
+                ProfanedShieldDrawHooks.UsesArtifactRule(p.owner, c);
+            var decision = ExtendedDrawRegistry.Resolve(compatibility, c, artifact: artifact);
             if (decision.Reason != "AutoDisabled")
             {
                 category = ProjectileOpacityCategoryPolicy.ForSpecial(compatibility, decision, p.owner == Main.myPlayer);
@@ -183,7 +185,8 @@ public sealed class OpacityProjectile : GlobalProjectile
         if (config.Enabled && (GuardianDrawControl.TryTarget(projectile, out var guardian) ||
             (ExtendedDrawHooks.TryCompatibilityTarget(projectile, out guardian) &&
              guardian == ExtendedDrawTarget.ProfanedGuardians)) &&
-            (config.AutoExtendedDrawing || ExtendedDrawRegistry.FindRule(guardian, config) != null) &&
+            (config.AutoExtendedDrawing || ExtendedDrawRegistry.FindRule(guardian, config) != null ||
+             (guardian == ExtendedDrawTarget.ProfanedGuardians && ProfanedShieldDrawHooks.UsesArtifactRule(projectile.owner, config))) &&
             Resolve(projectile, config, out var guardianCategory) == 0 &&
             guardianCategory != OpacityCategory.Excluded)
         {

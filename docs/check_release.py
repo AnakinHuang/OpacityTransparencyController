@@ -644,8 +644,8 @@ errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # changing the shared whitelist or the canonical artwork checks.
 special_guide = read("docs/special_drawing_compatibility.md")
 registry_ids = re.findall(r'ExtendedDrawTarget\.\w+ => new\("([^"]+)", ExtendedDrawMode\.\w+\)', registry)
-require(len(set(registry_ids)) == len(registry_ids) == 21 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
-        "Public special drawing list matches all 21 registry IDs")
+require(len(set(registry_ids)) == len(registry_ids) == 23 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
+        "Public special drawing list matches all 23 registry IDs")
 
 require('ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.Group", ExtendedDrawMode.Minions)' in registry and
         "guardian == ExtendedDrawTarget.ProfanedGuardians" in read("OpacityProjectile.cs") and
@@ -656,10 +656,22 @@ require('ExtendedDrawTarget.ProfanedGuardians => new("CalamityMod/MiniGuardian.G
 for lang in ("en-US", "zh-Hans"):
     require(all("Configs.ExtendedDrawTarget.ProfanedGuardians." + field in keys(lang) for field in ("Label", "Tooltip")),
             lang + ": mini guardian rule")
-for rel, en, zh in (("README.md", "21 supported targets", "21 个目标"),
-                    ("description_workshop.txt", "21 special effects", "21 项特殊绘制"),
-                    ("docs/releases/collection_description_v4.3.1.txt", "21 effects", "21 项特效")):
+for rel, en, zh in (("README.md", "23 supported targets", "23 个目标"),
+                    ("description_workshop.txt", "23 special effects", "23 项特殊绘制"),
+                    ("docs/releases/collection_description_v4.3.1.txt", "23 effects", "23 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
+
+require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and
+        "ReferenceEquals(entry.texture, aresTexture)" in equipment and
+        "OpacityRuleCache.IsExcludedWeapon(body.Item.Type)" in equipment and
+        "ares.Value.Opacity : Multiplier(config, kind)" in equipment, "Ares composite chest only, no double scaling")
+require("ArtifactOwner(owner)" in shield and "ShieldExcluded(item.Name, artifact)" in shield and
+        "UsesArtifactRule" in extended and "UsesArtifactRule" in read("OpacityProjectile.cs") and
+        "ExtendedDrawTarget.ProfanedArtifact" in registry, "Artifact source override, shared shield and guardian fallback")
+for key in ("ProfanedArtifact", "AresBody"):
+    for lang in ("en-US", "zh-Hans"):
+        require(all("Configs.ExtendedDrawTarget." + key + "." + field in keys(lang) for field in ("Label", "Tooltip")),
+                lang + ": " + key)
 
 for error in errors:
     print("ERROR:", error)

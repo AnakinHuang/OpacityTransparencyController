@@ -4,11 +4,11 @@
 
 ## English
 
-OTC v4.3.1 supports the following 21 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Complex lists are edited in native Mod Configuration, not LMC.
+OTC v4.3.1 supports the following 23 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Complex lists are edited in native Mod Configuration, not LMC.
 
 ## 简体中文
 
-OTC v4.3.1 支持下方 21 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。复杂列表请在游戏自带的模组配置里编辑。
+OTC v4.3.1 支持下方 23 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。复杂列表请在游戏自带的模组配置里编辑。
 
 ## Supported targets / 适配目标
 
@@ -35,19 +35,29 @@ OTC v4.3.1 支持下方 21 个特殊绘制目标。默认自动跟随对应分�
 | Lilies of Finality: Ariane / 终焉百合 Ariane | Minions / 召唤物 | `CalamityMod/LiliesOfFinalityAriane.PreDraw.ExtraColor` |
 | Lilies of Finality: Elster / 终焉百合 Elster | Minions / 召唤物 | `CalamityMod/LiliesOfFinalityElster.PreDraw.ExtraColor` |
 | Mini Profaned Guardians / 渎魂三守卫 | Minions / 召唤物 | `CalamityMod/MiniGuardian.Group` |
+| Ares chest piece / 阿瑞斯胸甲 | Minions / 召唤物 | `CalamityMod/AresExoskeleton.Body` |
+| Profaned Soul Artifact / 渎魂神物 | Shield and guardian settings / 沿用护盾和三守卫设置 | `CalamityMod/ProfanedSoulArtifact.Group` |
+
+The Ares chest piece follows minion opacity. You can fade it separately from the arms and cyan lines. Calamity replaces your chest piece while the arms are active, so setting the mech to 0% won't bring your usual armor back.
+
+阿瑞斯胸甲默认跟随召唤物，也可以和手臂、骨架连线分开调。召出手臂时，灾厄会换掉角色的胸甲外观，所以把机甲调到 0% 也不会露出原来的胸甲。
 
 The three guardians from the Profaned Soul Artifact and Crystal share one rule with their afterimages, rocks, spears, fireballs and healing guardian's beam. The shield has its own setting. Dust and lighting may remain visible at 0%.
 
 渎魂神物和渎魂神晶召唤的三个小守卫共用一条规则，残影、浮石、长矛、火球和治疗守卫的光束一起调。护盾单独设置。调到 0% 后，独立粒子和照明仍可能看得见。
 
+To adjust the Profaned Soul Artifact alone, add its rule and choose a custom value. It takes priority over the shield and guardian settings for that player while the Artifact is active. The Crystal keeps the shared settings. If OTC cannot tell which item is active, it keeps the shared settings too.
+
+想单独调渎魂神物，添加「饰品：渎魂神物」并选「独立倍率」即可。装备神物时，护盾和三守卫优先用这条规则。换成神晶或无法判断来源时，仍用护盾和三守卫各自的设置。
+
 ## Drawing layers / 人物绘制层
 
-Manual drawing-layer rules are separate from the 21 targets above. Reviewed automatic layers include Calamity GemTech gems and Forbidden signs, vanilla IceBarrier, and supported Zenith Armor shield layers. User rules and equipment exclusions retain priority.
+Manual drawing-layer rules are separate from the 23 targets above. Reviewed automatic layers include Calamity GemTech gems and Forbidden signs, vanilla IceBarrier, and supported Zenith Armor shield layers. User rules and equipment exclusions retain priority.
 
-手动绘制层规则与上方 21 项独立。已审查的自动分类包括灾厄天钻宝石与禁戒标记、原版寒冰盾及受支持的 Zenith Armor 护盾绘制层。手动规则及装备排除优先。
+手动绘制层规则与上方 23 项独立。已审查的自动分类包括灾厄天钻宝石与禁戒标记、原版寒冰盾及受支持的 Zenith Armor 护盾绘制层。手动规则及装备排除优先。
 
 ## Limits / 使用边界
 
-The original 20 effects were tested in game with Calamity 2.2.4. The guardian rule follows the public 2.2.2 source. Changed or missing hooks may leave the original effect visible. Independent particles, lighting, arbitrary shaders and trails are not covered by this list. Supported drawing changes do not change damage, spawning, AI or Buffs. Other mods' hidden effects cannot be restored. Check enemy projectiles before using global controls.
+The original 20 effects were tested in game with Calamity 2.2.4. The three new rules follow the public 2.2.2 source. Changed or missing hooks may leave the original effect visible. Independent particles, lighting, arbitrary shaders and trails are not covered by this list. Supported drawing changes do not change damage, spawning, AI or Buffs. Other mods' hidden effects cannot be restored. Check enemy projectiles before using global controls.
 
-原有 20 项已在灾厄 2.2.4 中实测。三守卫规则参考的是公开的 2.2.2 源码。版本变化或绘制入口不匹配时，特效可能保持原样。独立粒子、照明、任意着色器及拖尾不在此名单内。不会改变伤害、生成、AI 或 Buff，也无法恢复其他模组已经隐藏的效果。使用全局调整后请确认敌方弹幕仍看得清。
+原有 20 项已在灾厄 2.2.4 中实测。新增三项参考的是公开的 2.2.2 源码。版本变化或绘制入口不匹配时，特效可能保持原样。独立粒子、照明、任意着色器及拖尾不在此名单内。不会改变伤害、生成、AI 或 Buff，也无法恢复其他模组已经隐藏的效果。使用全局调整后请确认敌方弹幕仍看得清。

@@ -337,6 +337,24 @@ Configs: {
 				Follows minions by default. The shield has its own setting. Dust and lighting are unchanged.
 				'''
 		}
+
+		AresBody: {
+			Label: Mech: Ares chest piece
+			Tooltip:
+				'''
+				Calamity: the chest piece that connects Ares's arms to your character. Follows minions by default.
+				The arms and lines have separate settings. At 0% the mech disappears without restoring your usual chest piece.
+				'''
+		}
+
+		ProfanedArtifact: {
+			Label: Accessory: Profaned Soul Artifact
+			Tooltip:
+				'''
+				Adjust the Artifact's shield, guardians and attacks together without changing the Profaned Soul Crystal.
+				By default the shield and guardians keep their separate settings. Choose a custom value to adjust both.
+				'''
+		}
 	}
 
 	ExtendedDrawRule: {

@@ -136,15 +136,22 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null ||
             InvisiblePortraitSystem.IsCapture(ref drawInfo))
             return;
-        if (!forceAbsolute && !PlayerLayerControl.NeedsCapture(config) && config.EffectiveOpacity(config.EquipmentAppearance) == 100 && config.EffectiveOpacity(config.HeadAppearance) == 100 &&
+        var player = drawInfo.drawPlayer;
+        if (player == null)
+            return;
+
+        // Calamity replaces player.body in FrameEffects. Match the registered
+        // body texture, never a held weapon, arm projectile or generic torso layer.
+        var body = player.body > 0 ? EquipLoader.GetEquipTexture(EquipType.Body, player.body) : null;
+        var ares = body?.Item is { } item
+            ? ExtendedDrawRegistry.AresBody(config, item.Mod?.Name, item.Name, body.Name) : null;
+        if (!forceAbsolute && (!ares.HasValue || ares.Value.Opacity == 100) && !PlayerLayerControl.NeedsCapture(config) &&
+            config.EffectiveOpacity(config.EquipmentAppearance) == 100 && config.EffectiveOpacity(config.HeadAppearance) == 100 &&
             config.EffectiveOpacity(config.BodyAppearance) == 100 && config.EffectiveOpacity(config.LegAppearance) == 100 &&
             config.EffectiveOpacity(config.WeaponAppearance) == 100 && config.EffectiveOpacity(config.MountAppearance) == 100 &&
             config.EffectiveOpacity(config.WingAppearance) == 100 && config.EffectiveOpacity(config.ShoeAppearance) == 100)
             return;
 
-        var player = drawInfo.drawPlayer;
-        if (player == null)
-            return;
         textures ??= new(ReferenceEqualityComparer.Instance);
         preserved ??= new(ReferenceEqualityComparer.Instance);
         textures.Clear();
@@ -180,6 +187,10 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         AddGlow(EquipType.Body, player.body, drawInfo.bodyGlowMask);
         AddGlow(EquipType.Body, player.body, drawInfo.armGlowMask);
         AddGlow(EquipType.Legs, player.legs, drawInfo.legsGlowMask);
+
+        var aresTexture = ares.HasValue ? Loaded(TextureAssets.ArmorBodyComposite, player.body) : null;
+        if (aresTexture != null && OpacityRuleCache.IsExcludedWeapon(body.Item.Type))
+            Protect(aresTexture);
 
         var held = drawInfo.heldItem;
         bool weapon = held != null && held.type > 0 && held.damage > 0 &&
@@ -316,8 +327,14 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                 continue;
             }
 
-            int opacity = Multiplier(config, kind);
-            if (diagnose) PlayerLayerControl.Observe(actualLayer, kind.ToString(), opacity);
+            bool isAres = kind == AppearanceKind.Body && ReferenceEquals(entry.texture, aresTexture);
+            if (isAres && ares.Value.Reason == "Preserve")
+            {
+                excluded++;
+                continue;
+            }
+            int opacity = isAres ? ares.Value.Opacity : Multiplier(config, kind);
+            if (diagnose) PlayerLayerControl.Observe(actualLayer, isAres ? "AresBody" : kind.ToString(), opacity);
             if (opacity == 100 && (!forceAbsolute || newlyAttached))
                 continue;
             if (forceAbsolute)
