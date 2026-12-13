@@ -668,6 +668,13 @@ require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment 
 require("ArtifactOwner(owner)" in shield and "ShieldExcluded(item.Name, artifact)" in shield and
         "UsesArtifactRule" in extended and "UsesArtifactRule" in read("OpacityProjectile.cs") and
         "ExtendedDrawTarget.ProfanedArtifact" in registry, "Artifact source override, shared shield and guardian fallback")
+require('ExtendedDrawTarget.AresBody => new("CalamityMod/AresExoskeleton.Body", ExtendedDrawMode.BodyAppearance)' in registry and
+        'FindRule(ExtendedDrawTarget.AresBody, config) == null' in registry and
+        'ares.Value.Opacity == 0' in equipment and
+        all(t in extended for t in ('nameof(ModPlayer.FrameEffects)', 'TryEditAresBody', 'SelectAresBody',
+                                   'field.Name != "body"', 'BranchTargets(instruction, code[j])',
+                                   'OpacityRuleCache.IsExcludedEquipment(EquipType.Body, proposed)', 'return player.body;')),
+        "Ares chest opt-in, guarded frame slot selection and visible fallback")
 for key in ("ProfanedArtifact", "AresBody"):
     for lang in ("en-US", "zh-Hans"):
         require(all("Configs.ExtendedDrawTarget." + key + "." + field in keys(lang) for field in ("Label", "Tooltip")),

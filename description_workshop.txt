@@ -14,7 +14,7 @@ In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo'
 [*][b]See yourself while invisible.[/b] Start at 65% or keep just an outline at 0%. Works with Vortex and Shroomite stealth. EVS takes priority unless you choose OTC.
 [*][b]Find yourself on the map[/b] while invisible. On by default where supported. Pick colors, add a pulse or customize your visible portrait.
 [*][b]Make exceptions.[/b] Sort projectiles with four lists. Exclude projectiles, gear, weapons or mounts. Some previews are animated.
-[*][b]23 special effects[/b] follow their categories by default. Set your own rules for each.
+[*][b]23 special effects[/b] with separate controls for the Ares chest piece and lines.
 [*][b]Choose a mode.[/b] Start with Normal (default), or try Final relative or the experimental Force opacity mode.
 [*][b]View 44 stats[/b] in a separate window. The Status Buff is on by default. LMC and SBM are optional.
 [/list]
@@ -44,7 +44,7 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 [*][b]隐身时也能看见自己。[/b]默认 65%，调到 0% 可以只留描边。星璇套和蘑菇套潜行也能用。双装默认用 EVS，可切换到 OTC。
 [*][b]隐身时也能在地图上找到自己。[/b]支持时默认开启。可选描边颜色、呼吸效果，也能单独改没隐身时的头像。
 [*][b]想保留原样？[/b]可以排除装备、武器、坐骑和弹幕，用四份列表给弹幕分类。部分图标支持动画预览。
-[*][b]自动适配 23 项特殊绘制[/b]，可添加手动规则单独调节。
+[*][b]支持 23 项特殊绘制[/b]，阿瑞斯胸甲和骨架连线可分开调。
 [*][b]三种绘制模式[/b]可选，默认用普通模式，另有最终绘制和实验性的强制透明度。
 [*][b]独立窗口可查看 44 项统计。[/b]状态 Buff 默认开启，LMC 和 SBM 都是可选联动。
 [/list]

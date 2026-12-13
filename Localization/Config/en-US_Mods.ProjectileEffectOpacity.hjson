@@ -342,8 +342,8 @@ Configs: {
 			Label: Mech: Ares chest piece
 			Tooltip:
 				'''
-				Calamity: the chest piece that connects Ares's arms to your character. Follows minions by default.
-				The arms and lines have separate settings. At 0% the mech disappears without restoring your usual chest piece.
+				Calamity: the Ares chest piece follows Body armor and vanity. Lowering minion opacity leaves it alone.
+				Set a custom value of 0% to show your usual armor or vanity top. If unavailable, the mech stays visible.
 				'''
 		}
 

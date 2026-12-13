@@ -35,12 +35,12 @@ OTC v4.3.1 支持下方 23 个特殊绘制目标。默认自动跟随对应分�
 | Lilies of Finality: Ariane / 终焉百合 Ariane | Minions / 召唤物 | `CalamityMod/LiliesOfFinalityAriane.PreDraw.ExtraColor` |
 | Lilies of Finality: Elster / 终焉百合 Elster | Minions / 召唤物 | `CalamityMod/LiliesOfFinalityElster.PreDraw.ExtraColor` |
 | Mini Profaned Guardians / 渎魂三守卫 | Minions / 召唤物 | `CalamityMod/MiniGuardian.Group` |
-| Ares chest piece / 阿瑞斯胸甲 | Minions / 召唤物 | `CalamityMod/AresExoskeleton.Body` |
+| Ares chest piece / 阿瑞斯胸甲 | Body armor and vanity / 身体盔甲与时装 | `CalamityMod/AresExoskeleton.Body` |
 | Profaned Soul Artifact / 渎魂神物 | Shield and guardian settings / 沿用护盾和三守卫设置 | `CalamityMod/ProfanedSoulArtifact.Group` |
 
-The Ares chest piece follows minion opacity. You can fade it separately from the arms and cyan lines. Calamity replaces your chest piece while the arms are active, so setting the mech to 0% won't bring your usual armor back.
+The Ares chest piece follows Body armor and vanity. To keep your usual look while the arms are out, add a manual rule for the chest piece and set its custom value to 0%. You can leave automatic adaptation on. At zero, OTC keeps the armor, vanity top or shirt the game chose for that frame. Other values adjust the mech itself. If the Calamity draw path changes, OTC keeps the mech visible at zero.
 
-阿瑞斯胸甲默认跟随召唤物，也可以和手臂、骨架连线分开调。召出手臂时，灾厄会换掉角色的胸甲外观，所以把机甲调到 0% 也不会露出原来的胸甲。
+阿瑞斯胸甲默认跟随「身体盔甲与时装」。想让角色召出手臂后仍穿着原来的衣服，添加「机甲：阿瑞斯胸甲」，选「独立倍率」并调到 0% 即可，不必关闭自动适配。此时保留角色当前的盔甲、时装或上衣，换装也会跟着变。其他数值只调机甲本身。如果灾厄更新后无法恢复原外观，机甲会保留。
 
 The three guardians from the Profaned Soul Artifact and Crystal share one rule with their afterimages, rocks, spears, fireballs and healing guardian's beam. The shield has its own setting. Dust and lighting may remain visible at 0%.
 

@@ -328,7 +328,9 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             }
 
             bool isAres = kind == AppearanceKind.Body && ReferenceEquals(entry.texture, aresTexture);
-            if (isAres && ares.Value.Reason == "Preserve")
+            // Zero is handled before Calamity swaps the body. If its hook
+            // did not match or the current frame is stale, never erase the torso.
+            if (isAres && (ares.Value.Opacity == 0 || ares.Value.Reason == "Preserve"))
             {
                 excluded++;
                 continue;

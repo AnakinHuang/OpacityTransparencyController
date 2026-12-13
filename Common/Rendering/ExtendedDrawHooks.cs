@@ -40,7 +40,7 @@ public sealed class ExtendedDrawHooks : ModSystem
         if (Main.dedServ) return;
         Install(ExtendedDrawTarget.Inferno, () => typeof(Main).GetMethod("DrawInfernoRings", Methods,
             null, Type.EmptyTypes, null), EditInferno);
-        if (!ModLoader.TryGetMod("CalamityMod", out _))
+        if (!ModLoader.TryGetMod("CalamityMod", out var calamity))
         {
             Unavailable(ExtendedDrawTarget.Ares, "mod not loaded");
             Unavailable(ExtendedDrawTarget.Tesla, "mod not loaded");
@@ -55,6 +55,9 @@ public sealed class ExtendedDrawHooks : ModSystem
             if (type?.FullName != "CalamityMod.Projectiles.Summon.SmallAresArms.ExoskeletonCannon") return null;
             return type.GetMethod("DrawLimbs", Methods, null, Type.EmptyTypes, null);
         }, EditAres);
+        Install(ExtendedDrawTarget.AresBody, () =>
+            calamity.Code?.GetType("CalamityMod.CalPlayer.CalamityPlayer")?.GetMethod(
+                nameof(ModPlayer.FrameEffects), Methods & ~BindingFlags.Static, null, Type.EmptyTypes, null), EditAresBody);
         Install(ExtendedDrawTarget.Tesla, () =>
         {
             if (!ModContent.TryFind<ModProjectile>("CalamityMod", "TeslaAura", out var aura)) return null;
@@ -429,6 +432,81 @@ public sealed class ExtendedDrawHooks : ModSystem
 
     private static bool Float(Instruction i, float value) => i.OpCode == OpCodes.Ldc_R4 &&
         i.Operand is float f && f == value;
+
+    // Calamity chooses the Ares body after the game has selected armor/vanity.
+    // Keep that frame's selection at zero. No equipment writes, slot caches or
+    // changes to ArmExists (also used for the summon itself).
+    private void EditAresBody(ILContext il)
+    {
+        if (!TryEditAresBody(il))
+        {
+            Unavailable(ExtendedDrawTarget.AresBody, "unexpected FrameEffects body assignment");
+            return;
+        }
+        Mod.Logger.Info("[OTC][ARES-BODY] status=Matched FrameEffects body assignment");
+    }
+
+    private static bool TryEditAresBody(ILContext il)
+    {
+        const string weapon = "CalamityMod.Items.Weapons.Summon.AresExoskeleton";
+        var code = il.Body.Instructions;
+        // MonoMod may expose an instance method as a static dynamic method
+        // whose first argument is the original "this".
+        const string owner = "CalamityMod.CalPlayer.CalamityPlayer";
+        if (il.Method.ReturnType.FullName != "System.Void") return false;
+        if (il.Method.HasThis
+            ? il.Method.Parameters.Count != 0 || il.Method.DeclaringType.FullName != owner
+            : il.Method.Parameters.Count != 1 || il.Method.Parameters[0].ParameterType.FullName != owner)
+            return false;
+        int found = -1;
+        for (int i = 0; i < code.Count; i++)
+        {
+            if (code[i].OpCode != OpCodes.Ldstr || !Equals(code[i].Operand, "AresExoskeleton")) continue;
+            if (found >= 0 || i < 6 || i + 3 >= code.Count ||
+                !Call(code[i-6], weapon, "ArmExists", "System.Boolean", "Terraria.Player") ||
+                (code[i-5].OpCode != OpCodes.Brfalse && code[i-5].OpCode != OpCodes.Brfalse_S) ||
+                code[i-4].OpCode != OpCodes.Ldarg_0 || !Getter(code[i-3], "get_Player", "Terraria.Player") ||
+                code[i-2].OpCode != OpCodes.Ldarg_0 || !Getter(code[i-1], "get_Mod", "Terraria.ModLoader.Mod") ||
+                !code[i+1].MatchLdcI4((int)EquipType.Body) ||
+                !Call(code[i+2], "Terraria.ModLoader.EquipLoader", "GetEquipSlot", "System.Int32",
+                    "Terraria.ModLoader.Mod", "System.String", "Terraria.ModLoader.EquipType") ||
+                code[i+3].OpCode != OpCodes.Stfld || code[i+3].Operand is not FieldReference field ||
+                field.Name != "body" || field.DeclaringType.FullName != "Terraria.Player" ||
+                field.FieldType.FullName != "System.Int32") return false;
+            found = i + 3;
+        }
+        if (found < 0) return false;
+        foreach (var instruction in code)
+            for (int j = found - 7; j <= found; j++)
+                if (BranchTargets(instruction, code[j])) return false;
+
+        // Stack: destination Player, proposed slot. Replace only the slot.
+        var cursor = new ILCursor(il) { Index = found };
+        cursor.Emit(OpCodes.Ldarg_0);
+        cursor.EmitDelegate<Func<int, ModPlayer, int>>(SelectAresBody);
+        return true;
+
+        static bool Getter(Instruction instruction, string name, string result) =>
+            (instruction.OpCode == OpCodes.Call || instruction.OpCode == OpCodes.Callvirt) &&
+            instruction.Operand is MethodReference method && method.HasThis && method.Name == name &&
+            method.Parameters.Count == 0 && method.ReturnType.FullName == result;
+    }
+
+    private static int SelectAresBody(int proposed, ModPlayer source)
+    {
+        if (Main.dedServ || Main.gameMenu || proposed <= 0 || source?.Player is not { active: true } player ||
+            player.isDisplayDollOrInanimate) return proposed;
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (config == null || !config.Enabled || config.ExtendedDrawRules is not { Count: > 0 }) return proposed;
+        var body = EquipLoader.GetEquipTexture(EquipType.Body, proposed);
+        if (body?.Item is not { } item ||
+            ExtendedDrawRegistry.AresBody(config, item.Mod?.Name, item.Name, body.Name)?.Opacity != 0)
+            return proposed;
+        OpacityRuleCache.PrepareEquipment(config);
+        if (OpacityRuleCache.IsExcludedEquipment(EquipType.Body, proposed) || OpacityRuleCache.IsExcludedWeapon(item.Type))
+            return proposed;
+        return player.body;
+    }
 
     private void EditAres(ILContext il)
     {
