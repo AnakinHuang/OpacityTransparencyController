@@ -19,7 +19,7 @@ Configs: {
 				'''
 				[c/F0A66E:［Performance warning］]
 				Apply relative opacity after native drawing hooks where supported.
-				[c/F0A66E:Cannot restore effects hidden by another mod or control arbitrary special drawing.]
+				[c/F0A66E:Hidden effects stay hidden. Some custom effects may be skipped.]
 				[c/F0A66E:May affect performance.]
 				'''
 		}
@@ -31,7 +31,7 @@ Configs: {
 				[c/FF6E6E:［Use at your own risk］]
 				Replace the opacity of recognized draw colors, even at 100%.
 				Above 100% only amplifies RGB; alpha remains capped.
-				Uses final drawing where available and bypasses dyes on recognized primary player draws.
+				Applies last when supported. May bypass dyes on your character.
 				May break glow, dye, invisibility and fade effects.
 				'''
 		}
@@ -153,8 +153,10 @@ Configs: {
 			Label: Mech: Ares arms and frame
 			Tooltip:
 				'''
-				Calamity: adjust all four cannons, the arms, the connecting lines and the chest piece together. You can set the chest piece separately.
-				Follows minions by default.
+				Calamity: adjust all four cannons, arms, lines and chest together.
+				Follows Minions and sentries by default.
+				Choose Independent opacity and set it to 0% to show only your outfit.
+				Add Mech: Ares chest piece to control the chest separately.
 				'''
 		}
 
@@ -333,8 +335,10 @@ Configs: {
 			Label: Minions: Mini Profaned Guardians
 			Tooltip:
 				'''
-				Calamity: the three guardians from the Profaned Soul Artifact and Crystal, their afterimages, rocks and attacks.
-				Follows minions by default. The shield has its own setting. Dust and lighting are unchanged.
+				Calamity: covers the guardians from both the Artifact and the Crystal.
+				Includes all three guardians, their afterimages, rocks and attacks.
+				Follows Minions and sentries by default. Adjust the shield separately.
+				Dust and lighting stay unchanged.
 				'''
 		}
 
@@ -342,8 +346,9 @@ Configs: {
 			Label: Mech: Ares chest piece
 			Tooltip:
 				'''
-				Calamity: the chest piece follows the arms by default. Your outfit shows through as the mech fades.
-				Set this rule to a custom 0% to hide just the chest piece and keep the arms.
+				Calamity: the chest piece follows the arms by default.
+				Choose Independent opacity and set it to 0% to hide just the chest.
+				To keep just the chest, set the arms to 0% and pick Keep original here.
 				'''
 		}
 
@@ -351,8 +356,9 @@ Configs: {
 			Label: Accessory: Profaned Soul Artifact
 			Tooltip:
 				'''
-				Adjust the Artifact's shield, guardians and attacks together without changing the Profaned Soul Crystal.
-				By default the shield and guardians keep their separate settings. Choose a custom value to adjust both.
+				Calamity: adjust the Profaned Soul Artifact without changing the Crystal.
+				By default, the shield and guardians keep their own settings.
+				Independent opacity controls both, including the guardians' attacks.
 				'''
 		}
 	}
@@ -372,7 +378,12 @@ Configs: {
 
 		Mode: {
 			Label: Control mode
-			Tooltip: Follow default, keep original, choose a category or use an independent value.
+			Tooltip:
+				'''
+				Follow the default category or pick a different one.
+				Choose Independent opacity to set a value.
+				Choose Keep original to leave the effect unchanged.
+				'''
 		}
 
 		Opacity: {
@@ -380,8 +391,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Editable only in independent mode.
-				Global scaling applies; global sync does not overwrite it.
+				Choose Independent opacity first.
+				Global scaling applies. Global sync leaves this value alone.
 				'''
 		}
 	}
@@ -466,12 +477,22 @@ Configs: {
 
 		Mode: {
 			Label: Control mode
-			Tooltip: Preserve, follow a category or use an independent multiplier.
+			Tooltip:
+				'''
+				Choose a category to follow.
+				Choose Independent opacity to set a value.
+				Choose Keep original to leave the effect unchanged.
+				'''
 		}
 
 		Opacity: {
 			Label: Independent opacity (%)
-			Tooltip: Only used in independent mode. 0–200%, default 100%. Global scaling applies; global synchronization does not overwrite it.
+			Tooltip:
+				'''
+				Range 0–200%, default 100%, step 1%.
+				Choose Independent opacity first.
+				Global scaling applies. Global sync leaves this value alone.
+				'''
 		}
 	}
 
@@ -506,8 +527,9 @@ Configs: {
 			Label: Enable opacity control (master switch)
 			Tooltip:
 				'''
-				Default on. Enable local opacity adjustments.
-				Status Buff and map positioning use separate switches.
+				Default on. Turn off to pause OTC without resetting your values.
+				If EVS is installed, it takes over your invisible character again.
+				The status Buff and map portrait still work independently.
 				'''
 		}
 
@@ -515,11 +537,10 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Turn on to set all 18 appearance multipliers and the invisible portrait
-				to the value below. Turning off keeps the last values.
-				Editing an individual multiplier exits sync.
-				The portrait keeps its 20–100% range; exclusions and custom rules stay unchanged.
-				Default off.
+				Default off. Syncs 18 categories and your portrait while invisible.
+				Portrait opacity stays within 20–100%.
+				Character opacity, exclusions and independent values stay unchanged.
+				Editing a synced value turns sync off. Turning it off keeps the values.
 				'''
 		}
 
@@ -552,7 +573,8 @@ Configs: {
 				Range 0–200%, default 100%, step 1%.
 				Editable only when global scaling is enabled.
 				100% keeps the original opacity effects; results round to a whole percent.
-				Invisible portraits stay within 20–100%; visible portraits and outlines are unchanged.
+				While invisible, portrait opacity stays within 20–100%.
+				Other portraits and outlines stay unchanged.
 				'''
 		}
 
@@ -560,10 +582,10 @@ Configs: {
 			Label: Include attached appearance effects
 			Tooltip:
 				'''
-				Default on. Also adjust supported effects attached to armor, accessories,
-				wings, shoes, held items and mounts.
-				Turn off to adjust only recognized equipment textures.
-				Special drawing rules are controlled separately.
+				Default on. Fade supported effects along with the gear they belong to.
+				Applies to armor, accessories, wings, boots, held items and mounts.
+				Turn off to adjust only the main sprites.
+				Special drawing rules still apply.
 				'''
 		}
 
@@ -580,12 +602,13 @@ Configs: {
 		}
 
 		PreferOtcInvisibleSelf: {
-			Label: Use OTC character settings with EVS
+			Label: Use OTC character settings
 			Tooltip:
 				'''
-				With a compatible EVS installed, its character settings take priority by default.
-				With this option and the OTC master on, use the character switch, opacity, outline and color below.
-				OTC alone uses these settings automatically. Map portraits are independent.
+				Default off. With both mods installed, EVS takes priority.
+				Enable this and the OTC master switch to use the settings below.
+				Turn this off to switch back to EVS. Your map portrait is unaffected.
+				If you only use OTC, you can leave this off.
 				'''
 		}
 
@@ -593,21 +616,24 @@ Configs: {
 			Label: Enable invisible character controls
 			Tooltip:
 				'''
-				On by default. Turn off to keep your settings and let the game or other mods draw your character.
-				Only affects your character on your screen. Map portraits and gameplay are unchanged.
-				Requires the OTC master switch. When OTC is selected, turning this off keeps EVS inactive.
+				Default on. Only changes how you see your character.
+				Stealth and your map portrait are unaffected.
+				Turn off to restore the usual appearance and keep your settings.
+				Requires the OTC master switch.
+				Turning this off while using OTC won't switch back to EVS.
 				'''
 		}
 
 		InvisiblePlayerOpacity: {
-			Label: Your character opacity while invisible
+			Label: Opacity while invisible (%)
 			Tooltip:
 				'''
-				Default 65%. Range 0-200%, in 5% steps.
-				Applies to invisibility potions, Vortex and Shroomite stealth on your screen only.
-				Independent of global sync and scale. With EVS installed, select OTC character settings above.
-				At 0%, only the outline can show. At 100%, OTC keeps the original opacity.
-				Above 100%, OTC boosts partially visible layers. It cannot restore hidden layers.
+				Range 0–200%, default 65%, step 5%.
+				Works with invisibility potions, Vortex and Shroomite stealth.
+				For just an outline, set this to 0% and turn on the outline below.
+				100% keeps the original opacity. Try more if stealth effects stack.
+				Fully hidden parts stay hidden.
+				Global sync and scaling do not affect this setting.
 				'''
 		}
 
@@ -615,27 +641,38 @@ Configs: {
 			Label: Show an outline while invisible
 			Tooltip:
 				'''
-				Default on. Draw a 1-pixel outline around your character while invisible.
-				Outlines your character, armor and boots even at 0% opacity. Leaves out armor set effects.
+				Default on. Adds a 1-pixel outline to your character, armor and boots.
+				Toggle wings and held weapons separately below.
+				Armor set effects get no outline.
 				'''
 		}
 
 		OutlineInvisibleWings: {
 			Label: Outline wings while invisible
-			Tooltip: On by default. Turn this off to remove the outline without hiding your wings.
+			Tooltip:
+				'''
+				Default on. Requires “Show an outline while invisible”.
+				Turn off to remove the wing outline without changing wing opacity.
+				'''
 		}
 
 		OutlineInvisibleWeapon: {
 			Label: Outline held weapons while invisible
-			Tooltip: Off by default. Only outlines the weapon in your hand. Projectiles and effects are left out.
+			Tooltip:
+				'''
+				Default off. Requires “Show an outline while invisible”.
+				Only outlines the weapon in your hand.
+				Skips effects, projectiles and weapons drawn as projectiles.
+				'''
 		}
 
 		InvisibleOutlineColor: {
-			Label: Invisible outline color
+			Label: Character outline color
 			Tooltip:
 				'''
-				Choose the outline color used while your character is invisible.
-				This setting has no effect when the outline is off.
+				Default: [c/BDA3F5:#BDA3F5].
+				RGB channels: 0–255, step 1.
+				Your character, wings and held weapon share this outline color.
 				'''
 		}
 
@@ -643,11 +680,10 @@ Configs: {
 			Label: Show self on map while invisible
 			Tooltip:
 				'''
-				Show your own portrait during invisibility, Vortex stealth or Shroomite stealth.
-				Applies to minimap, overlay and fullscreen map.
-				Independent of the opacity master and visible-map override.
-				Requires a supported tML build; on by default.
-				Does not cancel invisibility or reveal other players.
+				Default on. See yourself on the minimap, overlay and full map.
+				Works with invisibility potions, Vortex and Shroomite stealth.
+				You stay invisible and other hidden players stay hidden.
+				Works even with OTC turned off. Requires a supported tML version.
 				'''
 		}
 
@@ -656,9 +692,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range 20–100%, default 55%, step 1%.
-				Set the portrait interior opacity.
-				Does not affect the outline or the visible-state portrait.
-				Pulsing never exceeds this limit.
+				Only affects your portrait while invisible, not its outline.
+				The pulse peaks at the effective opacity after global scaling.
 				'''
 		}
 
@@ -676,9 +711,10 @@ Configs: {
 			Tooltip:
 				'''
 				Default: [c/BDA3F5:#BDA3F5].
-				Set the inner outline RGB; outer outline stays black.
-				Always opaque; active only with the invisible outline enabled.
-				RGB channels: 0–255, step 1; alpha stays opaque.
+				RGB channels: 0–255, step 1.
+				Requires “Show invisible portrait outline”.
+				Changes the inner outline. The outer one stays black.
+				Both outlines stay opaque.
 				'''
 		}
 
@@ -697,12 +733,10 @@ Configs: {
 			Label: Override visible map portrait
 			Tooltip:
 				'''
-				Default off.
-				Off: retain native map behavior while not invisible.
-				On: show your native head portrait at full opacity with
-				a custom outline, including on the overlay map.
-				Independent of invisible-map settings and the opacity master.
-				Local only; requires a supported tML build.
+				Default off. Show yourself on the overlay map even when visible.
+				Your portrait is fully opaque. Choose its outline color below.
+				Turn off to restore the usual map behavior while visible.
+				Works even with OTC turned off. Requires a supported tML version.
 				'''
 		}
 
@@ -711,9 +745,10 @@ Configs: {
 			Tooltip:
 				'''
 				Default: [c/FFFFFF:#FFFFFF].
-				Set the visible-state inner outline RGB; outer stays black.
-				Always opaque; requires the visible-map override.
-				RGB channels: 0–255, step 1; alpha stays opaque.
+				RGB channels: 0–255, step 1.
+				Requires “Override visible map portrait”.
+				Changes the inner outline. The outer one stays black.
+				Both outlines stay opaque.
 				'''
 		}
 
@@ -722,9 +757,9 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Opacity of minions and sentries.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				Lower this to fade minions and sentries.
+				With auto mode on, the Ares arms and chest follow by default.
+				To adjust just the mech, add its arms to Manual special drawing rules.
 				'''
 		}
 
@@ -734,8 +769,8 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				Opacity of ordinary pets.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -745,8 +780,8 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				Visual opacity only; emitted light is unchanged.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -756,8 +791,8 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				Opacity of local friendly projectiles.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -767,8 +802,8 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				Opacity of remote friendly projectiles.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -779,7 +814,8 @@ Configs: {
 				Range 0–200%, default 100%, step 1%.
 				Adjust recognized orbiting accessory effects, including supported special draws.
 				Add unrecognized ordinary projectiles to the manual orbital list.
-				In relative mode, 100% keeps the original; higher values brighten supported colors.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -790,7 +826,8 @@ Configs: {
 				Range 0–200%, default 100%, step 1%.
 				Adjust recognized friendly aura and shield effects.
 				Add unrecognized ordinary projectiles to the manual aura list.
-				In relative mode, 100% keeps the original; higher values brighten supported colors.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -799,9 +836,9 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Keep at 100 for combat visibility.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				Keep this at 100% so you can see incoming attacks.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -810,10 +847,10 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Opacity of registered head armor and vanity textures.
+				Adjust helmets and vanity headwear.
 				Hidden skin or hair is not reconstructed.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -822,10 +859,10 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Opacity of registered torso and arm armor textures.
+				Adjust chest armor, tops and sleeves.
 				Hidden skin is not reconstructed.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -834,10 +871,10 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Opacity of registered leg armor and vanity textures.
+				Adjust leg armor and vanity legwear.
 				Hidden skin is not reconstructed.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -846,7 +883,7 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Adjust supported set effects such as Solar Flare shields, Forbidden signs and beetles.
+				Fade set effects such as the Solar Flare shield, Forbidden sign and beetles.
 				Armor appearance, defense and set bonuses are unchanged.
 				Use the manual drawing-layer or special drawing rules for individual effects.
 				'''
@@ -857,10 +894,10 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: registered visible accessory textures.
+				Adjust visible accessories.
 				Wings, footwear and armor have separate controls.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -869,10 +906,10 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: registered wings and supported child layers.
-				Equipment exclusions also protect shared wing slots.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				Using Wings of Rebirth or other wings with a custom sprite?
+				Turn on “Include attached appearance effects”.
+				Excluding wings also protects others that share the same appearance.
+				To remove just the outline, turn off “Outline wings while invisible”.
 				'''
 		}
 
@@ -881,10 +918,10 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: registered shoe and boot accessory textures.
+				Adjust shoes and boots worn as accessories.
 				Leg armor and vanity legwear use their own setting.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -893,11 +930,9 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Automatic: damaging held items and recognized holdouts.
-				Manual: Weapon projectile types.
-				Damaging tools can qualify; independent effects may remain.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				Adjusts held weapons and recognized holdouts. Some tools also qualify.
+				Add missing holdouts to “Manual weapon projectile types”.
+				The separate outline setting skips projectiles.
 				'''
 		}
 
@@ -906,10 +941,10 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Opacity of registered mount textures and supported layers.
+				Adjust mounts and their supported effects.
 				Does not change mount movement or stats.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -921,8 +956,8 @@ Configs: {
 				Automatically recognizes hooks using the game's normal hook behavior.
 				Add other hooks in the manual list.
 				At 0%, normal hook chains disappear; partial opacity may differ.
-				In relative mode, 100% preserves normal drawing;
-				above 100% amplifies supported draw colors up to saturation.
+				In relative mode, 100% keeps the original look.
+				Higher values can brighten the effect.
 				'''
 		}
 
@@ -967,10 +1002,9 @@ Configs: {
 			Label: Manual drawing-layer rules
 			Tooltip:
 				'''
-				Choose a vanilla or mod drawing layer and follow a category,
-				keep it original or set an independent opacity.
-				One layer may contain several effects. Equipment exclusions still apply.
-				Debug mode reports observed drawing layers in client.log.
+				Pick a drawing layer from Terraria or a mod, then choose a control mode.
+				Effects on the same layer may change together. Exclusions still apply.
+				To find a layer, turn on debug mode and check client.log.
 				'''
 		}
 
@@ -1018,11 +1052,10 @@ Configs: {
 			Tooltip:
 				'''
 				[c/7DDC9B:［Ongoing updates］]
-				Default on. Supported special effects follow their usual categories,
-				including Ares's lines, Tesla aura and Nebulous Core's glow.
-				Turn off to apply only the special drawing rules you add below.
-				Ordinary projectile control remains available; your rules are kept.
-				Only supported drawing methods are affected.
+				Default on. Supported effects follow their usual categories.
+				For example, lower Minions and sentries to fade the Ares arms and chest.
+				Turn off to use only the special drawing rules you add below.
+				Ordinary projectile settings and saved rules stay in place.
 				'''
 		}
 
@@ -1030,11 +1063,11 @@ Configs: {
 			Label: Manual special drawing rules
 			Tooltip:
 				'''
-				Add only the supported effects you want to adjust separately.
-				Choose a category, independent opacity or keep original.
-				Manual rules take priority over automatic adaptation.
-				For duplicates, Keep original wins; otherwise the first valid rule wins.
-				Exclusions still take priority. Edit this list in Mod Configuration.
+				In the in-game mod config, add an effect and choose a control mode.
+				Only add effects you want to change. Auto mode can stay on.
+				Exclusions take priority over manual rules, then automatic settings.
+				For duplicate rules, Keep original wins.
+				Otherwise, the first valid rule applies.
 				'''
 		}
 
@@ -1055,10 +1088,9 @@ Configs: {
 			Label: Enable debug mode
 			Tooltip:
 				'''
-				Default off. Log local settings and first observed rendering
-				samples per config revision to client.log only.
-				Rate-limited; no per-projectile logs or forced rule preparation.
-				Does not change opacity or map behavior.
+				Default off. Logs local settings and sample draws to client.log only.
+				After each change, records only the first sample in each category.
+				Skips per-projectile logging and leaves visuals unchanged.
 				'''
 		}
 	}
@@ -1070,11 +1102,11 @@ Diagnostics: {
 	Samples: First observed rendering samples
 	Yes: Yes
 	No: No
-	Lists: Rule list counts (orbital / aura / projectile exclusion / equipment exclusion): {0} / {1} / {2} / {3}
+	Lists: Orbitals {0} / Auras {1} / Excluded projectiles {2} / Excluded gear {3}
 	Projectile: "{0}: {1} (ID {2}), multiplier {3}%"
 	Equipment: Local appearance draw sample: {0} adjusted, {1} protected.
 	FinalAvailability: Final pass available (player / projectile): {0} / {1}.
-	ExtraLists: Additional rules (weapon exclusion / weapon projectile / hook / mount exclusion): {0} / {1} / {2} / {3}
+	ExtraLists: Excluded weapons {0} / Weapon projectiles {1} / Hooks {2} / Excluded mounts {3}
 	IgnoredRules: Unresolved or unsupported rules: {0} projectile, {1} equipment.
 	Excluded: Excluded projectile
 	Unclassified: Unclassified projectile
@@ -1095,9 +1127,17 @@ Statistics: {
 	Unlock: Unlock
 	Configured: Configured
 	FinalLabel: Prefer final opacity pass
-	SyncTip: Sync sets all sliders to the same value. Turning it off keeps the last values.
+	SyncTip:
+		'''
+		Sync updates 18 categories and your portrait while invisible.
+		Your character's opacity stays separate. Turning sync off keeps the values.
+		'''
 	ScaleTip: Scaling changes how opaque things look without moving the individual sliders.
-	MapOpacityTip: Requested invisible portrait interior opacity; independent of the draw master, pulse and outline.
+	MapOpacityTip:
+		'''
+		Only affects your portrait while invisible, even if OTC is off.
+		The outline and pulse have separate controls.
+		'''
 	AbsoluteLabel: Force absolute opacity
 	AttachedAvailable: Attached-layer hook available
 	FinalPlayerAvailable: Final player hook available
@@ -1111,17 +1151,37 @@ Statistics: {
 	FinalRelative: Final relative
 	IgnoredProjectiles: Ignored projectile definitions
 	IgnoredEquipment: Ignored item definitions
-	EnabledTip: Turn this off to return the appearance multipliers to 100% without changing your settings.
-	DebugTip: Optional bounded local log evidence; no forced rule preparation.
-	AttachedTip: Requests supported attached-layer capture; availability is separate.
-	FinalTip: OTC tries to apply opacity last. If that fails for one effect, it can still work for others.
-	AbsoluteTip: Experimental vertex-color override; may affect dyes even at 100%. Does not control arbitrary shaders.
-	HookTip: Shows which drawing steps OTC can adjust. Some effects use their own drawing code.
+	EnabledTip:
+		'''
+		Turn off to pause OTC and keep your values.
+		Map portraits and the status Buff work independently.
+		'''
+	DebugTip: Turn on to log settings and sample draws to client.log.
+	AttachedTip:
+		'''
+		Includes effects attached to gear and mounts.
+		Check availability below.
+		'''
+	FinalTip: OTC adjusts opacity last when the effect supports it.
+	AbsoluteTip:
+		'''
+		Force opacity may affect dyes even at 100%.
+		Some modded effects may still look the same.
+		'''
+	HookTip: Some mods draw effects separately, so OTC may skip them.
 	PlayerModeTip: Drawing mode used for your character. Afterimages still use relative opacity.
-	ProjectileModeTip: Drawing mode for supported projectiles. Force opacity skips excluded and unclassified projectiles.
-	MultiplierTip: Requested category percentage, not final alpha. Exclusions and unsupported draws may differ; above 100% boosts RGB.
-	RuleTip: Serialized list entry count, including duplicates and unresolved definitions; not matched entities.
-	IgnoredTip: Ignored definitions from the existing prepared cache; unavailable before preparation. Statistics never forces a rebuild.
+	ProjectileModeTip: Force opacity skips excluded and unclassified projectiles.
+	MultiplierTip:
+		'''
+		This is the category setting. Excluded or unsupported effects may differ.
+		Values above 100% can also brighten colors.
+		'''
+	RuleTip:
+		'''
+		Counts saved entries, including duplicates and missing items.
+		One rule can affect several targets.
+		'''
+	IgnoredTip: Counts unrecognized entries. This may be unavailable until the rules run.
 
 	Sections: {
 		Mode: Rendering policy

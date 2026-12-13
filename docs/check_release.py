@@ -349,6 +349,13 @@ for lang in ("en-US", "zh-Hans"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in loc, lang + ": character or map setting " + field)
     require("Configs.OpacityConfig.Headers.MapVisibility" in loc and "Configs.OpacityConfig.Headers.VisibleMapAppearance" in loc and "MapVisibility.SelfMarker" in loc, lang + ": map title and hover")
+    data = read("Localization/Config/" + lang + "_Mods.ProjectileEffectOpacity.hjson")
+    opacity_tip = data.split("InvisiblePlayerOpacity:", 1)[-1].split("ShowInvisibleOutline:", 1)[0]
+    require(all(token in opacity_tip for token in ("65%", "0–200%", "5%", "100%")),
+            lang + ": character opacity values and step")
+    palette = data.split("InvisibleOutlineColor:", 1)[-1].split("\n\t\t}", 1)[0]
+    require("[c/BDA3F5:#BDA3F5]" in palette and "0–255" in palette,
+            lang + ": character outline swatch and RGB range")
 require("invisible ? showInvisible : overrideVisible" in map_policy and "config.OverrideVisibleMapIcon" in map_layer and "ownerInvisible == invisible" in map_layer and "IsInvisible(player) != invisible" in map_layer, "Independent state selection and no stale portrait across visibility transition")
 require(all(t in diagnostics for t in ("nameof(config.InvisibleMapBorderColor)", "nameof(config.VisibleMapBorderColor)", "nameof(config.OverrideVisibleMapIcon)")), "Map palette and visible override debug report")
 require("invisible ? config.InvisibleMapBorderColor : config.VisibleMapBorderColor" in map_layer and "new Color(rgb.R, rgb.G, rgb.B, (byte)255)" in map_layer and "preparedBorderColor == color" in map_layer and "TargetContentLost" in map_layer, "Opaque independent RGB and safe target/color readiness")
