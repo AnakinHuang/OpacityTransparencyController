@@ -11,6 +11,7 @@
 - Pick an outline color for your character without changing your map portrait. Global sync and scaling leave character opacity alone.
 - Lowering minion opacity leaves the Ares chest piece alone. Set its own rule to 0% to show your usual armor or vanity top instead.
 - The three Mini Profaned Guardians and their attacks follow minion opacity. You can adjust them separately from the shield, or set one value for the Profaned Soul Artifact without affecting the Crystal.
+- The outline follows your character, armor, boots and wings. Weapons and armor set effects get no outline.
 - If you use both EVS and OTC, EVS handles your character by default. You can switch to OTC in its Local Settings.
 
 ## 🇨🇳 中文更新日志
@@ -20,6 +21,7 @@
 - 人物描边可以单独选颜色，不影响地图头像。全局同步和全局倍率也不会改动隐身人物的不透明度。
 - 调低召唤物不透明度不会让阿瑞斯胸甲一起变淡。单独把阿瑞斯胸甲调到 0%，角色就会显示原来的盔甲或时装。
 - 渎魂三守卫和攻击特效默认跟随召唤物，可以和护盾分开调。想只调渎魂神物，也有单独的规则，不影响神晶。
+- 描边只勾勒角色本体、盔甲、鞋子和翅膀，武器和套装特效不描边。
 - 同时装了 EVS 和 OTC 时，人物默认用 EVS 的设置。想用 OTC 的设置，可以在 OTC 的「本地设置」里切换。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性

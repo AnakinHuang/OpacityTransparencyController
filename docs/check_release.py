@@ -305,6 +305,14 @@ require(not (root / "Common/Map/InvisibleSelfMapLayer.cs").exists() and not (roo
 require("Unexpected OTC policy cases: {passed}/71" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
 body_system = read("Common/Invisibility/InvisibleAppearanceSystem.cs")
 body_hooks = read("Common/Invisibility/VortexDrawHook.cs")
+outline = read("Common/Invisibility/InvisibleOutline.cs")
+require(all("TextureAssets." + name in outline for name in (
+    "Players", "PlayerHair", "PlayerHairAlt", "ArmorHead", "ArmorBody", "ArmorBodyComposite",
+    "ArmorArm", "FemaleBody", "ArmorLeg", "AccShoes", "Wings")) and
+    not any("TextureAssets." + name in outline for name in ("Item", "Projectile", "Extra", "GlowMask")) and
+    "silhouette.Clear()" in outline and "CollectSources(ref info)" in outline and
+    0 <= outline.find("!silhouette.Contains(item.texture)") < outline.find("GetAlpha(texture)"),
+    "Only sample the current character, armor, boots and wings for the invisible outline")
 require('RegisterInvisibleSelfV1' in read("ProjectileEffectOpacity.cs") and
         'config.Enabled && config.PreferOtcInvisibleSelf' in body_system and 'HasRenderer(evs)' in body_system and
         'InvisibleAppearanceSystem.ApplyFinal(ref info, config)' in read("Common/Rendering/AppearanceDrawHooks.cs") and
