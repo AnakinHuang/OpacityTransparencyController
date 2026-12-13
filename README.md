@@ -128,11 +128,33 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 > Screenshots span several versions. Some icons and setting names have changed. New screenshots have only been cropped. / 截图来自不同版本，部分旧图中的图标和设置名称与当前版本有出入。新增截图只做了裁切。
 
-### Minion opacity in gameplay / 召唤物不透明度实际效果
+### Opacity in gameplay / 不透明度实际效果
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v430_update/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v430_update/light.svg">
+    <img src="docs/screenshots/v430_update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v4.3.0">
+  </picture>
+</div>
+
+*More than just minions. / 这次不只是召唤物。*
+
+**v4.2.x / 旧版**
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="Minion opacity in gameplay"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="召唤物不透明度实际效果"> |
+| <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="v4.2.x opacity in gameplay, English"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="v4.2.x 不透明度实际效果，简体中文"> |
+
+**v4.3.0 / 新版**
+
+| English | 简体中文 |
+| --- | --- |
+| <img src="docs/screenshots/screenshot_minion_opacity_example_v430_en.jpg" width="420" alt="v4.3.0 opacity in gameplay, English"> | <img src="docs/screenshots/screenshot_minion_opacity_example_v430_zh.jpg" width="420" alt="v4.3.0 不透明度实际效果，简体中文"> |
+
+More equipment effects can now be adjusted. See the [supported effects](docs/special_drawing_compatibility.md). / 更多装备特效现在也能调了。详见[适配名单](docs/special_drawing_compatibility.md)。
+
+<sub>Different scenes and settings, not a like-for-like test. / 两组图的场景和设置不同，并非同条件测试。</sub>
 
 ### Invisible map portrait in gameplay / 实际游戏中的隐身地图头像
 
