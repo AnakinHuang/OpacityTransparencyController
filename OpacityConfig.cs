@@ -91,7 +91,28 @@ public sealed class OpacityConfig : ModConfig
     [JsonProperty("ForceAbsoluteOpacity", DefaultValueHandling = DefaultValueHandling.Include)]
     private bool? LegacyAbsolute { set => legacyAbsolute = value; }
 
+    // Personal visibility is independent of category synchronization and global scaling.
     [Header("MapVisibility")]
+    [DefaultValue(false)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool PreferOtcInvisibleSelf { get; set; }
+
+    [DefaultValue(65), Range(0, 200), Increment(5)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int InvisiblePlayerOpacity { get; set; } = 65;
+
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ShowInvisibleOutline { get; set; } = true;
+
+    [DefaultValue(typeof(Color), "189, 163, 245, 255")]
+    [BackgroundColor(81, 65, 111, 224)]
+    [ColorNoAlpha]
+    [CustomModConfigItem(typeof(MapBorderColorElement))]
+    public Color InvisibleOutlineColor { get; set; } = new(189, 163, 245);
+
     [DefaultValue(true)]
     [BackgroundColor(81, 65, 111, 224)]
     public bool ShowInvisibleSelfOnMap { get; set; } = true;

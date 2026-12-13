@@ -180,6 +180,10 @@ public sealed class InvisiblePortraitSystem : ModSystem
         InvisibleMapPolicy.SkipOverlaySelf(index, local,
             index == local && OpacityStatistics.TryLocalPlayer(out var player) && Eligible(player));
 
+    private static bool IsInvisible(Player player) =>
+        InvisibleMapPolicy.IsInvisible(player.invis, player.setVortex, player.vortexStealthActive,
+            player.shroomiteStealth, player.stealth);
+
     private bool Eligible(Player player)
     {
         if (!installed || content == null || content.Faulted || player == null ||
@@ -191,7 +195,7 @@ public sealed class InvisiblePortraitSystem : ModSystem
         var config = ModContent.GetInstance<OpacityConfig>();
         Vector2 tile = player.Center / 16f;
         return config != null && InvisibleMapPolicy.UseCustomPortrait(Main.mapEnabled,
-            player.active, !player.dead, player.invis, config.ShowInvisibleSelfOnMap, config.OverrideVisibleMapIcon) &&
+            player.active, !player.dead, IsInvisible(player), config.ShowInvisibleSelfOnMap, config.OverrideVisibleMapIcon) &&
             InvisibleMapPolicy.ValidPosition(tile.X, tile.Y, Main.maxTilesX, Main.maxTilesY);
     }
 
@@ -217,7 +221,7 @@ public sealed class InvisiblePortraitSystem : ModSystem
         var config = ModContent.GetInstance<OpacityConfig>();
         // Native rendering is request-based; the first eligible frame may have
         // no ready texture. Never replace it with a generic pixel character.
-        bool invisible = player.invis;
+        bool invisible = IsInvisible(player);
         bool outline = !invisible || config.InvisibleMapBorder;
         Color color = BorderColor(config, invisible);
         content.Request(player, invisible);
@@ -319,7 +323,7 @@ public sealed class InvisiblePortraitSystem : ModSystem
             bool invisible = requestedInvisible;
             Reset();
             if (Faulted || player == null || !OpacityStatistics.TryLocalPlayer(out var local) ||
-                !ReferenceEquals(local, player) || player.invis != invisible || player.dead || player.ghost ||
+                !ReferenceEquals(local, player) || IsInvisible(player) != invisible || player.dead || player.ghost ||
                 !Main.mapEnabled || Main.PlayerRenderer is not LegacyPlayerRenderer)
                 return;
             var config = ModContent.GetInstance<OpacityConfig>();

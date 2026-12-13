@@ -5,6 +5,9 @@ namespace ProjectileEffectOpacity.Common.Map;
 // Pure presentation policy. Does not change any player's invisibility.
 internal static class InvisibleMapPolicy
 {
+    internal static bool IsInvisible(bool invis, bool vortex, bool vortexActive, bool shroomite, float stealth) =>
+        invis || (vortex && vortexActive) || (shroomite && stealth >= 0f && stealth < 1f);
+
     internal static bool ShouldDraw(bool enabled, bool mapEnabled, bool localActive, bool alive, bool invisible) =>
         enabled && mapEnabled && localActive && alive && invisible;
 

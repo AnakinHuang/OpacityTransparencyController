@@ -453,7 +453,7 @@ Configs: {
 
 		Headers: {
 			General: "[i:509] 常规设置"
-			MapVisibility: "[i:297] 隐身地图头像"
+			MapVisibility: "[i:297] 隐身人物与地图头像"
 			VisibleMapAppearance: "[i:893] 非隐身地图头像"
 			Projectiles: "[i:184] 弹幕与特效"
 			Armor: "[i:90] 盔甲与时装"
@@ -551,11 +551,51 @@ Configs: {
 				'''
 		}
 
+		PreferOtcInvisibleSelf: {
+			Label: 优先使用 OTC 的人物隐身设置
+			Tooltip:
+				'''
+				同时安装支持隐身控制的 EVS 时，默认使用 EVS 的人物设置。
+				开启此项且 OTC 总开关开启时，改用下方的不透明度、描边和颜色。
+				单独使用 OTC 时无需开启。地图头像独立控制。
+				'''
+		}
+
+		InvisiblePlayerOpacity: {
+			Label: 隐身时的自身不透明度
+			Tooltip:
+				'''
+				默认 65%。范围 0-200%，每次调整 5%。
+				对隐身药水、星璇和蘑菇套潜行生效。只改变自己的画面。
+				独立于全局同步和缩放。与 EVS 同时使用时，请先开启上方的优先选项。
+				设为 0% 时可只显示描边，设为 100% 时保留角色原有的不透明度。
+				超过 100% 可增强半透明图层，无法恢复已完全隐藏的图层。
+				'''
+		}
+
+		ShowInvisibleOutline: {
+			Label: 隐身时显示描边
+			Tooltip:
+				'''
+				默认开启。只在自己的角色隐身时显示 1 像素描边。
+				不透明度为 0% 时也能显示描边。部分自定义特效可能没有描边。
+				'''
+		}
+
+		InvisibleOutlineColor: {
+			Label: 隐身描边颜色
+			Tooltip:
+				'''
+				自定义隐身时的角色描边颜色。
+				关闭描边后，此设置不会生效。
+				'''
+		}
+
 		ShowInvisibleSelfOnMap: {
 			Label: 隐身时显示自身地图头像
 			Tooltip:
 				'''
-				实际隐身时显示自身原生人物头像。
+				使用隐身药水、星璇或蘑菇套潜行时显示自己的原生地图头像。
 				适用于小地图、覆盖地图及全屏地图。
 				独立于不透明度控制总开关及非隐身地图覆盖。
 				需要受支持的 tML 版本，默认开启。

@@ -1,4 +1,7 @@
 using System;
+using Microsoft.Xna.Framework;
+using ProjectileEffectOpacity.Common.Invisibility;
+using Terraria.DataStructures;
 using ProjectileEffectOpacity.Common.Rendering;
 using ProjectileEffectOpacity.Common.Diagnostics;
 using Terraria;
@@ -25,6 +28,10 @@ public sealed class ProjectileEffectOpacity : Mod
                 ModContent.GetInstance<OpacityStatisticsUISystem>().PublicState : null;
         if (Main.dedServ || args == null || args.Length == 0)
             return null;
+
+        if (args is { Length: 3 } && args[0] is "RegisterInvisibleSelfV1" && args[1] is Mod owner &&
+            args[2] is Action<PlayerDrawSet, bool, int, bool, Color, bool> renderer)
+            return InvisibleAppearanceSystem.Register(owner, renderer);
 
         var config = ModContent.GetInstance<OpacityConfig>();
         if (args is { Length: 2 } && args[0] is "GetCategoryOpacityV1" && args[1] is string category)

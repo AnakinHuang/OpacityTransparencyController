@@ -155,6 +155,9 @@ public sealed class AppearanceDrawHooks : ModSystem
         if (WantsFinalPass(config) && config.Enabled && !Main.gameMenu && info.drawPlayer != null &&
             info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var modPlayer))
             modPlayer.Apply(ref info, config, forceAbsolute: config.ForceAbsoluteOpacity && info.shadow == 0f);
+
+        // Run once after equipment, even in absolute mode and at zero body opacity.
+        Invisibility.InvisibleAppearanceSystem.ApplyFinal(ref info, config);
     }
 
     private static Color FinalProjectile(ProjectileOrig orig, Projectile projectile, Color color)

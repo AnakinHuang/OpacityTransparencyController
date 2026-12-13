@@ -453,7 +453,7 @@ Configs: {
 
 		Headers: {
 			General: "[i:509] General"
-			MapVisibility: "[i:297] Invisible map portrait"
+			MapVisibility: "[i:297] Invisible character and map portrait"
 			VisibleMapAppearance: "[i:893] Visible map portrait"
 			Projectiles: "[i:184] Projectile effects"
 			Armor: "[i:90] Armor and vanity"
@@ -552,11 +552,51 @@ Configs: {
 				'''
 		}
 
+		PreferOtcInvisibleSelf: {
+			Label: Prefer OTC for invisible characters
+			Tooltip:
+				'''
+				With a compatible EVS installed, its character settings take priority by default.
+				Enable this option and the OTC master to use the opacity, outline and color below.
+				OTC alone uses these settings automatically. Map portraits are independent.
+				'''
+		}
+
+		InvisiblePlayerOpacity: {
+			Label: Your character opacity while invisible
+			Tooltip:
+				'''
+				Default 65%. Range 0-200%, in 5% steps.
+				Applies to invisibility potions, Vortex and Shroomite stealth on your screen only.
+				Independent of global sync and scale. With EVS installed, enable the priority option above.
+				At 0%, only the outline can show. At 100%, OTC keeps the original opacity.
+				Above 100%, OTC boosts partially visible layers. It cannot restore hidden layers.
+				'''
+		}
+
+		ShowInvisibleOutline: {
+			Label: Show an outline while invisible
+			Tooltip:
+				'''
+				Default on. Draw a 1-pixel outline around your character while invisible.
+				Works at 0% opacity. Some custom effects may lack an outline.
+				'''
+		}
+
+		InvisibleOutlineColor: {
+			Label: Invisible outline color
+			Tooltip:
+				'''
+				Choose the outline color used while your character is invisible.
+				This setting has no effect when the outline is off.
+				'''
+		}
+
 		ShowInvisibleSelfOnMap: {
 			Label: Show self on map while invisible
 			Tooltip:
 				'''
-				Show your native head portrait while actually invisible.
+				Show your own portrait during invisibility, Vortex stealth or Shroomite stealth.
 				Applies to minimap, overlay and fullscreen map.
 				Independent of the opacity master and visible-map override.
 				Requires a supported tML build; on by default.

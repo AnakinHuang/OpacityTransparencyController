@@ -104,8 +104,16 @@ c.GlobalOpacityScale = int.MaxValue;
 c.GlobalOpacity = int.MinValue;
 Check("malformed target clamped", c.GlobalOpacity == 0 && c.GlobalOpacityScale == 200);
 Check("config edit never overwrites enable or exclusion lists", c.Enabled && !c.ShowInvisibleSelfOnMap && c.ExcludedTypes.Count == 0);
-if (passed != 24) throw new Exception($"Unexpected OTC config lifecycle cases: {passed}/24");
-Console.WriteLine($"OTC actual config scalar lifecycle: {passed}/24 PASS");
+Check("legacy saves get body defaults", legacy.InvisiblePlayerOpacity == 65 && legacy.ShowInvisibleOutline && !legacy.PreferOtcInvisibleSelf);
+var body = Read("{\"InvisiblePlayerOpacity\":0,\"PreferOtcInvisibleSelf\":true,\"ShowInvisibleOutline\":false}");
+Check("explicit zero and priority", body.InvisiblePlayerOpacity == 0 && body.PreferOtcInvisibleSelf && !body.ShowInvisibleOutline);
+body.SyncGlobalOpacity = true;
+body.GlobalOpacity = 125;
+Check("global sync does not change body", body.InvisiblePlayerOpacity == 0 && body.InvisibleMapOpacity == 100);
+body.InvisiblePlayerOpacity = 200;
+Check("body cannot break sync", body.SyncGlobalOpacity && body.GlobalOpacity == 125 && body.InvisiblePlayerOpacity == 200);
+if (passed != 28) throw new Exception($"Unexpected OTC config lifecycle cases: {passed}/28");
+Console.WriteLine($"OTC actual config scalar lifecycle: {passed}/28 PASS");
 
 sealed class ScalarResolver : DefaultContractResolver
 {

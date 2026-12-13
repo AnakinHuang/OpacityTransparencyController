@@ -57,9 +57,9 @@ fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
           "HeadAppearance", "BodyAppearance", "LegAppearance", "ArmorSetEffects", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
 # The native precision editor replaced the stock Slider attribute. Validate
 # the actual attributed member inventory, not a legacy attribute count.
-def precision_prefix(default, low, high):
+def precision_prefix(default, low, high, step=1):
     attrs = (
-        f"[DefaultValue({default}), Range({low}, {high}), Increment(1)]",
+        f"[DefaultValue({default}), Range({low}, {high}), Increment({step})]",
         "[BackgroundColor(81, 65, 111, 224)]",
         "[SliderColor(189, 163, 245)]",
         "[CustomModConfigItem(typeof(OpacityAdjustmentElement))]",
@@ -289,7 +289,7 @@ for target, category in (("NebulaStar", "AccessoryOrbitals"), ("BlunderBoosterAu
 map_layer = read("Common/Map/InvisiblePortraitSystem.cs")
 map_policy = read("Common/Map/InvisibleMapPolicy.cs")
 require(all(t in map_layer for t in ("8805824b-0d0b-4ae4-a8c3-1512ad3fe91c", "0x060005a4", "0x060037bb", "0x06004bb0", "0x06004bb5", "calls.Length != 4", "skips.Length != 1", "reads.Length != expected", "EditHeadVisibility(il, 6)", "EditHeadVisibility(il, 1)")), "Reviewed target and guarded native map/head anchors")
-require("OpacityStatistics.TryLocalPlayer" in map_layer and "player.invis != invisible" in map_layer and "!player.dead" in map_layer and "Main.mapEnabled" in map_layer and "InvisibleMapPolicy.ValidPosition" in map_layer and "InvisibleMapPolicy.ValidScale" in map_layer and "ReferenceEquals(local, player)" in map_layer, "Map local alive, invisible and coordinate guards")
+require("OpacityStatistics.TryLocalPlayer" in map_layer and "IsInvisible(player) != invisible" in map_layer and "!player.dead" in map_layer and "Main.mapEnabled" in map_layer and "InvisibleMapPolicy.ValidPosition" in map_layer and "InvisibleMapPolicy.ValidScale" in map_layer and "ReferenceEquals(local, player)" in map_layer, "Map local alive, invisible and coordinate guards")
 require("renderer.DrawPlayerHead(camera, player, position, alpha, scale, borderColor);" in map_layer and "SkipOverlaySelf" in map_policy and "index == local && !customEligible" in map_policy, "Visible/remote native passthrough and overlay local-only inclusion")
 require("config.Enabled" not in map_layer and "Color.White * interior" in map_layer and "Math.Clamp(percent, 20, 100)" in map_policy and "PortraitAlpha(invisible" in map_layer and "invisible ? Alpha(percent, pulse, tick) : 1f" in map_policy, "Independent map opacity and bounded pulse")
 require("capturePlayer = previous" in map_layer and "info.headOnlyRender" in map_layer and "original && !IsCapture" in map_layer and "InvisiblePortraitSystem.IsCapture(ref drawInfo)" in read("Common/Rendering/EquipmentAppearancePlayer.cs"), "Scoped head-only invisibility reads and independent equipment alpha")
@@ -303,6 +303,18 @@ require(all(t in map_layer for t in (
 require(not re.search(r"\.invis\s*=(?!=)", map_layer) and not any(t in map_layer for t in ("NetMessage", "GetData<", "SetData<", "Main.player[", "MapSelfMarker", "MapSelfBorder", "new Player(", "new Hook(")), "No actual invisibility mutation, networking, CPU readback, generic marker or global detour")
 require(not (root / "Common/Map/InvisibleSelfMapLayer.cs").exists() and not (root / "Common/Map/MapSelfMarker.png").exists() and not (root / "Common/Map/MapSelfBorder.png").exists(), "Retired generic marker implementation and assets")
 require("Unexpected OTC policy cases: {passed}/71" in read("docs/statistics_policy_tests.cs.txt"), "Independent native portrait policy fixtures")
+body_system = read("Common/Invisibility/InvisibleAppearanceSystem.cs")
+body_hooks = read("Common/Invisibility/VortexDrawHook.cs")
+require('RegisterInvisibleSelfV1' in read("ProjectileEffectOpacity.cs") and
+        'config.Enabled && config.PreferOtcInvisibleSelf' in body_system and 'HasRenderer(evs)' in body_system and
+        'InvisibleAppearanceSystem.ApplyFinal(ref info, config)' in read("Common/Rendering/AppearanceDrawHooks.cs") and
+        'VortexDrawAnchor.Find(code, "shroomiteStealth")' in body_hooks and
+        'player.shroomiteStealth' in map_layer and 'player.vortexStealthActive' in map_layer,
+        "One local character renderer after equipment and both armor stealth branches on map")
+require(re.search(precision_prefix(65, 0, 200, 5) + r"public int InvisiblePlayerOpacity \{ get; set; \} = 65;", config) and
+        'public bool ShowInvisibleOutline { get; set; } = true;' in config and
+        'public Color InvisibleOutlineColor { get; set; } = new(189, 163, 245);' in config,
+        "Invisible self defaults, precision input and independent RGB")
 portrait_prefix = precision_prefix(55, 20, 100)
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool ShowInvisibleSelfOnMap \{ get; set; \} = true;", config) is not None and
         re.findall(portrait_prefix + r"public int (\w+)\b", config) == ["InvisibleMapOpacity"] and
@@ -312,14 +324,15 @@ require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 2
 require(re.search(r"\[DefaultValue\(true\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapBorder \{ get; set; \} = true;", config) is not None and re.search(r"\[DefaultValue\(false\)\]\s+\[BackgroundColor\(81, 65, 111, 224\)\]\s+public bool InvisibleMapPulse", config) is not None, "Solid border default on, pulse off")
 for lang in ("en-US", "zh-Hans"):
     loc = keys(lang)
-    for field in ("ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapBorderColor", "InvisibleMapPulse", "OverrideVisibleMapIcon", "VisibleMapBorderColor"):
+    for field in ("PreferOtcInvisibleSelf", "InvisiblePlayerOpacity", "ShowInvisibleOutline", "InvisibleOutlineColor",
+                  "ShowInvisibleSelfOnMap", "InvisibleMapOpacity", "InvisibleMapBorder", "InvisibleMapBorderColor", "InvisibleMapPulse", "OverrideVisibleMapIcon", "VisibleMapBorderColor"):
         for suffix in ("Label", "Tooltip"):
-            require("Configs.OpacityConfig." + field + "." + suffix in loc, lang + ": map setting " + field)
+            require("Configs.OpacityConfig." + field + "." + suffix in loc, lang + ": character or map setting " + field)
     require("Configs.OpacityConfig.Headers.MapVisibility" in loc and "Configs.OpacityConfig.Headers.VisibleMapAppearance" in loc and "MapVisibility.SelfMarker" in loc, lang + ": map title and hover")
-require("invisible ? showInvisible : overrideVisible" in map_policy and "config.OverrideVisibleMapIcon" in map_layer and "ownerInvisible == invisible" in map_layer and "player.invis != invisible" in map_layer, "Independent state selection and no stale portrait across visibility transition")
+require("invisible ? showInvisible : overrideVisible" in map_policy and "config.OverrideVisibleMapIcon" in map_layer and "ownerInvisible == invisible" in map_layer and "IsInvisible(player) != invisible" in map_layer, "Independent state selection and no stale portrait across visibility transition")
 require(all(t in diagnostics for t in ("nameof(config.InvisibleMapBorderColor)", "nameof(config.VisibleMapBorderColor)", "nameof(config.OverrideVisibleMapIcon)")), "Map palette and visible override debug report")
 require("invisible ? config.InvisibleMapBorderColor : config.VisibleMapBorderColor" in map_layer and "new Color(rgb.R, rgb.G, rgb.B, (byte)255)" in map_layer and "preparedBorderColor == color" in map_layer and "TargetContentLost" in map_layer, "Opaque independent RGB and safe target/color readiness")
-require('public Color InvisibleMapBorderColor { get; set; } = new(189, 163, 245);' in config and 'public Color VisibleMapBorderColor { get; set; } = Color.White;' in config and config.count("[ColorNoAlpha]") == 2 and config.count("[CustomModConfigItem(typeof(MapBorderColorElement))]") == 2 and re.search(r"\[Header\(\"VisibleMapAppearance\"\)\]\s+\[DefaultValue\(false\)\]", config) is not None, "Independent palettes and opt-in visible override")
+require('public Color InvisibleMapBorderColor { get; set; } = new(189, 163, 245);' in config and 'public Color VisibleMapBorderColor { get; set; } = Color.White;' in config and config.count("[ColorNoAlpha]") == 3 and config.count("[CustomModConfigItem(typeof(MapBorderColorElement))]") == 3 and re.search(r"\[Header\(\"VisibleMapAppearance\"\)\]\s+\[DefaultValue\(false\)\]", config) is not None, "Independent palettes and opt-in visible override")
 for rel, digest in (("Common/UI/ConfigControlFrame.cs", "ea65c7825bf33eaa88058eee18afa5888f1109b8"), ("Common/UI/RoundedIconGeometry.cs", "b51802a587a97bd3bd576927d7fc5a72fcd07aaf"), ("Common/UI/MapBorderColorElement.cs", "b12e66a0b3005a2cba3d025a0aa52a774f197ef5"), ("Common/UI/NativeCustomEditorLayout.cs", "a0cc70babdfc63e8c13aaac0c9f2069572c0ad19")):
     raw = (root / rel).read_bytes()
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "SBM reference opaque RGB geometry " + rel)
@@ -494,7 +507,7 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 23 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 24 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
         "All 23 native integer editors and independent default-off switches")
@@ -565,7 +578,7 @@ lifecycle = read("docs/config_lifecycle_tests.cs.txt")
 lifecycle_runner = read("docs/test_config_lifecycle.py")
 require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.PopulateObject", "JsonConvert.DeserializeObject<OpacityConfig>",
         "DefaultValueHandling.IgnoreAndPopulate", "ObjectCreationHandling.Replace", "NullValueHandling.Ignore",
-        "Unexpected OTC config lifecycle cases: {passed}/24")) and
+        "Unexpected OTC config lifecycle cases: {passed}/28")) and
         '"OpacityConfig.cs", "OpacityConfig.cs"' in lifecycle_runner and
         '"Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"' in lifecycle_runner and
         "Newtonsoft.Json.dll" in lifecycle_runner and bool(read("docs/config_lifecycle_stubs.cs.txt")),
