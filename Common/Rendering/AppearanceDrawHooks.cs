@@ -69,14 +69,14 @@ public sealed class AppearanceDrawHooks : ModSystem
     {
         // Track every nested layer while needed, including unclassified children.
         // A parent must not claim records already attributed to a child.
-        if (Main.gameMenu || info.headOnlyRender || info.drawPlayer == null || !layer.Visible)
+        if (CharacterListPreview.SkipMenuDraw(ref info) || info.headOnlyRender || info.drawPlayer == null || !layer.Visible)
         {
             CaptureLayerCore(orig, layer, ref info);
             return;
         }
         var config = ModContent.GetInstance<OpacityConfig>();
         bool record = PlayerLayerControl.NeedsCapture(config);
-        bool mech = config.Enabled && AresBodyOverlay.IsAnchor(layer);
+        bool mech = !Main.gameMenu && config.Enabled && AresBodyOverlay.IsAnchor(layer);
         if ((!record && !mech) || !info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var player))
         {
             CaptureLayerCore(orig, layer, ref info);
@@ -100,7 +100,7 @@ public sealed class AppearanceDrawHooks : ModSystem
         bool held = ReferenceEquals(layer, PlayerDrawLayers.HeldItem);
         bool mount = ReferenceEquals(layer, PlayerDrawLayers.MountBack) ||
             ReferenceEquals(layer, PlayerDrawLayers.MountFront);
-        if (Main.gameMenu)
+        if (CharacterListPreview.SkipMenuDraw(ref info))
         {
             orig(layer, ref info);
             return;
@@ -158,7 +158,7 @@ public sealed class AppearanceDrawHooks : ModSystem
     {
         orig(ref info);
         var config = ModContent.GetInstance<OpacityConfig>();
-        if (WantsFinalPass(config) && config.Enabled && !Main.gameMenu && info.drawPlayer != null &&
+        if (WantsFinalPass(config) && config.Enabled && !CharacterListPreview.SkipMenuDraw(ref info) && info.drawPlayer != null &&
             info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var modPlayer))
             modPlayer.Apply(ref info, config, forceAbsolute: config.ForceAbsoluteOpacity && info.shadow == 0f);
 

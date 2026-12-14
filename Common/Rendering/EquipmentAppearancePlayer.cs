@@ -137,7 +137,7 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
 
     private void ApplyCore(ref PlayerDrawSet drawInfo, OpacityConfig config, bool forceAbsolute)
     {
-        if (Main.dedServ || Main.gameMenu || !config.Enabled || drawInfo.DrawDataCache == null ||
+        if (Main.dedServ || CharacterListPreview.SkipMenuDraw(ref drawInfo) || !config.Enabled || drawInfo.DrawDataCache == null ||
             InvisiblePortraitSystem.IsCapture(ref drawInfo))
             return;
         var player = drawInfo.drawPlayer;
