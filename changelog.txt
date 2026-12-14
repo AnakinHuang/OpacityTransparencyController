@@ -1,3 +1,17 @@
+v4.3.2 - Equipment Opacity in the Character List
+
+- The character list now uses your in-game opacity settings for armor, vanity gear, accessories, wings and boots.
+- Set your wings to 50% in OTC and they stay translucent in the preview. Gear hidden with EVS stays hidden.
+
+v4.3.2 - 角色选择界面的装备不透明度
+
+- 角色选择界面现在也会沿用盔甲、时装、饰品、翅膀和鞋靴的不透明度设置。
+- 比如在 OTC 里把翅膀调到 50%，选角色时也能看到半透明的翅膀。用 EVS 隐藏的装备仍然隐藏。
+
+Compatibility / 模组兼容: https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md
+Artwork / 美术设计: https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md
+Special drawing support / 特殊绘制适配名单: https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/special_drawing_compatibility.md
+
 v4.3.1 - Character and Map Visibility
 
 - Set your character opacity from 0 to 200% in 5% steps while invisible. Try the default 65%, or set it to 0% and keep just the outline.

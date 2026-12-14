@@ -659,7 +659,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "565db18a9c951b048addcc6d9b0831e7d85cb1b2", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "01e67437caf616792c1d986bf7a665e72809893e", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
@@ -699,7 +699,7 @@ for key, layer_ids in (
 
 for rel, en, zh in (("README.md", "26 supported targets", "26 个目标"),
                     ("description_workshop.txt", "26 special effects", "26 项特殊绘制"),
-                    ("docs/releases/collection_description_v4.3.1.txt", "26 effects", "26 项特效")):
+                    ("docs/releases/collection_description_v4.3.2.txt", "26 effects", "26 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and

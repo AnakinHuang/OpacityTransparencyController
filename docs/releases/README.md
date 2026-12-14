@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-Current release / 当前版本: [v4.3.1](../../RELEASE_NOTES.md)
+Current release / 当前版本: [v4.3.2](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -13,7 +13,8 @@ Current release / 当前版本: [v4.3.1](../../RELEASE_NOTES.md)
 | v4.2.0 | Opacity & Transparency Controller v4.2.0 - Refined Appearance Controls | [Archived notes](v4.2.0.md) |
 | v4.2.1 | Opacity & Transparency Controller v4.2.1 - Stable Maintenance Release | [Archived notes](v4.2.1.md) |
 | v4.3.0 | Opacity & Transparency Controller v4.3.0 - Special Drawing Compatibility | [Archived notes](v4.3.0.md) |
-| v4.3.1 | Opacity & Transparency Controller v4.3.1 - Character and Map Visibility | [Current notes](../../RELEASE_NOTES.md) |
+| v4.3.1 | Opacity & Transparency Controller v4.3.1 - Character and Map Visibility | [Archived notes](v4.3.1.md) |
+| v4.3.2 | Opacity & Transparency Controller v4.3.2 - Equipment Opacity in the Character List | [Current notes](../../RELEASE_NOTES.md) |
 
 [Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/OpacityTransparencyController/blob/034f309a6475e855ba594e0ad940f846847a3052/RELEASE_NOTES.md)
 

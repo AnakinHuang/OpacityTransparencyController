@@ -9,18 +9,18 @@ In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo'
 
 [h2]✨ Features[/h2]
 [list]
-[*][b]18 sliders[/b] for minions and sentries, pets, light pets, your shots and other players' shots, enemy shots, orbitals, auras and shields, armor and vanity, set effects, accessories, wings, shoes, weapons, mounts and hooks.
+[*][b]18 sliders[/b] for minions and sentries, pets, light pets, your shots and other players' shots, enemy shots, orbitals, auras and shields, armor and vanity, set effects, accessories, wings, shoes, weapons, mounts and hooks. Gear opacity applies in the character list.
 [*][b]Type or drag[/b] to set each one from 0 to 200% in 1% steps. Default 100%. Sync and scaling also affect your invisible map portrait.
 [*][b]See yourself while invisible.[/b] Start at 65% or keep just an outline at 0%. Works with Vortex and Shroomite stealth. EVS takes priority unless you choose OTC.
 [*][b]Find yourself on the map[/b] while invisible. On by default where supported. Pick colors, add a pulse or customize your visible portrait.
 [*][b]Make exceptions.[/b] Sort projectiles with four lists. Exclude projectiles, gear, weapons or mounts. Some previews are animated.
 [*][b]26 special effects[/b] including the Ares chest piece. It fades with the arms or on its own.
-[*][b]Choose a mode.[/b] Start with Normal (default), or try Final relative or the experimental Force opacity mode.
+[*][b]Modes[/b] include Normal (default), Final relative and experimental Force opacity.
 [*][b]View 44 stats[/b] in a separate window. The Status Buff is on by default. LMC and SBM are optional.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-In Mod Configuration -> Local Settings, try minions at 50% and enemy shots at 100%. Sync overwrites values; scaling keeps them. Right-click the Status Buff for stats.
+In Mod Configuration -> Local Settings, try minions at 50% and enemy shots at 100%. Sync overwrites values. Scaling keeps them. Right-click the Status Buff for stats.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the same. Custom effects may stay visible. Exclusions take priority. Stats show settings, not measured opacity.
@@ -39,7 +39,7 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*][b]18 项分开调[/b]，包括召唤物和哨兵、普通与光照宠物、自己和其他玩家的友方弹幕、敌方弹幕、环绕物、光环和护盾、盔甲与时装、套装特效、饰品、翅膀、鞋靴、武器、坐骑和钩爪。
+[*][b]18 项分开调[/b]，包括召唤物和哨兵、普通与光照宠物、自己和其他玩家的友方弹幕、敌方弹幕、环绕物、光环和护盾、盔甲与时装、套装特效、饰品、翅膀、鞋靴、武器、坐骑和钩爪。选角色时也会沿用装备的不透明度。
 [*][b]输入数值或拖动滑条。[/b]范围 0-200%，默认 100%，步长 1%。同步和全局倍率也影响隐身头像。
 [*][b]隐身时也能看见自己。[/b]默认 65%，调到 0% 可以只留描边。星璇套和蘑菇套潜行也能用。双装默认用 EVS，可切换到 OTC。
 [*][b]隐身时也能在地图上找到自己。[/b]支持时默认开启。可选描边颜色、呼吸效果，也能单独改没隐身时的头像。

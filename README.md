@@ -9,7 +9,7 @@
 **你的特效，由你掌控。**  
 *Sometimes, less is more.*
 
-![Source version](https://img.shields.io/badge/version-v4.3.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.3.2-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
@@ -30,7 +30,7 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 
 ### ✨ Features
 
-- **18 opacity settings** - Adjust projectiles, armor and vanity gear, armor set effects, accessories, wings, footwear, held weapons, mounts and grappling hooks separately. Each slider goes from 0 to 200% in steps of 1% and starts at 100%.
+- **18 opacity settings** - Adjust projectiles, armor and vanity gear, armor set effects, accessories, wings, footwear, held weapons, mounts and grappling hooks separately. Equipment opacity also applies in the character list. Each slider goes from 0 to 200% in steps of 1% and starts at 100%.
 - **Global controls** - Sync writes the same value to all 18 sliders and your invisible map portrait, within their individual limits. Scaling keeps the values you saved. A separate switch turns the visual adjustments on or off.
 - **See yourself while invisible** - Pick a color that stands out against your arena. Set character opacity to 0% and leave the outline on to see just the edges. Works with Invisibility Potions, Vortex stealth and Shroomite stealth.
 - **Map portrait** - See yourself on the map while invisible on supported versions. Choose outline colors, add a pulse or change how your portrait looks when you're visible.
@@ -90,7 +90,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ### ✨ 主要功能
 
-- **18 项不透明度设置** - 弹幕、盔甲与时装、套装特效、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪可以分开调。每项范围 0-200%，每次调 1%，默认 100%。
+- **18 项不透明度设置** - 弹幕、盔甲与时装、套装特效、饰品、翅膀、鞋靴、手持武器、坐骑和钩爪可以分开调。选角色时也能看到装备的不透明度变化。每项范围 0-200%，每次调 1%，默认 100%。
 - **全局调整** - 同步会一起改写 18 项设置和隐身地图头像的不透明度，各项仍受自身范围限制。全局倍率保留各项原值。外观调整另有总开关。
 - **隐身时也能看见自己** - 选个和场地底色反差大的描边颜色。想只留轮廓，就把人物不透明度调到 0%，保持描边开启。隐身药水、星璇套和蘑菇套潜行都能用。
 - **地图头像** - 支持的版本里，隐身时也能在地图上找到自己。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
