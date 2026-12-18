@@ -22,9 +22,9 @@
 
 ## Public description / 公开正文
 
-Check both headings on item `3850014669` against `description_workshop.txt`. The mod has 18 opacity categories (0–200%) and 26 [special drawing targets](special_drawing_compatibility.md). The invisible character and map portrait have separate controls.
+Check both headings on item `3850014669` against `description_workshop.txt`. The mod has 19 opacity categories (0-200%) and 26 [special drawing targets](special_drawing_compatibility.md). The invisible character and map portrait have separate controls.
 
-打开条目 `3850014669`，对照 `description_workshop.txt` 检查中英文标题。18 项不透明度分类（0–200%）和 26 项[特殊绘制目标](special_drawing_compatibility.md)分开计数。隐身人物与地图头像可以分别设置。
+打开条目 `3850014669`，对照 `description_workshop.txt` 检查中英文标题。19 项不透明度分类（0-200%）和 26 项[特殊绘制目标](special_drawing_compatibility.md)分开计数。隐身人物与地图头像可以分别设置。
 
 ## v1.0.0 publication record / 正式发布记录
 

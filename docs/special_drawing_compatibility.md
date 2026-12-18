@@ -4,11 +4,11 @@
 
 ## English
 
-OTC v4.3.1 supports the following 26 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Complex lists are edited in native Mod Configuration, not LMC.
+OTC v5.0.0 supports the following 26 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Edit the lists in tModLoader's Mod Configuration. Active special drawing rules take priority over the custom projectile list.
 
 ## 简体中文
 
-OTC v4.3.1 支持下方 26 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。复杂列表请在游戏自带的模组配置里编辑。
+OTC v5.0.0 支持下方 26 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。请在游戏自带的模组配置里编辑列表。已生效的特殊绘制规则优先于自定义弹幕列表。
 
 ## Supported targets / 适配目标
 

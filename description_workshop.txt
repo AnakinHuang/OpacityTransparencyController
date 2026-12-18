@@ -13,10 +13,10 @@ In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo'
 [*][b]Type or drag[/b] to set each one from 0 to 200% in 1% steps. Default 100%. Sync and scaling also affect your invisible map portrait.
 [*][b]See yourself while invisible.[/b] Start at 65% or keep just an outline at 0%. Works with Vortex and Shroomite stealth. EVS takes priority unless you choose OTC.
 [*][b]Find yourself on the map[/b] while invisible. On by default where supported. Pick colors, add a pulse or customize your visible portrait.
-[*][b]Make exceptions.[/b] Sort projectiles with four lists. Exclude projectiles, gear, weapons or mounts. Some previews are animated.
+[*][b]Make exceptions.[/b] Use five lists to sort projectiles. Exclude gear, weapons, mounts or projectiles.
 [*][b]26 special effects[/b] including the Ares chest piece. It fades with the arms or on its own.
 [*][b]Modes[/b] include Normal (default), Final relative and experimental Force opacity.
-[*][b]View 46 stats[/b] in a separate window. The Status Buff is on by default. LMC and SBM are optional.
+[*][b]View 46 stats[/b] in their own window. The Status Buff is on by default. LMC and SBM are optional.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
@@ -43,10 +43,10 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 [*][b]输入数值或拖动滑条。[/b]范围 0-200%，默认 100%，步长 1%。同步和全局倍率也影响隐身头像。
 [*][b]隐身时也能看见自己。[/b]默认 65%，调到 0% 可以只留描边。星璇套和蘑菇套潜行也能用。双装默认用 EVS，可切换到 OTC。
 [*][b]隐身时也能在地图上找到自己。[/b]支持时默认开启。可选描边颜色、呼吸效果，也能单独改没隐身时的头像。
-[*][b]想保留原样？[/b]可以排除装备、武器、坐骑和弹幕，用四份列表给弹幕分类。部分图标支持动画预览。
+[*][b]想保留原样？[/b]用五份列表给弹幕分类，或排除装备、武器、坐骑和弹幕。
 [*][b]支持 26 项特殊绘制[/b]，阿瑞斯胸甲跟着手臂一起变淡，也能单独调。
 [*][b]三种绘制模式[/b]可选，默认用普通模式，另有最终绘制和实验性的强制透明度。
-[*][b]独立窗口可查看 46 项统计。[/b]状态 Buff 默认开启，LMC 和 SBM 都是可选联动。
+[*][b]独立窗口可查看 46 项统计。[/b]状态 Buff 默认开启，LMC 和 SBM 可选。
 [/list]
 
 [h2]🎮 使用方式[/h2]

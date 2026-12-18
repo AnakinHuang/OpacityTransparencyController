@@ -34,7 +34,7 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 - **Global controls** - Sync writes the same value to all 19 sliders and your invisible map portrait, within their individual limits. Scaling keeps the values you saved. A separate switch turns the visual adjustments on or off.
 - **See yourself while invisible** - Pick a color that stands out against your arena. Set character opacity to 0% and leave the outline on to see just the edges. Works with Invisibility Potions, Vortex stealth and Shroomite stealth.
 - **Map portrait** - See yourself on the map while invisible on supported versions. Choose outline colors, add a pulse or change how your portrait looks when you're visible.
-- **Exceptions** - Use four lists to classify projectiles manually. Exclude equipment, weapons, mounts or projectiles. You can include attached effects and preview animations where available.
+- **Exceptions** - Use five lists to classify projectiles manually. Exclude equipment, weapons, mounts or projectiles. You can include attached effects and preview animations where available.
 - **Special drawing compatibility** - Choose from 26 supported targets. Fade the Ares arms and the chest piece fades with them, revealing your outfit. Adjust the Forbidden sign, Zenith shield and Gem Tech gems separately. See the [supported effects](docs/special_drawing_compatibility.md).
 - **Three modes** - Normal is the default. Final relative may lower your frame rate. Force opacity is experimental.
 - **Stats and integrations** - Right-click the Status Buff to see 46 stats in a movable window. The Status Buff is on by default. You can also use LMC or SBM. The Opacity V1 API still works.
@@ -59,7 +59,9 @@ Under **Invisible character and map portrait**, turn off **Enable invisible char
 | Special drawing compatibility | On | Manual rules take priority; exclusions still apply |
 | Appearance drawing mode | Normal | Final relative or Force opacity; subject to availability and warnings |
 
-The nine projectile groups cover minions and sentries, pets, light pets, your friendly projectiles, other players' friendly projectiles, accessory orbitals, auras and shields, your custom list, and hostile projectiles. The other ten settings cover head, body and leg armor including vanity gear, armor set effects, accessories, wings, footwear, held weapons, mounts and hooks. If OTC groups a projectile incorrectly, assign it manually. Exclusions take priority. Save to apply changes without reloading. Add types under Custom projectile list. Exclusions, hostile shots and active special drawing rules still take priority.
+The nine projectile groups cover minions and sentries, pets, light pets, your friendly projectiles, other players' friendly projectiles, accessory orbitals, auras and shields, your custom list, and hostile projectiles. The other ten settings cover head, body and leg armor including vanity gear, armor set effects, accessories, wings, footwear, held weapons, mounts and hooks.
+
+To adjust a few projectiles together, open **Manual projectile classification** and click + next to **Custom projectile list**. Save to apply the changes. Exclusions, hostile shots and active special drawing rules still take priority.
 
 Right-click the Status Buff to toggle stats or bind the print and toggle shortcuts in Controls. The buff waits for a free slot, gives no bonuses and works even with opacity adjustments off. Use [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) to change supported settings during play and see read-only stats. In Safe mode, edit complex lists and unregistered RGB controls in the original menu.
 
@@ -94,7 +96,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 - **全局调整** - 同步会一起改写 19 项设置和隐身地图头像的不透明度，各项仍受自身范围限制。全局倍率保留各项原值。外观调整另有总开关。
 - **隐身时也能看见自己** - 选个和场地底色反差大的描边颜色。想只留轮廓，就把人物不透明度调到 0%，保持描边开启。隐身药水、星璇套和蘑菇套潜行都能用。
 - **地图头像** - 支持的版本里，隐身时也能在地图上找到自己。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
-- **分类和排除** - 有四份列表可以手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。
+- **分类和排除** - 用五份列表手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。
 - **特殊绘制兼容性** - 支持 26 个目标。调淡召唤物时，阿瑞斯胸甲会和手臂一起变淡，露出原来的盔甲或时装。禁戒金箍、天顶护盾和天钻宝石也能分别调整。详见[适配名单](docs/special_drawing_compatibility.md)。
 - **三种绘制模式** - 默认使用普通模式。最终绘制可能降低帧率，强制透明度仍是实验性功能。
 - **统计与联动** - 状态 Buff 默认开启，右键可在独立窗口里查看 46 项统计，窗口可以移动。支持 LMC 和 SBM 联动，保留 Opacity V1 接口。
@@ -119,7 +121,9 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 | 特殊绘制兼容性 | 开启 | 手动规则优先，排除名单仍有效 |
 | 外观绘制模式 | 普通模式 | 可选最终绘制或强制透明度，受兼容性及风险提示约束 |
 
-九类弹幕分别是召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家的友方弹幕、饰品环绕物、光环与护盾弹幕、自定义弹幕、敌方弹幕。另外十项是头、胸、腿三处盔甲与时装、套装特效，以及饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。弹幕分错类时可以手动指定类别。排除名单优先。保存后立即生效，无需重载。 在「自定义弹幕列表」里添加想一起调的弹幕。排除名单、敌方弹幕和生效的特殊绘制规则优先。
+九类弹幕分别是召唤物与哨兵、普通宠物、光照宠物、自己的友方弹幕、其他玩家的友方弹幕、饰品环绕物、光环与护盾弹幕、自定义弹幕、敌方弹幕。另外十项是头、胸、腿三处盔甲与时装、套装特效，以及饰品、翅膀、鞋靴、手持武器、坐骑和钩爪。
+
+想把几种弹幕一起调淡？在「手动弹幕分类」里找到「自定义弹幕列表」，点 + 添加，保存后立即生效。排除名单、敌方弹幕和已生效的特殊绘制规则优先。
 
 右键状态 Buff 开关统计窗口，也可以在控制设置里绑定输出和切换统计的快捷键。状态 Buff 有空位时才显示，不加属性，关掉不透明度总开关也能用。用 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 可以边玩边调、查看只读统计。安全模式下，复杂列表和未注册的自定义 RGB 控件仍要在原配置页里改。
 
@@ -154,13 +158,13 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 *More than just minions. / 这次不只是召唤物。*
 
-**v4.2.x / 旧版**
+**v4.2.x**
 
 | English | 简体中文 |
 | --- | --- |
 | <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="v4.2.x opacity in gameplay, English"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="v4.2.x 不透明度实际效果，简体中文"> |
 
-**v4.3.0 / 新版**
+**v4.3.0**
 
 | English | 简体中文 |
 | --- | --- |

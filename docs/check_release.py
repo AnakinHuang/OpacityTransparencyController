@@ -659,7 +659,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "7db019556a81262d9c2241ee5580f29ef855b2b4", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "0a730527cc6a37a6e429e17a05bf723da05a134b", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
@@ -696,6 +696,11 @@ for key, layer_ids in (
     for lang in ("en-US", "zh-Hans"):
         require(all("Configs.ExtendedDrawTarget." + key + "." + part in keys(lang)
                     for part in ("Label", "Tooltip")), lang + " set effect " + key)
+
+manual_lists = read("OpacityConfig.cs").partition('[Header("ManualClassification")]')[2].partition('[Header("Exclusions")]')[0]
+require(manual_lists.count("public List<ProjectileDefinition>") == 5, "Five manual projectile classification lists")
+for rel in ("README.md", "description_workshop.txt"):
+    require("five lists" in read(rel) and "五份列表" in read(rel), "Current projectile list count in " + rel)
 
 for rel, en, zh in (("README.md", "26 supported targets", "26 个目标"),
                     ("description_workshop.txt", "26 special effects", "26 项特殊绘制"),

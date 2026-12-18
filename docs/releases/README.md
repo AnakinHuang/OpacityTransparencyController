@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-Current release / 当前版本: [v5.0.0](../../RELEASE_NOTES.md)
+[v5.0.0 Release Notes / 发行说明](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
