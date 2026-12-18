@@ -49,6 +49,7 @@ public sealed class ProjectileEffectOpacity : Mod
                 "OtherProjectiles" => config.OtherProjectiles,
                 "AccessoryOrbitals" => config.AccessoryOrbitals,
                 "AuraEffects" => config.AuraEffects,
+                "CustomProjectiles" => config.CustomProjectiles,
                 "HostileProjectiles" => config.HostileProjectiles,
                 "HeadAppearance" => config.HeadAppearance,
                 "BodyAppearance" => config.BodyAppearance,

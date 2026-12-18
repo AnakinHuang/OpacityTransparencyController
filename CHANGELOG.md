@@ -1,5 +1,18 @@
 # 📋 Changelog
 
+## 5.0.0 - Custom Projectile Opacity
+
+- Want to fade just one summon? Add it to the custom projectile list and adjust its opacity separately. You can still use the orbital and aura groups.
+- OTC now recognizes the glow from Nebula Star when tOptimization caches its texture.
+
+### 🇨🇳 中文更新日志
+
+- 只想把某个召唤物调淡？在手动分类里把它加到自定义弹幕列表，就能单独调这组的不透明度。环绕物、光环与护盾仍然可以分开调。
+- 开启 tOptimization 的贴图缓存后，OTC 也能识别星云之核的发光层。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)
+[Special drawing support / 特殊绘制适配名单](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/special_drawing_compatibility.md)
+
 ## 4.3.2 - Equipment Opacity in the Character List
 
 - The character list now uses your in-game opacity settings for armor, vanity gear, accessories, wings and boots.

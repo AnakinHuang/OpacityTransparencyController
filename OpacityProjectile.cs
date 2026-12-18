@@ -1,3 +1,4 @@
+using Rule = ProjectileEffectOpacity.Common.Rendering.OpacityRuleCache.Rule;
 using System;
 using Microsoft.Xna.Framework;
 using ProjectileEffectOpacity.Common.Diagnostics;
@@ -28,7 +29,7 @@ public sealed class OpacityProjectile : GlobalProjectile
         buffSource = source is EntitySource_Buff;
     }
 
-    // Exclusions first, protected automatic categories next, then manual
+    // Exclusions, hostile and special rules, custom group, pets/minions, then manual
     // orbital/aura/hook/holdout rules and source/ownership heuristics.
     internal int Resolve(Projectile p, OpacityConfig c, out OpacityCategory category) =>
         Resolve(p, c, out category, out _);
@@ -44,7 +45,8 @@ public sealed class OpacityProjectile : GlobalProjectile
             return 100;
 
         OpacityRuleCache.PrepareProjectiles(c);
-        if (OpacityRuleCache.IsExcludedProjectile(p.type))
+        Rule rules = OpacityRuleCache.RulesFor(p.type);
+        if ((rules & Rule.Excluded) != 0)
         {
             category = OpacityCategory.Excluded;
             return 100;
@@ -78,6 +80,13 @@ public sealed class OpacityProjectile : GlobalProjectile
                 return decision.Opacity;
             }
         }
+        // A deliberate per-type override beats broad automatic groups, including
+        // minions and pets. Keep hostile tells and dedicated draw rules separate.
+        if ((rules & Rule.Custom) != 0)
+        {
+            category = OpacityCategory.CustomProjectiles;
+            return c.EffectiveOpacity(c.CustomProjectiles);
+        }
         if (p.type < ProjectileID.Sets.LightPet.Length && ProjectileID.Sets.LightPet[p.type])
         {
             category = OpacityCategory.LightPets;
@@ -93,17 +102,17 @@ public sealed class OpacityProjectile : GlobalProjectile
             category = OpacityCategory.Pets;
             return c.EffectiveOpacity(c.Pets);
         }
-        if (OpacityRuleCache.IsOrbital(p.type))
+        if ((rules & Rule.Orbital) != 0)
         {
             category = OpacityCategory.AccessoryOrbitals;
             return c.EffectiveOpacity(c.AccessoryOrbitals);
         }
-        if (OpacityRuleCache.IsAura(p.type))
+        if ((rules & Rule.Aura) != 0)
         {
             category = OpacityCategory.AuraEffects;
             return c.EffectiveOpacity(c.AuraEffects);
         }
-        if (p.aiStyle == ProjAIStyleID.Hook || OpacityRuleCache.IsHookProjectile(p.type))
+        if (p.aiStyle == ProjAIStyleID.Hook || (rules & Rule.Hook) != 0)
         {
             category = OpacityCategory.GrapplingHooks;
             nativeZeroGate = true;
@@ -111,12 +120,12 @@ public sealed class OpacityProjectile : GlobalProjectile
         }
         bool held = p.owner >= 0 && p.owner < Main.maxPlayers &&
             Main.player[p.owner].active && Main.player[p.owner].heldProj == p.whoAmI;
-        if (held || OpacityRuleCache.IsWeaponProjectile(p.type))
+        if (held || (rules & Rule.Weapon) != 0)
         {
             // Automatic holdouts belong to a damaging held item. Manual types
             // cover custom weapons not using Player.heldProj.
             var item = held ? Main.player[p.owner].HeldItem : null;
-            if (OpacityRuleCache.IsWeaponProjectile(p.type) || item?.damage > 0)
+            if ((rules & Rule.Weapon) != 0 || item?.damage > 0)
             {
                 OpacityRuleCache.PrepareEquipment(c);
                 if (item != null && OpacityRuleCache.IsExcludedWeapon(item.type))

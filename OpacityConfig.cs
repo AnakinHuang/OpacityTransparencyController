@@ -207,6 +207,12 @@ public sealed class OpacityConfig : ModConfig
     [BackgroundColor(81, 65, 111, 224)]
     [SliderColor(189, 163, 245)]
     [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
+    public int CustomProjectiles { get => customProjectiles; set => SetBase(ref customProjectiles, value); }
+
+    [DefaultValue(100), Range(0, 200), Increment(1)]
+    [BackgroundColor(81, 65, 111, 224)]
+    [SliderColor(189, 163, 245)]
+    [CustomModConfigItem(typeof(OpacityAdjustmentElement))]
     public int HostileProjectiles { get => hostileProjectiles; set => SetBase(ref hostileProjectiles, value); }
 
     [Header("Armor")]
@@ -280,6 +286,9 @@ public sealed class OpacityConfig : ModConfig
     public List<ProjectileDefinition> AuraTypes { get; set; } = new();
 
     [BackgroundColor(81, 65, 111, 224)]
+    public List<ProjectileDefinition> CustomProjectileTypes { get; set; } = new();
+
+    [BackgroundColor(81, 65, 111, 224)]
     public List<ProjectileDefinition> WeaponProjectileTypes { get; set; } = new();
 
     [BackgroundColor(81, 65, 111, 224)]
@@ -328,6 +337,7 @@ public sealed class OpacityConfig : ModConfig
     private int otherProjectiles = 100;
     private int accessoryOrbitals = 100;
     private int auraEffects = 100;
+    private int customProjectiles = 100;
     private int hostileProjectiles = 100;
     private int headAppearance = 100;
     private int bodyAppearance = 100;
@@ -358,6 +368,7 @@ public sealed class OpacityConfig : ModConfig
         otherProjectiles = GlobalOpacityPolicy.Clamp(globalOpacity);
         accessoryOrbitals = GlobalOpacityPolicy.Clamp(globalOpacity);
         auraEffects = GlobalOpacityPolicy.Clamp(globalOpacity);
+        customProjectiles = GlobalOpacityPolicy.Clamp(globalOpacity);
         hostileProjectiles = GlobalOpacityPolicy.Clamp(globalOpacity);
         headAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);
         bodyAppearance = GlobalOpacityPolicy.Clamp(globalOpacity);

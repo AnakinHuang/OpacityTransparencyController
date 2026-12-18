@@ -12,11 +12,11 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 internal static class OpacityRuleCache
 {
     private static OpacityConfig projectileConfig, equipmentConfig;
-    private static readonly HashSet<int> Orbitals = new();
-    private static readonly HashSet<int> Auras = new();
-    private static readonly HashSet<int> ExcludedProjectiles = new();
-    private static readonly HashSet<int> WeaponProjectiles = new();
-    private static readonly HashSet<int> HookProjectiles = new();
+    // The loader assigns dense type IDs. Only explicit membership is static.
+    // Ownership, hostility, held items and summon flags are still read live.
+    [System.Flags]
+    internal enum Rule : byte { None = 0, Orbital = 1, Aura = 2, Excluded = 4, Weapon = 8, Hook = 16, Custom = 32 }
+    private static Rule[] projectileRules = System.Array.Empty<Rule>();
     private static readonly HashSet<int> ExcludedWeaponItems = new();
     private static readonly HashSet<int> ExcludedMountTypes = new();
     private static readonly HashSet<(EquipType, int)> ExcludedSlots = new();
@@ -30,11 +30,7 @@ internal static class OpacityRuleCache
     internal static void Invalidate()
     {
         projectileConfig = equipmentConfig = null;
-        Orbitals.Clear();
-        Auras.Clear();
-        ExcludedProjectiles.Clear();
-        WeaponProjectiles.Clear();
-        HookProjectiles.Clear();
+        projectileRules = System.Array.Empty<Rule>();
         ExcludedWeaponItems.Clear();
         ExcludedMountTypes.Clear();
         ExcludedSlots.Clear();
@@ -45,17 +41,16 @@ internal static class OpacityRuleCache
         definition == null || string.IsNullOrWhiteSpace(definition.Mod) ||
         string.IsNullOrWhiteSpace(definition.Name) ? -1 : definition.Type;
 
-    private static void Fill(HashSet<int> target, List<ProjectileDefinition> definitions)
+    private static void Fill(Rule rule, List<ProjectileDefinition> definitions)
     {
-        target.Clear();
         if (definitions == null)
             return;
 
         foreach (var definition in definitions)
         {
             int type = ResolveType(definition);
-            if (type > 0 && type < ProjectileLoader.ProjectileCount)
-                target.Add(type);
+            if (type > 0 && type < projectileRules.Length)
+                projectileRules[type] |= rule;
             else
                 IgnoredProjectileDefinitions++;
         }
@@ -67,22 +62,23 @@ internal static class OpacityRuleCache
             return;
 
         IgnoredProjectileDefinitions = 0;
-        Fill(Orbitals, config.OrbitalTypes);
-        Fill(Auras, config.AuraTypes);
-        Fill(ExcludedProjectiles, config.ExcludedTypes);
-        Fill(WeaponProjectiles, config.WeaponProjectileTypes);
-        Fill(HookProjectiles, config.GrapplingHookTypes);
+        projectileRules = new Rule[ProjectileLoader.ProjectileCount];
+        Fill(Rule.Orbital, config.OrbitalTypes);
+        Fill(Rule.Aura, config.AuraTypes);
+        Fill(Rule.Custom, config.CustomProjectileTypes);
+        Fill(Rule.Excluded, config.ExcludedTypes);
+        Fill(Rule.Weapon, config.WeaponProjectileTypes);
+        Fill(Rule.Hook, config.GrapplingHookTypes);
         projectileConfig = config;
     }
 
-    internal static bool IsWeaponProjectile(int type) => WeaponProjectiles.Contains(type);
-    internal static bool IsHookProjectile(int type) => HookProjectiles.Contains(type);
+    internal static Rule RulesFor(int type) =>
+        (uint)type < projectileRules.Length ? projectileRules[type] : Rule.None;
+
     internal static bool IsExcludedWeapon(int type) => ExcludedWeaponItems.Contains(type);
     internal static bool IsExcludedMount(int type) => ExcludedMountTypes.Contains(type);
 
-    internal static bool IsOrbital(int type) => Orbitals.Contains(type);
-    internal static bool IsAura(int type) => Auras.Contains(type);
-    internal static bool IsExcludedProjectile(int type) => ExcludedProjectiles.Contains(type);
+    internal static bool IsExcludedProjectile(int type) => (RulesFor(type) & Rule.Excluded) != 0;
 
     internal static void PrepareEquipment(OpacityConfig config)
     {

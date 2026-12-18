@@ -73,7 +73,7 @@ internal sealed class OpacityStatistics : ModSystem
 
     private static string[][] Build(OpacityConfig c)
     {
-        var rows = new List<string[]>(44);
+        var rows = new List<string[]>(46);
         void Row(string section, string key, string label, string value, string tip, StatisticsValueState state = StatisticsValueState.Normal) =>
             rows.Add(StatisticsRows.Row(section + "." + key, L("Sections." + section), label, value, tip, state));
         void Flag(string key, bool value, string tip, string label = null, StatisticsValueState state = StatisticsValueState.Normal) =>
@@ -142,6 +142,9 @@ internal sealed class OpacityStatistics : ModSystem
             ? Number(OpacityRuleCache.IgnoredProjectileDefinitions) : L("Unavailable"), L("IgnoredTip"), StatisticsRows.Available(OpacityRuleCache.ProjectilesPrepared(c)));
         Row("Rules", "IgnoredEquipment", L("IgnoredEquipment"), OpacityRuleCache.EquipmentPrepared(c)
             ? Number(OpacityRuleCache.IgnoredEquipmentDefinitions) : L("Unavailable"), L("IgnoredTip"), StatisticsRows.Available(OpacityRuleCache.EquipmentPrepared(c)));
+        // Keep the first 44 public V1/V2 rows in their original order.
+        Multiplier("Projectiles", nameof(c.CustomProjectiles), c.CustomProjectiles);
+        Rule("Classification", nameof(c.CustomProjectileTypes), c.CustomProjectileTypes?.Count ?? 0);
         return rows.ToArray();
     }
 

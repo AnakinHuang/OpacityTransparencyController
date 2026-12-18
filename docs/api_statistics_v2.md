@@ -49,3 +49,9 @@ V2 shipped with the v4.1.1 series. The [Core Freeze receipt](https://github.com/
 OTC v4.3.0 has 44 rows (two additive IDs); the other providers remain at their v4.2 series versions. No other provider changes are implied.
 
 OTC v4.3.0 共 44 项（新增两个 ID），其他模组仍为 v4.2 系列。
+
+## v5.0.0 / 自定义弹幕
+
+OTC appends `Projectiles.CustomProjectiles` and `Classification.CustomProjectileTypes`. The first 44 IDs retain their order. Both APIs publish 46 rows when available.
+
+统计末尾新增自定义弹幕倍率和列表条目数，原有 44 项顺序不变。V1 和 V2 现在都提供 46 项统计。

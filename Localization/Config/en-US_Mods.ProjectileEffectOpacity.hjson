@@ -568,7 +568,7 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Default off. Syncs 18 categories and your portrait while invisible.
+				Default off. Syncs 19 categories and your portrait while invisible.
 				Portrait opacity stays within 20–100%.
 				Character opacity, exclusions and independent values stay unchanged.
 				Editing a synced value turns sync off. Turning it off keeps the values.
@@ -862,6 +862,16 @@ Configs: {
 				'''
 		}
 
+		CustomProjectiles: {
+			Label: Custom projectiles
+			Tooltip:
+				'''
+				0–200%, default 100%, step 1%.
+				Go to Manual projectile classification and click + next to Custom projectile list.
+				This slider changes only the listed types.
+				'''
+		}
+
 		HostileProjectiles: {
 			Label: Hostile projectiles
 			Tooltip:
@@ -1008,6 +1018,16 @@ Configs: {
 				'''
 				Add ordinary projectiles that should follow aura opacity.
 				Orbital rules and higher-priority categories take precedence.
+				'''
+		}
+
+		CustomProjectileTypes: {
+			Label: Custom projectile list
+			Tooltip:
+				'''
+				Use + to pick projectile types, including minions and pets.
+				This list takes priority over orbitals, auras and other ordinary groups.
+				Exclusions, hostile projectiles and active special drawing rules still take priority.
 				'''
 		}
 
@@ -1161,7 +1181,7 @@ Statistics: {
 	FinalLabel: Prefer final opacity pass
 	SyncTip:
 		'''
-		Sync updates 18 categories and your portrait while invisible.
+		Sync updates 19 categories and your portrait while invisible.
 		Your character's opacity stays separate. Turning sync off keeps the values.
 		'''
 	ScaleTip: Scaling changes how opaque things look without moving the individual sliders.

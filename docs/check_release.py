@@ -53,7 +53,7 @@ require("ConfigScope.ClientSide" in config, "Expected client config")
 require("BackgroundColor(57, 45, 80, 216)" in config, "Native page theme")
 require("DefaultValue(true)" in config and "Enabled { get; set; } = true" in config, "Enabled default")
 fields = ("Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
-          "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "EquipmentAppearance",
+          "AccessoryOrbitals", "AuraEffects", "CustomProjectiles", "HostileProjectiles", "EquipmentAppearance",
           "HeadAppearance", "BodyAppearance", "LegAppearance", "ArmorSetEffects", "WeaponAppearance", "MountAppearance", "GrapplingHooks", "WingAppearance", "ShoeAppearance")
 # The native precision editor replaced the stock Slider attribute. Validate
 # the actual attributed member inventory, not a legacy attribute count.
@@ -378,7 +378,7 @@ for lang in ("en-US", "zh-Hans"):
 statistics = read("Common/Diagnostics/OpacityStatistics.cs")
 public_api = read("ProjectileEffectOpacity.cs")
 require(all(token in public_api for token in ("GetStatisticsApiVersion", "GetStatisticsRowsV1", "GetHudApiVersion", "GetHudSurfaceIdsV1", "GetHudStateV1")), "Common V1 API")
-require(statistics.count('Multiplier("') == 18 and statistics.count('Rule("') == 9 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "44 statistics rows (existing IDs plus armor set effects and layer rules)")
+require(statistics.count('Multiplier("') == 19 and statistics.count('Rule("') == 10 and statistics.count("Flag(") == 11 and statistics.count('Row("Mode",') == 5 and statistics.count('Row("Rules",') == 2 and statistics.count('Row("Map",') == 1, "46 statistics rows including custom projectile settings")
 require("OpacityRuleCache.Prepare" not in statistics and "Main.projectile" not in statistics and "StatisticsRows.Copy(Rows())" in statistics, "Observational statistics, independent row copies")
 require("OpacityStatistics.Invalidate()" in config and "ProjectilesPrepared(c)" in statistics and "EquipmentPrepared(c)" in statistics, "Cache validity")
 require("RegisterReadOnlyPanel" in read("Common/LiveConfigCompatibility.cs"), "Optional LMC statistics")
@@ -534,10 +534,10 @@ require("private int globalOpacity = 100, globalOpacityScale = 100;" in config a
         "if (!populating && field != value) syncGlobalOpacity = false;" in config and
         "GlobalOpacityPolicy.Scale(value, ScaleGlobalOpacity, globalOpacityScale, portrait)" in config,
         "Pending scalar sync with order-independent native population, independent scaling")
-require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 24 and
+require(config.count("[CustomModConfigItem(typeof(OpacityAdjustmentElement))]") == 25 and
         "public bool ScaleGlobalOpacity { get; set; }" in config and
         "public bool SyncGlobalOpacity" in config and "private bool populating, syncGlobalOpacity;" in config,
-        "All 23 native integer editors and independent default-off switches")
+        "All 25 native integer editors and independent default-off switches")
 for field in fields + ("InvisibleMapOpacity",):
     backing = field[0].lower() + field[1:]
     require(re.search(r"private int " + backing + r" = " + ("55" if field == "InvisibleMapOpacity" else "100") + ";", config) is not None and
@@ -610,7 +610,7 @@ require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.Populat
         '"Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"' in lifecycle_runner and
         "Newtonsoft.Json.dll" in lifecycle_runner and bool(read("docs/config_lifecycle_stubs.cs.txt")),
         "Actual config scalar lifecycle fixture, separate from native target acceptance")
-require("44 rows" in read("docs/api_public_v1.md") and "publish 44 rows" in read("docs/status_buff_consumer.md") and
+require("46 rows" in read("docs/api_public_v1.md") and "publish 46 rows" in read("docs/status_buff_consumer.md") and
         "All five percentage-query paths" in read("docs/api_opacity_v1.md"), "Current V1 documentation")
 require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
 require("ReadOnlyStatisticsLayout.GroupRows" in read("Common/UI/OpacityStatisticsUIState.cs") and "ReadOnlyStatisticsLayout.Section" in read("Common/UI/OpacityStatisticsUIState.cs") and "Height.Set(64, 0)" in stat_row, "F.2 full read-only layout")
@@ -659,7 +659,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "01e67437caf616792c1d986bf7a665e72809893e", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "7db019556a81262d9c2241ee5580f29ef855b2b4", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
@@ -699,7 +699,7 @@ for key, layer_ids in (
 
 for rel, en, zh in (("README.md", "26 supported targets", "26 个目标"),
                     ("description_workshop.txt", "26 special effects", "26 项特殊绘制"),
-                    ("docs/releases/collection_description_v4.3.2.txt", "26 effects", "26 项特效")):
+                    ("docs/releases/collection_description_v5.0.0.txt", "26 effects", "26 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and

@@ -1,4 +1,4 @@
-# Opacity & Transparency Controller v4.3.2 - Equipment Opacity in the Character List
+# Opacity & Transparency Controller v5.0.0 - Custom Projectile Opacity
 
 **Your effects. Your control.**
 
@@ -6,13 +6,13 @@
 
 ## ✨ What's new
 
-- The character list now uses your in-game opacity settings for armor, vanity gear, accessories, wings and boots.
-- Set your wings to 50% in OTC and they stay translucent in the preview. Gear hidden with EVS stays hidden.
+- Want to fade just one summon? Add it to the custom projectile list and adjust its opacity separately. You can still use the orbital and aura groups.
+- OTC now recognizes the glow from Nebula Star when tOptimization caches its texture.
 
 ## 🇨🇳 中文更新日志
 
-- 角色选择界面现在也会沿用盔甲、时装、饰品、翅膀和鞋靴的不透明度设置。
-- 比如在 OTC 里把翅膀调到 50%，选角色时也能看到半透明的翅膀。用 EVS 隐藏的装备仍然隐藏。
+- 只想把某个召唤物调淡？在手动分类里把它加到自定义弹幕列表，就能单独调这组的不透明度。环绕物、光环与护盾仍然可以分开调。
+- 开启 tOptimization 的贴图缓存后，OTC 也能识别星云之核的发光层。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

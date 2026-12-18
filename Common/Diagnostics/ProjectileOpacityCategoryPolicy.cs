@@ -24,6 +24,7 @@ internal enum OpacityCategory
     WingAppearance,
     ShoeAppearance,
     MountAppearance,
+    CustomProjectiles,
     Count
 }
 

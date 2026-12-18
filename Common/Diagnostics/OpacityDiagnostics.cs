@@ -110,6 +110,7 @@ public sealed class OpacityDiagnostics : ModSystem
             Multiplier(nameof(config.OtherProjectiles), config.OtherProjectiles);
             Multiplier(nameof(config.AccessoryOrbitals), config.AccessoryOrbitals);
             Multiplier(nameof(config.AuraEffects), config.AuraEffects);
+            Multiplier(nameof(config.CustomProjectiles), config.CustomProjectiles);
             Multiplier(nameof(config.HostileProjectiles), config.HostileProjectiles);
             Multiplier(nameof(config.EquipmentAppearance), config.EquipmentAppearance);
             Multiplier(nameof(config.HeadAppearance), config.HeadAppearance);
@@ -130,6 +131,7 @@ public sealed class OpacityDiagnostics : ModSystem
                 " finalProjectileAvailable=" + AppearanceDrawHooks.FinalProjectileAvailable);
             Line(nameof(config.OrbitalTypes) + " count=" + (config.OrbitalTypes?.Count ?? 0));
             Line(nameof(config.AuraTypes) + " count=" + (config.AuraTypes?.Count ?? 0));
+            Line(nameof(config.CustomProjectileTypes) + " count=" + (config.CustomProjectileTypes?.Count ?? 0));
             Line(nameof(config.ExcludedTypes) + " count=" + (config.ExcludedTypes?.Count ?? 0));
             Line(nameof(config.PlayerLayerRules) + " count=" + (config.PlayerLayerRules?.Count ?? 0));
             Line(nameof(config.AutoExtendedDrawing) + "=" + config.AutoExtendedDrawing);

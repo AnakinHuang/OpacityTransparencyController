@@ -17,7 +17,7 @@ var settings = new JsonSerializerSettings
     ContractResolver = new ScalarResolver()
 };
 string[] fields = { "Minions", "Pets", "LightPets", "OwnProjectiles", "OtherProjectiles",
-    "AccessoryOrbitals", "AuraEffects", "HostileProjectiles", "HeadAppearance", "BodyAppearance",
+    "AccessoryOrbitals", "AuraEffects", "CustomProjectiles", "HostileProjectiles", "HeadAppearance", "BodyAppearance",
     "LegAppearance", "ArmorSetEffects", "EquipmentAppearance", "WingAppearance", "ShoeAppearance",
     "WeaponAppearance", "MountAppearance", "GrapplingHooks" };
 var bases = fields.Select(name => typeof(OpacityConfig).GetProperty(name) ??
@@ -45,7 +45,7 @@ Check("fresh defaults", Defaults(c));
 c.GlobalOpacity = 80;
 Check("inactive target preserves bases", All(c, 100) && c.InvisibleMapOpacity == 55);
 c.SyncGlobalOpacity = true;
-Check("enable sync all 19", All(c, 80) && c.InvisibleMapOpacity == 80);
+Check("enable sync all 20", All(c, 80) && c.InvisibleMapOpacity == 80);
 c.GlobalOpacity = 200;
 Check("upper bound portrait", All(c, 200) && c.InvisibleMapOpacity == 100);
 c.GlobalOpacity = 0;

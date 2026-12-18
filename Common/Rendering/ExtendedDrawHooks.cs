@@ -248,6 +248,13 @@ public sealed class ExtendedDrawHooks : ModSystem
             var instruction = body[i];
             if (instruction.OpCode == OpCodes.Ldstr && instruction.Operand is string asset) seen.Add(asset);
             if (instruction.Operand is not MethodReference m) continue;
+            // tOptimization 0.41.1 substitutes exactly this static getter for
+            // NebulaStar's glow asset request. Still validate the draw itself.
+            if (target == ExtendedDrawTarget.NebulaStar && instruction.OpCode == OpCodes.Call &&
+                m.DeclaringType.FullName == "tOptimization.Patches.NebulaStarDrawCachePatch" &&
+                m.Name == "GetGlowTexture" && !m.HasThis && m.Parameters.Count == 0 &&
+                m.ReturnType.FullName == "Microsoft.Xna.Framework.Graphics.Texture2D")
+                seen.Add("CalamityMod/Projectiles/Typeless/NebulaStarGlow");
             if (m.DeclaringType.FullName == "Terraria.Projectile" && m.Name == "GetAlpha")
             {
                 if (!m.HasThis || m.ReturnType.FullName != ColorType || m.Parameters.Count != 1 ||
