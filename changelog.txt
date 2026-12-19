@@ -1,3 +1,16 @@
+v5.0.1 - Opacity Controls in Pictures
+
+- See minions at 25%, accessory orbitals at 50% and separate rules for Ares and the Tesla aura.
+- The guide explains how to edit a custom projectile list and fine-tune its opacity. Drawing rules and saved values are unchanged.
+
+v5.0.1 - 透明度实机图解
+
+- 新图展示了 25% 的随从、50% 的饰品环绕特效，以及阿瑞斯和特斯拉电圈的独立规则。
+- 补充了自定义弹幕列表的编辑和调整方法。绘制规则和已保存的数值保持不变。
+
+Compatibility / 模组兼容: https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md
+Artwork / 美术设计: https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md
+
 v5.0.0 - Custom Projectile Opacity
 
 - Want to fade just one summon? Add it to the custom projectile list and adjust its opacity separately. You can still use the orbital and aura groups.

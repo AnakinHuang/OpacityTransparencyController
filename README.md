@@ -9,7 +9,7 @@
 **你的特效，由你掌控。**  
 *Sometimes, less is more.*
 
-![Source version](https://img.shields.io/badge/version-v5.0.0-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.0.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
@@ -26,7 +26,9 @@
 
 ### 💡 Why I made this mod
 
-By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) or [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), it can be hard to see the boss behind your own minions. I wanted to turn them down and leave incoming attacks easy to see. With OTC you can fade one group of effects, keep another at full strength and make exceptions for individual items or projectiles.
+In [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) or [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), a whole army of minions can hide the boss. I wanted a clear view of the next attack while my summons kept fighting.
+
+Start with minions and sentries. Leave enemy shots at 100%. If one summon still fills the screen, put its projectiles on the custom list and adjust that group separately.
 
 ### ✨ Features
 
@@ -37,10 +39,12 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 - **Exceptions** - Use five lists to classify projectiles manually. Exclude equipment, weapons, mounts or projectiles. You can include attached effects and preview animations where available.
 - **Special drawing compatibility** - Choose from 26 supported targets. Fade the Ares arms and the chest piece fades with them, revealing your outfit. Adjust the Forbidden sign, Zenith shield and Gem Tech gems separately. See the [supported effects](docs/special_drawing_compatibility.md).
 - **Three modes** - Normal is the default. Final relative may lower your frame rate. Force opacity is experimental.
-- **Stats and integrations** - Right-click the Status Buff to see 46 stats in a movable window. The Status Buff is on by default. You can also use LMC or SBM. The Opacity V1 API still works.
+- **Stats and integrations** - Right-click the Status Buff to see 46 stats in a movable window. The Status Buff is on by default. You can also use [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) or [SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157). The Opacity V1 API still works.
 - **Other options** - Type exact values, read bilingual tooltips or open the welcome guide. Local diagnostic logging is optional and limited. No other mods required.
 
 ### 🎮 Getting started
+
+**Using [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)?** Edit the custom list in tModLoader first. Once the list is saved, use the live slider to tune that group while you play.
 
 Open Mod Configuration -> Opacity & Transparency Controller -> Local Settings. Start in Normal mode. Try minions at 50% and enemy projectiles at 100%. This halves the color multiplier for your minions while keeping enemy shots unchanged. At 0%, supported effects disappear. Above 100%, colors brighten until they saturate. Be careful with global controls, since they also affect enemy attacks.
 
@@ -88,7 +92,9 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ### 💡 开发初衷
 
-打 [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)、[Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 这类模组后期的 Boss，有时光找它在哪儿就够费劲了。我想把挡视线的召唤物调淡一点，敌方弹幕照常显示。OTC 允许你按类别分开调，也能让指定物品或弹幕保持原样。
+玩 [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)或[瑟银](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416)时，召唤物一多，连 Boss 都找不着了。我想让它们接着打，自己也能看清下一招。
+
+可以先只调低随从和哨兵的不透明度，敌方弹幕留在 100%。如果只有一只召唤物特别挡视线，就把它的弹幕放进自定义弹幕列表，单独调这一组。
 
 ### ✨ 主要功能
 
@@ -99,10 +105,12 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 - **分类和排除** - 用五份列表手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。
 - **特殊绘制兼容性** - 支持 26 个目标。调淡召唤物时，阿瑞斯胸甲会和手臂一起变淡，露出原来的盔甲或时装。禁戒金箍、天顶护盾和天钻宝石也能分别调整。详见[适配名单](docs/special_drawing_compatibility.md)。
 - **三种绘制模式** - 默认使用普通模式。最终绘制可能降低帧率，强制透明度仍是实验性功能。
-- **统计与联动** - 状态 Buff 默认开启，右键可在独立窗口里查看 46 项统计，窗口可以移动。支持 LMC 和 SBM 联动，保留 Opacity V1 接口。
+- **统计与联动** - 状态 Buff 默认开启，右键可在独立窗口里查看 46 项统计，窗口可以移动。支持 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 和 [SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) 联动，保留 Opacity V1 接口。
 - **其他选项** - 可以直接输入数值、查看中英双语提示或打开欢迎指南。本地诊断日志默认关闭，记录量有上限。无需其他前置模组。
 
 ### 🎮 使用方式
+
+**搭配 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 时** - 先到 tModLoader 原生配置页编辑自定义弹幕列表。保存后回到游戏，用实时滑块调这一组。
 
 打开模组配置 -> 透明度控制器 -> 本地设置。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。这样召唤物的颜色倍率减半，敌方弹幕保持原样。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。用全局调整时要留意，敌方弹幕也会一起变。
 
@@ -144,45 +152,37 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 ## 📸 Screenshots / 游戏截图
 
-> Screenshots span several versions. Some icons and setting names have changed. New screenshots have only been cropped. / 截图来自不同版本，部分旧图中的图标和设置名称与当前版本有出入。新增截图只做了裁切。
-
-### Opacity in gameplay / 不透明度实际效果
-
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v430_update/dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v430_update/light.svg">
-    <img src="docs/screenshots/v430_update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v4.3.0">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v5/update/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v5/update/light.svg">
+    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.0.1">
   </picture>
 </div>
 
-*More than just minions. / 这次不只是召唤物。*
+Follow the 25% minion example, pick an outline for stealth, or give Ares and the Tesla aura their own rules.
 
-**v4.2.x**
+图里把随从和哨兵调到了 25%。隐身时可以给自己描边，阿瑞斯和特斯拉电圈也能单独设规则。
 
-| English | 简体中文 |
-| --- | --- |
-| <img src="docs/screenshots/screenshot_minion_opacity_example_en.png" width="420" alt="v4.2.x opacity in gameplay, English"> | <img src="docs/screenshots/screenshot_minion_opacity_example_zh.png" width="420" alt="v4.2.x 不透明度实际效果，简体中文"> |
+[**All v5 screenshots / 完整图册**](docs/screenshots/README.md) / [Earlier versions / 历史截图](docs/screenshots/v4/README.md)
 
-**v4.3.0**
+### Minions & sentries at 25% / 随从与哨兵 25%
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_minion_opacity_example_v430_en.jpg" width="420" alt="v4.3.0 opacity in gameplay, English"> | <img src="docs/screenshots/screenshot_minion_opacity_example_v430_zh.jpg" width="420" alt="v4.3.0 不透明度实际效果，简体中文"> |
+| <img src="docs/screenshots/v5/screenshot_minion_opacity_en.png" width="420" alt="Minions & sentries at 25%"> | <img src="docs/screenshots/v5/screenshot_minion_opacity_zh.png" width="420" alt="随从与哨兵 25%"> |
 
-More effects can now be adjusted. See the [supported effects](docs/special_drawing_compatibility.md). / 更多特效现在也能调了。详见[适配名单](docs/special_drawing_compatibility.md)。
-
-### Invisible map portrait in gameplay / 实际游戏中的隐身地图头像
+### Character outline / 隐身人物描边
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_map_portrait_v420_en.png" width="420" alt="Invisible map portrait in gameplay"> | <img src="docs/screenshots/screenshot_map_portrait_v420_zh.png" width="420" alt="实际游戏中的隐身地图头像"> |
+| <img src="docs/screenshots/v5/screenshot_invisible_character_en.png" width="420" alt="Character outline"> | <img src="docs/screenshots/v5/screenshot_invisible_character_zh.png" width="420" alt="隐身人物描边"> |
 
-### Independent opacity statistics / 独立不透明度统计面板
+### Ares & Tesla aura / 阿瑞斯与特斯拉电圈
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_statistics_rendering_policy_en.png" width="420" alt="Independent opacity statistics"> | <img src="docs/screenshots/screenshot_statistics_rendering_policy_zh.png" width="420" alt="独立不透明度统计面板"> |
+| <img src="docs/screenshots/v5/screenshot_special_drawing_en.png" width="420" alt="Ares & Tesla aura"> | <img src="docs/screenshots/v5/screenshot_special_drawing_zh.png" width="420" alt="阿瑞斯与特斯拉电圈"> |
 
 ## 📦 Installation / 安装
 

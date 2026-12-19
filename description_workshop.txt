@@ -5,18 +5,19 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], minions can hide the boss. Fade yours while leaving enemy attacks and damage alone.
+My minions were doing fine. I just couldn't see the boss behind them. In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], try fading your summons while keeping enemy shots at 100%.
 
 [h2]✨ Features[/h2]
 [list]
+[*][b]Just one summon in the way?[/b] Add its projectiles to the custom list in Mod Configuration. Adjust that group on its own, even while playing with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]LMC[/url].
 [*][b]19 sliders[/b] for minions and sentries, pets, light pets, your shots and other players' shots, enemy shots, orbitals, auras and shields, your custom list, armor and vanity, set effects, accessories, wings, shoes, weapons, mounts and hooks. Gear opacity applies in the character list.
 [*][b]Type or drag[/b] to set each one from 0 to 200% in 1% steps. Default 100%. Sync and scaling also affect your invisible map portrait.
-[*][b]See yourself while invisible.[/b] Start at 65% or keep just an outline at 0%. Works with Vortex and Shroomite stealth. EVS takes priority unless you choose OTC.
+[*][b]See yourself while invisible.[/b] Start at 65% or keep just an outline at 0%. Works with Vortex and Shroomite stealth. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]EVS[/url] takes priority unless you choose OTC.
 [*][b]Find yourself on the map[/b] while invisible. On by default where supported. Pick colors, add a pulse or customize your visible portrait.
 [*][b]Make exceptions.[/b] Use five lists to sort projectiles. Exclude gear, weapons, mounts or projectiles.
-[*][b]26 special effects[/b] including the Ares chest piece. It fades with the arms or on its own.
+[*][b]26 special effects[/b] include the Ares frame and Tesla aura. The chest can fade along with the arms or use its own rule.
 [*][b]Modes[/b] include Normal (default), Final relative and experimental Force opacity.
-[*][b]View 46 stats[/b] in their own window. The Status Buff is on by default. LMC and SBM are optional.
+[*][b]View 46 stats[/b] in their own window. The Status Buff is on by default. You can also open the panel from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]SBM[/url].
 [/list]
 
 [h2]🎮 Getting Started[/h2]
@@ -35,18 +36,19 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-打 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 时，召唤物挡住 Boss？把它们调淡，敌方弹幕和伤害不变。
+召唤物打得挺卖力，屏幕上却找不到 Boss 了。玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]或[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]瑟银[/url]时，可以把自己的随从调淡，敌方弹幕留在 100%。
 
 [h2]✨ 主要功能[/h2]
 [list]
+[*][b]只有一只挡视线？[/b]到原生配置页把它的弹幕加进自定义弹幕列表，单独调这一组。也可以用 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]LMC[/url] 边玩边调。
 [*][b]19 项分开调[/b]，包括召唤物和哨兵、普通与光照宠物、自己和其他玩家的友方弹幕、敌方弹幕、环绕物、光环和护盾、自定义弹幕、盔甲与时装、套装特效、饰品、翅膀、鞋靴、武器、坐骑和钩爪。选角色时也会沿用装备的不透明度。
 [*][b]输入数值或拖动滑条。[/b]范围 0-200%，默认 100%，步长 1%。同步和全局倍率也影响隐身头像。
-[*][b]隐身时也能看见自己。[/b]默认 65%，调到 0% 可以只留描边。星璇套和蘑菇套潜行也能用。双装默认用 EVS，可切换到 OTC。
+[*][b]隐身时也能看见自己。[/b]默认 65%，调到 0% 可以只留描边。星璇套和蘑菇套潜行也能用。同时装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]EVS[/url] 时，人物默认用它的设置，也能改用 OTC。
 [*][b]隐身时也能在地图上找到自己。[/b]支持时默认开启。可选描边颜色、呼吸效果，也能单独改没隐身时的头像。
 [*][b]想保留原样？[/b]用五份列表给弹幕分类，或排除装备、武器、坐骑和弹幕。
-[*][b]支持 26 项特殊绘制[/b]，阿瑞斯胸甲跟着手臂一起变淡，也能单独调。
+[*][b]支持 26 项特殊绘制[/b]，包括阿瑞斯骨架和特斯拉电圈。胸甲可以跟着手臂变淡，也能单独调。
 [*][b]三种绘制模式[/b]可选，默认用普通模式，另有最终绘制和实验性的强制透明度。
-[*][b]独立窗口可查看 46 项统计。[/b]状态 Buff 默认开启，LMC 和 SBM 可选。
+[*][b]独立窗口可查看 46 项统计。[/b]状态 Buff 默认开启，也能通过 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]SBM[/url] 打开面板。
 [/list]
 
 [h2]🎮 使用方式[/h2]
@@ -60,13 +62,7 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 [hr][/hr]
 [h2]💬 Project Links / 项目链接[/h2]
 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub / 源码[/url]
-📦 [url=https://github.com/AnakinHuang/OpacityTransparencyController/releases]Releases / 版本[/url]
-💬 [url=https://github.com/AnakinHuang/OpacityTransparencyController/issues]Issues / 反馈[/url]
-📋 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/CHANGELOG.md]Changelog / 日志[/url]
 🧩 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md]Artwork / 美术[/url]
-📜 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/LICENSE]MIT / 协议[/url] / [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/THIRD_PARTY_NOTICES.md]Notices / 声明[/url]
-
-[url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/special_drawing_compatibility.md]Special drawing support / 特殊绘制适配名单[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 完整合集[/url]
@@ -75,10 +71,6 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 
-Each works on its own. / 都能单独使用。
+Thanks / 致谢 - Fargo Team, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url] (MIT)
 
-Thanks to tModLoader and Fargo Team ([url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url]) for inspiration and MIT-licensed rendering.
-感谢 tModLoader 社区与 Fargo Team 带来的启发及 MIT 开源渲染实现。
-
-[b]Made for players who want to enjoy Terraria with a clearer view.[/b]
-[b]献给每一位希望拥有更清晰泰拉瑞亚战斗画面的玩家。[/b]
+[b]Your game. Your control. / 你的游戏，由你掌控。[/b]

@@ -453,29 +453,9 @@ for collection_rel, collection_blob in {
     collection_raw = collection_path.read_bytes() if collection_path.is_file() else b""
     require(hashlib.sha1(b"blob " + str(len(collection_raw)).encode() + b"\0" + collection_raw).hexdigest() == collection_blob, "Collection artwork bytes: " + collection_rel)
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
-# Selected publication screenshots follow the v4.2.0 Workshop gallery.
-expected = {
-    "screenshot_minion_opacity_example_en.png": "032400086a23c39c4c442a2dae5fb85ea5ab0130662fe3f58553505b63b924c9",
-    "screenshot_minion_opacity_example_zh.png": "1c16483714588599e3cab4c7239f99c7db0f592e448d7d929ff50776e80ac881",
-    "screenshot_map_portrait_v420_en.png": "eea130434f563cb126b3dbd79ad96864f163ad826f313193a907743355bfdafd",
-    "screenshot_map_portrait_v420_zh.png": "e31fc9d874ba6a590353abc2f0cf6e501feae5015a7309a9d622bd6bb4100dc8",
-    "screenshot_statistics_rendering_policy_en.png": "253929d6efaa942e5d3e2114bea919aaf9fbce514ec3775dd573af20d576a244",
-    "screenshot_statistics_rendering_policy_zh.png": "5be5e2703ff32fdf9f09105ca42a13d8effe0125092e6c98019e4b846e73938f",
-}
-seen = {}
-positions = []
-for name, expected_digest in expected.items():
-    rel = "docs/screenshots/" + name
-    require(png_size(rel) is not None and readme.count(rel) == 1, "Missing or repeated screenshot/reference " + rel)
-    if rel in readme:
-        positions.append(readme.index(rel))
-    if (root / rel).is_file():
-        digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
-        require(digest == expected_digest, "Selected screenshot bytes differ: " + rel)
-        if digest in seen:
-            require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
-        seen[digest] = name
-require(positions == sorted(positions) and len(positions) == len(expected), "Selected screenshot order (EN then ZH)")
+# Pin the gallery index, archive and both languages to the reviewed crops.
+require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
+        "ccf1aac0fb5502427ea705306849a4b63749a6a00a4f5bbed19ee21b4a6407e9", "Reviewed screenshot manifest")
 require("THIRD_PARTY_NOTICES.md" in readme and "Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Third-party attribution retained")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
@@ -659,7 +639,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "0a730527cc6a37a6e429e17a05bf723da05a134b", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "f3d8a41a26397fab9aaba490d71470d6d5102aa8", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
@@ -704,7 +684,7 @@ for rel in ("README.md", "description_workshop.txt"):
 
 for rel, en, zh in (("README.md", "26 supported targets", "26 个目标"),
                     ("description_workshop.txt", "26 special effects", "26 项特殊绘制"),
-                    ("docs/releases/collection_description_v5.0.0.txt", "26 effects", "26 项特效")):
+                    ("docs/releases/collection_description_v5.0.1.txt", "26 effects", "26 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and

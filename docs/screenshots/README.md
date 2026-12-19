@@ -1,34 +1,17 @@
-# In-game screenshots / 实机截图
+# OTC v5 / In-game screenshots / 实机截图
 
-These four images appeared in the v2.0.1 [README](../../README.md). The original files are unchanged. / 以下四张旧图来自 v2.0.1 首页，保留原文件。
+[Mod README / 模组首页](../../README.md#screenshots) / [Archive / 历史截图](v4/README.md)
 
-- [settings_en.png](settings_en.png)
-- [settings_zh.png](settings_zh.png)
-- [demo_en.png](demo_en.png)
-- [demo_zh.png](demo_zh.png)
+Open either language at the original crop size. Matching numbers share a Workshop image. / 点击语言链接查看原尺寸裁图。编号相同的画面在创意工坊合为一张。
 
-Verify readability, language and privacy before publication. No artwork or screenshots modified by this documentation update.
+| # | In game / 实机画面 | English | 简体中文 |
+| --- | --- | --- | --- |
+| 01 | Minions & sentries at 25% / 随从与哨兵 25% | [EN](v5/screenshot_minion_opacity_en.png) | [简中](v5/screenshot_minion_opacity_zh.png) |
+| 02 | Accessory orbitals at 50% / 饰品环绕特效 50% | [EN](v5/screenshot_accessory_orbitals_en.png) | [简中](v5/screenshot_accessory_orbitals_zh.png) |
+| 03 | Character outline / 隐身人物描边 | [EN](v5/screenshot_invisible_character_en.png) | [简中](v5/screenshot_invisible_character_zh.png) |
+| 04 | Invisible map portrait / 隐身地图头像 | [EN](v5/screenshot_map_portrait_en.png) | [简中](v5/screenshot_map_portrait_zh.png) |
+| 05 | Ares & Tesla aura / 阿瑞斯与特斯拉电圈 | [EN](v5/screenshot_special_drawing_en.png) | [简中](v5/screenshot_special_drawing_zh.png) |
+| 06 | Manual projectile lists / 手动弹幕分类 | [EN](v5/screenshot_projectile_lists_en.png) | [简中](v5/screenshot_projectile_lists_zh.png) |
+| 07 | Fine-tune to 35% / 精确调整到 35% | [EN](v5/screenshot_precise_input_en.png) | [简中](v5/screenshot_precise_input_zh.png) |
 
-Historical record: all four images had distinct Git blob hashes at 6d08acf and were referenced in the former README. They remain archived byte-for-byte.
-
-## Current gallery / 当前精选截图
-
-Each pair follows the README order, English first, then Simplified Chinese. The v4.3.0 comparison is specific to GitHub; the Workshop gallery keeps its existing format. / 每组先放英文，再放简体中文。v4.3.0 新旧对比仅用于 GitHub，创意工坊图册保持原有制式。
-
-| Feature / 功能 | English | 简体中文 |
-| --- | --- | --- |
-| v4.2.x - Minion opacity / 旧版召唤物不透明度 | [EN](screenshot_minion_opacity_example_en.png) | [ZH](screenshot_minion_opacity_example_zh.png) |
-| v4.3.0 - Expanded opacity controls / 新版不透明度控制 | [EN](screenshot_minion_opacity_example_v430_en.jpg) | [ZH](screenshot_minion_opacity_example_v430_zh.jpg) |
-| Invisible map portrait in gameplay / 实际游戏中的隐身地图头像 | [EN](screenshot_map_portrait_v420_en.png) | [ZH](screenshot_map_portrait_v420_zh.png) |
-| Independent opacity statistics / 独立不透明度统计面板 | [EN](screenshot_statistics_rendering_policy_en.png) | [ZH](screenshot_statistics_rendering_policy_zh.png) |
-
-Older screenshots may show Icon v2 or earlier setting names. The current artwork is Icon v3. Only the crop has changed in the latest captures. / 部分旧图仍使用 Icon v2 和旧版设置名，当前图标为 Icon v3。新增截图只做了裁切。
-
-The comparison title is a separate SVG illustration in [light](v430_update/light.svg) and [dark](v430_update/dark.svg) variants; the captures themselves are unchanged. The two versions use different scenes and settings. / 对比标题为独立 SVG 美术设计，分[浅色](v430_update/light.svg)和[深色](v430_update/dark.svg)两版；截图原文件保持不变。两组图的场景和设置不同。
-
-### Archived gallery / 历史图册
-
-- [EN](./screenshot_map_portrait_en.png) / [ZH](./screenshot_map_portrait_zh.png)
-- [EN](./screenshot_status_buff_en.png) / [ZH](./screenshot_status_buff_zh.png)
-
-[README gallery / 首页图册](../../README.md)
+The v5 images are crops of F12 captures. The earlier gallery includes Icon v2 and older settings. The current artwork uses Icon v3. / v5 截图由 F12 原图直接裁切。部分历史截图沿用 Icon v2 和早期设置名，当前图标为 Icon v3。

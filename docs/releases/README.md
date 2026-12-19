@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-[v5.0.0 Release Notes / 发行说明](../../RELEASE_NOTES.md)
+[v5.0.1 Release Notes / 发行说明](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -15,10 +15,11 @@
 | v4.3.0 | Opacity & Transparency Controller v4.3.0 - Special Drawing Compatibility | [Archived notes](v4.3.0.md) |
 | v4.3.1 | Opacity & Transparency Controller v4.3.1 - Character and Map Visibility | [Archived notes](v4.3.1.md) |
 | v4.3.2 | Opacity & Transparency Controller v4.3.2 - Equipment Opacity in the Character List | [Archived notes](v4.3.2.md) |
-| v5.0.0 | Opacity & Transparency Controller v5.0.0 - Custom Projectile Opacity | [Current notes](../../RELEASE_NOTES.md) |
+| v5.0.0 | Opacity & Transparency Controller v5.0.0 - Custom Projectile Opacity | [Archived notes](v5.0.0.md) |
+| v5.0.1 | Opacity & Transparency Controller v5.0.1 - Opacity Controls in Pictures | [Current notes](../../RELEASE_NOTES.md) |
 
 [Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/OpacityTransparencyController/blob/034f309a6475e855ba594e0ad940f846847a3052/RELEASE_NOTES.md)
 
 ## Repository About / 仓库简介
 
-Fade your own minions and effects while keeping enemy shots visible. Adjust 19 categories and your map portrait. / 单独调淡召唤物和特效，看清敌方弹幕。支持 19 项外观设置和地图头像。
+Fade minions and effects while keeping enemy shots visible. Tune a custom projectile list separately. / 调淡召唤物和特效，保留敌方弹幕。特别挡视线的弹幕可以单独分组。
