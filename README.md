@@ -258,7 +258,7 @@ Follow the 25% minion example, pick an outline for stealth, or give Ares and the
       <source media="(prefers-color-scheme: light)" srcset="docs/assets/project_zenith/title/light.svg">
       <img src="docs/assets/project_zenith/title/light.svg" width="310" alt="Project Zenith 天顶计划">
     </picture>
-    - <a href="https://github.com/AnakinHuang/ProjectZenith">💻 GitHub</a> / <a href="https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md">🎬 Gameplay / 实录</a>
+    - <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726">🎮 Workshop</a> / <a href="https://github.com/AnakinHuang/ProjectZenith">💻 GitHub</a> / <a href="https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md">🎬 Gameplay / 实录</a>
     <br>Optional endgame gear, combat abilities and reforging / 可选毕业装备、战斗能力与重铸
   </li>
 </ul>
