@@ -11,7 +11,7 @@
 
 ![Source version](https://img.shields.io/badge/version-v5.0.1-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
-<img src="icon_workshop.png" width="360" height="360" alt="Opacity & Transparency Controller artwork">
+<img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/OpacityTransparencyController/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/OpacityTransparencyController/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
@@ -220,7 +220,7 @@ Follow the 25% minion example, pick an outline for stealth, or give Ares and the
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/movement_speed_limiter/title/dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="docs/assets/movement_speed_limiter/title/light.svg">
-      <img src="docs/assets/movement_speed_limiter/title/light.svg" width="316" height="30" alt="Movement Speed Limiter 移动速度限制器">
+      <img src="docs/assets/movement_speed_limiter/title/light.svg" width="316" alt="Movement Speed Limiter 移动速度限制器">
     </picture>
     - <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589">🎮 Workshop</a> / <a href="https://github.com/AnakinHuang/MovementSpeedLimiter">💻 GitHub</a>
   </li>
@@ -229,7 +229,7 @@ Follow the 25% minion example, pick an outline for stealth, or give Ares and the
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/live_mod_config/title/dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="docs/assets/live_mod_config/title/light.svg">
-      <img src="docs/assets/live_mod_config/title/light.svg" width="243" height="30" alt="Live Mod Config 模组实时配置器">
+      <img src="docs/assets/live_mod_config/title/light.svg" width="243" alt="Live Mod Config 模组实时配置器">
     </picture>
     - <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384">🎮 Workshop</a> / <a href="https://github.com/AnakinHuang/LiveModConfig">💻 GitHub</a>
   </li>
@@ -238,7 +238,7 @@ Follow the 25% minion example, pick an outline for stealth, or give Ares and the
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/summon_buff_manager/title/dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="docs/assets/summon_buff_manager/title/light.svg">
-      <img src="docs/assets/summon_buff_manager/title/light.svg" width="331" height="30" alt="Summon &amp; Buff Manager 召唤与Buff管理器">
+      <img src="docs/assets/summon_buff_manager/title/light.svg" width="331" alt="Summon &amp; Buff Manager 召唤与Buff管理器">
     </picture>
     - <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157">🎮 Workshop</a> / <a href="https://github.com/AnakinHuang/SummonBuffManager">💻 GitHub</a>
   </li>
@@ -247,7 +247,7 @@ Follow the 25% minion example, pick an outline for stealth, or give Ares and the
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/equipment_vanity_switch/title/dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="docs/assets/equipment_vanity_switch/title/light.svg">
-      <img src="docs/assets/equipment_vanity_switch/title/light.svg" width="349" height="30" alt="Equipment &amp; Vanity Switch 装备与时装切换器">
+      <img src="docs/assets/equipment_vanity_switch/title/light.svg" width="349" alt="Equipment &amp; Vanity Switch 装备与时装切换器">
     </picture>
     - <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368">🎮 Workshop</a> / <a href="https://github.com/AnakinHuang/EquipmentVanitySwitch">💻 GitHub</a>
   </li>
@@ -256,7 +256,7 @@ Follow the 25% minion example, pick an outline for stealth, or give Ares and the
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/project_zenith/title/dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="docs/assets/project_zenith/title/light.svg">
-      <img src="docs/assets/project_zenith/title/light.svg" width="310" height="30" alt="Project Zenith 天顶计划">
+      <img src="docs/assets/project_zenith/title/light.svg" width="310" alt="Project Zenith 天顶计划">
     </picture>
     - <a href="https://github.com/AnakinHuang/ProjectZenith">💻 GitHub</a> / <a href="https://github.com/AnakinHuang/ProjectZenith/blob/main/docs/actions.md">🎬 Gameplay / 实录</a>
     <br>Optional endgame gear, combat abilities and reforging / 可选毕业装备、战斗能力与重铸
