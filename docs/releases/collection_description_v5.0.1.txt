@@ -1,43 +1,45 @@
 [h1]Anakin's QoL Collection[/h1]
 [b]Your game. Your control.[/b]
-[i]Five standalone Terraria mods. Pick the ones you want.[/i]
+[i]Five QoL tools. One optional endgame set.[/i]
 
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 About the Collection[/h2]
-I made MSL to slow down without changing gear. Four more mods followed. I've tested all five with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url].
+I started with MSL to slow down without changing gear. I tested the five tools with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url].
 
-[h2]🧩 The Five Mods[/h2]
+[h2]🧩 Choose Your Mods[/h2]
 [list]
-[*][b]Movement Speed Limiter (MSL)[/b] - Tune movement, attack speed, mining and building. Carry a recycler to select one of five presets. Install on both client and server.
+[*][b]Movement Speed Limiter (MSL)[/b] - Adjust movement, attack speed, mining and building. Carry a recycler for five presets.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[*][b]Live Mod Config (LMC)[/b] - Pin mods, star settings and hide the list for more room. Client-only.
+[*][b]Live Mod Config (LMC)[/b] - Pin mods and settings for quick changes in game.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]Opacity & Transparency Controller (OTC)[/b] - Fade minions or a custom list of projectiles. Keep enemy shots clear. Adjust 26 effects, including Ares's lines and Tesla aura, or customize your map portrait. Client-only.
+[*][b]Opacity & Transparency Controller (OTC)[/b] - Adjust 26 effects, keep hostile shots clear and customize your map portrait.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Hover over a group to see timers. Open it to search and right-click removable buffs. Set the slot limit separately. Right-click SBM's Status Buff to toggle HUD grouping. The 93 entries on its whitelist cover HUD grouping only. Install on both client and server.
+[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions leave first. Group buffs, see timers and set capacity. The 93 entries on the whitelist cover HUD grouping only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]Equipment & Vanity Switch (EVS)[/b] - Toggle armor and vanity pieces separately. Try extra armor slots or Super Armor Pockets. With server approval, vanity gear can also grant bonuses (off by default). Install on both client and server.
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Hide individual armor or vanity pieces. Vanity bonuses require server approval and default to off.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[*][b]Project Zenith (PZ)[/b] - Optional endgame gear. Forge the armor, summon your guardian and ride six blades. Calamity adds the rogue path.
+💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub[/url]
 [/list]
 
 [h2]✨ Better Together[/h2]
-Use LMC to adjust OTC while you play. Want just an outline while invisible? Leave the outline on and set character opacity to 0% in EVS or OTC. With both installed, EVS takes priority unless you choose OTC. Right-click the MSL, OTC or EVS Status Buff to see stats in SBM. Right-click LMC to open its editor or SBM to toggle HUD grouping. Stats depend on your setup.
+Adjust OTC in game with LMC. For an outline while invisible, enable the outline and set opacity to 0% in EVS or OTC. EVS takes priority by default. With SBM, right-click the MSL, OTC or EVS status buff for stats.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. The server controls gameplay settings. SBM starts with automatic grouping and experimental exact capacity on. Back up characters and worlds before lowering the limit. Reload after changes and match active limits on all clients and the server. Read the warnings before trying experimental options.
+LMC and OTC are client-only. Match MSL, SBM, EVS and PZ with the server. SBM starts with grouping and experimental exact capacity on. Back up saves before lowering the limit. Reload and check that the active limits match.
 
 [hr][/hr]
 [h1]🇨🇳 Anakin's QoL Collection / Anakin的自制模组合集[/h1]
 [b]你的游戏，由你掌控。[/b]
-[i]五个模组都能单独用，挑喜欢的装就好。[/i]
+[i]五款实用工具，一套可选毕业装备。六个模组独立使用。[/i]
 
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 关于合集[/h2]
-最初做 MSL，是想不换装备也能调慢速度。后来又做了四个模组，我也把五个模组分别和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 搭配测试过。
+我做 MSL 是想不换装备也能调慢速度。五款工具都和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo 魂灵[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 搭配测试过。
 
-[h2]🧩 五个模组[/h2]
+[h2]🧩 按需选择[/h2]
 [list]
 [*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。跑、跳、飞可以分开调，攻速、挖掘和放置速度也能调。带上回收器切换五套预设。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
@@ -49,19 +51,21 @@ LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. Th
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 [*][b]装备与时装切换器 (EVS)[/b] - 盔甲和时装各有显示按钮，还能加盔甲栏或用超级盔甲袋。服务端允许时，时装栏还能提供属性和套装奖励，默认关闭。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[*][b]天顶计划 (PZ)[/b] - 可选毕业装备。熔铸旧甲，唤醒神影，御六剑而行。启用灾厄后开放盗贼路线。
+💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub[/url]
 [/list]
 
 [h2]✨ 可选联动[/h2]
-用 LMC 边玩边调 OTC。隐身时想只留一圈描边？在 EVS 或 OTC 里开着描边，把人物不透明度调到 0% 就行。两个都装了，默认用 EVS，也能改用 OTC。装了 SBM，右键 MSL、OTC 或 EVS 的状态 Buff 就能看统计。右键 LMC 状态 Buff 打开实时配置，右键 SBM 状态 Buff 开关 HUD 整理。统计内容取决于游戏和已加载的模组。
+用 LMC 边玩边调 OTC。隐身时想只留描边，在 EVS 或 OTC 开启描边并把人物不透明度调到 0%。两者同时安装时默认由 EVS 控制。装有 SBM 时，右键 MSL、OTC 或 EVS 的状态 Buff 可看统计。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-LMC 和 OTC 只需自己装。MSL、SBM 和 EVS 要和服务端装同一版本，玩法设置由服务端决定。SBM 默认自动整理 Buff 栏并开启实验性强制容量。调低上限前请备份角色和世界。改完重载，确认联机双方实际容量一致。试用实验性功能前请先看风险提示。
+LMC 和 OTC 只需自己装。MSL、SBM、EVS 和 PZ 要和服务端装同一版本，玩法设置由服务端决定。SBM 默认自动整理 Buff 栏并开启实验性强制容量。调低上限前请备份角色和世界。改完重载，确认联机双方实际容量一致。试用实验性功能前请先看风险提示。
 
 [hr][/hr]
 🧩 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md]Artwork / 美术[/url]
 
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]
-Bugs or ideas? See each GitHub repo for feedback, source, licenses, credits and docs. / 遇到 Bug 或有新点子？欢迎反馈。源码、协议、致谢及文档见各模组 GitHub 仓库。
+Source, feedback, credits and licenses are on GitHub. / 源码、反馈、致谢和授权说明见各模组仓库。
 
 Thanks to the Terraria and tModLoader communities, mod authors and everyone who tests these tools.
 感谢泰拉瑞亚和 tModLoader 社区、给我灵感的模组作者和测试玩家。

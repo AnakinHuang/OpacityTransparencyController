@@ -5,15 +5,15 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-My minions were doing fine. I just couldn't see the boss behind them. In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], try fading your summons while keeping enemy shots at 100%.
+My minions blocked my view of the boss. In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], try fading your summons while keeping enemy shots at 100%.
 
 [h2]✨ Features[/h2]
 [list]
-[*][b]Just one summon in the way?[/b] Add its projectiles to the custom list in Mod Configuration. Adjust that group on its own, even while playing with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]LMC[/url].
+[*][b]One summon in the way?[/b] Add its shots to the custom list. Adjust the group with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]LMC[/url].
 [*][b]19 sliders[/b] for minions and sentries, pets, light pets, your shots and other players' shots, enemy shots, orbitals, auras and shields, your custom list, armor and vanity, set effects, accessories, wings, shoes, weapons, mounts and hooks. Gear opacity applies in the character list.
-[*][b]Type or drag[/b] to set each one from 0 to 200% in 1% steps. Default 100%. Sync and scaling also affect your invisible map portrait.
+[*][b]Type or drag[/b] from 0 to 200% in 1% steps. Default 100%. Sync and scaling also affect your invisible map portrait.
 [*][b]See yourself while invisible.[/b] Start at 65% or keep just an outline at 0%. Works with Vortex and Shroomite stealth. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]EVS[/url] takes priority unless you choose OTC.
-[*][b]Find yourself on the map[/b] while invisible. On by default where supported. Pick colors, add a pulse or customize your visible portrait.
+[*][b]Find yourself on the map[/b] while invisible. On by default where supported. Pick colors, a pulse or a custom visible portrait.
 [*][b]Make exceptions.[/b] Use five lists to sort projectiles. Exclude gear, weapons, mounts or projectiles.
 [*][b]26 special effects[/b] include the Ares frame and Tesla aura. The chest can fade along with the arms or use its own rule.
 [*][b]Modes[/b] include Normal (default), Final relative and experimental Force opacity.
@@ -65,11 +65,12 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 🧩 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md]Artwork / 美术[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
-🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 完整合集[/url]
+🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 创意工坊合集[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+💻 [url=https://github.com/AnakinHuang/ProjectZenith]Project Zenith 天顶计划[/url] / Optional gear / 可选毕业装备
 
 Thanks / 致谢 - Fargo Team, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url] (MIT)
 
