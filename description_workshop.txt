@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-My minions blocked my view of the boss. In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], try fading your summons while keeping enemy shots at 100%.
+Lost the boss behind your minions? In [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], fade minions and keep enemy shots at 100%.
 
 [h2]✨ Features[/h2]
 [list]
@@ -21,10 +21,10 @@ My minions blocked my view of the boss. In [url=https://steamcommunity.com/share
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-In Mod Configuration -> Local Settings, try minions at 50% and enemy shots at 100%. Sync overwrites values. Scaling keeps them. Right-click the Status Buff for stats.
+In Local Settings try minions at 50% and enemy shots at 100%. Sync overwrites values. Scaling keeps them. Right-click the Status Buff for stats. Set the Apparition in Project Zenith.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the same. Custom effects may stay visible. Exclusions take priority. Stats show settings, not measured opacity.
+Client-only. No dependencies. Gameplay and lighting stay the same. Exclusions win. Custom effects may remain visible. Stats show settings.
 [b]Performance warning.[/b] Final relative and the invisible portrait pulse can lower your frame rate.
 [b]Use at your own risk.[/b] Force opacity may override transparency even at 100%, bypass some dyes or break glows, fades and invisibility. OTC falls back to relative mode if it can't apply the final pass. Map changes affect only your own portrait on your screen. Unsupported builds keep the original map.
 
@@ -36,7 +36,7 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-召唤物打得挺卖力，屏幕上却找不到 Boss 了。玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]或[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]瑟银[/url]时，可以把自己的随从调淡，敌方弹幕留在 100%。
+召唤物挡住了 Boss？玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]或[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]瑟银[/url]时，可以把自己的随从调淡，敌方弹幕留在 100%。
 
 [h2]✨ 主要功能[/h2]
 [list]
@@ -52,7 +52,7 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 [/list]
 
 [h2]🎮 使用方式[/h2]
-打开模组配置里的「本地设置」，试试召唤物 50%、敌方弹幕 100%。全局同步改写各项数值，全局倍率保留原值。右键状态 Buff 查看统计。
+本地设置里，召唤物试试 50%，敌方弹幕保留 100%。全局同步改写数值，全局倍率保留原值。右键状态 Buff 看统计。神影外观在天顶计划内调整。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 只需自己装，无前置。伤害、AI、碰撞判定、Buff 和照明都不变。部分粒子、着色器和自定义特效可能依然可见。排除名单优先。统计显示的是设置值和支持情况，实际画面可能有差别。
@@ -70,7 +70,7 @@ Client-only. No dependencies. Damage, AI, hitboxes, buffs and lighting stay the 
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config 模组实时配置器[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
-💻 [url=https://github.com/AnakinHuang/ProjectZenith]Project Zenith 天顶计划[/url] / Optional gear / 可选毕业装备
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726]Project Zenith 天顶计划[/url] / 💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub[/url]
 
 Thanks / 致谢 - Fargo Team, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url] (MIT)
 

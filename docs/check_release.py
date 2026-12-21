@@ -455,7 +455,7 @@ for collection_rel, collection_blob in {
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
 # Pin the gallery index, archive and both languages to the reviewed crops.
 require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
-        "ccf1aac0fb5502427ea705306849a4b63749a6a00a4f5bbed19ee21b4a6407e9", "Reviewed screenshot manifest")
+        "41b61a917c17d8386ddc73d4448658aea551af457f6b39953a565c9458d76b0a", "Reviewed screenshot manifest")
 require("THIRD_PARTY_NOTICES.md" in readme and "Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Third-party attribution retained")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
@@ -639,7 +639,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "bf2950c9a9d8a89f8aee82e9b5fee786c597b09a", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "8669cd97eba78b44ba661fcae95836d95f88257d", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
@@ -684,7 +684,7 @@ for rel in ("README.md", "description_workshop.txt"):
 
 for rel, en, zh in (("README.md", "26 supported targets", "26 个目标"),
                     ("description_workshop.txt", "26 special effects", "26 项特殊绘制"),
-                    ("docs/releases/collection_description_v5.0.1.txt", "26 effects", "26 项特效")):
+                    ("docs/releases/collection_description_v5.0.2.txt", "26 effects", "26 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and

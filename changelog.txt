@@ -1,3 +1,17 @@
+v5.0.2 - Clearer Views with Project Zenith
+
+- The collection links now open Project Zenith on the Workshop. During a boss fight, try fading friendly minions and keeping enemy shots at 100%.
+- Change the resting Apparition in Project Zenith local settings. Your OTC presets and custom projectile rules stay the same.
+
+v5.0.2 - 天顶计划与战斗视野
+
+- 合集链接现可直达天顶计划工坊页。打 Boss 时，可以调淡己方召唤物，保留敌方弹幕 100% 的可见度。
+- 常驻神影的外观可在天顶计划本地设置中调整。OTC 预设和自定义弹幕规则保持不变。
+
+Compatibility / 模组兼容 https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md
+Artwork / 美术设计 https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md
+Project Zenith / 天顶计划 https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726
+
 v5.0.1 - Opacity Controls in Pictures
 
 - See minions at 25%, accessory orbitals at 50% and separate rules for Ares and the Tesla aura.

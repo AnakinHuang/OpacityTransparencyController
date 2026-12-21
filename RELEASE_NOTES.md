@@ -1,4 +1,4 @@
-# Opacity & Transparency Controller v5.0.1 - Opacity Controls in Pictures
+# Opacity & Transparency Controller v5.0.2 - Clearer Views with Project Zenith
 
 **Your effects. Your control.**
 
@@ -6,13 +6,13 @@
 
 ## ✨ What's new
 
-- See minions at 25%, accessory orbitals at 50% and separate rules for Ares and the Tesla aura.
-- The guide explains how to edit a custom projectile list and fine-tune its opacity. Drawing rules and saved values are unchanged.
+- The collection links now open Project Zenith on the Workshop. During a boss fight, try fading friendly minions and keeping enemy shots at 100%.
+- Change the resting Apparition in Project Zenith local settings. Your OTC presets and custom projectile rules stay the same.
 
 ## 🇨🇳 中文更新日志
 
-- 新图展示了 25% 的随从、50% 的饰品环绕特效，以及阿瑞斯和特斯拉电圈的独立规则。
-- 补充了自定义弹幕列表的编辑和调整方法。绘制规则和已保存的数值保持不变。
+- 合集链接现可直达天顶计划工坊页。打 Boss 时，可以调淡己方召唤物，保留敌方弹幕 100% 的可见度。
+- 常驻神影的外观可在天顶计划本地设置中调整。OTC 预设和自定义弹幕规则保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
@@ -28,6 +28,6 @@ OTC 只在自己的客户端生效。普通模式的 100% 保留原样。最终�
 
 Subscribe on the Workshop or install the released `.tmod` on your client. No other mods are required. / 在创意工坊订阅，或在自己的客户端安装发行版 `.tmod`。无需其他前置模组。
 
-[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)
+[🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md)
 
 [Special drawing support / 特殊绘制适配名单](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/special_drawing_compatibility.md)
