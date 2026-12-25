@@ -56,7 +56,25 @@
     "v5/screenshot_projectile_lists_zh.png": "dbe402c8cbdb78b56644954952ea34405eea0f6f3cfc45ea8904c30621dbd371",
     "v5/screenshot_special_drawing_en.png": "4a7d874b79c184e4da3396ceba73338fef3f6245c2aa7d155564336ef48c3868",
     "v5/screenshot_special_drawing_zh.png": "582e60b71646bf74b01f6843a3bf8373f955f6ec836e4f1fc7b4449f3818ccca",
-    "v5/update/dark.svg": "3852a8479303769b109c74f124ae87cbd5bb1e420737393e7dd0d80f53e442d1",
-    "v5/update/light.svg": "b91a1fe83be58bf5e46e10d03dcb5e02238b98b00af4c7a73453cb440c44b144"
-  }
+    "v5/update/dark.svg": "0b98100d2f45157921f0f4796565114880c8817f910b7a11cfb838de987ad158",
+    "v5/update/light.svg": "1085da2e54cc25fad932c0c43090e561f20c6138134bdeedfc9bf24177bdcd8c",
+    "v5_1/screenshot_full_en_01.png": "5ab3a14cab1f3f4d33b756517d734ac01457bd808992e78d023d93d59b65f9c1",
+    "v5_1/screenshot_full_zh_01.png": "2ed1f1916c5e57adb9fd23d37a50a7f5a3f2d21e0167ad0e847d36e5e7209dd8",
+    "v5_1/screenshot_partial_en_02.png": "f18278822e4284552321a428d01c6a4dad09897c263b3674d56797ef66c45940",
+    "v5_1/screenshot_partial_zh_02.png": "40db02f38558dc2eb122796c144296daaab1dabefb747a24188ed31958954a3f",
+    "v5_1/screenshot_off_en_03.png": "12f6c42e03616223d26c2c267975937905a5861888dc95e41cc4c77f810871fe",
+    "v5_1/screenshot_off_zh_03.png": "ef9e9169964f70299438b60e292025cb0309d1068e578cffb5b6d0b6a499549d",
+    "v5_1/screenshot_settings_en_04.png": "8dd8b7b5a94263f4fcd7ecd12e7cf408584360e5f07b58fb5f02be1b068acccd",
+    "v5_1/screenshot_settings_zh_04.png": "87a39efb30ef3adf07aa1c1ac019cc878dbcd111dcfb9e42bb1ccb6ceb3f339a"
+  },
+  "v5_1": [
+    "screenshot_full_en_01.png",
+    "screenshot_full_zh_01.png",
+    "screenshot_partial_en_02.png",
+    "screenshot_partial_zh_02.png",
+    "screenshot_off_en_03.png",
+    "screenshot_off_zh_03.png",
+    "screenshot_settings_en_04.png",
+    "screenshot_settings_zh_04.png"
+  ]
 }

@@ -20,6 +20,7 @@ public sealed class OpacityDiagnostics : ModSystem
     internal static void SettingsChanged()
     {
         dirty = true;
+        ZeroOpacityDrawing.ResetSamples();
         seen = pending = 0;
         equipmentSeen = equipmentPending = false;
     }
@@ -86,6 +87,9 @@ public sealed class OpacityDiagnostics : ModSystem
             // Observe existing cache readiness. Diagnostics must not prepare rules.
             Header("Settings");
             Line(nameof(config.Enabled) + "=" + config.Enabled);
+            Line(nameof(config.SkipZeroOpacityDraws) + "=" + config.SkipZeroOpacityDraws);
+            Line(nameof(config.SuppressHiddenParticles) + "=" + config.SuppressHiddenParticles);
+            Line(nameof(config.ProtectCombatCues) + "=" + config.ProtectCombatCues);
             Line(nameof(config.ShowStatusBuff) + "=" + config.ShowStatusBuff);
             Line(nameof(config.SyncGlobalOpacity) + "=" + config.SyncGlobalOpacity);
             Line(nameof(config.ScaleGlobalOpacity) + "=" + config.ScaleGlobalOpacity);
@@ -101,6 +105,7 @@ public sealed class OpacityDiagnostics : ModSystem
             void Multiplier(string field, int basis, bool portrait = false)
             {
                 int effective = portrait || config.Enabled ? config.EffectiveOpacity(basis, portrait) : 100;
+                if (config.Enabled && field == nameof(config.HostileProjectiles)) effective = config.EffectiveHostileOpacity;
                 Line(field + " base=" + basis + "% effective=" + effective + "%");
             }
             Multiplier(nameof(config.Minions), config.Minions);
@@ -151,10 +156,15 @@ public sealed class OpacityDiagnostics : ModSystem
             return;
         }
 
-        if (pending == 0 && !equipmentPending)
+        if (pending == 0 && !equipmentPending && !ZeroOpacityDrawing.HasSamples)
             return;
 
         Header("Samples");
+        if (ZeroOpacityDrawing.HasSamples)
+        {
+            Line(ZeroOpacityDrawing.SampleSummary());
+            ZeroOpacityDrawing.ResetSamples();
+        }
         for (int i = 0; i < Types.Length; i++)
         {
             if ((pending & (1 << i)) == 0)

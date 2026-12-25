@@ -392,6 +392,18 @@ Configs: {
 				Follows Armor set effects by default.
 				'''
 		}
+		ZenithDragon: {
+			Label: PZ: Zenith Stardust Dragon
+			Tooltip: Enable Follow OTC opacity in Project Zenith to use this rule. With the link off, the dragon keeps its original appearance.
+		}
+		EndogenesisAttacks: {
+			Label: Endogenesis attacks
+			Tooltip: Adjust the beam, ice shards and flames together. Defaults to Minions. The body glow has its own rule.
+		}
+		TheBee: {
+			Label: Accessory: The Bee
+			Tooltip: At full health, the trail uses the lower of aura and projectile opacity. Choose an override or Preserve for this trail alone.
+		}
 	}
 
 	ExtendedDrawRule: {
@@ -632,6 +644,33 @@ Configs: {
 				'''
 		}
 
+		SkipZeroOpacityDraws: {
+			Label: Skip drawing at 0%
+			Tooltip:
+				'''
+				At 0%, skip recognized player projectile draws and hidden gear entries.
+				Turn off for mods that require their draw callbacks to run.
+				'''
+		}
+
+		SuppressHiddenParticles: {
+			Label: Skip hidden particles
+			Tooltip:
+				'''
+				Requires Skip drawing at 0%. Skip supported dust and particle spawns.
+				Existing particles fade normally. Unrecognized effects keep their original behavior.
+				'''
+		}
+
+		ProtectCombatCues: {
+			Label: Protect combat cues
+			Tooltip:
+				'''
+				Keep hostile projectiles, NPC attacks, traps and detected PvP threats unchanged.
+				Overrides the hostile slider and global scaling. Keep this on for boss fights.
+				'''
+		}
+
 		PreferOtcInvisibleSelf: {
 			Label: Use OTC character settings
 			Tooltip:
@@ -789,6 +828,7 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				Lower this to fade minions and sentries.
+				Also controls Endogenesis attacks. For the Zenith Stardust Dragon, enable Follow OTC opacity in Project Zenith.
 				With auto mode on, the Ares arms and chest follow by default.
 				To adjust just the mech, add its arms to Manual special drawing rules.
 				'''
@@ -877,7 +917,7 @@ Configs: {
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				Keep this at 100% so you can see incoming attacks.
+				Protect combat cues keeps this at 100% without changing your saved value.
 				In relative mode, 100% keeps the original look.
 				Higher values can brighten the effect.
 				'''
@@ -1141,7 +1181,7 @@ Configs: {
 			Tooltip:
 				'''
 				Default off. Logs local settings and sample draws to client.log only.
-				After each change, records only the first sample in each category.
+				Records the first sample per category and periodic counts of skipped draws and spawns.
 				Skips per-projectile logging and leaves visuals unchanged.
 				'''
 		}

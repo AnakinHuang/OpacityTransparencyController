@@ -37,6 +37,9 @@ internal static class ExtendedDrawRegistry
         ExtendedDrawTarget.ForbiddenSign => new("Terraria/ForbiddenSetRing", ExtendedDrawMode.ArmorSetEffects),
         ExtendedDrawTarget.ZenithShield => new("ZenithArmor/ZenithShield.Group", ExtendedDrawMode.ArmorSetEffects),
         ExtendedDrawTarget.GemTechGems => new("CalamityMod/GemTechGemLayer", ExtendedDrawMode.ArmorSetEffects),
+        ExtendedDrawTarget.ZenithDragon => new("ProjectZenith/ZenithDragon", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.EndogenesisAttacks => new("CalamityMod/Endogenesis.Attacks", ExtendedDrawMode.Minions),
+        ExtendedDrawTarget.TheBee => new("CalamityMod/TheBee.ProjectileDust", ExtendedDrawMode.AuraEffects),
         _ => new("Unknown", ExtendedDrawMode.Preserve)
     };
 

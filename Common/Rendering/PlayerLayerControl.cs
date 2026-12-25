@@ -71,7 +71,10 @@ internal static class PlayerLayerControl
         if (!config.Enabled) return false;
         Prepare(config);
         return hasSetRule || config.DebugMode || (config.PlayerLayerRules?.Count ?? 0) != 0 ||
-            config.EffectiveOpacity(config.ArmorSetEffects) != 100 || config.EffectiveOpacity(config.AuraEffects) != 100;
+            config.EffectiveOpacity(config.ArmorSetEffects) != 100 || config.EffectiveOpacity(config.AuraEffects) != 100 ||
+            config.AutoExtendedDrawing && (config.EffectiveOpacity(config.EquipmentAppearance) != 100 ||
+                config.EffectiveOpacity(config.BodyAppearance) != 100 || config.EffectiveOpacity(config.LegAppearance) != 100 ||
+                config.EffectiveOpacity(config.WeaponAppearance) != 100);
     }
 
     internal static (int Opacity, string Reason)? Resolve(PlayerDrawLayer layer, OpacityConfig config) =>
@@ -128,7 +131,21 @@ internal static class PlayerLayerControl
             return (config.EffectiveOpacity(config.ArmorSetEffects), "ArmorSet");
         if (id == "Terraria/IceBarrier")
             return (config.EffectiveOpacity(config.AuraEffects), "Aura");
-        return null;
+        if (!config.AutoExtendedDrawing) return null;
+        // Only visual records. Barrier readiness, precision hurtbox, mash,
+        // reload, status and curse layers keep their original feedback.
+        return id switch
+        {
+            "FargowiltasSouls/EternalArmorDrawLayer" or "FargowiltasSouls/EridanusShoulderBack" or
+                "FargowiltasSouls/EridanusShoulderFront" => (config.EffectiveOpacity(config.ArmorSetEffects), "ArmorSet"),
+            "FargowiltasSouls/NinjaSpeedDrawLayer" => (config.EffectiveOpacity(config.AuraEffects), "Aura"),
+            "FargowiltasSouls/RoseTintedVisorDrawLayer" => (config.EffectiveOpacity(config.EquipmentAppearance), "Accessories"),
+            "FargowiltasSouls/ScarfBaseDrawLayer" or "FargowiltasSouls/SquirrelTail" =>
+                (config.EffectiveOpacity(config.BodyAppearance), "Body"),
+            "FargowiltasSouls/NekomiTail" => (config.EffectiveOpacity(config.LegAppearance), "Legs"),
+            "FargowiltasSouls/SwordDrawLayer" => (config.EffectiveOpacity(config.WeaponAppearance), "Weapon"),
+            _ => null
+        };
     }
 
     internal static void ResetObservations() => observed.Clear();

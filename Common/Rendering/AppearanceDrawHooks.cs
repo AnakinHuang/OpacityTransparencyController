@@ -12,7 +12,8 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 // Each optional hook can fail independently, leaving native hooks available.
 public sealed class AppearanceDrawHooks : ModSystem
 {
-    private Hook layerHook, finalPlayerHook, finalProjectileHook;
+    private Hook layerHook, finalPlayerHook, finalProjectileHook, renderHook;
+    internal static bool EquipmentSkipAvailable { get; private set; }
     internal bool AttachedAvailable => layerHook != null;
     internal static bool FinalPlayerAvailable { get; private set; }
     internal static bool FinalProjectileAvailable { get; private set; }
@@ -51,6 +52,17 @@ public sealed class AppearanceDrawHooks : ModSystem
         catch (Exception ex)
         {
             Mod.Logger.Warn("OTC: final player pass unavailable: " + ex.GetType().Name);
+        }
+
+        try
+        {
+            renderHook = new Hook(typeof(PlayerDrawLayers).GetMethod(nameof(PlayerDrawLayers.DrawPlayer_RenderAllLayers)),
+                (PlayerDetour)RenderPlayer);
+            EquipmentSkipAvailable = true;
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warn("OTC: equipment draw skip unavailable. " + ex.GetType().Name);
         }
 
         try
@@ -166,6 +178,27 @@ public sealed class AppearanceDrawHooks : ModSystem
         Invisibility.InvisibleAppearanceSystem.ApplyFinal(ref info, config);
     }
 
+    private static void RenderPlayer(PlayerOrig orig, ref PlayerDrawSet info)
+    {
+        var config = ModContent.GetInstance<OpacityConfig>();
+        var original = info.DrawDataCache;
+        int held = info.projectileDrawPosition;
+        if (!config.Enabled || !config.SkipZeroOpacityDraws || info.drawPlayer == null ||
+            !info.drawPlayer.TryGetModPlayer<EquipmentAppearancePlayer>(out var player) ||
+            !player.BeginFilteredDraw(ref info, config.DebugMode))
+        {
+            orig(ref info);
+            return;
+        }
+        try { orig(ref info); }
+        finally
+        {
+            info.DrawDataCache = original;
+            info.projectileDrawPosition = held;
+            player.EndFilteredDraw();
+        }
+    }
+
     private static Color FinalProjectile(ProjectileOrig orig, Projectile projectile, Color color)
     {
         Color result = orig(projectile, color);
@@ -174,6 +207,8 @@ public sealed class AppearanceDrawHooks : ModSystem
             !projectile.TryGetGlobalProjectile<OpacityProjectile>(out var global))
             return result;
         int opacity = global.ResolveForDraw(projectile, config, out var category);
+        if (category == OpacityCategory.HostileProjectiles && config.ProtectCombatCues)
+            return result;
         if (config.ForceAbsoluteOpacity && category is not (OpacityCategory.Excluded or OpacityCategory.Unclassified))
             return AbsoluteOpacity.Replace(result, opacity);
         return opacity == 100 ? result : opacity == 0 ? Color.Transparent : result * (opacity / 100f);
@@ -186,6 +221,8 @@ public sealed class AppearanceDrawHooks : ModSystem
         FinalPlayerAvailable = FinalProjectileAvailable = false;
         // One failing detach must not prevent the remaining owned hooks
         // from being disposed or their instance references being released.
+        EquipmentSkipAvailable = false;
+        DisposeHook(ref renderHook);
         DisposeHook(ref finalProjectileHook);
         DisposeHook(ref finalPlayerHook);
         DisposeHook(ref layerHook);

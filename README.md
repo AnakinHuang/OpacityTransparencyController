@@ -9,7 +9,7 @@
 **你的特效，由你掌控。**  
 *Sometimes, less is more.*
 
-![Source version](https://img.shields.io/badge/version-v5.0.2-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.1.0-BDA3F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Opacity & Transparency Controller artwork">
 
@@ -28,7 +28,7 @@
 
 In [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) or [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), a whole army of minions can hide the boss. I wanted a clear view of the next attack while my summons kept fighting.
 
-Start with minions and sentries. Leave enemy shots at 100%. If one summon still fills the screen, put its projectiles on the custom list and adjust that group separately.
+Start with minions and sentries. Leave enemy shots at 100%. If one summon still fills the screen, put its projectiles on the custom list and adjust that group separately. In Project Zenith 1.3, enable **Follow OTC opacity** to dim the Apparition independently of the blades.
 
 ### ✨ Features
 
@@ -37,7 +37,7 @@ Start with minions and sentries. Leave enemy shots at 100%. If one summon still 
 - **See yourself while invisible** - Pick a color that stands out against your arena. Set character opacity to 0% and leave the outline on to see just the edges. Works with Invisibility Potions, Vortex stealth and Shroomite stealth.
 - **Map portrait** - See yourself on the map while invisible on supported versions. Choose outline colors, add a pulse or change how your portrait looks when you're visible.
 - **Exceptions** - Use five lists to classify projectiles manually. Exclude equipment, weapons, mounts or projectiles. You can include attached effects and preview animations where available.
-- **Special drawing compatibility** - Choose from 26 supported targets. Fade the Ares arms and the chest piece fades with them, revealing your outfit. Adjust the Forbidden sign, Zenith shield and Gem Tech gems separately. See the [supported effects](docs/special_drawing_compatibility.md).
+- **Special drawing compatibility** - Choose from 29 supported targets. Fade the Ares arms and the chest piece fades with them, revealing your outfit. Adjust the Forbidden sign, Zenith shield and Gem Tech gems separately. See the [supported effects](docs/special_drawing_compatibility.md).
 - **Three modes** - Normal is the default. Final relative may lower your frame rate. Force opacity is experimental.
 - **Stats and integrations** - Right-click the Status Buff to see 46 stats in a movable window. The Status Buff is on by default. You can also use [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) or [SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157). The Opacity V1 API still works.
 - **Other options** - Type exact values, read bilingual tooltips or open the welcome guide. Local diagnostic logging is optional and limited. No other mods required.
@@ -46,14 +46,17 @@ Start with minions and sentries. Leave enemy shots at 100%. If one summon still 
 
 **Using [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)?** Edit the custom list in tModLoader first. Once the list is saved, use the live slider to tune that group while you play.
 
-Open Mod Configuration -> Opacity & Transparency Controller -> Local Settings. Start in Normal mode. Try minions at 50% and enemy projectiles at 100%. This halves the color multiplier for your minions while keeping enemy shots unchanged. At 0%, supported effects disappear. Above 100%, colors brighten until they saturate. Be careful with global controls, since they also affect enemy attacks.
+Open Mod Configuration -> Opacity & Transparency Controller -> Local Settings. Start in Normal mode. Try minions at 50% and enemy projectiles at 100%. This halves the color multiplier for your minions while keeping enemy shots unchanged. At 0%, supported effects disappear. Above 100%, colors brighten until they saturate. Keep **Protect combat cues** on so global adjustments preserve detected threats.
 
 Under **Invisible character and map portrait**, turn off **Enable invisible character controls** to restore your usual view. Your map portrait has its own switch, opacity and colors.
 
 | Control | Default | Range / behavior |
 | --- | --- | --- |
-| Opacity master | On | Drawing adjustments only; map and Status Buff have independent switches |
+| Opacity master | On | Controls opacity and particle suppression. Map and Status Buff have independent switches |
 | 19 drawing categories | 100% | 0-200%, step 1% |
+| Skip drawing at 0% | On | Skip recognized player projectile draws and omit supported gear from the render list |
+| Skip hidden particles | On | Requires the option above. [Supported emitters](docs/zero_opacity.md) skip new dust and particles |
+| Protect combat cues | On | Keep hostile shots at native opacity and preserve detected attacks and warnings |
 | Global synchronization | Off, 100% | Updates the 19 categories and map portrait within their limits. Editing one of these 20 values exits sync |
 | Overall scaling | Off, 100% | 0-200% in 1% steps. Turn it on to edit. Saved values stay the same |
 | Invisible character | On, 65% | 0-200% in 5% steps. Outline on, #BDA3F5. Independent of global sync and scaling |
@@ -74,7 +77,7 @@ Right-click the Status Buff to toggle stats or bind the print and toggle shortcu
 - **Using [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) and OTC together** - EVS handles your character by default. To use OTC instead, leave its master switch on and select **Use OTC character settings** in OTC. Turn off the character controls in the mod you chose to restore your usual view. OTC handles the map either way.
 - **Above 100%** - Partly transparent layers can become easier to see. A layer the game skips entirely can't be brought back.
 - **Character outline** - The outline follows your character, armor and boots. Wings are on by default, held weapons are off. You can toggle each separately. Armor set effects stay out.
-- **Relative mode** - Only the visuals change. Damage, AI, hitboxes, buffs, emitted light and equipment effects stay the same. Above 100%, alpha still caps at 100%. Lighting, shaders, blending and other mods affect what you see.
+- **Relative mode** - OTC leaves projectile updates, damage, hitboxes, buffs and equipment effects alone. Hidden particles can lose their glow. Above 100%, alpha still caps at 100%. Lighting, shaders, blending and other mods affect what you see.
 - **Performance warning - Prefer final opacity pass / invisible portrait pulse** - Both options start off and may lower frame rates. Where supported, Final relative applies after the usual drawing hooks. It can't bring back missing effects or reach arbitrary separate draws. Supported special effects always use relative controls.
 - **Use at your own risk - Force absolute opacity** - Off by default. This can replace the original alpha even at 100% and bypass dyes on recognized player layers. Values above 100% amplify RGB while alpha stays capped. Glows, dyes, invisibility and fades may look wrong. Exclusions still apply. OTC uses the final pass if available and falls back to relative mode otherwise.
 - **Map portraits** - Only your own living, non-ghost character is affected. The minimap, overlay and fullscreen map recognize invisibility and both armor stealth effects. The visible override includes your own portrait on the overlay. Map settings don't affect character opacity, other players or networking. Shader-only invisibility may go undetected. OTC checks the exact game build and hooks. If those checks or portrait capture fail, the usual map stays in place. See [map implementation and historical review](docs/invisible_self_map.md).
@@ -94,7 +97,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 玩 [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)或[瑟银](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416)时，召唤物一多，连 Boss 都找不着了。我想让它们接着打，自己也能看清下一招。
 
-可以先只调低随从和哨兵的不透明度，敌方弹幕留在 100%。如果只有一只召唤物特别挡视线，就把它的弹幕放进自定义弹幕列表，单独调这一组。
+可以先只调低随从和哨兵的不透明度，敌方弹幕留在 100%。如果只有一只召唤物特别挡视线，就把它的弹幕放进自定义弹幕列表，单独调这一组。天顶计划 1.3 可开启 **跟随 OTC 透明度**，分别调节神影和剑翼。
 
 ### ✨ 主要功能
 
@@ -103,7 +106,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 - **隐身时也能看见自己** - 选个和场地底色反差大的描边颜色。想只留轮廓，就把人物不透明度调到 0%，保持描边开启。隐身药水、星璇套和蘑菇套潜行都能用。
 - **地图头像** - 支持的版本里，隐身时也能在地图上找到自己。可以自选描边颜色、开启呼吸效果，也能单独设置没隐身时的头像。
 - **分类和排除** - 用五份列表手动给弹幕分类。装备、武器、坐骑和弹幕都能单独排除。部分附带特效也能跟着调，部分图标支持动画预览。
-- **特殊绘制兼容性** - 支持 26 个目标。调淡召唤物时，阿瑞斯胸甲会和手臂一起变淡，露出原来的盔甲或时装。禁戒金箍、天顶护盾和天钻宝石也能分别调整。详见[适配名单](docs/special_drawing_compatibility.md)。
+- **特殊绘制兼容性** - 支持 29 个目标。调淡召唤物时，阿瑞斯胸甲会和手臂一起变淡，露出原来的盔甲或时装。禁戒金箍、天顶护盾和天钻宝石也能分别调整。详见[适配名单](docs/special_drawing_compatibility.md)。
 - **三种绘制模式** - 默认使用普通模式。最终绘制可能降低帧率，强制透明度仍是实验性功能。
 - **统计与联动** - 状态 Buff 默认开启，右键可在独立窗口里查看 46 项统计，窗口可以移动。支持 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 和 [SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) 联动，保留 Opacity V1 接口。
 - **其他选项** - 可以直接输入数值、查看中英双语提示或打开欢迎指南。本地诊断日志默认关闭，记录量有上限。无需其他前置模组。
@@ -112,14 +115,17 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 
 **搭配 [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 时** - 先到 tModLoader 原生配置页编辑自定义弹幕列表。保存后回到游戏，用实时滑块调这一组。
 
-打开模组配置 -> 透明度控制器 -> 本地设置。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。这样召唤物的颜色倍率减半，敌方弹幕保持原样。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。用全局调整时要留意，敌方弹幕也会一起变。
+打开模组配置 -> 透明度控制器 -> 本地设置。先用普通模式，把召唤物调到 50%，敌方弹幕留在 100%。这样召唤物的颜色倍率减半，敌方弹幕保持原样。调到 0% 会隐藏能控制的特效，超过 100% 会增强颜色，直到饱和。建议保持「保护战斗提示」开启，这样全局调整也会保留已识别的危险提示。
 
 在「隐身人物与地图头像」里关掉「启用隐身人物控制」，角色就会恢复原来的显示。地图头像另有自己的开关、不透明度和颜色。
 
 | 设置 | 默认值 | 范围及行为 |
 | --- | --- | --- |
-| 不透明度控制总开关 | 开启 | 仅控制绘制调整；地图头像及状态 Buff 拥有独立开关 |
+| 不透明度控制总开关 | 开启 | 控制不透明度和粒子拦截。地图头像及状态 Buff 可单独开关 |
 | 19 项绘制分类 | 100% | 0-200%，步长 1% |
+| 跳过 0% 绘制 | 开启 | 跳过已识别玩家弹幕的绘制，装备渲染时略过已隐藏的绘制项 |
+| 跳过隐藏特效的粒子生成 | 开启 | 需开启上一项。[已适配的生成点](docs/zero_opacity.md)会跳过尘埃和粒子 |
+| 保护战斗提示 | 开启 | 保留敌方弹幕原有的不透明度，保护已识别的攻击和预警 |
 | 全局同步调整 | 关闭，100% | 同时修改 19 项分类和隐身头像，共 20 项。各项仍受自身范围限制，单独改其中一项会退出同步 |
 | 全局倍率缩放 | 关闭，100% | 0-200%，每次调 1%。开启后才能改，各项原值保留 |
 | 隐身人物控制 | 开启，65% | 0-200%，步长 5%。描边默认开启，颜色 #BDA3F5。不受全局同步和全局倍率影响 |
@@ -140,7 +146,7 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
 - **同时使用 [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) 和 OTC** - 人物默认用 EVS 的设置。想改用 OTC，就打开 OTC 总开关，勾选「优先使用 OTC 的人物设置」。想恢复原来的显示，关掉所选模组的「启用隐身人物控制」即可。地图头像始终由 OTC 管。
 - **超过 100%** - 可以让半透明的部分更清楚。游戏完全没画出来的部分无法补回。
 - **人物描边** - 隐身时会勾勒人物、盔甲和鞋子的轮廓，套装特效不描边。翅膀和手持武器可以分别开关，默认只勾选翅膀。
-- **相对倍率** - 只改画面，伤害、AI、碰撞判定、Buff、照明和装备效果都不变。倍率超过 100% 时，Alpha 上限仍是 100%。实际画面还会受到光照、着色器、颜色混合方式和其他模组影响。
+- **相对倍率** - 保留弹幕更新、伤害、碰撞判定、Buff 和装备效果。隐藏粒子时，粒子自身的发光也会消失。倍率超过 100% 时，Alpha 上限仍是 100%。实际画面还会受到光照、着色器、颜色混合方式和其他模组影响。
 - **性能提醒 - 优先应用最终倍率 / 隐身头像呼吸效果** - 两项默认关闭，都可能降低帧率。支持时，最终绘制会等常规绘制钩子执行完再调整倍率。已经跳过的画面无法补回，未适配的独立绘制也可能不受影响。已适配的特殊绘制使用相对倍率。
 - **风险提示 - 强制绝对不透明度** - 默认关闭。即使设为 100%，也会覆盖能识别的绘制层原有的 Alpha，部分玩家外观还会跳过染料效果。超过 100% 时只增强 RGB，Alpha 仍有上限。发光、染料、隐身和渐变可能显示异常。排除名单优先。能在最终绘制时应用就自动采用，否则退回相对倍率。
 - **地图头像** - 只影响本机存活且非幽灵状态的角色。小地图、覆盖地图和全屏地图都能识别隐身药水、星璇套和蘑菇套潜行。启用非隐身覆盖后，覆盖地图也会显示自己的头像。不会显示其他隐身玩家，也不改变人物不透明度或联网行为。单靠着色器实现的隐身可能识别不到。游戏版本或钩子检查未通过、头像读取失败时，地图保持原样。详见[地图实现与历史审查](docs/invisible_self_map.md)。
@@ -156,9 +162,17 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v5/update/dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v5/update/light.svg">
-    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.0.2">
+    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.1.0">
   </picture>
 </div>
+
+### [v5.1.0 / All 4 views / 全部 4 组实机截图](docs/screenshots/v5_1/README.md)
+
+| Faded effects | 淡化特效 |
+| :---: | :---: |
+| <a href="docs/screenshots/v5_1/screenshot_partial_en_02.png"><img src="docs/screenshots/v5_1/screenshot_partial_en_02.png" width="420" alt="Faded effects"></a> | <a href="docs/screenshots/v5_1/screenshot_partial_zh_02.png"><img src="docs/screenshots/v5_1/screenshot_partial_zh_02.png" width="420" alt="淡化特效"></a> |
+
+### More examples / 更多示例
 
 Follow the 25% minion example, pick an outline for stealth, or give Ares and the Tesla aura their own rules.
 

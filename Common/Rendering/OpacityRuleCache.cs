@@ -21,6 +21,7 @@ internal static class OpacityRuleCache
     private static readonly HashSet<int> ExcludedMountTypes = new();
     private static readonly HashSet<(EquipType, int)> ExcludedSlots = new();
 
+    internal static bool MayHaveHiddenProjectiles { get; private set; }
     internal static int IgnoredProjectileDefinitions { get; private set; }
     internal static int IgnoredEquipmentDefinitions { get; private set; }
     // Observational only: never trigger a rule rebuild for statistics.
@@ -30,6 +31,7 @@ internal static class OpacityRuleCache
     internal static void Invalidate()
     {
         projectileConfig = equipmentConfig = null;
+        MayHaveHiddenProjectiles = false;
         projectileRules = System.Array.Empty<Rule>();
         ExcludedWeaponItems.Clear();
         ExcludedMountTypes.Clear();
@@ -69,6 +71,13 @@ internal static class OpacityRuleCache
         Fill(Rule.Excluded, config.ExcludedTypes);
         Fill(Rule.Weapon, config.WeaponProjectileTypes);
         Fill(Rule.Hook, config.GrapplingHookTypes);
+        // Positive bases can round down to zero only below a 50% scale.
+        // Extended bindings may point to equipment or use independent overrides.
+        MayHaveHiddenProjectiles = (config.ScaleGlobalOpacity && config.GlobalOpacityScale < 50) ||
+            config.ExtendedDrawRules?.Count > 0 || config.Minions == 0 || config.Pets == 0 ||
+            config.LightPets == 0 || config.OwnProjectiles == 0 || config.OtherProjectiles == 0 ||
+            config.AccessoryOrbitals == 0 || config.AuraEffects == 0 || config.CustomProjectiles == 0 ||
+            config.GrapplingHooks == 0 || config.WeaponAppearance == 0 || config.ArmorSetEffects == 0;
         projectileConfig = config;
     }
 

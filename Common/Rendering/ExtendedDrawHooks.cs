@@ -68,6 +68,7 @@ public sealed class ExtendedDrawHooks : ModSystem
         }, EditTesla);
         InstallEndogenesis("EndoCooperBody");
         InstallEndogenesis("EndoCooperLimbs");
+        InstallEndoBeam();
         InstallCompatibility();
         InstallProfanedGuardians();
     }
@@ -335,6 +336,64 @@ public sealed class ExtendedDrawHooks : ModSystem
     }
 
     // Each exact projectile owns its own glow draw and exclusion decision.
+    private void InstallEndoBeam()
+    {
+        Install(ExtendedDrawTarget.EndogenesisAttacks, () =>
+        {
+            if (!ModContent.TryFind<ModProjectile>("CalamityMod", "EndoBeam", out var beam) ||
+                beam.GetType().FullName != "CalamityMod.Projectiles.Summon.EndoBeam") return null;
+            return beam.GetType().GetMethod(nameof(ModProjectile.PreDraw), Methods & ~BindingFlags.Static,
+                null, new[] { typeof(Color).MakeByRefType() }, null);
+        }, EditEndoBeam);
+    }
+
+    // The beam bypasses Projectile.GetAlpha. Its cap, repeating segment
+    // and tip all read the same Color local. Tint once, outside the loop.
+    private void EditEndoBeam(ILContext il)
+    {
+        var code = il.Body.Instructions;
+        int color = -1, slot = -1, loads = 0, draws = 0;
+        for (int i = 0; i < code.Count; i++)
+        {
+            var op = code[i];
+            if (Call(op, ColorType, "op_Multiply", ColorType, ColorType, "System.Single"))
+            {
+                if (color >= 0 || i + 1 >= code.Count || !code[i + 1].MatchStloc(out slot))
+                { color = -1; break; }
+                color = i;
+            }
+            if (op.MatchLdloc(out int index) && index == slot) loads++;
+            if (op.Operand is MethodReference method)
+            {
+                if (method.Name == "GetAlpha") { color = -1; break; }
+                if (method.DeclaringType.FullName == "Terraria.Main" && method.Name == "EntitySpriteDraw")
+                {
+                    draws++;
+                    if (loads != draws) { color = -1; break; }
+                }
+            }
+        }
+        if (color < 0 || loads != 3 || draws != 3 || il.Body.ExceptionHandlers.Count != 0)
+        {
+            Unavailable(ExtendedDrawTarget.EndogenesisAttacks, "unexpected EndoBeam color/draw sequence");
+            return;
+        }
+        var cursor = new ILCursor(il) { Index = color + 1 };
+        cursor.Emit(OpCodes.Ldarg_0);
+        cursor.EmitDelegate<Func<Color, ModProjectile, Color>>(EndoBeamColor);
+        Mod.Logger.Info("[OTC][ENDO] status=Matched target=EndoBeam.PreDraw passes=3");
+    }
+
+    internal static Color EndoBeamColor(Color original, ModProjectile beam)
+    {
+        var shot = beam.Projectile;
+        if (shot == null || !shot.active || !ZeroOpacityDrawing.IsEndogenesisAttack(shot.type) ||
+            !shot.TryGetGlobalProjectile<OpacityProjectile>(out var global) || !global.IsPlayerEffect(shot))
+            return original;
+        int opacity = global.ResolveForDraw(shot, ModContent.GetInstance<OpacityConfig>());
+        return opacity == 100 ? original : original * (opacity / 100f);
+    }
+
     private void InstallEndogenesis(string site)
     {
         try
@@ -605,10 +664,54 @@ public sealed class ExtendedDrawHooks : ModSystem
                     "System.Single", "System.Single", "System.Single"))
                 matches.Add(i + 8);
         if (matches.Count != 1) { Unmatched(ExtendedDrawTarget.Inferno, matches.Count); return; }
-        // Only scale vanilla's interpolated alpha; do not wrap the method.
-        var cursor = new ILCursor(il) { Index = matches[0] + 1 };
-        cursor.EmitDelegate<Func<float, float>>(ScaleInferno);
-        Mod.Logger.Info("[OTC][EXT] Inferno exact alpha site matched. status=Matched id=" + ExtendedDrawRegistry.Describe(ExtendedDrawTarget.Inferno).Id);
+        // The native loop updates flameRingScale and flameRingRot even when
+        // the ring is hidden. Only skip its three sprite submissions.
+        // Offsets are relative to the validated Lerp call. Reject any edit
+        // to the loop body layout and fall back to the original color hook.
+        int alpha = matches[0], first = alpha - 27, last = alpha + 48;
+        bool knownLoop = first > 0 && last + 1 < body.Count &&
+            body[first - 1].MatchStfld<Player>(nameof(Player.flameRingRot)) &&
+            body[first].MatchLdcI4(0) && body[first + 1].MatchStloc(out int index) &&
+            BranchTargets(body[first + 2], body[last - 2]) && body[last - 2].MatchLdloc(index) &&
+            body[last - 1].MatchLdcI4(3) && BranchTargets(body[last], body[first + 3]) &&
+            body[last + 1].MatchLdloc(0) && body[alpha + 2].MatchLdsfld<Main>(nameof(Main.spriteBatch)) &&
+            body[alpha + 3].Operand is FieldReference texture && texture.Name == "FlameRing" &&
+            body[alpha + 41].Operand is MethodReference draw && draw.Name == "Draw" &&
+            draw.DeclaringType.FullName == "Microsoft.Xna.Framework.Graphics.SpriteBatch";
+        if (knownLoop)
+        {
+            for (int i = first; i <= last; i++)
+            {
+                var instruction = body[i];
+                if (instruction.OpCode == OpCodes.Stfld || instruction.OpCode == OpCodes.Stsfld ||
+                    (instruction.Operand is MethodReference call &&
+                     call.Name is not ("Abs" or "Lerp" or "get_Value" or "get_Center" or "op_Subtraction" or ".ctor" or "Draw")))
+                {
+                    knownLoop = false;
+                    break;
+                }
+            }
+        }
+        var interpolation = body[alpha];
+        if (knownLoop)
+        {
+            var gate = new ILCursor(il);
+            gate.Goto(body[first], MoveType.AfterLabel);
+            var after = il.DefineLabel(body[last + 1]);
+            gate.Emit(OpCodes.Ldloc_0);
+            gate.EmitDelegate<Func<int, bool>>(SkipInferno);
+            gate.Emit(OpCodes.Brtrue, after);
+        }
+        var cursor = new ILCursor(il);
+        cursor.Goto(interpolation, MoveType.After);
+        if (knownLoop)
+        {
+            cursor.Emit(OpCodes.Ldloc_0);
+            cursor.EmitDelegate<Func<float, int, float>>(ScalePlayerInferno);
+        }
+        else cursor.EmitDelegate<Func<float, float>>(ScaleInferno);
+        Mod.Logger.Info("[OTC][EXT] Inferno exact alpha site matched. status=Matched id=" +
+            ExtendedDrawRegistry.Describe(ExtendedDrawTarget.Inferno).Id + " zeroLoop=" + knownLoop);
     }
 
     private void Unavailable(ExtendedDrawTarget target, string detail) =>
@@ -623,6 +726,8 @@ public sealed class ExtendedDrawHooks : ModSystem
         var p = projectile?.Projectile;
         if (p == null || !p.active || p.hostile || !p.friendly ||
             p.type <= 0 || p.type >= ProjectileLoader.ProjectileCount) return "Protected";
+        if (config.ProtectCombatCues && (!p.TryGetGlobalProjectile<OpacityProjectile>(out var global) ||
+            !global.IsPlayerEffect(p))) return "Protected";
         OpacityRuleCache.PrepareProjectiles(config);
         return OpacityRuleCache.IsExcludedProjectile(p.type) ? "Excluded" : null;
     }
@@ -645,6 +750,22 @@ public sealed class ExtendedDrawHooks : ModSystem
         int opacity = decision.Opacity;
         return opacity == 100 ? original : opacity == 0 ? Color.Transparent : original * (opacity / 100f);
     }
+
+    private bool SkipInferno(int player)
+    {
+        if (Main.gameMenu || ZeroOpacityDrawing.PvpThreat(player)) return false;
+        var config = ModContent.GetInstance<OpacityConfig>();
+        if (!config.Enabled || !config.SkipZeroOpacityDraws) return false;
+        var decision = ExtendedDrawRegistry.Resolve(ExtendedDrawTarget.Inferno, config);
+        if (decision.Opacity != 0) return false;
+        Observe(config, ExtendedDrawTarget.Inferno, decision);
+        if (config.DebugMode) ZeroOpacityDrawing.ObserveRing();
+        return true;
+    }
+
+    private float ScalePlayerInferno(float original, int player) =>
+        ZeroOpacityDrawing.PvpThreat(player) && ModContent.GetInstance<OpacityConfig>().ProtectCombatCues
+            ? original : ScaleInferno(original);
 
     private float ScaleInferno(float original)
     {

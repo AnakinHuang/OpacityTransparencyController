@@ -29,6 +29,13 @@ public sealed class ProjectileEffectOpacity : Mod
         if (Main.dedServ || args == null || args.Length == 0)
             return null;
 
+        if (args is ["GetRenderOpacityV1"]) return RenderOpacity.Readers();
+        if (args is ["RegisterApparitionWhipV1", Mod { Name: "ProjectZenith" }, Func<Projectile, bool> issued])
+        {
+            RenderOpacity.ApparitionWhip = issued;
+            return true;
+        }
+
         if (args is { Length: 1 } && args[0] is "GetInvisibleOutlinePartsV1")
             return (Func<(bool, bool)>)InvisibleAppearanceSystem.GetOutlineParts;
         if (args is { Length: 1 } && args[0] is "GetInvisibleSelfControlV1")
@@ -65,6 +72,8 @@ public sealed class ProjectileEffectOpacity : Mod
             };
             if (!value.HasValue)
                 return null;
+            if (category == nameof(config.HostileProjectiles) && config.ProtectCombatCues)
+                return 100;
             return config.Enabled ? config.EffectiveOpacity(value.Value) : 100;
         }
 

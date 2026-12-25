@@ -1,0 +1,101 @@
+{
+  "version": "5.1.0",
+  "screens": [
+    {
+      "path": "screenshot_full_en_01.png",
+      "sha256": "5ab3a14cab1f3f4d33b756517d734ac01457bd808992e78d023d93d59b65f9c1",
+      "source_sha256": "5844e930804a4bcddb48cfeae5c153a5ca3a4a361bdb83ddac9b810da268144c",
+      "caption": "Full effects",
+      "crop_whxy": [
+        1280,
+        640,
+        448,
+        176
+      ]
+    },
+    {
+      "path": "screenshot_full_zh_01.png",
+      "sha256": "2ed1f1916c5e57adb9fd23d37a50a7f5a3f2d21e0167ad0e847d36e5e7209dd8",
+      "source_sha256": "ed9e7b7295f4dbcb37e66a15e8c766b8411cda44082c3d608eb146391cd8528d",
+      "caption": "完整特效",
+      "crop_whxy": [
+        1280,
+        640,
+        448,
+        176
+      ]
+    },
+    {
+      "path": "screenshot_partial_en_02.png",
+      "sha256": "f18278822e4284552321a428d01c6a4dad09897c263b3674d56797ef66c45940",
+      "source_sha256": "cdd5079358ae739c4ed24076150b8b41760c1e92b17a0c30e933e034a169fb15",
+      "caption": "Faded effects",
+      "crop_whxy": [
+        1280,
+        640,
+        448,
+        176
+      ]
+    },
+    {
+      "path": "screenshot_partial_zh_02.png",
+      "sha256": "40db02f38558dc2eb122796c144296daaab1dabefb747a24188ed31958954a3f",
+      "source_sha256": "616e44a3bc8f8d4ceafe24d7544fc8afc4bb15fd2ce529e3d016b013ab72e586",
+      "caption": "淡化特效",
+      "crop_whxy": [
+        1280,
+        640,
+        448,
+        176
+      ]
+    },
+    {
+      "path": "screenshot_off_en_03.png",
+      "sha256": "12f6c42e03616223d26c2c267975937905a5861888dc95e41cc4c77f810871fe",
+      "source_sha256": "6bf9c7124467133350e67b22074a847a2c2e346d3b1809b3c56594aef6c34e7b",
+      "caption": "Hidden effects",
+      "crop_whxy": [
+        1280,
+        640,
+        448,
+        176
+      ]
+    },
+    {
+      "path": "screenshot_off_zh_03.png",
+      "sha256": "ef9e9169964f70299438b60e292025cb0309d1068e578cffb5b6d0b6a499549d",
+      "source_sha256": "1a7a2eab08915b1d289c160b0cf971d7f3bb501536a5621ea7edc77755224fff",
+      "caption": "隐藏特效",
+      "crop_whxy": [
+        1280,
+        640,
+        448,
+        176
+      ]
+    },
+    {
+      "path": "screenshot_settings_en_04.png",
+      "sha256": "8dd8b7b5a94263f4fcd7ecd12e7cf408584360e5f07b58fb5f02be1b068acccd",
+      "source_sha256": "7efe835780cab37db018afab29a77b2ff0b1c81e2c7456dab2e78c04808409ba",
+      "caption": "Set opacity by category",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_settings_zh_04.png",
+      "sha256": "87a39efb30ef3adf07aa1c1ac019cc878dbcd111dcfb9e42bb1ccb6ceb3f339a",
+      "source_sha256": "e00c9e8d19f43797b6b3f197381aa0bb757f74653d083852e3bd7484ca223a8f",
+      "caption": "分项调节不透明度",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    }
+  ]
+}

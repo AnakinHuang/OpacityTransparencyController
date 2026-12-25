@@ -39,8 +39,30 @@ For matched special drawing targets, `GetProjectileOpacityV1` reports the select
 
 已匹配的特殊绘制目标返回实际跟随的倍率分类；独立倍率保留该目标的默认分类。保留原样及排除返回 `Excluded`，未启用或未分类返回 `Unclassified`。分类不代表弹幕的真实类型，例如召唤物跟随钩爪倍率并不会成为钩爪。返回倍率和 V1 接口格式不变。
 
+## Combat cues / 战斗提示
+
+With `ProtectCombatCues` enabled, `HostileProjectiles` reports 100 regardless of its stored value. Other protected or ambiguous projectiles use `Excluded` at 100. This preserves native fades in all modes. A request of 0 is an opacity decision, never a guarantee that a particular particle producer is supported. The V1 return shapes and the 46 HUD row IDs are unchanged.
+
+开启「保护战斗提示」后，`HostileProjectiles` 返回 100，保留滑条设置。其他受保护或归属不明确的弹幕返回 `Excluded` 和 100，在各绘制模式下保留原始渐变。请求倍率 0 只表示不透明度，具体粒子能否跳过取决于生成点适配。V1 返回结构和 46 项统计的标识保持不变。
+
 ## v5.0.0 / 自定义弹幕
 
 `CustomProjectiles` applies to types in `CustomProjectileTypes`, including pets and minions. Exclusions, hostile projectiles and active special drawing rules take precedence. The other categories keep their existing priority.
 
 自定义弹幕列表支持宠物和召唤物。排除名单、敌方弹幕和生效的特殊绘制规则优先，其余分类的相对顺序不变。
+
+## Cached render callbacks in OTC 5.1 / 缓存绘制接口
+
+During client content setup, call `GetRenderOpacityV1` once. Older versions may return null. Release all references on unload. The returned value is a tuple of delegates, in order.
+
+| Type | Purpose |
+| --- | --- |
+| `Func<int>` | Effective armor set percentage |
+| `Func<EquipType, int, int>` | Equipment type and registered slot to effective percentage, with exclusions |
+| `Func<Projectile, int>` | Current shot to effective percentage, including protection, overrides and exclusions |
+| `Action<Player, List<DrawData>, int, EquipType?>` | Identify an existing replacement entry in TransformDrawData by index and final texture. Pass Head, Body or Legs, or null for a held weapon. OTC owns the tint for that entry. |
+| `Func<string, bool>` | Check for a configured player layer override by full layer name. Let OTC own the tint when one applies. |
+
+Project Zenith registers its whip predicate through `RegisterApparitionWhipV1`. Only whips issued by the Apparition use the minion setting. An ordinary whip can share the same vanilla ID.
+
+只在客户端内容加载时获取一次回调，卸载时清空引用。前三项读取实时百分比，已计入全局倍率。第四项只标记换过图集的绘制项，由 OTC 统一处理。第五项用于识别手动图层规则。自绘效果只应用一次倍率，原生绘制和已标记的装备交给 OTC 处理。接口不会改写设置，也无需向服务端发包。

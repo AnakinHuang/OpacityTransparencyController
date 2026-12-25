@@ -1,0 +1,747 @@
+// Test-only copy in a disposable side=Both source tree. Never ship this file.
+// Use a fresh -server -nosteam profile, optionally with Calamity and PZ.
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework;
+using MonoMod.RuntimeDetour;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
+using ProjectileEffectOpacity.Common.Rendering;
+using ProjectileEffectOpacity.Common.Diagnostics;
+
+namespace ProjectileEffectOpacity;
+
+public sealed class ZeroProbe : ModSystem
+{
+    private int passed, draws;
+    private void Check(bool ok, string label)
+    {
+        if (!ok) throw new Exception("check failed: " + label);
+        passed++;
+    }
+    private delegate void Original(Main game, Projectile projectile);
+    private delegate void Detour(Original original, Main game, Projectile projectile);
+    private void Sink(Original original, Main game, Projectile p) => draws++;
+
+    private bool Drawn(Projectile p)
+    {
+        draws = 0;
+        Action<Projectile> dispatch = Main.instance.DrawProjDirect;
+        dispatch(p);
+        return draws == 1;
+    }
+
+    private static Projectile Spawn(int type, int owner = 0, Entity parent = null)
+    {
+        var p = new Projectile();
+        p.SetDefaults(type);
+        p.active = true;
+        p.owner = owner;
+        p.whoAmI = 202;
+        p.damage = 45;
+        if (parent != null)
+            p.GetGlobalProjectile<OpacityProjectile>().OnSpawn(p, new EntitySource_Parent(parent));
+        return p;
+    }
+
+    public override void PostAddRecipes()
+    {
+        if (!Main.dedServ) return;
+        var previous = (Main.netMode, Main.myPlayer, Main.gameMenu, Main.dedServ, Main.player[0], Main.player[1]);
+        var view = Main.GameViewMatrix;
+        var savedProjectile = Main.projectile[202];
+        var drawing = ModContent.GetInstance<ZeroOpacityDrawing>();
+        var effects = ModContent.GetInstance<HiddenParticleSpawns>();
+        try
+        {
+            Main.player[0] = new Player { active = true, whoAmI = 0 };
+            Main.player[1] = new Player { active = true, whoAmI = 1 };
+            Main.netMode = NetmodeID.SinglePlayer;
+            Main.myPlayer = 0;
+            Main.gameMenu = Main.dedServ = false;
+            Main.GameViewMatrix = new Terraria.Graphics.SpriteViewMatrix(null);
+            Main.GameViewMatrix.SetViewportOverride(new Microsoft.Xna.Framework.Graphics.Viewport(0, 0, 800, 600));
+            using var sink = new Hook(typeof(Main).GetMethod(nameof(Main.DrawProjDirect)), (Detour)Sink);
+            drawing.PostSetupContent();
+            effects.PostSetupContent();
+            Test(ModContent.GetInstance<OpacityConfig>());
+            effects.Unload();
+            drawing.Unload();
+            Check(Drawn(Spawn(ProjectileID.WoodenArrowFriendly, 0, Main.player[0])), "unhooked");
+            Console.WriteLine("[PROBE] DONE " + passed);
+        }
+        catch (Exception ex) { Console.WriteLine("[PROBE] FAIL after " + passed + " " + ex); }
+        finally
+        {
+            effects.Unload();
+            drawing.Unload();
+            Main.GameViewMatrix = view;
+            Main.projectile[202] = savedProjectile;
+            (Main.netMode, Main.myPlayer, Main.gameMenu, Main.dedServ, Main.player[0], Main.player[1]) = previous;
+        }
+    }
+
+    private delegate void Render(ref PlayerDrawSet info);
+    private delegate void RenderHook(Render orig, ref PlayerDrawSet info);
+    private int submitted, heldIndex;
+    private bool throwInRender;
+    private void RenderSink(Render orig, ref PlayerDrawSet info)
+    {
+        submitted = info.DrawDataCache.Count;
+        heldIndex = info.projectileDrawPosition;
+        if (throwInRender) throw new OperationCanceledException();
+    }
+
+    private void Equipment(OpacityConfig c)
+    {
+        using var sink = new Hook(typeof(PlayerDrawLayers).GetMethod(nameof(PlayerDrawLayers.DrawPlayer_RenderAllLayers)),
+            (RenderHook)RenderSink);
+        var hooks = ModContent.GetInstance<AppearanceDrawHooks>();
+        // Only compare object identity. No graphics device or texture contents.
+        var texture = (Texture2D)RuntimeHelpers.GetUninitializedObject(typeof(Texture2D));
+        GC.SuppressFinalize(texture);
+        var player = Main.player[0].GetModPlayer<EquipmentAppearancePlayer>();
+        try
+        {
+            hooks.Load();
+            Check(AppearanceDrawHooks.EquipmentSkipAvailable, "equipment hook installed");
+            var hostile = Spawn(ProjectileID.WoodenArrowFriendly, 0, Main.player[0]);
+            hostile.hostile = true;
+            hostile.alpha = 150;
+            var light = new Color(60, 90, 95, 134);
+            Func<Color, Color> alpha = hostile.GetAlpha;
+            c.Enabled = false;
+            Color native = alpha(light);
+            c.Enabled = true;
+            c.DrawingMode = OpacityDrawMode.Absolute;
+            c.ScaleGlobalOpacity = true;
+            c.GlobalOpacityScale = 0;
+            c.OnChanged();
+            Check(alpha(light) == native && native.A < 255, "absolute preserves hostile native fade");
+            hostile.hostile = false;
+            Check(alpha(light) == Color.Transparent, "absolute zero player color control");
+            c.DrawingMode = OpacityDrawMode.Normal;
+            c.ScaleGlobalOpacity = false;
+            c.WingAppearance = 0;
+            c.OnChanged();
+            var list = new List<DrawData>();
+            var info = new PlayerDrawSet { drawPlayer = Main.player[0], DrawDataCache = list, projectileDrawPosition = 2 };
+            Render render = PlayerDrawLayers.DrawPlayer_RenderAllLayers;
+            for (int pass = 0; pass < 6; pass++)
+            {
+                list.Clear();
+                player.ModifyDrawInfo(ref info);
+                list.Add(new DrawData { texture = texture, color = Color.Transparent });
+                list.Add(new DrawData { texture = texture, color = Color.White });
+                player.RecordAttached(list, 1, AppearanceKind.Wings);
+                list.Add(new DrawData { texture = texture, color = new Color(255, 20, 30, 0) });
+                c.SkipZeroOpacityDraws = pass != 1;
+                c.WingAppearance = pass == 2 ? 1 : 0;
+                c.OnChanged();
+                player.Apply(ref info, c, pass == 5);
+                if (pass == 3) list[1] = new DrawData { texture = texture, color = Color.White };
+                throwInRender = pass == 4;
+                try { render(ref info); }
+                catch (OperationCanceledException) when (throwInRender) { }
+                bool skip = pass is 0 or 4 or 5;
+                Check(submitted == (skip ? 2 : 3) && heldIndex == (skip ? 1 : 2), "equipment skip " + pass);
+                Check(info.DrawDataCache == list && list.Count == 3 && info.projectileDrawPosition == 2, "restore draw " + pass);
+            }
+        }
+        finally { hooks.Unload(); }
+    }
+
+    private void CheckFactoryMethods(OpacityConfig c)
+    {
+        foreach (var entry in new[] {
+            (ProjectileID.FirstFractal, "AI_168_FirstFractal"),
+            (ProjectileID.DD2FlameBurstTowerT3Shot, "AI_131_FlameBurstShot") })
+        {
+            var p = Spawn(entry.Item1, 0, Main.player[0]);
+            var method = typeof(Projectile).GetMethod(entry.Item2,
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Action step = method.CreateDelegate<Action>(p);
+            p.position = Main.screenPosition + new Vector2(40, 40);
+            p.velocity = Vector2.UnitX;
+            int Used() => Main.dust.Take(Main.maxDust).Count(d => d.active);
+            int before = Used();
+            void Batch()
+            {
+                for (int i = 0; i < 300; i++)
+                {
+                    p.localAI[0] = 8;
+                    step();
+                }
+            }
+            ZeroOpacityDrawing.ResetSamples();
+            Batch();
+            Check(p.active && p.damage == 45 && Used() == before &&
+                !ZeroOpacityDrawing.SampleSummary().Contains("dustSpawnsSkipped=0 "), entry.Item2 + " hidden");
+            Console.WriteLine("[PROBE] " + entry.Item2 + " " + ZeroOpacityDrawing.SampleSummary());
+            p.GetGlobalProjectile<OpacityProjectile>().OnSpawn(p, new EntitySource_Parent(new NPC { boss = true }));
+            Batch();
+            Check(Used() > before && p.active && p.damage == 45, entry.Item2 + " NPC same emitter");
+        }
+    }
+
+    private delegate void AssetLoad(Main game);
+    private delegate void LoadHook(AssetLoad orig, Main game);
+    private void Inferno(OpacityConfig c)
+    {
+        var system = ModContent.GetInstance<ExtendedDrawHooks>();
+        using var assets = new Hook(typeof(Main).GetMethod(nameof(Main.LoadFlameRing)), (LoadHook)((_, _) => { }));
+        var oldPause = Main.gamePaused;
+        var player = Main.LocalPlayer;
+        try
+        {
+            system.PostSetupContent();
+            // Calamity and Souls append graphics-device passes to this hook.
+            // Only the vanilla profile can execute the loop without a device.
+            if (ModLoader.HasMod("CalamityMod") || ModLoader.HasMod("FargowiltasSouls")) return;
+            c.AutoExtendedDrawing = true;
+            c.AuraEffects = 0;
+            c.SkipZeroOpacityDraws = true;
+            c.OnChanged();
+            Main.gamePaused = true;
+            player.inferno = true;
+            player.flameRingScale = 3f;
+            player.dead = player.outOfRange = false;
+            Action draw = Main.instance.DrawInfernoRings;
+            draw();
+            Check(ZeroOpacityDrawing.SampleSummary().Contains("infernoRings=1 "), "inferno loop skipped");
+            Check(player.flameRingScale < 3f && player.inferno, "inferno native state retained");
+        }
+        finally
+        {
+            player.inferno = false;
+            Main.gamePaused = oldPause;
+            system.Unload();
+        }
+    }
+
+    private void CheckBee(OpacityConfig c)
+    {
+        var original = (c.Minions, c.OwnProjectiles, c.AuraEffects, c.ScaleGlobalOpacity,
+            c.AutoExtendedDrawing, c.GlobalOpacityScale, c.SuppressHiddenParticles, c.SkipZeroOpacityDraws);
+        var player = Main.player[0];
+        var src = ModLoader.GetMod("CalamityMod");
+        ModPlayer actor=null;
+        foreach(var mp in player.ModPlayers) if(mp.Mod==src && mp.Name=="CalamityPlayer")actor=mp;
+        var bee = actor.GetType().GetField("theBee");
+        object was = bee.GetValue(actor);
+        var life = (player.statLife, player.statLifeMax2);
+        var arrow = Spawn(ProjectileID.WoodenArrowFriendly, 0, player);
+        arrow.position=Main.screenPosition+new Vector2(42,42);
+        var ai=arrow.GetGlobalProjectile(src.Find<GlobalProjectile>("CalamityGlobalProjectile"));
+        var saved = c.CustomProjectileTypes.ToArray();
+        int Count() => Main.dust.Take(Main.maxDust).Count(x=>x.active && x.type==91);
+        void Batch(){ for (int i=0;i<200;i++) ai.AI(arrow); }
+        try
+        {
+            c.CustomProjectileTypes.Clear();
+            player.statLife=player.statLifeMax2=500;
+            bee.SetValue(actor,true);
+            c.AutoExtendedDrawing=c.SkipZeroOpacityDraws=c.SuppressHiddenParticles=true;
+            c.Minions=c.OwnProjectiles=100;
+            c.AuraEffects=0;
+            c.ScaleGlobalOpacity=false;
+            c.OnChanged();
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==0,"Bee aura zero");
+            int start=Count();
+            Batch();
+            Check(Count()==start,"Bee real zero");
+            c.AuraEffects=100;c.OwnProjectiles=0;c.OnChanged();
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==0,"Bee shot zero");
+            Batch();
+            Check(Count()==start,"Bee zero parent");
+            c.OwnProjectiles=80;c.AuraEffects=60;c.ScaleGlobalOpacity=true;c.GlobalOpacityScale=50;c.OnChanged();
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==30,"Bee only scale once");
+            Batch();
+            Check(Count()>start,"Bee actual positive trail");
+            c.ScaleGlobalOpacity=false;c.AutoExtendedDrawing=false;c.OnChanged();
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==100,"Bee auto off");
+            c.ExtendedDrawRules.Add(new ExtendedDrawRule {Target=ExtendedDrawTarget.TheBee,
+                Mode=ExtendedDrawMode.Custom,Opacity=11});
+            c.OnChanged();
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==11,"Bee manual");
+            c.ExcludedTypes.Add(new ProjectileDefinition(arrow.type));c.OnChanged();
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==100,"Bee exclusion");
+            c.ExcludedTypes.RemoveAt(c.ExcludedTypes.Count-1);c.OnChanged();
+            arrow.hostile=true;
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==100,"Bee hostile protection");
+            arrow.hostile=false;
+            c.ExtendedDrawRules.Add(new ExtendedDrawRule {Target=ExtendedDrawTarget.TheBee,Mode=ExtendedDrawMode.Preserve});
+            c.OnChanged();
+            Check(HiddenParticleSpawns.BeeOpacity(arrow,c)==100,"Bee preserved");
+            Check(arrow.active && arrow.damage==45 && player.statLife==500,"Bee gameplay intact");
+            Console.WriteLine("[PROBE] The Bee actual AI, aura, shot, 30%, manual, preserve, exclusion, hostile");
+        }
+        finally
+        {
+            c.ExtendedDrawRules.Clear();
+            c.CustomProjectileTypes.Clear();
+            foreach(var item in saved)c.CustomProjectileTypes.Add(item);
+            (c.Minions,c.OwnProjectiles,c.AuraEffects,c.ScaleGlobalOpacity,c.AutoExtendedDrawing,
+                c.GlobalOpacityScale,c.SuppressHiddenParticles,c.SkipZeroOpacityDraws)=original;
+            (player.statLife,player.statLifeMax2)=life;
+            bee.SetValue(actor,was);
+            c.OnChanged();
+        }
+    }
+
+    private void Test(OpacityConfig c)
+    {
+        Check(c.SkipZeroOpacityDraws && c.SuppressHiddenParticles && c.ProtectCombatCues, "defaults");
+        c.Enabled = true;
+        c.DebugMode = true;
+        c.OnChanged();
+        var p = Spawn(ProjectileID.WoodenArrowFriendly, 0, Main.player[0]);
+        var g = p.GetGlobalProjectile<OpacityProjectile>();
+        int Opacity(Projectile x) => x.GetGlobalProjectile<OpacityProjectile>().Resolve(x, c, out _);
+        foreach (var mode in new[] { OpacityDrawMode.Normal, OpacityDrawMode.FinalRelative, OpacityDrawMode.Absolute })
+        {
+            c.DrawingMode = mode;
+            foreach (int value in new[] { 100, 200, 1, 0 })
+            {
+                c.OwnProjectiles = value;
+                c.OnChanged();
+                Check(Drawn(p) == (value != 0), mode + " draw " + value);
+                Check(ZeroOpacityDrawing.SkipDust(p) == (value == 0), mode + " dust " + value);
+                Check(Opacity(p) == value, mode + " query " + value);
+            }
+        }
+        Check(p.active && p.damage == 45 && p.timeLeft > 0, "live projectile");
+        Main.projectile[202] = p;
+        p.position = Main.screenPosition + new Vector2(20, 20);
+        draws = 0;
+        Main.instance.DrawProj(202);
+        Check(draws == 0, "world path hidden");
+        c.OwnProjectiles = 1;
+        c.OnChanged();
+        Main.instance.DrawProj(202);
+        Check(draws == 1, "world path visible");
+        c.OwnProjectiles = 0;
+        c.OnChanged();
+        c.SkipZeroOpacityDraws = false;
+        Check(Drawn(p) && !ZeroOpacityDrawing.SkipDust(p), "compatibility switch");
+        c.SkipZeroOpacityDraws = true;
+        c.SuppressHiddenParticles = false;
+        Check(!Drawn(p) && !ZeroOpacityDrawing.SkipDust(p), "draw only");
+        c.SuppressHiddenParticles = true;
+        c.Enabled = false;
+        Check(Drawn(p) && !ZeroOpacityDrawing.SkipDust(p), "disabled");
+        c.Enabled = true;
+        Main.gameMenu = true;
+        Check(Drawn(p) && !ZeroOpacityDrawing.SkipDust(p), "menus");
+        Main.gameMenu = false;
+        c.OwnProjectiles = 1;
+        c.ScaleGlobalOpacity = true;
+        c.GlobalOpacityScale = 50;
+        c.OnChanged();
+        Check(Drawn(p), "round up");
+        c.GlobalOpacityScale = 49;
+        c.OnChanged();
+        Check(!Drawn(p), "round down");
+        c.ScaleGlobalOpacity = false;
+        c.OwnProjectiles = 100;
+        c.CustomProjectileTypes.Add(new ProjectileDefinition(p.type));
+        c.CustomProjectiles = 0;
+        c.OnChanged();
+        Check(!Drawn(p), "custom zero");
+        c.ExcludedTypes.Add(new ProjectileDefinition(p.type));
+        c.OnChanged();
+        Check(Drawn(p) && !ZeroOpacityDrawing.SkipDust(p), "excluded");
+        c.ExcludedTypes.Clear();
+        c.ScaleGlobalOpacity = true;
+        c.GlobalOpacityScale = 0;
+        c.HostileProjectiles = 0;
+        c.OnChanged();
+        void Safe(Projectile x, string reason)
+        {
+            Check(Drawn(x) && !ZeroOpacityDrawing.SkipDust(x) && !ZeroOpacityDrawing.SkipParticle(x) &&
+                Opacity(x) == 100, reason);
+        }
+        p.hostile = true;
+        Safe(p, "mixed friendly/hostile");
+        c.ProtectCombatCues = false;
+        Check(Opacity(p) == 0 && Drawn(p) && !ZeroOpacityDrawing.SkipDust(p), "explicit legacy enemy tint");
+        c.ProtectCombatCues = true;
+        p.hostile = false;
+        p.trap = true;
+        Safe(p, "trap");
+        p.trap = false;
+        p.npcProj = true;
+        Safe(p, "npc flag");
+        p.npcProj = false;
+        var boss = new NPC { active = true, boss = true };
+        var warning = Spawn(p.type, 0, boss);
+        warning.damage = 0;
+        Safe(warning, "NPC telegraph using friendly ID");
+        Safe(Spawn(p.type, 0, warning), "child of telegraph");
+        Safe(Spawn(p.type, 0, new NPC { active = true }), "NPC minion");
+        var undecided = Spawn(p.type);
+        undecided.friendly = false;
+        undecided.damage = 0;
+        Safe(undecided, "unknown non-damaging effect");
+        Safe(Spawn(p.type, 255), "invalid owner");
+        var enemy = Spawn(ProjectileID.DeathLaser);
+        Safe(enemy, "hostile laser");
+        foreach (int id in new[] { ProjectileID.PhantasmalDeathray, ProjectileID.PhantasmalSphere,
+            ProjectileID.SaucerDeathray, ProjectileID.CultistBossLightningOrb, ProjectileID.HallowBossLastingRainbow,
+            ProjectileID.QueenSlimeMinionPinkBall, ProjectileID.Sharknado, ProjectileID.Bomb })
+        {
+            c.CustomProjectileTypes.Add(new ProjectileDefinition(id));
+            c.OnChanged();
+            Safe(Spawn(id), "hazard " + id);
+        }
+        int hostileTypes = 0;
+        foreach (var sample in ContentSamples.ProjectilesByType.Values)
+        {
+            if (sample.type <= 0 || !(sample.hostile || sample.npcProj || sample.trap)) continue;
+            var fake = new Projectile { active = true, type = sample.type, owner = 0, friendly = true, damage = 30 };
+            // Model a hostile template temporarily entering a friendly warning phase.
+            var instance = new OpacityProjectile();
+            instance.SetDefaults(fake);
+            Check(!instance.IsPlayerEffect(fake), "registered hazard " + sample.type);
+            hostileTypes++;
+        }
+        Console.WriteLine("[PROBE] hostile, trap and NPC templates checked " + hostileTypes);
+        foreach (string provider in new[] { "FargowiltasSouls", "FargowiltasCrossmod" })
+        {
+            if (!ModLoader.HasMod(provider)) continue;
+            int registered = 0, enemies = 0;
+            foreach (var sample in ContentSamples.ProjectilesByType.Values)
+            {
+                var info = sample.ModProjectile;
+                if (info?.Mod.Name != provider) continue;
+                if (sample.hostile || sample.npcProj || sample.trap) registered++;
+                var ns = info.GetType().Namespace?.Split('.') ?? Array.Empty<string>();
+                if (!ns.Any(x => x is "Bosses" or "Boss" or "Enemies" or "Enemy" or "Hostile" or "BossMinions")) continue;
+                if (FargoEffects.BossDrop(info))
+                {
+                    Check(!sample.hostile && !sample.npcProj && !sample.trap && !ZeroOpacityDrawing.IsDangerType(sample.type),
+                        "player reward " + info.FullName);
+                    continue;
+                }
+                Check(ZeroOpacityDrawing.IsDangerType(sample.type), "Fargo enemy cue " + info.FullName);
+                enemies++;
+            }
+            Check(enemies > 0 && registered > 0, "Fargo samples " + provider);
+            Console.WriteLine($"[PROBE] {provider} registered hazards={registered} enemy namespace={enemies}");
+            var cues = provider == "FargowiltasSouls"
+                ? new[] { "MutantFancyMovementTell", "MutantReticle", "TargetingReticle", "GlowRing", "GlowLine", "WOFReticle", "DestroyerScanTelegraph" }
+                : new[] { "ApolloLineTelegraph", "HadesLineTelegraph", "CrabulonJumpTelegraph", "SlamTelegraph" };
+            foreach (string name in cues)
+            {
+                var cue = Spawn(ModContent.Find<ModProjectile>(provider, name).Type, 0, Main.player[0]);
+                cue.hostile = false;
+                cue.friendly = true;
+                cue.damage = 0;
+                c.CustomProjectileTypes.Add(new ProjectileDefinition(cue.type));
+                c.OnChanged();
+                Safe(cue, name);
+                Safe(Spawn(p.type, 0, cue), name + " descendant");
+            }
+        }
+        if (ModLoader.TryGetMod("Fargowiltas", out var mutant))
+        {
+            int protectedTools = 0;
+            foreach (var tool in mutant.GetContent<ModProjectile>())
+            {
+                if (tool.Name == "CoolCrab") continue;
+                Check(ZeroOpacityDrawing.IsDangerType(tool.Type), "world tool " + tool.Name);
+                protectedTools++;
+            }
+            var pet = Spawn(mutant.Find<ModProjectile>("CoolCrab").Type, 0, Main.player[0]);
+            Check(!Drawn(pet) && pet.active, "Mutant pet");
+            Console.WriteLine("[PROBE] Mutant protected tools and cues=" + protectedTools);
+        }
+        if (ModLoader.TryGetMod("FargowiltasSouls", out var souls))
+        {
+            Projectile Own(string name) => Spawn(souls.Find<ModProjectile>(name).Type, 0, Main.player[0]);
+            void Group(Projectile effect, OpacityCategory group)
+            {
+                int opacity = effect.GetGlobalProjectile<OpacityProjectile>().Resolve(effect, c, out var got);
+                Check(got == group && opacity == 0 && !Drawn(effect) && ZeroOpacityDrawing.SkipParticle(effect),
+                    effect.ModProjectile.Name + " group=" + got + " opacity=" + opacity);
+                var copy = Spawn(effect.type, 0, new NPC { active = true });
+                Safe(copy, "NPC source " + effect.ModProjectile.Name);
+            }
+            foreach (string aura in new[]{"MoltenAuraProj","EbonwoodAuraProj","PungentAuraProj","ShadewoodAuraProj"})
+                Group(Own(aura), OpacityCategory.AuraEffects);
+            Group(Own("CosmosForceMoon"), OpacityCategory.AccessoryOrbitals);
+            Group(Own("ShadowEnchantOrb"), OpacityCategory.AccessoryOrbitals);
+            Group(Own("DestroyerBody"), OpacityCategory.Minions);
+            Group(Own("SpiritLongbowHoldout"), OpacityCategory.WeaponAppearance);
+            Group(Own("SoulMinion"), OpacityCategory.Minions);
+            Group(Own("StyxGazerArmor"), OpacityCategory.ArmorSetEffects);
+            Group(Own("MoonBowHeld"), OpacityCategory.WeaponAppearance);
+            Safe(Own("GrazeRing"), "graze");
+            Safe(Own("GladiatorStandard"), "standard");
+            var cloud = Own("BurstingBulbCloud");
+            ZeroOpacityDrawing.ResetSamples();
+            cloud.ModProjectile.AI();
+            Check(cloud.active && ZeroOpacityDrawing.SampleSummary().Contains("particleSpawnsSkipped=1"), "Fargo smoke");
+            Console.WriteLine("[PROBE] Fargo smoke " + ZeroOpacityDrawing.SampleSummary());
+            Check(PlayerLayerControl.ResolveId("FargowiltasSouls/PrecisionHurtboxDrawLayer",c)==null &&
+                PlayerLayerControl.ResolveId("FargowiltasSouls/MashDrawLayer",c)==null &&
+                PlayerLayerControl.ResolveId("FargowiltasSouls/GuttedHeartDrawLayer",c)==null,"player cues");
+            Check(PlayerLayerControl.ResolveId("FargowiltasSouls/EridanusShoulderFront",c)?.Opacity==0 &&
+                PlayerLayerControl.ResolveId("FargowiltasSouls/SwordDrawLayer",c)?.Opacity==0,"armor and weapon");
+            c.AutoExtendedDrawing=false;
+            c.OnChanged();
+            Check(PlayerLayerControl.ResolveId("FargowiltasSouls/EridanusShoulderBack",c)==null,"auto layer opt-out");
+            Check(Drawn(Own("MoltenAuraProj")), "neutral opt-out");
+            c.AutoExtendedDrawing=true;
+            c.OnChanged();
+            if (ModLoader.TryGetMod("FargowiltasCrossmod", out var dlc))
+            {
+                Projectile Dlc(string name) => Spawn(dlc.Find<ModProjectile>(name).Type, 0, Main.player[0]);
+                Group(Dlc("FathomAngler"), OpacityCategory.AccessoryOrbitals);
+                Group(Dlc("SulphurBubble"), OpacityCategory.AuraEffects);
+                var vent = Dlc("HydrothermicVentShot");
+                Group(vent, OpacityCategory.OwnProjectiles);
+                // A null batch is safe only when the independent pass returns before GPU setup.
+                vent.ModProjectile.GetType().GetMethod("RenderPixelatedPrimitives").Invoke(vent.ModProjectile,new object[]{null});
+                var effect = dlc.Code.GetType("FargowiltasCrossmod.Content.Calamity.Items.Accessories.Enchantments.ReaverEffect");
+                var instance = Activator.CreateInstance(effect);
+                var invoke = effect.GetMethod("PostUpdateEquips");
+                ZeroOpacityDrawing.ResetSamples();
+                for (int i=0;i<180;i++) invoke.Invoke(instance,new object[]{Main.player[0]});
+                Check(!ZeroOpacityDrawing.SampleSummary().Contains("particleSpawnsSkipped=0"),"Luminance spark");
+                Console.WriteLine("[PROBE] Reaver " + ZeroOpacityDrawing.SampleSummary());
+                c.SuppressHiddenParticles=false;
+                Check(!ZeroOpacityDrawing.SkipAuraParticle(Main.player[0]),"Reaver off");
+                c.SuppressHiddenParticles=true;
+                c.ExcludedTypes.Add(new ProjectileDefinition(vent.type)); c.OnChanged();
+                Check(!ZeroOpacityDrawing.SkipDraw(vent),"excluded trail");
+                c.ExcludedTypes.Clear(); c.OnChanged();
+            }
+        }
+        Check((int)Mod.Call("GetCategoryOpacityV1", "HostileProjectiles") == 100, "protected category API");
+        var rows = (string[][])Mod.Call("GetStatisticsRowsV2");
+        Check(rows.Length == 46 && rows.Any(r => r[0] == "Projectiles.HostileProjectiles" && r[3] == "100%"), "effective HUD");
+        Safe(enemy, "hostile after override");
+        enemy.hostile = false;
+        enemy.friendly = true;
+        Safe(enemy, "hostile sample between phases");
+        Safe(Spawn(p.type, 0, enemy), "child of hostile template");
+        foreach (int tell in new[] { ProjectileID.CultistRitual, ProjectileID.SandnadoHostileMark,
+            ProjectileID.HallowBossDeathAurora, ProjectileID.CultistBossParticle })
+        {
+            var telegraph = Spawn(tell, 0, Main.player[0]);
+            telegraph.friendly = true;
+            telegraph.hostile = false;
+            telegraph.damage = 0;
+            Safe(telegraph, "neutral native boss cue " + tell);
+        }
+        var other = Spawn(p.type, 1);
+        Check(!Drawn(other), "synced friendly arrow");
+        Main.player[0].hostile = Main.player[1].hostile = true;
+        Safe(other, "PvP");
+        Main.player[0].team = Main.player[1].team = 1;
+        Check(!Drawn(other), "teammate");
+        g.OnSpawn(p, new EntitySource_Parent(boss));
+        Safe(p, "dangerous slot");
+        g.SetDefaults(p);
+        g.OnSpawn(p, new EntitySource_Parent(Main.player[0]));
+        Check(!Drawn(p), "reused slot");
+        var guardian = Spawn(ProjectileID.StardustGuardian, 0, Main.player[0]);
+        guardian.minion = guardian.friendly = true;
+        c.ExtendedDrawRules.Add(new ExtendedDrawRule { Target = ExtendedDrawTarget.StardustGuardian, Mode = ExtendedDrawMode.Preserve });
+        c.OnChanged();
+        Check(Drawn(guardian) && !ZeroOpacityDrawing.SkipDust(guardian), "preserved guardian");
+        c.ExtendedDrawRules.Clear();
+        c.OnChanged();
+        Check(!Drawn(guardian), "guardian zero");
+
+        CheckFactoryMethods(c);
+        Main.player[0].frostBurn = true;
+        p.DamageType = DamageClass.Ranged;
+        p.noEnchantments = false;
+        p.position = Main.screenPosition + new Vector2(40, 40);
+        int Used() => Main.dust.Take(Main.maxDust).Count(d => d.active);
+        ZeroOpacityDrawing.ResetSamples();
+        int start = Used();
+        for (int i = 0; i < 160; i++) p.EmitEnchantmentVisualsAt(p.position, 12, 12);
+        Console.WriteLine("[PROBE] " + ZeroOpacityDrawing.SampleSummary());
+        Check(Used() == start && !ZeroOpacityDrawing.SampleSummary().Contains("dustSpawnsSkipped=0 "), "dust before allocation");
+        c.SuppressHiddenParticles = false;
+        for (int i = 0; i < 160; i++) p.EmitEnchantmentVisualsAt(p.position, 12, 12);
+        Check(Used() > start, "positive dust control");
+        Console.WriteLine("[PROBE] vanilla spawns with suppression off " + (Used() - start));
+        c.SuppressHiddenParticles = true;
+        if (ModContent.TryFind<ModProjectile>("ProjectZenith", "ZenithDragon", out var dragon))
+        {
+            c.ScaleGlobalOpacity = false;
+            c.Minions = 0;
+            c.OnChanged();
+            var soul = Spawn(dragon.Type);
+            Check(Drawn(soul), "PZ owns dragon birth");
+            soul.friendly = true;
+            Check(Drawn(soul), "PZ owns dragon attack");
+            soul.friendly = false;
+            soul.ai[0] = -1;
+            Check(Drawn(soul), "PZ owns dragon retirement");
+            var renderer = ((Func<int>, Func<EquipType,int,int>, Func<Projectile,int>,
+                Action<Player,List<Terraria.DataStructures.DrawData>,int,EquipType?>, Func<string,bool>))RenderOpacity.Readers();
+            Check(renderer.Item3(soul) == 0, "opted-in PZ reads zero during retirement");
+            c.AutoExtendedDrawing = false;
+            c.ExtendedDrawRules.Add(new ExtendedDrawRule { Target = ExtendedDrawTarget.ZenithDragon,
+                Mode = ExtendedDrawMode.Custom, Opacity = 47 });
+            c.OnChanged();
+            Check(Drawn(soul) && renderer.Item3(soul) == 47, "dragon manual without auto");
+            c.ExtendedDrawRules.Add(new ExtendedDrawRule { Target = ExtendedDrawTarget.ZenithDragon,
+                Mode = ExtendedDrawMode.Preserve });
+            c.OnChanged();
+            Check(Drawn(soul) && renderer.Item3(soul) == 100, "dragon preserve");
+            c.AutoExtendedDrawing = true;
+            c.ExtendedDrawRules.Clear();
+            c.ExcludedTypes.Add(new ProjectileDefinition(soul.type));
+            c.OnChanged();
+            Check(Drawn(soul) && renderer.Item3(soul) == 100, "dragon exclusion");
+            c.ExcludedTypes.Clear();
+            c.Minions = 100;
+            c.OnChanged();
+            Check(Drawn(soul), "dragon restore");
+            soul.type = p.type;
+            Check(!ZeroOpacityDrawing.SkipDust(soul), "borrowed vanilla AI");
+        }
+        if (ModLoader.HasMod("CalamityMod"))
+        {
+            CheckBee(c);
+            var previousMinions = c.Minions;
+            var previousOwn = c.OwnProjectiles;
+            var previousGlobal = c.ScaleGlobalOpacity;
+            c.ScaleGlobalOpacity = false;
+            c.Minions = 0;
+            c.OwnProjectiles = 100;
+            c.OnChanged();
+            foreach (string site in new[] { "EndoBeam", "EndoFire", "EndoIceShard" })
+            {
+                var type = ModContent.Find<ModProjectile>("CalamityMod",site).Type;
+                var shot = Spawn(type, 0, Main.player[0]);
+                var global = shot.GetGlobalProjectile<OpacityProjectile>();
+                var white = Color.White;
+                Check(!Drawn(shot) && ZeroOpacityDrawing.SkipDust(shot), site+" suppress both");
+                if (site=="EndoFire")
+                {
+                    shot.position=Main.screenPosition+new Vector2(80,80);
+                    shot.ai[0]=24;
+                    int priorCount=Used();
+                    for(int i=0;i<12;i++)shot.ModProjectile.AI();
+                    Check(Used()==priorCount,"no flame dust allocated");
+                }
+                c.SkipZeroOpacityDraws = false;
+                c.OnChanged();
+                Check(!global.PreDraw(shot, ref white) && !ZeroOpacityDrawing.SkipDust(shot), site+" no skip");
+                c.SkipZeroOpacityDraws = true;
+                c.Minions = 40;
+                c.OnChanged();
+                Check(Drawn(shot) && global.Resolve(shot,c,out var group) == 40 &&
+                    group == OpacityCategory.Minions,site+" 40%");
+                if (site=="EndoFire")
+                {
+                    int priorCount=Used();
+                    shot.ai[0]=24;
+                    for(int i=0;i<12;i++)shot.ModProjectile.AI();
+                    Check(Used()>priorCount,"positive flame dust control");
+                    Console.WriteLine("[PROBE] EndoFire real AI dust zero and positive");
+                }
+                if (site == "EndoBeam")
+                    Check(ExtendedDrawHooks.EndoBeamColor(white,shot.ModProjectile) == white * .4f,"beam tint");
+                else
+                {
+                    var prior = Main.dust[3];
+                    Main.dust[3] = new Dust { active = true, scale = 1f, alpha = 0 };
+                    Check(HiddenParticleSpawns.EndoDust(3,shot.ModProjectile) == 3 &&
+                        Main.dust[3].alpha == 153 && Main.dust[3].scale < 1f,site+" dust tint");
+                    Main.dust[3] = prior;
+                }
+                c.Minions = 0;
+                c.ExtendedDrawRules.Add(new ExtendedDrawRule {Target=ExtendedDrawTarget.EndogenesisAttacks,
+                    Mode=ExtendedDrawMode.Custom,Opacity=65});
+                c.OnChanged();
+                Check(Drawn(shot) && global.Resolve(shot,c,out _) == 65,site+" custom");
+                c.ExtendedDrawRules.Clear();
+                c.ExcludedTypes.Add(new ProjectileDefinition(type));
+                c.OnChanged();
+                Check(Drawn(shot) && global.Resolve(shot,c,out _) == 100,site+" exclusion");
+                c.ExcludedTypes.Clear();
+                c.OnChanged();
+                shot.hostile = true;
+                Check(Drawn(shot) && !ZeroOpacityDrawing.SkipDust(shot),site+" hostile");
+                shot.hostile = false;
+                Check(shot.active && shot.damage == 45 && shot.friendly,site+" combat intact");
+                Check(!Drawn(Spawn(type,1)),site+" remote");
+            }
+            c.Minions=previousMinions;
+            c.OwnProjectiles=previousOwn;
+            c.ScaleGlobalOpacity=previousGlobal;
+            c.OnChanged();
+            Console.WriteLine("[PROBE] Endogenesis 3 attacks, 0/40/65/100, remote, hostile");
+            int bossTypes = 0;
+            foreach (var sample in ContentSamples.ProjectilesByType.Values)
+            {
+                var mod = sample.ModProjectile;
+                if (mod?.Mod.Name != "CalamityMod" || mod.GetType().Namespace is not string ns ||
+                    !(ns.StartsWith("CalamityMod.Projectiles.Boss") || ns.StartsWith("CalamityMod.Projectiles.Enemy") ||
+                      ns.StartsWith("CalamityMod.Projectiles.Environment"))) continue;
+                Check(ZeroOpacityDrawing.IsDangerType(sample.type), "Calamity danger " + mod.Name);
+                bossTypes++;
+            }
+            Console.WriteLine("[PROBE] Calamity boss, enemy and environment types " + bossTypes);
+            foreach (string cue in new[] { "AresDeathBeamTelegraph", "ArtemisDeathrayTelegraph", "ThanatosBeamTelegraph",
+                "DoGTeleportRift", "ApolloChargeTelegraph", "StormWeaverFrostWaveTelegraph", "GeyserTelegraph" })
+            {
+                var warn = Spawn(ModContent.Find<ModProjectile>("CalamityMod", cue).Type, 0, Main.player[0]);
+                warn.hostile = false;
+                warn.friendly = true;
+                warn.damage = 0;
+                c.CustomProjectileTypes.Add(new ProjectileDefinition(warn.type));
+                c.OnChanged();
+                Safe(warn, cue);
+                var child = Spawn(p.type, 0, warn);
+                Safe(child, cue + " descendant");
+            }
+            var blast = ModContent.Find<ModProjectile>("CalamityMod", "StarforgeBlast");
+            var s = Spawn(blast.Type, 0, Main.player[0]);
+            c.ScaleGlobalOpacity = true;
+            c.GlobalOpacityScale = 0;
+            c.OnChanged();
+            Check(!Drawn(s), "Calamity summon shot");
+            s.ModProjectile.AI();
+            Console.WriteLine("[PROBE] " + ZeroOpacityDrawing.SampleSummary());
+            Check(ZeroOpacityDrawing.SampleSummary().EndsWith("particleSpawnsSkipped=1"), "one actual Calamity bloom skipped");
+            // The server has no graphical particle pool. Measure constructor
+            // allocation separately from the renderer and frame time.
+            long Bytes(bool suppress)
+            {
+                c.SuppressHiddenParticles = suppress;
+                var emitter = s.ModProjectile;
+                for (int i = 0; i < 200; i++) emitter.AI();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 10000; i++) emitter.AI();
+                return GC.GetAllocatedBytesForCurrentThread() - before;
+            }
+            c.DebugMode = false;
+            long visible = Bytes(false), hidden = Bytes(true);
+            Console.WriteLine($"[PROBE] 10000 bloom calls allocated off={visible} on={hidden}");
+            Check(hidden < visible, "bloom allocation decreased");
+            c.DebugMode = true;
+            var coil = Spawn(ModContent.Find<ModProjectile>("CalamityMod", "TeslaAura").Type, 0, Main.player[0]);
+            coil.friendly = true;
+            c.ExtendedDrawRules.Add(new ExtendedDrawRule { Target = ExtendedDrawTarget.Tesla, Mode = ExtendedDrawMode.Preserve });
+            c.OnChanged();
+            Check(Drawn(coil) && !ZeroOpacityDrawing.SkipDust(coil), "preserve separate aura");
+        }
+        Equipment(c);
+        Inferno(c);
+    }
+}

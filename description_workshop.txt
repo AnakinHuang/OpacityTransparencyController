@@ -10,21 +10,22 @@ Lost the boss behind your minions? In [url=https://steamcommunity.com/sharedfile
 [h2]✨ Features[/h2]
 [list]
 [*][b]One summon in the way?[/b] Add its shots to the custom list. Adjust the group with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]LMC[/url].
-[*][b]19 sliders[/b] for minions and sentries, pets, light pets, your shots and other players' shots, enemy shots, orbitals, auras and shields, your custom list, armor and vanity, set effects, accessories, wings, shoes, weapons, mounts and hooks. Gear opacity applies in the character list.
+[*][b]19 sliders[/b] cover minions, sentries, pets, shots, orbitals, auras, shields, armor, vanity, set effects, accessories, wings, shoes, weapons, mounts and hooks. Gear opacity applies in the character list.
 [*][b]Type or drag[/b] from 0 to 200% in 1% steps. Default 100%. Sync and scaling also affect your invisible map portrait.
 [*][b]See yourself while invisible.[/b] Start at 65% or keep just an outline at 0%. Works with Vortex and Shroomite stealth. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]EVS[/url] takes priority unless you choose OTC.
 [*][b]Find yourself on the map[/b] while invisible. On by default where supported. Pick colors, a pulse or a custom visible portrait.
 [*][b]Make exceptions.[/b] Use five lists to sort projectiles. Exclude gear, weapons, mounts or projectiles.
-[*][b]26 special effects[/b] include the Ares frame and Tesla aura. The chest can fade along with the arms or use its own rule.
+[*][b]29 special effects[/b] include the Ares frame, Tesla aura and The Bee's projectile trail.
+[*][b]Fargo's Souls + Calamity[/b] - Fade auras and orbitals. Keep graze rings, boss tells and Mutant build previews.
 [*][b]Modes[/b] include Normal (default), Final relative and experimental Force opacity.
 [*][b]View 46 stats[/b] in their own window. The Status Buff is on by default. You can also open the panel from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]SBM[/url].
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-In Local Settings try minions at 50% and enemy shots at 100%. Sync overwrites values. Scaling keeps them. Right-click the Status Buff for stats. Set the Apparition in Project Zenith.
+In Local Settings, try 50% for minions and 100% for enemy shots. Sync overwrites values. Scaling preserves them. Right-click the Status Buff for stats. In Project Zenith 1.3, enable Follow OTC opacity. Try set effects at 0% and wings at 100%.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only. No dependencies. Gameplay and lighting stay the same. Exclusions win. Custom effects may remain visible. Stats show settings.
+Client only. At 0%, skip recognized player shots and supported particle spawns. Combat cue protection is on by default. Exclusions win. Custom effects can remain visible.
 [b]Performance warning.[/b] Final relative and the invisible portrait pulse can lower your frame rate.
 [b]Use at your own risk.[/b] Force opacity may override transparency even at 100%, bypass some dyes or break glows, fades and invisibility. OTC falls back to relative mode if it can't apply the final pass. Map changes affect only your own portrait on your screen. Unsupported builds keep the original map.
 
@@ -46,23 +47,22 @@ Client-only. No dependencies. Gameplay and lighting stay the same. Exclusions wi
 [*][b]隐身时也能看见自己。[/b]默认 65%，调到 0% 可以只留描边。星璇套和蘑菇套潜行也能用。同时装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]EVS[/url] 时，人物默认用它的设置，也能改用 OTC。
 [*][b]隐身时也能在地图上找到自己。[/b]支持时默认开启。可选描边颜色、呼吸效果，也能单独改没隐身时的头像。
 [*][b]想保留原样？[/b]用五份列表给弹幕分类，或排除装备、武器、坐骑和弹幕。
-[*][b]支持 26 项特殊绘制[/b]，包括阿瑞斯骨架和特斯拉电圈。胸甲可以跟着手臂变淡，也能单独调。
+[*][b]支持 29 项特殊绘制[/b]，包括阿瑞斯骨架、特斯拉电圈和蜜蜂护符的弹幕粒子。
+[*][b]法狗魂灵和灾厄双开。[/b]把附魔光环和环绕物调淡，擦弹圈、Boss 预警和突变的施工预览依然看得清。
 [*][b]三种绘制模式[/b]可选，默认用普通模式，另有最终绘制和实验性的强制透明度。
 [*][b]独立窗口可查看 46 项统计。[/b]状态 Buff 默认开启，也能通过 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]SBM[/url] 打开面板。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-本地设置里，召唤物试试 50%，敌方弹幕保留 100%。全局同步改写数值，全局倍率保留原值。右键状态 Buff 看统计。神影外观在天顶计划内调整。
+在「本地设置」里把召唤物调到 50%，敌弹留在 100%。同步改写数值，倍率保留原值。右键状态 Buff 看统计。天顶计划 1.3 开启「跟随 OTC 透明度」后，套装特效 0%、翅膀 100%，收起神影，保留剑翼。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-只需自己装，无前置。伤害、AI、碰撞判定、Buff 和照明都不变。部分粒子、着色器和自定义特效可能依然可见。排除名单优先。统计显示的是设置值和支持情况，实际画面可能有差别。
+只需自己装，无前置。0% 时跳过已识别的玩家弹幕绘制和已适配的粒子生成，保留战斗逻辑。默认保护战斗提示。排除名单优先。部分自定义特效仍可能显示。
 [b]性能提醒。[/b]最终绘制和隐身头像的呼吸效果可能降低帧率。
 [b]开启前请注意风险。[/b]强制透明度即使设为 100%，也可能覆盖原有透明度、跳过部分染料，影响发光、渐变或隐身效果。无法在最终绘制时应用就会退回相对倍率。地图上的头像改动仅自己可见，不支持时保持原样。
 
 [hr][/hr]
-[h2]💬 Project Links / 项目链接[/h2]
-💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub / 源码[/url]
-🧩 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md]Artwork / 美术[/url]
+💬 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub - Guides & Feedback / 指南与反馈[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 创意工坊合集[/url]

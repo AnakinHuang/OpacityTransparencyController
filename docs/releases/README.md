@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-[v5.0.2 Release Notes / 发行说明](../../RELEASE_NOTES.md)
+[v5.1.0 Release Notes / 发行说明](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -17,7 +17,8 @@
 | v4.3.2 | Opacity & Transparency Controller v4.3.2 - Equipment Opacity in the Character List | [Archived notes](v4.3.2.md) |
 | v5.0.0 | Opacity & Transparency Controller v5.0.0 - Custom Projectile Opacity | [Archived notes](v5.0.0.md) |
 | v5.0.1 | Opacity & Transparency Controller v5.0.1 - Opacity Controls in Pictures | [Archived notes](v5.0.1.md) |
-| v5.0.2 | Opacity & Transparency Controller v5.0.2 - Clearer Views with Project Zenith | [Current notes](../../RELEASE_NOTES.md) |
+| v5.0.2 | Opacity & Transparency Controller v5.0.2 - Clearer Views with Project Zenith | [Archived notes](v5.0.2.md) |
+| v5.1.0 | Opacity & Transparency Controller v5.1.0 - A Clear Line of Sight | [Current notes](../../RELEASE_NOTES.md) |
 
 [Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/OpacityTransparencyController/blob/034f309a6475e855ba594e0ad940f846847a3052/RELEASE_NOTES.md)
 

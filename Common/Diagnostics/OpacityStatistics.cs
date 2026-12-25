@@ -79,7 +79,8 @@ internal sealed class OpacityStatistics : ModSystem
         void Flag(string key, bool value, string tip, string label = null, StatisticsValueState state = StatisticsValueState.Normal) =>
             Row("Mode", key, label ?? Label(key), Bool(value), L(tip), state);
         void Multiplier(string section, string key, int value) =>
-            Row(section, key, Label(key), Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, c.EffectiveOpacity(value))),
+            Row(section, key, Label(key), Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled,
+                key == nameof(c.HostileProjectiles) ? c.EffectiveHostileOpacity : c.EffectiveOpacity(value))),
                 L("Configured") + ": " + Percent(Math.Clamp(value, 0, 200)) + "\n" + L("MultiplierTip"));
         void Rule(string section, string key, int count) =>
             Row(section, key, Label(key), Number(count), L("RuleTip"));
@@ -166,7 +167,7 @@ internal sealed class OpacityStatistics : ModSystem
             Line(Label(nameof(c.Minions)), P(c.Minions)),
             Line(Label(nameof(c.OwnProjectiles)), P(c.OwnProjectiles)),
             Line(Label(nameof(c.OtherProjectiles)), P(c.OtherProjectiles)),
-            Line(Label(nameof(c.HostileProjectiles)), P(c.HostileProjectiles)));
+            Line(Label(nameof(c.HostileProjectiles)), Percent(OpacityStatisticsPolicy.EffectivePercent(c.Enabled, c.EffectiveHostileOpacity))));
     }
 
     internal static void Print()

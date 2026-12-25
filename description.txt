@@ -4,7 +4,7 @@ Sometimes, less is more.
 
 Can't see the boss behind your minions? Turn them down and leave enemy shots at 100%. If a single effect gets in the way, put it on the custom projectile list and adjust that group separately. Adjust 19 categories separately from 0 to 200%. Equipment opacity carries over to the character list. Sync overwrites the individual values. Scaling leaves them intact. While invisible, keep your character in sight or leave just an outline. Customize your map portrait on supported versions, assign projectiles to groups or exclude items. Automatically fade supported special effects or add manual rules. Right-click the Status Buff for 46 stats. LMC and SBM are optional.
 
-Only the visuals change. Normal is the default. Final relative may lower your frame rate. Experimental Force opacity may override dyes or invisibility even at 100%. Only your client needs OTC. No other mods required. English and Simplified Chinese.
+At 0%, OTC skips recognized player projectile draws and supported particle spawns. Combat cue protection is on by default. In Project Zenith 1.3, enable Follow OTC opacity to dim the Apparition and sword wings independently. Normal is the default drawing mode. Final relative may lower your frame rate. Experimental Force opacity may override dyes or invisibility even at 100%. Only your client needs OTC. No other mods required. English and Simplified Chinese.
 
 透明度控制器
 你的特效，由你掌控。
@@ -12,7 +12,7 @@ Only the visuals change. Normal is the default. Final relative may lower your fr
 
 召唤物挡住了 Boss？先把它们调淡，敌方弹幕留在 100%。如果只有一种特效挡视线，把它加到自定义弹幕列表里单独调就行。19 项外观各自可调到 0-200%。选角色时也会沿用装备的不透明度设置。全局同步会改写各项设置，全局倍率保留原值。隐身时也能看清自己，或者只留一圈描边。可以手动给弹幕分类、排除指定物品，在支持的版本里还能改自己的地图头像。默认自动适配阿瑞斯骨架、星云之核等特效，也能添加手动规则。右键状态 Buff 查看 46 项统计。可搭配 LMC 和 SBM。
 
-只改画面，默认使用普通模式。最终绘制可能降低帧率。实验性的强制透明度即使设为 100%，也可能影响染料或隐身。只需自己安装 OTC，无需其他前置模组，支持中英双语。
+实际不透明度为 0% 时跳过已识别的玩家弹幕绘制和已适配的粒子生成。战斗提示保护默认开启。可在天顶计划 1.3 开启「跟随 OTC 透明度」，分别调淡神影和剑翼。默认使用普通绘制模式。最终绘制可能降低帧率。实验性的强制透明度即使设为 100%，也可能影响染料或隐身。只需自己安装 OTC，无需其他前置模组，支持中英双语。
 
 Project Zenith / 天顶计划
 Use PZ settings for the Apparition.

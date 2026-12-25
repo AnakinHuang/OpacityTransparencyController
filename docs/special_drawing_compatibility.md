@@ -4,24 +4,27 @@
 
 ## English
 
-OTC v5.0.0 supports the following 26 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Edit the lists in tModLoader's Mod Configuration. Active special drawing rules take priority over the custom projectile list.
+OTC v5.1.0 supports the following 29 special drawing targets. Automatic adaptation is on by default. They follow their listed categories; you do not have to add them manually. To adjust one separately, add a manual special drawing rule in Local Settings. Choose a category, an independent 0-200% value or Keep original. Manual rules override automatic adaptation. Exclusions and the master switch take priority. Global scaling applies once; global sync does not overwrite independent values. Turn off automatic adaptation to use only your manual special drawing rules; ordinary projectile control remains available. Edit the lists in tModLoader's Mod Configuration. Active special drawing rules take priority over the custom projectile list.
 
 ## 简体中文
 
-OTC v5.0.0 支持下方 26 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。请在游戏自带的模组配置里编辑列表。已生效的特殊绘制规则优先于自定义弹幕列表。
+OTC v5.1.0 支持下方 29 个特殊绘制目标。默认自动跟随对应分类，不需要逐个添加。想单独调某项特效时，在本地设置里添加手动特殊绘制规则，可以跟随分类、设置 0-200% 独立倍率或保留原样。手动规则优先，排除名单及总开关仍然有效。全局倍率只计算一次，全局同步不改写独立倍率。关闭自动适配后，仅应用已添加的特殊绘制规则，普通弹幕控制仍然可用。请在游戏自带的模组配置里编辑列表。已生效的特殊绘制规则优先于自定义弹幕列表。
 
 ## Supported targets / 适配目标
 
 | Effect / 特效 | Default category / 默认分类 | Stable ID / 内部标识 |
 | --- | --- | --- |
 | Ares arms and frame / 阿瑞斯手臂与骨架 | Minions / 召唤物 | `CalamityMod/ExoskeletonCannon.DrawLimbs.CyanLine` |
+| The Bee / 蜜蜂护符 | Aura effects and projectile / 光环特效与弹幕 | `CalamityMod/TheBee.ProjectileDust` |
 | Tesla aura / 特斯拉电圈 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/TeslaAura.PreDraw.Color` |
 | Inferno ring / 原版火圈 | Aura effects / 光环特效 | `Terraria/Main.DrawInfernoRings.Alpha` |
 | Quiver of Nihility / 虚无箭袋 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/VoidGeneratorMetaball.CompositeColor` |
 | Profaned Soul Artifact & Crystal / 渎魂神物与神晶 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/ProfanedSoulArtifact.DrawProfanedSoulShields` |
 | Stardust Guardian / 星尘守卫 | Minions / 召唤物 | `Terraria/StardustGuardian.Body` |
 | Zenith guardian / 天顶守卫 | Minions / 召唤物 | `ZenithArmor/ZenithWorld.Body` |
-| Endogenesis / 源生寒晶 | Minions / 召唤物 | `CalamityMod/Endogenesis.PostDraw.Glow` |
+| Endogenesis glow / 源生寒晶辉光 | Minions / 召唤物 | `CalamityMod/Endogenesis.PostDraw.Glow` |
+| Endogenesis attacks / 源生寒晶的攻击 | Minions / 召唤物 | `CalamityMod/Endogenesis.Attacks` |
+| Zenith Stardust Dragon / 天顶星尘龙 | Minions / 召唤物 | `ProjectZenith/ZenithDragon` |
 | Nebulous Core / 星云之核 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/NebulaStar.PostDraw.Glow` |
 | Blunder Booster | Accessory orbitals / 饰品环绕特效 | `CalamityMod/BlunderBoosterAura.PreDraw.Color` |
 | Sea Spirit Amulet / 海灵护身符 | Accessory orbitals / 饰品环绕特效 | `CalamityMod/AmuletEnergy.PreDraw.Color` |
@@ -41,6 +44,10 @@ OTC v5.0.0 支持下方 26 个特殊绘制目标。默认自动跟随对应分�
 | Zenith shield (front and back) / 天顶护盾（前后两层） | Armor set effects / 套装特效 | `ZenithArmor/ZenithShield.Group` |
 | Gem Tech gems and trails / 天钻宝石与残影 | Armor set effects / 套装特效 | `CalamityMod/GemTechGemLayer` |
 
+Enable **Follow OTC opacity** in Project Zenith for the dragon rule to take effect. When linked, choose **Preserve** to keep just the dragon visible at 0% minion opacity. Endogenesis attacks share one rule for the beam, ice shards and flames. The glow on the core and limbs remains separate. Existing dust fades naturally.
+
+天顶星尘龙需要先在天顶计划中开启「跟随 OTC 透明度」。想隐藏其他召唤物、只留下龙，可将「召唤物与哨兵」调到 0%，再把天顶星尘龙设为「保留原样」。源生寒晶的激光、冰片和火焰共用一条规则，核心与四肢的辉光单独调节。已经生成的粒子会自然消散。
+
 The Ares chest piece and arms follow Minions by default. A manual rule for the arms also controls all four cannons, connecting lines and the chest piece, even with automatic compatibility off. A separate chest rule takes priority. Turn it down to see your armor, vanity top or shirt underneath. At 0% only your outfit remains. To keep the arms and hide just the chest piece, leave Minions at 100% and set a custom 0% for the chest piece. Your outfit still uses its own opacity settings. If OTC can't match Calamity's body replacement or draw the extra layer, it keeps the mech visible.
 
 阿瑞斯胸甲和手臂默认一起跟随「召唤物」。关闭自动适配后，原来的骨架规则也能一起控制四门炮、手臂、连线和胸甲。单独设置胸甲时，胸甲优先用自己的规则。往下调就能透过机甲看到自己的盔甲、时装或上衣，调到 0% 就只剩原来的穿着。只想隐藏胸甲、保留手臂，可以把「召唤物」留在 100%，再给「机甲：阿瑞斯胸甲」单独设置 0% 的独立倍率。原来的衣服仍按自己的不透明度显示。若无法识别灾厄的胸甲替换逻辑或绘制叠加层，OTC 会保留机甲。
@@ -59,8 +66,16 @@ Use one rule for both Forbidden signs or both sides of the Zenith shield. Gem Te
 
 原版和灾厄的禁戒金箍共用一条规则，天顶护盾前后两层共用一条，天钻宝石和残影共用一条。没有设置规则时，即使关闭自动适配，这三种特效也仍跟随「套装特效」。想只调天顶护盾的某一面，可以用「手动绘制层规则」单独覆盖那一层。装备排除仍然优先。原版寒冰盾跟随光环特效。
 
+[Zero-opacity skips and combat protection / 0% 绘制与战斗提示保护](zero_opacity.md)
+
 ## Limits / 使用边界
 
-The original 20 effects were tested in game with Calamity 2.2.4. The three new rules follow the public 2.2.2 source. Changed or missing hooks may leave the original effect visible. Independent particles, lighting, arbitrary shaders and trails are not covered by this list. Supported drawing changes do not change damage, spawning, AI or Buffs. Other mods' hidden effects cannot be restored. Check enemy projectiles before using global controls.
+The beam and dust hooks target Calamity 2.2.4. If their signatures change, OTC keeps the original draw. Other light sources and shaders may stay visible. Damage, AI and buffs are unchanged.
 
-原有 20 项已在灾厄 2.2.4 中实测。新增三项参考的是公开的 2.2.2 源码。版本变化或绘制入口不匹配时，特效可能保持原样。独立粒子、照明、任意着色器及拖尾不在此名单内。不会改变伤害、生成、AI 或 Buff，也无法恢复其他模组已经隐藏的效果。使用全局调整后请确认敌方弹幕仍看得清。
+激光和粒子适配按灾厄 2.2.4 验证。绘制入口变化时保留原效果，独立光源和着色器仍可能可见。伤害、AI 与增益不变。
+
+### The Bee / 蜜蜂护符
+
+The trail on your own shots follows the lower of Aura effects and the shot's opacity. A manual rule can keep the dust visible independently. At 0% with both culling options on, supported Calamity builds skip the cosmetic dust spawn. The damage bonus and shield checks stay intact.
+
+自己的弹幕附带的蜜蜂护符粒子，默认跟随光环特效与弹幕中较低的不透明度。手动规则可以单独保留粒子。在支持的灾厄版本中，同时开启两项零透明度优化后，0% 时不再生成这层粒子。伤害加成和护盾判定不变。

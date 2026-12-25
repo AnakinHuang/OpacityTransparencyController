@@ -30,6 +30,7 @@ void Check(string name, bool ok)
 }
 bool All(OpacityConfig c, int value) => bases.All(p => (int)p.GetValue(c) == value);
 bool Defaults(OpacityConfig c) => !c.SyncGlobalOpacity && !c.ScaleGlobalOpacity &&
+    c.SkipZeroOpacityDraws && c.SuppressHiddenParticles && c.ProtectCombatCues &&
     c.GlobalOpacity == 100 && c.GlobalOpacityScale == 100 && All(c, 100) &&
     c.InvisibleMapOpacity == 55 && c.ShowInvisibleSelfOnMap && c.Enabled;
 OpacityConfig Clone(OpacityConfig c)
@@ -118,8 +119,22 @@ var disabledBody = Clone(body);
 Check("body bypass survives clone", !disabledBody.EnableInvisibleSelf && disabledBody.PreferOtcInvisibleSelf &&
     disabledBody.InvisiblePlayerOpacity == 200 && !disabledBody.ShowInvisibleOutline);
 Check("map independent of body", disabledBody.ShowInvisibleSelfOnMap && disabledBody.InvisibleMapOpacity == 100);
-if (passed != 31) throw new Exception($"Unexpected OTC config lifecycle cases: {passed}/31");
-Console.WriteLine($"OTC actual config scalar lifecycle: {passed}/31 PASS");
+Check("older saves enable zero and protection", legacy.SkipZeroOpacityDraws &&
+    legacy.SuppressHiddenParticles && legacy.ProtectCombatCues);
+var switches = new OpacityConfig { SkipZeroOpacityDraws = false, SuppressHiddenParticles = false,
+    ProtectCombatCues = false, HostileProjectiles = 50, ScaleGlobalOpacity = true, GlobalOpacityScale = 40 };
+var persisted = Clone(switches);
+Check("explicit zero switches survive clone", !persisted.SkipZeroOpacityDraws &&
+    !persisted.SuppressHiddenParticles && !persisted.ProtectCombatCues && persisted.EffectiveHostileOpacity == 20);
+persisted.ProtectCombatCues = true;
+Check("protection preserves saved basis", persisted.HostileProjectiles == 50 && persisted.EffectiveHostileOpacity == 100);
+persisted.SyncGlobalOpacity = true;
+persisted.GlobalOpacity = 0;
+Check("global zero keeps protection", persisted.HostileProjectiles == 0 && persisted.EffectiveHostileOpacity == 100);
+persisted.ProtectCombatCues = false;
+Check("explicit hostile opt out", persisted.EffectiveHostileOpacity == 0);
+if (passed != 36) throw new Exception($"Unexpected OTC config lifecycle cases: {passed}/36");
+Console.WriteLine($"OTC actual config scalar lifecycle: {passed}/36 PASS");
 
 sealed class ScalarResolver : DefaultContractResolver
 {

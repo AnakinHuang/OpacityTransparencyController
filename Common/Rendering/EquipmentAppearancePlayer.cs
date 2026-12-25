@@ -36,8 +36,13 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
     private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> attached;
     private Dictionary<int, (Texture2D Texture, AppearanceKind Kind)> extendedAttached;
     private List<DrawData> capturedList;
+    private List<DrawData> replacementList;
+    private Dictionary<int, (Texture2D Texture, EquipType? Slot)> replacements;
     private Dictionary<int, (Texture2D Texture, PlayerDrawLayer Layer)> layerRecords;
     private List<DrawData> layerList;
+    private List<DrawData> sourceList, filtered;
+    private List<(int Index, Texture2D Texture, Vector2 Position)> hidden;
+    private bool renderingFiltered;
 
     public override ModPlayer Clone(Player newEntity)
     {
@@ -48,18 +53,55 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         clone.attached = null;
         clone.extendedAttached = null;
         clone.capturedList = null;
+        clone.replacements = null;
+        clone.replacementList = null;
         clone.layerRecords = null;
         clone.layerList = null;
+        clone.sourceList = clone.filtered = null;
+        clone.hidden = null;
+        clone.renderingFiltered = false;
         return clone;
     }
 
     public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
     {
+        replacements?.Clear();
+        replacementList = null;
+        hidden?.Clear();
+        sourceList = null;
         layerRecords?.Clear();
         layerList = null;
         attached?.Clear();
         extendedAttached?.Clear();
         capturedList = null;
+    }
+
+    // A mod may substitute one atlas for helmet, torso and legs. Use only
+    // the exact draw index and its final texture. If our native pass already
+    // ran, the replacement inherited its color and must not be scaled again.
+    internal void RecordReplacement(List<DrawData> data, int index, EquipType? slot)
+    {
+        // A later atlas swap can change both texture and fitted position.
+        // Forward only our own zero marks, never other transparent entries.
+        if (ReferenceEquals(sourceList, data) && hidden != null)
+        {
+            var entry = data[index];
+            if (entry.color == Color.Transparent && entry.shader == 0)
+                for (int i = 0; i < hidden.Count; i++)
+                    if (hidden[i].Index == index)
+                    {
+                        hidden[i] = (index, entry.texture, entry.position);
+                        break;
+                    }
+            return;
+        }
+        replacements ??= new();
+        if (!ReferenceEquals(replacementList, data))
+        {
+            replacements.Clear();
+            replacementList = data;
+        }
+        replacements[index] = (data[index].texture, slot);
     }
 
     internal void RecordAttached(List<DrawData> data, int start, AppearanceKind kind)
@@ -125,6 +167,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
         }
         finally
         {
+            replacementList = null;
+            replacements?.Clear();
             textures?.Clear();
             preserved?.Clear();
             attached?.Clear();
@@ -230,6 +274,8 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
 
         int adjusted = 0, excluded = 0;
         var data = drawInfo.DrawDataCache;
+        bool canSkip = config.SkipZeroOpacityDraws && !Main.gameMenu && !drawInfo.headOnlyRender &&
+            AppearanceDrawHooks.EquipmentSkipAvailable && !renderingFiltered;
         bool useAttached = config.IncludeAttachedDrawLayers && ReferenceEquals(capturedList, data);
         bool wingExcluded = OpacityRuleCache.IsExcludedEquipment(EquipType.Wings, player.wings);
         bool mountProtected = player.mount != null && player.mount.Active &&
@@ -282,11 +328,28 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
                     else
                         entry.color *= layerOpacity / 100f;
                     data[i] = entry;
+                    if (canSkip && layerOpacity == 0) MarkHidden(data, i, entry);
                     adjusted++;
                     continue;
                 }
             }
             bool known = textures.TryGetValue(entry.texture, out var kind);
+            if (!known && ReferenceEquals(replacementList, data) && replacements != null &&
+                replacements.TryGetValue(i, out var replacement) && ReferenceEquals(replacement.Texture, entry.texture))
+            {
+                int slot = replacement.Slot switch {
+                    EquipType.Head => player.head, EquipType.Body => player.body, _ => player.legs
+                };
+                if (replacement.Slot is EquipType type
+                    ? slot <= 0 || OpacityRuleCache.IsExcludedEquipment(type, slot)
+                    : !weapon)
+                {
+                    excluded++;
+                    continue;
+                }
+                kind = replacement.Slot.HasValue ? Kind(replacement.Slot.Value) : AppearanceKind.Weapon;
+                known = true;
+            }
             if (useAttached && attached != null && attached.TryGetValue(i, out var origin) &&
                 ReferenceEquals(origin.Texture, entry.texture))
             {
@@ -358,11 +421,64 @@ public sealed class EquipmentAppearancePlayer : ModPlayer
             else
                 entry.color *= opacity / 100f;
             data[i] = entry;
+            if (canSkip && opacity == 0) MarkHidden(data, i, entry);
             adjusted++;
         }
 
         if (config.DebugMode && ReferenceEquals(player, Main.LocalPlayer) && drawInfo.shadow == 0f)
             OpacityDiagnostics.ObserveEquipment(adjusted, excluded);
+    }
+
+    private void MarkHidden(List<DrawData> data, int index, DrawData entry)
+    {
+        sourceList = data;
+        (hidden ??= new()).Add((index, entry.texture, entry.position));
+    }
+
+    // Filter only while the native renderer consumes the data, after all
+    // transformations and EVS outlines. The original list and its indices
+    // remain available to every other layer. Never infer "hidden" from alpha.
+    internal bool BeginFilteredDraw(ref PlayerDrawSet info, bool debug)
+    {
+        var data = info.DrawDataCache;
+        if (renderingFiltered || hidden == null || hidden.Count == 0 || data == null ||
+            !ReferenceEquals(sourceList, data) || info.headOnlyRender || Main.gameMenu) return false;
+        filtered ??= new(data.Count);
+        filtered.Clear();
+        int next = 0, beforeHeld = 0;
+        for (int i = 0; i < data.Count; i++)
+        {
+            DrawData entry = data[i];
+            if (next < hidden.Count && hidden[next].Index == i)
+            {
+                var mark = hidden[next++];
+                if (ReferenceEquals(mark.Texture, entry.texture) && entry.position == mark.Position &&
+                    entry.color == Color.Transparent && entry.shader == 0)
+                {
+                    if (i < info.projectileDrawPosition) beforeHeld++;
+                    continue;
+                }
+            }
+            filtered.Add(entry);
+        }
+        hidden.Clear();
+        sourceList = null;
+        if (filtered.Count == data.Count)
+        {
+            filtered.Clear();
+            return false;
+        }
+        if (debug) ZeroOpacityDrawing.ObserveEquipment(data.Count - filtered.Count);
+        info.DrawDataCache = filtered;
+        info.projectileDrawPosition -= beforeHeld;
+        renderingFiltered = true;
+        return true;
+    }
+
+    internal void EndFilteredDraw()
+    {
+        renderingFiltered = false;
+        filtered.Clear();
     }
 
     internal static int Multiplier(OpacityConfig config, AppearanceKind kind) => Math.Clamp(kind switch

@@ -82,6 +82,20 @@ public sealed class OpacityConfig : ModConfig
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
     public OpacityDrawMode DrawingMode { get; set; } = OpacityDrawMode.Normal;
 
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool SkipZeroOpacityDraws { get; set; } = true;
+
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool SuppressHiddenParticles { get; set; } = true;
+
+    [DefaultValue(true)]
+    [BackgroundColor(81, 65, 111, 224)]
+    public bool ProtectCombatCues { get; set; } = true;
+
+    internal int EffectiveHostileOpacity => ProtectCombatCues ? 100 : EffectiveOpacity(HostileProjectiles);
+
     // Existing rendering and statistics consume effective mode flags.
     internal bool PreferFinalOpacity => DrawingMode is OpacityDrawMode.FinalRelative or OpacityDrawMode.Absolute;
     internal bool ForceAbsoluteOpacity => DrawingMode == OpacityDrawMode.Absolute;
@@ -568,7 +582,10 @@ public enum ExtendedDrawTarget
     ProfanedArtifact,
     ForbiddenSign,
     ZenithShield,
-    GemTechGems
+    GemTechGems,
+    ZenithDragon,
+    EndogenesisAttacks,
+    TheBee
 }
 
 public sealed class ExtendedDrawRule

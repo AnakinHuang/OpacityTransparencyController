@@ -138,7 +138,7 @@ def keys(lang):
     require(not multiline, lang + ": unclosed multiline string")
     require(not stack, lang + ": unclosed group")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for field in ("Enabled", "DebugMode", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "AutoExtendedDrawing", "ExtendedDrawRules"):
+    for field in ("Enabled", "DebugMode", "SkipZeroOpacityDraws", "SuppressHiddenParticles", "ProtectCombatCues", "IncludeAttachedDrawLayers", "DrawingMode", "ShowStatusBuff", "SyncGlobalOpacity", "GlobalOpacity", "ScaleGlobalOpacity", "GlobalOpacityScale") + fields + ("ExcludedEquipment", "ExcludedWeapons", "ExcludedMounts", "OrbitalTypes", "AuraTypes", "ExcludedTypes", "WeaponProjectileTypes", "GrapplingHookTypes", "PlayerLayerRules", "AutoExtendedDrawing", "ExtendedDrawRules"):
         for suffix in ("Label", "Tooltip"):
             require("Configs.OpacityConfig." + field + "." + suffix in result,
                     lang + ": missing " + field + "." + suffix)
@@ -455,7 +455,7 @@ for collection_rel, collection_blob in {
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
 # Pin the gallery index, archive and both languages to the reviewed crops.
 require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
-        "41b61a917c17d8386ddc73d4448658aea551af457f6b39953a565c9458d76b0a", "Reviewed screenshot manifest")
+        "49407aacc2f3d540f77d0e2882783fe52e44a9425459b41638c7081291486446", "Reviewed screenshot manifest")
 require("THIRD_PARTY_NOTICES.md" in readme and "Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Third-party attribution retained")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
@@ -534,6 +534,23 @@ require(all(t in editor for t in ("Height.Set(66f, 0f)", "PrimitiveRangeElement<
         "MSL-style pending integer editor and optional scalar V1 registration")
 projectile = read("OpacityProjectile.cs")
 category_policy = read("Common/Diagnostics/ProjectileOpacityCategoryPolicy.cs")
+zero = read("Common/Rendering/ZeroOpacityDrawing.cs")
+spawns = read("Common/Rendering/HiddenParticleSpawns.cs")
+require(all("public bool " + key + " { get; set; } = true;" in config for key in
+            ("SkipZeroOpacityDraws", "SuppressHiddenParticles", "ProtectCombatCues")),
+        "Zero-opacity and combat protections default on")
+require(all(key in zero for key in ("Main.DrawProjDirect", "Main.dedServ", "p.hostile", "p.npcProj", "p.trap",
+        "OpacityRuleCache.IsExcludedProjectile", "global.ShouldSkip", "drawHook?.Dispose()")) and
+        all(key in projectile for key in ("case NPC:", "ancestor.dangerSource", "IsPlayerEffect",
+            "sample.hostile", "EffectiveHostileOpacity", "ZeroOpacityDrawing.IsDangerType")),
+        "Whole draws require a player effect and a zero decision")
+require(all(key in spawns for key in ("CosmeticConstructor", "dust != expectedDust", "Main.maxDust",
+        "ZeroOpacityDrawing.SkipParticle", "ZeroOpacityDrawing.SkipDust", "hooks[i].Dispose()")) and
+        not any(key in spawns + zero for key in ("On_Dust.", ".Kill(", ".active = false", "On_NPC.")),
+        "Only reviewed cosmetic call sites, no blanket factory or NPC hook")
+require("BeginFilteredDraw" in equipment and "EndFilteredDraw" in equipment and
+        "info.projectileDrawPosition = held" in read("Common/Rendering/AppearanceDrawHooks.cs") and
+        "10000 bloom calls" in read("docs/zero_opacity_probe.cs.txt"), "Filtered equipment and isolated probe")
 require('"ArmorSetEffects" => OpacityCategory.ArmorSetEffects' in category_policy and
         '"GrapplingHooks" => OpacityCategory.GrapplingHooks' in category_policy and
         "ProjectileOpacityCategoryPolicy.ForSpecial(guardian" in projectile and
@@ -585,7 +602,7 @@ lifecycle = read("docs/config_lifecycle_tests.cs.txt")
 lifecycle_runner = read("docs/test_config_lifecycle.py")
 require(all(t in lifecycle for t in ("new OpacityConfig()", "JsonConvert.PopulateObject", "JsonConvert.DeserializeObject<OpacityConfig>",
         "DefaultValueHandling.IgnoreAndPopulate", "ObjectCreationHandling.Replace", "NullValueHandling.Ignore",
-        "Unexpected OTC config lifecycle cases: {passed}/31")) and
+        "Unexpected OTC config lifecycle cases: {passed}/36")) and
         '"OpacityConfig.cs", "OpacityConfig.cs"' in lifecycle_runner and
         '"Common/Rendering/GlobalOpacityPolicy.cs", "GlobalOpacityPolicy.cs"' in lifecycle_runner and
         "Newtonsoft.Json.dll" in lifecycle_runner and bool(read("docs/config_lifecycle_stubs.cs.txt")),
@@ -639,14 +656,18 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "4b5c59ac1e3cb8d0ee1e06f2478cbce6ff7a005d", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "c62d58f20e6afc7c8d3266c45edb6ffda6cc040d", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
 special_guide = read("docs/special_drawing_compatibility.md")
 registry_ids = re.findall(r'ExtendedDrawTarget\.\w+ => new\("([^"]+)", ExtendedDrawMode\.\w+\)', registry)
-require(len(set(registry_ids)) == len(registry_ids) == 26 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
-        "Public special drawing list matches all 26 registry IDs")
+require(len(set(registry_ids)) == len(registry_ids) == 29 and all(special_guide.count("`" + ident + "`") == 1 for ident in registry_ids),
+        "Public special drawing list matches all 29 registry IDs")
+require('ExtendedDrawTarget.ZenithDragon => new("ProjectZenith/ZenithDragon", ExtendedDrawMode.Minions)' in registry and
+        'ExtendedDrawTarget.EndogenesisAttacks => new("CalamityMod/Endogenesis.Attacks", ExtendedDrawMode.Minions)' in registry and
+        "InstallEndoBeam();" in extended and "dragon && !fromRenderer" in read("OpacityProjectile.cs"),
+        "Summons use opt-in PZ rendering and the Endogenesis attack group")
 
 # Stock enum grids reserve four columns even when the nested list only fits
 # three. Keep both the target and the two mode fields on the same editor.
@@ -682,9 +703,9 @@ require(manual_lists.count("public List<ProjectileDefinition>") == 5, "Five manu
 for rel in ("README.md", "description_workshop.txt"):
     require("five lists" in read(rel) and "五份列表" in read(rel), "Current projectile list count in " + rel)
 
-for rel, en, zh in (("README.md", "26 supported targets", "26 个目标"),
-                    ("description_workshop.txt", "26 special effects", "26 项特殊绘制"),
-                    ("docs/releases/collection_description_v5.0.2.txt", "26 effects", "26 项特效")):
+for rel, en, zh in (("README.md", "29 supported targets", "29 个目标"),
+                    ("description_workshop.txt", "29 special effects", "29 项特殊绘制"),
+                    ("docs/releases/collection_description_v5.1.0.txt", "29 effects", "29 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and
