@@ -130,9 +130,9 @@ Graze rings, precision markers, barrier readiness, boss tells and Mutant buildin
 
 ## 🛡️ SBM HUD whitelist / HUD 兼容白名单
 
-SBM's HUD whitelist currently has **118 entries**. SBM uses it to decide when it can use its grouped Buff bar layout. The list only covers SBM's HUD handling; it doesn't mean every feature of the listed mods works with every AQoL mod. None of the listed mods are required. Safe mode never switches to SBM's layout automatically. In Default mode, automatic switching is allowed only when the whitelist is on and every relevant HUD change SBM detects comes from a listed mod. You can try other mods manually in Experimental mode.
+SBM's HUD whitelist currently has **119 entries**. SBM uses it to decide when it can use its grouped Buff bar layout. The list only covers SBM's HUD handling; it doesn't mean every feature of the listed mods works with every AQoL mod. None of the listed mods are required. Safe mode never switches to SBM's layout automatically. In Default mode, automatic switching is allowed only when the whitelist is on and every relevant HUD change SBM detects comes from a listed mod. You can try other mods manually in Experimental mode.
 
-SBM 的 HUD 白名单现有 **118 项**，用于判断什么时候可以使用自己的 Buff 分组布局。它只涉及 SBM 自己的 HUD 兼容处理，不代表名单中模组的所有功能都与 AQoL 全系列适配。名单里的模组都不是前置，按需安装即可。安全模式不会自动切换到 SBM 的布局。默认模式只有在开启白名单、且 SBM 检测到的相关 HUD 改动都来自名单内的模组时，才会自动切换。实验性模式可以手动尝试其他模组。
+SBM 的 HUD 白名单现有 **119 项**，用于判断什么时候可以使用自己的 Buff 分组布局。它只涉及 SBM 自己的 HUD 兼容处理，不代表名单中模组的所有功能都与 AQoL 全系列适配。名单里的模组都不是前置，按需安装即可。安全模式不会自动切换到 SBM 的布局。默认模式只有在开启白名单、且 SBM 检测到的相关 HUD 改动都来自名单内的模组时，才会自动切换。实验性模式可以手动尝试其他模组。
 
 I've checked all ten of these Workshop items myself, and community players have tested them in game too: [Fargo's Souls Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Fargo's Music Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2782337219), [Fargo's Soul Mod Extras](https://steamcommunity.com/sharedfiles/filedetails/?id=2906451681), [Fargo's Enemy Modifiers](https://steamcommunity.com/sharedfiles/filedetails/?id=2567580488), [Calamity - Fargo's Souls DLC](https://steamcommunity.com/sharedfiles/filedetails/?id=3044249615), [Thorium Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), [the Thorium & More Add-ons translation patch](https://steamcommunity.com/sharedfiles/filedetails/?id=3055383223), [Spirit Classic](https://steamcommunity.com/sharedfiles/filedetails/?id=2982372319), [Spirit Reforged](https://steamcommunity.com/sharedfiles/filedetails/?id=3449158983) and [Spirit Music Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3449149200). Fargo's Souls and Thorium were already listed. The other eight brought the count to 93.
 
@@ -149,7 +149,7 @@ SBM 5.1.0 新增 24 项，包含 DAYBREAK、Luminance、Fargo's Best of Both Wor
 Use `/sbmhud trusted [page]` in game to browse the list, 12 entries per page. / 游戏内输入 `/sbmhud trusted [页码]` 查看名单，每页 12 项。
 
 <details>
-<summary>📋 All 118 entries / 展开完整白名单（118 项）</summary>
+<summary>📋 All 119 entries / 展开完整白名单（119 项）</summary>
 
 | # | Mod / 模组 | Workshop ID |
 | ---: | --- | ---: |
@@ -271,6 +271,7 @@ Use `/sbmhud trusted [page]` in game to browse the list, 12 entries per page. / 
 | 116 | [Equipment & Vanity Switch 装备与时装切换器](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) | 3854015368 |
 | 117 | [Hide Projectiles & Effects (Client-Side Lag Reducer)](https://steamcommunity.com/sharedfiles/filedetails/?id=3858586480) | 3858586480 |
 | 118 | [Project Zenith 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) | 3860534726 |
+| 119 | [星海苍穹个人深度汉化 The Stars Above - Unofficial CN Ultra](https://steamcommunity.com/sharedfiles/filedetails/?id=3863511478) | 3863511478 |
 
 </details>
 

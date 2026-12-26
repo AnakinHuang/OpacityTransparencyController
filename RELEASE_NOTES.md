@@ -1,4 +1,4 @@
-# Opacity & Transparency Controller v5.1.0 - A Clear Line of Sight
+# Opacity & Transparency Controller v5.1.1 - Clear Skies
 
 **Your effects. Your control.**
 
@@ -6,23 +6,13 @@
 
 ## ✨ What's new
 
-- At 0%, skip drawing recognized player projectiles and supported equipment. Selected vanilla and Calamity emitters also skip new cosmetic particles. Active shots keep updating.
-- Calamity's The Bee now follows the lower of the aura and projectile opacities. Give its trail a separate rule to keep it visible or hide it.
-- Add a manual rule for the Zenith Stardust Dragon when Project Zenith follows OTC. Endogenesis beams, ice shards and flames follow Minions and can also be adjusted together.
-- Combat cue protection keeps hostile projectiles at their native visibility by default. Exclusions still take priority. NPCs and unknown sources stay on their normal draw paths.
-- Enable Follow OTC opacity in Project Zenith 1.3 to control the Apparition, blades, dragon and apparition whips. Manual whips and custom projectile groups keep their usual rules.
-- Added support for Fargo's Souls, Mutant and the Calamity crossover. Hide player auras, orbitals and minions while keeping graze rings, boss warnings and building previews visible.
-- At 0%, supported Fargo and Luminance effects skip cosmetic spawns or separate drawing passes. Partial opacity keeps the original effects active.
+- At 0% opacity, Calamity's Tactical Plague Jet, Cosmic Viper and Black Hawk now skip their spawn dust with both zero-opacity options on. This also clears the Viper's flight trail and missile bursts.
+- With automatic compatibility on, their rockets and directly fired ammunition follow minion opacity. The same ammunition fired from your own gun keeps its usual setting. Custom projectile overrides and exclusions still apply.
 
 ## 🇨🇳 中文更新日志
 
-- 实际不透明度为 0% 时，跳过已识别的玩家弹幕和装备绘制。部分原版和灾厄特效还会跳过装饰粒子生成。弹幕照常更新。
-- 灾厄蜜蜂护符的弹幕粒子跟随光环和弹幕中较低的不透明度，也能用手动规则单独保留或隐藏。
-- 天顶计划开启联动后，可单独调节天顶星尘龙。源生寒晶的激光、冰片和火焰默认跟随召唤物，也可以一起单独调节。
-- 战斗提示保护默认开启，保留敌方弹幕原有的可见度。排除名单仍然优先，NPC 和来源不明的效果保留原有绘制。
-- 在天顶计划 1.3 中开启「跟随 OTC 透明度」，可调节神影、剑翼、天顶龙和神影鞭。手动挥鞭和自定义弹幕分组仍沿用原规则。
-- 新增 Fargo 魂灵、突变和灾厄联动支持。可隐藏玩家光环、环绕物和仆从，保留擦弹圈、首领预警和施工预览。
-- 不透明度为 0% 时，已适配的 Fargo 和 Luminance 特效会跳过装饰粒子生成或独立绘制。非零时仍正常运行。
+- 同时开启两项零透明度优化后，将召唤物调至 0%，灾厄的战术瘟疫引擎、宙极毒蝰引擎和黑鹰就不会再留下出场尘埃。宙极毒蝰的飞行尾迹和导弹爆开的粒子也会隐藏。
+- 开启自动适配后，战机的火箭和直接射出的子弹跟随召唤物不透明度。手持枪械发射同种子弹时，仍沿用原来的弹幕设置。自定义弹幕和排除名单继续生效。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

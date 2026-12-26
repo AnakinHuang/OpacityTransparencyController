@@ -55,7 +55,19 @@ public sealed partial class HiddenParticleSpawns : ModSystem
         {
             // Non-public ABI. A particle's importance, constructor or layer may
             // change between releases even when its class name stays the same.
-            if (calamity.Code?.ManifestModule.ModuleVersionId == new Guid("7614607c-68d0-4303-b15c-f81f41595072"))
+            Guid build = calamity.Code?.ManifestModule.ModuleVersionId ?? Guid.Empty;
+            if (CalamityAircraft.Reviewed(build))
+            {
+                // Only the seven verified dust calls. Flight, bullet selection,
+                // missile splitting, explosion damage and sound still run.
+                const string ns = "CalamityMod.Projectiles.Summon.";
+                Install(calamity.Code.GetType(ns + "TacticalPlagueJet"), "AI", 1, 0, ref dustSites, ref particleSites);
+                Install(calamity.Code.GetType(ns + "BlackHawkSummon"), "AI", 1, 0, ref dustSites, ref particleSites);
+                Install(calamity.Code.GetType(ns + "CosmicViperSummon"), "AI", 2, 0, ref dustSites, ref particleSites);
+                foreach (string rocket in new[] { "CosmicViperConcussionMissile", "CosmicViperHomingRocket", "CosmicViperSplittingRocket" })
+                    Install(calamity.Code.GetType(ns + rocket), "OnKill", 1, 0, ref dustSites, ref particleSites);
+            }
+            if (build == new Guid("7614607c-68d0-4303-b15c-f81f41595072"))
             {
                 InstallBee(calamity, ref dustSites);
                 // EndoFire has no visible sprite. Its flame and the ice
@@ -71,7 +83,7 @@ public sealed partial class HiddenParticleSpawns : ModSystem
                     Install(calamity.Code.GetType("CalamityMod.Projectiles." + entry.Type), "AI",
                         entry.Dust, entry.Particles, ref dustSites, ref particleSites);
             }
-            else Mod.Logger.Info("OTC: unverified Calamity build, original particle spawns retained.");
+            else Mod.Logger.Info("OTC: other Calamity particle sites are unverified for this build and remain untouched.");
         }
         InstallFargo(ref dustSites, ref particleSites);
         Mod.Logger.Info($"OTC: zero-opacity spawn filters loaded. Methods={hooks.Count} Dust={dustSites} Particles={particleSites}");

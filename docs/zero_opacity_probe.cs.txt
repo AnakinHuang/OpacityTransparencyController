@@ -225,6 +225,111 @@ public sealed class ZeroProbe : ModSystem
         }
     }
 
+    private delegate void Light(int x,int y,float r,float g,float b);
+    private delegate void LightSink(Light orig,int x,int y,float r,float g,float b);
+    private void CheckAircraft(OpacityConfig c)
+    {
+        // The test host has no world lighting engine.
+        using var lighting = new Hook(typeof(Lighting).GetMethod(nameof(Lighting.AddLight),
+            new[] {typeof(int),typeof(int),typeof(float),typeof(float),typeof(float)}),
+            (LightSink)((_,_,_,_,_,_)=>{}));
+        var saved=(c.Minions,c.OwnProjectiles,c.OtherProjectiles,c.AutoExtendedDrawing,
+            c.ScaleGlobalOpacity,c.SuppressHiddenParticles,c.SkipZeroOpacityDraws);
+        var player=Main.player[0];
+        int Used() => Main.dust.Take(Main.maxDust).Count(d=>d.active);
+        Projectile Make(string name)
+        {
+            var p=Spawn(ModContent.Find<ModProjectile>("CalamityMod",name).Type,0,player);
+            p.Center=Main.screenPosition+new Vector2(130,140);
+            p.velocity=new Vector2(3,0);
+            return p;
+        }
+        int Emit(string name, bool kill, bool trail=false)
+        {
+            var p=Make(name);
+            if (trail) p.localAI[0]=1f;
+            int before=Used();
+            if (kill) p.ModProjectile.OnKill(0);
+            else p.ModProjectile.AI();
+            Check(p.active && p.damage==45 && (kill ? p.width>20 : p.localAI[0]>0),name+" gameplay");
+            return Used()-before;
+        }
+        try
+        {
+            c.ScaleGlobalOpacity=false;
+            c.AutoExtendedDrawing=c.SuppressHiddenParticles=c.SkipZeroOpacityDraws=true;
+            c.OwnProjectiles=50; c.OtherProjectiles=25;
+            foreach (var name in new[]{"TacticalPlagueJet","BlackHawkSummon","CosmicViperSummon",
+                "CosmicViperHomingRocket","CosmicViperConcussionMissile","CosmicViperSplittingRocket"})
+            {
+                bool kill=name.EndsWith("Rocket") || name.EndsWith("Missile");
+                c.Minions=0; c.OnChanged();
+                int zero=Emit(name,kill);
+                c.Minions=100; c.OnChanged();
+                int normal=Emit(name,kill);
+                Console.WriteLine($"[AIR] {name}: zero={zero} normal={normal}");
+                Check(zero==0 && normal>0,name+" zero and positive dust");
+            }
+            c.Minions=0; c.OnChanged();
+            Check(Emit("CosmicViperSummon",false,true)==0,"Viper flight hidden");
+            c.SuppressHiddenParticles=false; c.OnChanged();
+            Check(Emit("CosmicViperSummon",false,true)>0,"Viper flight opt-out");
+            c.SuppressHiddenParticles=true; c.OnChanged();
+            c.Minions=1; c.OnChanged();
+            Check(Emit("TacticalPlagueJet",false)>0 && Emit("CosmicViperSummon",false,true)>0,"nonzero retains dust");
+            c.Minions=0; c.OnChanged();
+            var gun=Spawn(ProjectileID.Bullet,0,player);
+            int Value(Projectile p)=>p.GetGlobalProjectile<OpacityProjectile>().Resolve(p,c,out _);
+            foreach (var name in new[]{"TacticalPlagueJet","CosmicViperSummon","BlackHawkSummon"})
+            {
+                var aircraft=Make(name);
+                var ammo=Spawn(ProjectileID.Bullet,0,aircraft);
+                ammo.DamageType=DamageClass.Summon;
+                Check(!Drawn(ammo) && ZeroOpacityDrawing.SkipDust(ammo), name+" directly fired ammo");
+                Check(Drawn(gun) && Value(gun)==50, name+" same ammo from gun unchanged");
+                var unrelated=Spawn(ProjectileID.Bullet,0,Spawn(ProjectileID.FlyingImp,0,player));
+                unrelated.DamageType=DamageClass.Summon;
+                Check(Value(unrelated)==50 && Drawn(unrelated), name+" unrelated source untouched");
+                ammo.hostile=true;
+                Check(Drawn(ammo) && !ZeroOpacityDrawing.SkipDust(ammo),name+" hostile");
+                ammo.hostile=false;
+                var remote=Spawn(ProjectileID.Bullet,1,aircraft);
+                remote.DamageType=DamageClass.Summon;
+                Check(Value(remote)==25 && Drawn(remote),name+" owner mismatch");
+                c.ExcludedTypes.Add(new ProjectileDefinition(ammo.type)); c.OnChanged();
+                Check(Drawn(ammo),name+" excluded bullet");
+                c.ExcludedTypes.Clear(); c.OnChanged();
+                c.AutoExtendedDrawing=false; c.OnChanged();
+                Check(Value(ammo)==50 && Drawn(ammo),name+" automatic adaptation off");
+                c.AutoExtendedDrawing=true; c.OnChanged();
+            }
+            foreach (var name in new[]{"MK2RocketHoming","CosmicViperConcussionMissile","CosmicViperHomingRocket",
+                "CosmicViperSplittingRocket","CosmicViperSplitRocket1"})
+            {
+                var rocket=Make(name);
+                Check(!Drawn(rocket) && Value(rocket)==0,name+" dedicated projectile");
+                rocket.hostile=true;
+                Check(Drawn(rocket) && !ZeroOpacityDrawing.SkipDust(rocket),name+" enemy cue");
+            }
+            c.ExtendedDrawRules.Add(new ExtendedDrawRule {Target=ExtendedDrawTarget.CosmicViperSummon,Mode=ExtendedDrawMode.Preserve});
+            c.OnChanged();
+            Check(Drawn(Make("CosmicViperHomingRocket")) && Emit("CosmicViperHomingRocket",true)>0,"manual preserve");
+            c.ExtendedDrawRules.RemoveAt(c.ExtendedDrawRules.Count-1);
+            c.ExcludedTypes.Add(new ProjectileDefinition(Make("TacticalPlagueJet").type)); c.OnChanged();
+            Check(Emit("TacticalPlagueJet",false)>0,"aircraft exclusion");
+            c.ExcludedTypes.Clear();
+            c.SkipZeroOpacityDraws=false; c.OnChanged();
+            Check(Emit("CosmicViperSummon",false,true)>0,"draw optimization off");
+            Console.WriteLine("[AIR] source, ammo, hostile, preserve, exclusions and nonzero passed");
+        }
+        finally
+        {
+            (c.Minions,c.OwnProjectiles,c.OtherProjectiles,c.AutoExtendedDrawing,
+                c.ScaleGlobalOpacity,c.SuppressHiddenParticles,c.SkipZeroOpacityDraws)=saved;
+            c.OnChanged();
+        }
+    }
+
     private void CheckBee(OpacityConfig c)
     {
         var original = (c.Minions, c.OwnProjectiles, c.AuraEffects, c.ScaleGlobalOpacity,
@@ -616,6 +721,7 @@ public sealed class ZeroProbe : ModSystem
         if (ModLoader.HasMod("CalamityMod"))
         {
             CheckBee(c);
+            CheckAircraft(c);
             var previousMinions = c.Minions;
             var previousOwn = c.OwnProjectiles;
             var previousGlobal = c.ScaleGlobalOpacity;

@@ -73,6 +73,7 @@ public sealed class ZeroOpacityDrawing : ModSystem
         protectedTypes = new bool[ProjectileLoader.ProjectileCount];
         templates = new Projectile[protectedTypes.Length];
         FargoEffects.Prepare(protectedTypes.Length);
+        CalamityAircraft.Prepare();
         foreach (int type in new[] { ProjectileID.CultistRitual, ProjectileID.CultistBossParticle,
             ProjectileID.SandnadoHostileMark, ProjectileID.HallowBossDeathAurora, ProjectileID.PhantasmalDeathray,
             ProjectileID.PhantasmalSphere, ProjectileID.SaucerDeathray, ProjectileID.CultistBossLightningOrb })
@@ -165,6 +166,7 @@ public sealed class ZeroOpacityDrawing : ModSystem
     public override void Unload()
     {
         FargoEffects.Clear();
+        CalamityAircraft.Clear();
         protectedTypes = Array.Empty<bool>();
         templates = Array.Empty<Projectile>();
         RenderOpacity.ApparitionWhip = null;

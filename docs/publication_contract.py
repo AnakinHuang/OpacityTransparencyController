@@ -15,7 +15,7 @@ COLLECTION = "3850056975"
 VERSIONS = {
     "MovementSpeedLimiter": ("5.0.2", "5.1.0"),
     "LiveModConfig": ("5.0.2", "5.1.0"),
-    "OpacityTransparencyController": ("5.0.2", "5.1.0"),
+    "OpacityTransparencyController": ("5.1.0", "5.1.1"),
     "SummonBuffManager": ("5.0.2", "5.1.0"),
     "EquipmentVanitySwitch": ("5.0.2", "5.1.0"),
 }
@@ -424,9 +424,10 @@ def audit_compatibility_artwork(root, owner):
     ids = re.findall(r"(?m)^\| \d+ \| \[[^\n]+?\]\(https://steamcommunity\.com/sharedfiles/filedetails/\?id=(\d+)\) \| (\d+) \|$", guide)
     new_ids = {"2567580488", "2782337219", "2906451681", "2982372319", "3044249615", "3055383223", "3449149200", "3449158983"}
     ordered_ids = [a for a, b in ids]
-    check(len(ids) == 118 and len(set(ordered_ids)) == 118 and all(a == b for a, b in ids)
+    expected_ids = 119 if owner == "OpacityTransparencyController" else 118
+    check(len(ids) == expected_ids and len(set(ordered_ids)) == expected_ids and all(a == b for a, b in ids)
           and ordered_ids == sorted(ordered_ids),
-          "Complete linked HUD whitelist (118 unique sorted IDs)")
+          f"Complete linked HUD whitelist ({expected_ids} unique sorted IDs)")
     check(ordered_ids.count(SIBLINGS["ProjectZenith"][1]) == 1 and
           "[Project Zenith 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) | 3860534726 |" in guide,
           "Project Zenith Workshop identity on the HUD list")
@@ -469,7 +470,8 @@ def audit_compatibility_artwork(root, owner):
         else:
             rel = "docs/releases/collection_description.txt"
         collection = read(rel)
-        check(all(word in collection for word in ("118 entries", "118 项", "EVS", "OTC", "outline", "描边")),
+        count = 119 if owner == "OpacityTransparencyController" else 118
+        check(all(word in collection for word in (f"{count} entries", f"{count} 项", "EVS", "OTC", "outline", "描边")),
               "Collection covers HUD scope and character settings")
         check_collection_links(collection, check)
         # Both mirrors point readers to the same two collection guides.

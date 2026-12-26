@@ -17,11 +17,12 @@ public sealed class OpacityProjectile : GlobalProjectile
     private bool accessorySource;
     private bool buffSource;
     private bool playerSource, dangerSource, itemSource;
-    private int registeredType;
+    private int registeredType, aircraftParent;
 
     public override void SetDefaults(Projectile projectile)
     {
         registeredType = projectile.type;
+        aircraftParent = 0;
         accessorySource = false;
         buffSource = playerSource = dangerSource = itemSource = false;
     }
@@ -53,6 +54,9 @@ public sealed class OpacityProjectile : GlobalProjectile
                 dangerSource |= previous.hostile || previous.npcProj || previous.trap ||
                     ZeroOpacityDrawing.IsDangerType(previous.type) || template == null ||
                     template.hostile || template.npcProj || template.trap;
+                if (!dangerSource && previous.active && previous.minion && previous.owner == projectile.owner &&
+                    CalamityAircraft.Owner(previous.type) == previous.type)
+                    aircraftParent = previous.type;
                 break;
         }
     }
@@ -183,6 +187,25 @@ public sealed class OpacityProjectile : GlobalProjectile
         {
             category = OpacityCategory.CustomProjectiles;
             return c.EffectiveOpacity(c.CustomProjectiles);
+        }
+        // Calamity assigns Summon damage after NewProjectile returns. Check
+        // it here, and only carry direct ammo ancestry, never arbitrary hits.
+        int aircraft = aircraftParent > 0 ? aircraftParent : CalamityAircraft.Owner(p.type);
+        if (aircraft > 0 && aircraft != p.type && p.friendly && p.DamageType == DamageClass.Summon &&
+            !OpacityRuleCache.IsExcludedProjectile(aircraft) && (verifiedPlayer || IsPlayerEffect(p)))
+        {
+            var target = CalamityAircraft.Target(aircraft);
+            if (target != ExtendedDrawTarget.None && ExtendedDrawRegistry.FindRule(target, c) != null)
+            {
+                var decision = ExtendedDrawRegistry.Resolve(target, c);
+                category = ProjectileOpacityCategoryPolicy.ForSpecial(target, decision, p.owner == Main.myPlayer);
+                return decision.Opacity;
+            }
+            if (c.AutoExtendedDrawing)
+            {
+                category = OpacityCategory.Minions;
+                return c.EffectiveOpacity(c.Minions);
+            }
         }
         if (p.type < ProjectileID.Sets.LightPet.Length && ProjectileID.Sets.LightPet[p.type])
         {

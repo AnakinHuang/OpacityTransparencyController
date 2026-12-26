@@ -1,0 +1,74 @@
+[h1]Anakin's QoL Collection[/h1]
+[b]Your game. Your control.[/b]
+[i]Five QoL tools. One optional endgame set.[/i]
+
+Terraria / tModLoader 1.4.4 Stable / English / 简体中文
+
+[h2]💡 About the Collection[/h2]
+I started with MSL to slow down without changing gear. I tested the five tools with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url].
+
+[h2]🧩 Choose Your Mods[/h2]
+[list]
+[*][b]Movement Speed Limiter (MSL)[/b] - Tune movement, mining, building and attack speed across classes. Carry a recycler to switch presets.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+[*][b]Live Mod Config (LMC)[/b] - Pin mods and settings. Search by short name or look up an SBM whitelist entry by Workshop ID.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+[*][b]Opacity & Transparency Controller (OTC)[/b] - Adjust 29 effects, keep hostile shots clear and customize your map portrait.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions or sentries leave first. Group buffs, see timers and set capacity. The HUD whitelist has 119 entries. Zenith indicators follow armor grouping.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Hide individual armor or vanity pieces. Vanity bonuses require server approval and default to off.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[*][b]Project Zenith (PZ)[/b] - Optional endgame gear. Forge the armor, summon your guardian and ride six blades. Calamity adds the rogue path.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub[/url]
+[/list]
+
+[h2]✨ Better Together[/h2]
+EVS shows the Zenith Greaves toggle in the Super Armor Pocket. Adjust OTC in game with LMC. In PZ, turn on Follow OTC opacity to fade the Apparition and blades separately. For an outline while invisible, enable the outline and set opacity to 0% in EVS or OTC. EVS takes priority by default. With SBM, right-click the MSL, OTC or EVS status buff for stats.
+
+[h2]🛠️ Stability & Compatibility[/h2]
+LMC and OTC are client-only. Match MSL, SBM, EVS and PZ with the server. SBM starts with grouping and experimental exact capacity on. Back up saves before lowering the limit. Reload and check that the active limits match.
+
+[hr][/hr]
+[h1]🇨🇳 Anakin's QoL Collection / Anakin的自制模组合集[/h1]
+[b]你的游戏，由你掌控。[/b]
+[i]五款实用工具，一套可选毕业装备。六个模组独立使用。[/i]
+
+适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
+
+[h2]💡 关于合集[/h2]
+我做 MSL 是想不换装备也能调慢速度。五款工具都和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo 魂灵[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 搭配测试过。
+
+[h2]🧩 按需选择[/h2]
+[list]
+[*][b]移动速度限制器 (MSL)[/b] - 跑、跳、飞分开调，也能调职业攻速、挖掘和放置。用回收器切换五套预设。联机时客户端和服务端都要装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+[*][b]模组实时配置器 (LMC)[/b] - 置顶模组，收藏设置。用简称搜索，或用工坊 ID 查找 SBM 白名单条目。只需自己安装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+[*][b]透明度控制器 (OTC)[/b] - 把挡视线的弹幕加到自定义列表里单独调淡，敌方弹幕照常显示。阿瑞斯骨架、特斯拉电圈等 29 项特效也能调，地图头像可以单独设置。只需自己安装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+[*][b]召唤与Buff管理器 (SBM)[/b] - 仆从和哨兵可以各自设置移除顺序。悬停合集看倒计时，打开后可以搜索、右键取消可移除的 Buff。数量上限另设。右键 SBM 状态 Buff 开关 HUD 整理。HUD 白名单共 119 项。天顶套的五个状态图标跟随盔甲分组。联机时客户端和服务端都要装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+[*][b]装备与时装切换器 (EVS)[/b] - 盔甲和时装各有显示按钮，还能加盔甲栏或用超级盔甲袋。服务端允许时，时装栏还能提供属性和套装奖励，默认关闭。联机时客户端和服务端都要装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[*][b]天顶计划 (PZ)[/b] - 可选毕业装备。熔铸旧甲，唤醒神影，御六剑而行。启用灾厄后开放盗贼路线。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub[/url]
+[/list]
+
+[h2]✨ 可选联动[/h2]
+EVS 的超级盔甲袋会显示天顶护胫的开关状态。用 LMC 边玩边调 OTC。可在 PZ 中开启「跟随 OTC 透明度」，分别调节神影与剑翼。隐身时想只留描边，在 EVS 或 OTC 开启描边并把人物不透明度调到 0%。两者同时安装时默认由 EVS 控制。装有 SBM 时，右键 MSL、OTC 或 EVS 的状态 Buff 可看统计。
+
+[h2]🛠️ 稳定性与兼容性[/h2]
+LMC 和 OTC 只需自己装。MSL、SBM、EVS 和 PZ 要和服务端装同一版本，玩法设置由服务端决定。SBM 默认自动整理 Buff 栏并开启实验性强制容量。调低上限前请备份角色和世界。改完重载，确认联机双方实际容量一致。试用实验性功能前请先看风险提示。
+
+[hr][/hr]
+🧩 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md]Artwork / 美术[/url]
+
+[h2]💬 Feedback & Credits / 反馈与致谢[/h2]
+Source, feedback, credits and licenses are on GitHub. / 源码、反馈、致谢和授权说明见各模组仓库。
+
+Thanks to the Terraria and tModLoader communities, mod authors and everyone who tests these tools.
+感谢泰拉瑞亚和 tModLoader 社区、给我灵感的模组作者和测试玩家。
+
+[b]Made for players who want to enjoy Terraria at their own pace.[/b]
+[b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]

@@ -1,5 +1,17 @@
 # 📋 Changelog
 
+## 5.1.1 - Clear Skies
+
+- At 0% opacity, Calamity's Tactical Plague Jet, Cosmic Viper and Black Hawk now skip their spawn dust with both zero-opacity options on. This also clears the Viper's flight trail and missile bursts.
+- With automatic compatibility on, their rockets and directly fired ammunition follow minion opacity. The same ammunition fired from your own gun keeps its usual setting. Custom projectile overrides and exclusions still apply.
+
+### 🇨🇳 中文更新日志
+
+- 同时开启两项零透明度优化后，将召唤物调至 0%，灾厄的战术瘟疫引擎、宙极毒蝰引擎和黑鹰就不会再留下出场尘埃。宙极毒蝰的飞行尾迹和导弹爆开的粒子也会隐藏。
+- 开启自动适配后，战机的火箭和直接射出的子弹跟随召唤物不透明度。手持枪械发射同种子弹时，仍沿用原来的弹幕设置。自定义弹幕和排除名单继续生效。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md) / [🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)
+
 ## 5.1.0 - A Clear Line of Sight
 
 - At 0%, skip drawing recognized player projectiles and supported equipment. Selected vanilla and Calamity emitters also skip new cosmetic particles. Active shots keep updating.
