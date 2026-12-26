@@ -166,14 +166,6 @@ Only your client needs OTC. It sends no custom packets and requires no other mod
   </picture>
 </div>
 
-### [v5.1.0 / All 4 views / 全部 4 组实机截图](docs/screenshots/v5_1/README.md)
-
-| Faded effects | 淡化特效 |
-| :---: | :---: |
-| <a href="docs/screenshots/v5_1/screenshot_partial_en_02.png"><img src="docs/screenshots/v5_1/screenshot_partial_en_02.png" width="420" alt="Faded effects"></a> | <a href="docs/screenshots/v5_1/screenshot_partial_zh_02.png"><img src="docs/screenshots/v5_1/screenshot_partial_zh_02.png" width="420" alt="淡化特效"></a> |
-
-### More examples / 更多示例
-
 Follow the 25% minion example, pick an outline for stealth, or give Ares and the Tesla aura their own rules.
 
 图里把随从和哨兵调到了 25%。隐身时可以给自己描边，阿瑞斯和特斯拉电圈也能单独设规则。
