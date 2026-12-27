@@ -19,10 +19,10 @@ public sealed class GuardianDrawControl : ModSystem
         if (Main.dedServ) return;
         Mod.Logger.Info("[OTC][GUARDIAN-C2] native body candidate=Terraria/StardustGuardian");
         if (!ModLoader.TryGetMod("ZenithArmor", out var zenith) ||
-            zenith.Version != new Version(0, 8, 7, 6) ||
-            !ModContent.TryFind<ModProjectile>("ZenithArmor", "ZenithWorld", out var guardian))
+            !zenith.TryFind<ModProjectile>("ZenithWorld", out var guardian) ||
+            guardian.Mod != zenith || guardian.GetType().Assembly != zenith.Code)
         {
-            Mod.Logger.Info("[OTC][GUARDIAN-C2] status=Unsupported ZenithWorld version or type");
+            Mod.Logger.Info("[OTC][GUARDIAN-C2] status=Unsupported ZenithWorld owner or type");
             return;
         }
         Type t = guardian.GetType();

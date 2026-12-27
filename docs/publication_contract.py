@@ -14,10 +14,10 @@ COLLECTION = "3850056975"
 # Releases are independent. Updating one mod never advances its siblings.
 VERSIONS = {
     "MovementSpeedLimiter": ("5.0.2", "5.1.0"),
-    "LiveModConfig": ("5.0.2", "5.1.0"),
-    "OpacityTransparencyController": ("5.1.0", "5.1.1"),
-    "SummonBuffManager": ("5.0.2", "5.1.0"),
-    "EquipmentVanitySwitch": ("5.0.2", "5.1.0"),
+    "LiveModConfig": ("5.1.0", "5.1.2"),
+    "OpacityTransparencyController": ("5.1.1", "5.1.2"),
+    "SummonBuffManager": ("5.2.0", "5.2.1"),
+    "EquipmentVanitySwitch": ("5.1.0", "5.1.2"),
 }
 PREVIOUS_VERSION = {owner: pair[0] for owner, pair in VERSIONS.items()}
 
@@ -565,7 +565,8 @@ def check_collection_links(collection, check):
         check(len(entries) == len(SIBLINGS), "Expected one entry per mod")
         for entry, (mod, (_, item)) in zip(entries, SIBLINGS.items()):
             title, key = MOD_TITLES[mod][language], MOD_TITLES[mod][2]
-            check(entry.startswith(f"[b]{title} ({key})[/b]") and workshop_ids(entry) == ([item] if item else []) and
+            linked_title = f"[url=https://steamcommunity.com/sharedfiles/filedetails/?id={item}]{title} ({key})[/url]"
+            check(entry.startswith(linked_title) and workshop_ids(entry) == ([item] if item else []) and
                   f"[url=https://github.com/AnakinHuang/{mod}]" in entry,
                   "Collection title, Workshop ID and source: " + mod)
 

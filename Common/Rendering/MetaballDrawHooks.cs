@@ -40,9 +40,8 @@ public sealed class MetaballDrawHooks : ModSystem
         {
             if (!ModLoader.TryGetMod("CalamityMod", out var calamity))
             { Unsupported("mod not loaded"); return; }
-            if (!MetaballOpacityPolicy.CandidateVersion(calamity.Version))
-            { Unsupported("unreviewed version " + calamity.Version); return; }
             if (!ModContent.TryFind<ModProjectile>("CalamityMod", "VoidFieldGenerator", out var generator) ||
+                generator.Mod != calamity || generator.GetType().Assembly != calamity.Code ||
                 generator.GetType().FullName != "CalamityMod.Projectiles.Typeless.VoidFieldGenerator")
             { Unsupported("generator unavailable"); return; }
             var assembly = generator.GetType().Assembly;
@@ -50,12 +49,12 @@ public sealed class MetaballDrawHooks : ModSystem
             Type target = assembly.GetType(MetaballOpacityPolicy.TargetType);
             Type manager = assembly.GetType(Manager);
             Type layer = assembly.GetType(LayerType);
-            if (baseType == null || target == null || target.BaseType != baseType ||
+            if (baseType == null || target == null ||
                 manager == null || layer == null || !layer.IsEnum)
             { Unsupported("unexpected type contract"); return; }
             // Target must inherit the reviewed common shader preparation.
             var shader = target.GetMethod("PrepareShaderForTarget", new[] { typeof(int) });
-            if (shader?.DeclaringType != baseType)
+            if (!MetaballOpacityPolicy.InheritsShader(target, baseType, shader?.DeclaringType))
             { Unsupported("target shader override changed"); return; }
             var method = manager.GetMethod("DrawMetaballs", BindingFlags.NonPublic |
                 BindingFlags.Static | BindingFlags.DeclaredOnly, null, new[] { layer }, null);

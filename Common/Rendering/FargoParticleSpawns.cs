@@ -1,4 +1,5 @@
 using System;
+using Microsoft.Xna.Framework.Graphics;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
@@ -30,23 +31,21 @@ public sealed partial class HiddenParticleSpawns
 
     // Only direct cosmetic calls in reviewed player content. The same Fargo
     // factories also draw enemy tells. Never suppress the factory globally.
-    private static bool Build(string name, string id, out Mod mod) =>
-        ModLoader.TryGetMod(name, out mod) && mod.Code.ManifestModule.ModuleVersionId == new Guid(id);
-
     private void InstallFargo(ref int dustSites, ref int particleSites)
     {
         // Mutant can be installed independently. The Big Suck dust is the
         // only purely cosmetic draw emitter here. Leave every tool preview.
-        if (Build("Fargowiltas", "b82e5ef0-16f1-4f79-a438-3427b3c678cc", out var mutant))
+        if (ModLoader.TryGetMod("Fargowiltas", out var mutant))
             Install(mutant.Code.GetType("Fargowiltas.FargoPlayer"), "DrawEffects", 1, 0,
                 ref dustSites, ref particleSites, Source.PlayerInstance);
-        if (!Build("FargowiltasSouls", "83211c96-6118-402b-82c3-554a0aaea9ed", out var souls)) return;
+        if (!ModLoader.TryGetMod("FargowiltasSouls", out var souls)) return;
         int prior = hooks.Count, dust = 0, particles = 0;
         void Bind(Mod provider, string callback, int d, int p, params string[] names)
         {
             foreach (string name in names)
             {
-                if (!provider.TryFind<ModProjectile>(name, out var mod) || FargoEffects.Cue(mod.Type)) continue;
+                if (!provider.TryFind<ModProjectile>(name, out var mod) || mod.Mod != provider ||
+                    mod.GetType().Assembly != provider.Code || FargoEffects.Cue(mod.Type)) continue;
                 Install(mod.GetType(), callback, d, p, ref dust, ref particles);
             }
         }
@@ -155,8 +154,8 @@ public sealed partial class HiddenParticleSpawns
         Bind(souls, "PreAI", 2, 1, "DynamiteSquirrel");
         Bind(souls, "PreAI", 7, 0, "MoonBowHeld");
 
-        if (Build("FargowiltasCrossmod", "c5a125de-7be7-4269-b099-6bece24f1e3a", out var dlc) &&
-            Build("CalamityMod", "7614607c-68d0-4303-b15c-f81f41595072", out _))
+        if (ModLoader.TryGetMod("FargowiltasCrossmod", out var dlc) &&
+            ModLoader.HasMod("CalamityMod"))
         {
             Bind(dlc, "AI", 0, 1, "SulphurCloud", "SulphurParticulate");
             Bind(dlc, "AI", 0, 2, "ClamSlam");
@@ -170,7 +169,7 @@ public sealed partial class HiddenParticleSpawns
             Aura(dlc, "Enchantments.PlaguebringerEffect", 0, 1);
             Aura(dlc, "Enchantments.TitanHeartEffect", 1, 0);
             Aura(dlc, "Enchantments.UmbraphileEffect", 2, 0);
-            if (Build("Luminance", "bc59d7c8-7225-4673-8112-a2654cdc9f3f", out _))
+            if (ModLoader.HasMod("Luminance"))
                 InstallLuminance(dlc);
         }
         dustSites += dust;
@@ -186,8 +185,11 @@ public sealed partial class HiddenParticleSpawns
             try
             {
                 var entry = dlc.Code.GetType(prefix + type)?.GetMethod(method, Instance);
-                if (entry == null || entry.IsStatic || entry.ReturnType != typeof(void) ||
-                    (method != "RenderPixelatedPrimitives" && entry.GetParameters()[0].ParameterType != typeof(Player)))
+                if (entry == null || entry.IsStatic || entry.ContainsGenericParameters || entry.GetMethodBody() == null ||
+                    entry.ReturnType != typeof(void) || (method == "RenderPixelatedPrimitives"
+                        ? !typeof(ModProjectile).IsAssignableFrom(entry.DeclaringType) ||
+                          entry.GetParameters() is not [{ ParameterType: var batch }] || batch != typeof(SpriteBatch)
+                        : entry.GetParameters().Length == 0 || entry.GetParameters()[0].ParameterType != typeof(Player)))
                     throw new MissingMethodException();
                 hooks.Add(new ILHook(entry, edit));
             }

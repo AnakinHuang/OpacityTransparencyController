@@ -13,7 +13,7 @@ namespace ProjectileEffectOpacity.Common.Rendering;
 public sealed partial class HiddenParticleSpawns
 {
     // Calamity 2.2.4 emits The Bee's trail from a shared GlobalProjectile.AI.
-    // The caller checks the module version. Only the one full-health branch
+    // Only the matching full-health branch
     // ending in NewDustDirect(91) / noGravity is allowed to change.
     private void InstallBee(Mod calamity, ref int dustSites)
     {
@@ -22,7 +22,8 @@ public sealed partial class HiddenParticleSpawns
             var type = calamity.Code.GetType("CalamityMod.Projectiles.CalamityGlobalProjectile");
             var method = type?.GetMethod(nameof(GlobalProjectile.AI), Instance, null,
                 new[] { typeof(Projectile) }, null);
-            if (method == null) throw new MissingMethodException();
+            if (method == null || method.ReturnType != typeof(void) || method.ContainsGenericParameters ||
+                !typeof(GlobalProjectile).IsAssignableFrom(type)) throw new MissingMethodException();
             bool matched = false;
             var hook = new ILHook(method, il => { matched = PatchBee(il); });
             if (!matched)

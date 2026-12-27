@@ -235,11 +235,18 @@ require(not (root / "Common/Rendering/GuardianDrawProbe.cs").exists() and
 require(all(t in extended for t in ("decision.Basis", "decision.GlobalScale", "decision.ScaleApplied")),
         "Bounded coherent draw samples retained")
 # C.1: independent exact-type composite experiment, no render state change.
+# Check the live draw/particle contract. A content mod rebuild alone must not disable the feature.
+for entry in ("CalamityAircraft", "GuardianDrawControl", "HiddenParticleSpawns", "FargoParticleSpawns",
+              "BeeParticleSpawns", "ProfanedShieldDrawHooks", "MetaballDrawHooks", "MetaballOpacityPolicy"):
+    logic = "\n".join(line for line in read("Common/Rendering/" + entry + ".cs").splitlines()
+                      if "Logger." not in line and not line.strip().startswith("//"))
+    require(not any(x in logic for x in (".Version", "ModuleVersionId", ".MetadataToken", "CandidateVersion(")),
+            "Rendering depends on available types and sites in " + entry)
 meta = read("Common/Rendering/MetaballDrawHooks.cs")
 meta_policy = read("Common/Rendering/MetaballOpacityPolicy.cs")
 require(all(t in meta for t in ("DrawMetaballs", "PrepareShaderForTarget", "simple != 1", "flipped != 3", "writes != 1", "reads != 4", "instruction.Operand is ILLabel label", "conditionalEntries != 1", "instance?.GetType() != exactType", "IsExcludedProjectile(generatorType)", "cursor.EmitDelegate<Func<Color, object, Color>>", "owned?.Dispose()", "Main.dedServ")),
         "C.1 guarded composite hook and exact target")
-require("VoidGeneratorMetaball" in meta_policy and "CandidateVersion" in meta_policy and "Experimental" not in meta_policy,
+require("VoidGeneratorMetaball" in meta_policy and "InheritsShader" in meta_policy and "CandidateVersion" not in meta_policy and "Experimental" not in meta_policy,
         "Formal composite exact identity and supported version policy")
 require(not any(t in meta for t in ("new Hook(", "typeof(SpriteBatch)", "SetRenderTarget(", ".Begin(", ".End(", "SpawnParticle(", ".SetValue(")),
         "C.1 no broad detour, shader or render state mutation")
@@ -455,7 +462,7 @@ for collection_rel, collection_blob in {
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
 # Pin the gallery index, archive and both languages to the reviewed crops.
 require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
-        "d04435e95394c2a7ad3fdc7c31bcd2cee6b797ca1771cc5b94ad1a9510369627", "Reviewed screenshot manifest")
+        "d38eb1a1221fe844428ed7e85ad776e5ae4beb62dc1175fa8c4f3c9499a5b4eb", "Reviewed screenshot manifest")
 require("THIRD_PARTY_NOTICES.md" in readme and "Fargo Team" in read("THIRD_PARTY_NOTICES.md"), "Third-party attribution retained")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
@@ -656,7 +663,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "9e06b26d8afa1449deafe0a528a3cf6a6e24fcc4", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "0b3003151b86bb02737624bcdde0ad8e026e0ce6", "Canonical publication contract")
 errors.extend(audit_publication(root, "OpacityTransparencyController"))
 # v4.3.1: the public target list must match the actual registry, without
 # changing the shared whitelist or the canonical artwork checks.
@@ -705,7 +712,7 @@ for rel in ("README.md", "description_workshop.txt"):
 
 for rel, en, zh in (("README.md", "29 supported targets", "29 个目标"),
                     ("description_workshop.txt", "29 special effects", "29 项特殊绘制"),
-                    ("docs/releases/collection_description_v5.1.1.txt", "29 effects", "29 项特效")):
+                    ("docs/releases/collection_description_v5.1.2.txt", "29 effects", "29 项特效")):
     require(en in read(rel) and zh in read(rel), "Current special drawing count in " + rel)
 
 require("EquipLoader.GetEquipTexture(EquipType.Body, player.body)" in equipment and

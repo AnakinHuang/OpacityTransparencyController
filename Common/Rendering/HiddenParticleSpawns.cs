@@ -53,37 +53,28 @@ public sealed partial class HiddenParticleSpawns : ModSystem
 
         if (ModLoader.TryGetMod("CalamityMod", out var calamity))
         {
-            // Non-public ABI. A particle's importance, constructor or layer may
-            // change between releases even when its class name stays the same.
-            Guid build = calamity.Code?.ManifestModule.ModuleVersionId ?? Guid.Empty;
-            if (CalamityAircraft.Reviewed(build))
+            // Validate each emitter separately. One changed trail must not
+            // disable another projectile or the full-health accessory effect.
+            const string ns = "CalamityMod.Projectiles.Summon.";
+            Install(calamity.Code.GetType(ns + "TacticalPlagueJet"), "AI", 1, 0, ref dustSites, ref particleSites);
+            Install(calamity.Code.GetType(ns + "BlackHawkSummon"), "AI", 1, 0, ref dustSites, ref particleSites);
+            Install(calamity.Code.GetType(ns + "CosmicViperSummon"), "AI", 2, 0, ref dustSites, ref particleSites);
+            foreach (string rocket in new[] { "CosmicViperConcussionMissile", "CosmicViperHomingRocket", "CosmicViperSplittingRocket" })
+                Install(calamity.Code.GetType(ns + rocket), "OnKill", 1, 0, ref dustSites, ref particleSites);
+
+            InstallBee(calamity, ref dustSites);
+            // EndoFire has no visible sprite. Its flame and the ice
+            // trail/burst are local Dust.NewDust sites, not child shots.
+            foreach (string name in new[] { "EndoFire", "EndoIceShard" })
             {
-                // Only the seven verified dust calls. Flight, bullet selection,
-                // missile splitting, explosion damage and sound still run.
-                const string ns = "CalamityMod.Projectiles.Summon.";
-                Install(calamity.Code.GetType(ns + "TacticalPlagueJet"), "AI", 1, 0, ref dustSites, ref particleSites);
-                Install(calamity.Code.GetType(ns + "BlackHawkSummon"), "AI", 1, 0, ref dustSites, ref particleSites);
-                Install(calamity.Code.GetType(ns + "CosmicViperSummon"), "AI", 2, 0, ref dustSites, ref particleSites);
-                foreach (string rocket in new[] { "CosmicViperConcussionMissile", "CosmicViperHomingRocket", "CosmicViperSplittingRocket" })
-                    Install(calamity.Code.GetType(ns + rocket), "OnKill", 1, 0, ref dustSites, ref particleSites);
+                var type = calamity.Code.GetType("CalamityMod.Projectiles.Summon." + name);
+                Install(type, "AI", 1, 0, ref dustSites, ref particleSites, Source.Endogenesis);
+                if (name == "EndoIceShard")
+                    Install(type, "OnKill", 1, 0, ref dustSites, ref particleSites, Source.Endogenesis);
             }
-            if (build == new Guid("7614607c-68d0-4303-b15c-f81f41595072"))
-            {
-                InstallBee(calamity, ref dustSites);
-                // EndoFire has no visible sprite. Its flame and the ice
-                // trail/burst are local Dust.NewDust sites, not child shots.
-                foreach (string name in new[] { "EndoFire", "EndoIceShard" })
-                {
-                    var type = calamity.Code.GetType("CalamityMod.Projectiles.Summon." + name);
-                    Install(type, "AI", 1, 0, ref dustSites, ref particleSites, Source.Endogenesis);
-                    if (name == "EndoIceShard")
-                        Install(type, "OnKill", 1, 0, ref dustSites, ref particleSites, Source.Endogenesis);
-                }
-                foreach (var entry in Calamity)
-                    Install(calamity.Code.GetType("CalamityMod.Projectiles." + entry.Type), "AI",
-                        entry.Dust, entry.Particles, ref dustSites, ref particleSites);
-            }
-            else Mod.Logger.Info("OTC: other Calamity particle sites are unverified for this build and remain untouched.");
+            foreach (var entry in Calamity)
+                Install(calamity.Code.GetType("CalamityMod.Projectiles." + entry.Type), "AI",
+                    entry.Dust, entry.Particles, ref dustSites, ref particleSites);
         }
         InstallFargo(ref dustSites, ref particleSites);
         Mod.Logger.Info($"OTC: zero-opacity spawn filters loaded. Methods={hooks.Count} Dust={dustSites} Particles={particleSites}");
@@ -96,7 +87,8 @@ public sealed partial class HiddenParticleSpawns : ModSystem
         try
         {
             var method = type?.GetMethod(name, Instance);
-            if (method == null || method.IsStatic || (method.ReturnType != typeof(void) && !(name == "PreAI" && method.ReturnType == typeof(bool))) ||
+            if (method == null || method.IsStatic || method.ContainsGenericParameters || method.GetMethodBody() == null ||
+                (method.ReturnType != typeof(void) && !(name == "PreAI" && method.ReturnType == typeof(bool))) ||
                 ((source is Source.Projectile or Source.Endogenesis) && type != typeof(Projectile) && !typeof(ModProjectile).IsAssignableFrom(type)) ||
                 (source == Source.PlayerInstance && !typeof(ModPlayer).IsAssignableFrom(type)) ||
                 (source == Source.PlayerArgument && (method.GetParameters().Length == 0 ||

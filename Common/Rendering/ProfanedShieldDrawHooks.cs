@@ -36,10 +36,10 @@ public sealed class ProfanedShieldDrawHooks : ModSystem
         try
         {
             if (!ModLoader.TryGetMod("CalamityMod", out var calamity) ||
-                !MetaballOpacityPolicy.CandidateVersion(calamity.Version) ||
                 !ModContent.TryFind<ModItem>("CalamityMod", "ProfanedSoulArtifact", out var artifact) ||
+                artifact.Mod != calamity || artifact.GetType().Assembly != calamity.Code ||
                 artifact.GetType().FullName != Owner)
-            { Unsupported("version or target unavailable"); return; }
+            { Unsupported("owner or target unavailable"); return; }
             foreach (var candidate in calamity.GetContent<ModPlayer>())
             {
                 var type = candidate.GetType();

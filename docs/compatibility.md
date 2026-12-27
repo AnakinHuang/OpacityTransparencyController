@@ -18,6 +18,8 @@
 
 ## 🌐 English
 
+A content mod update keeps compatible effects working. OTC checks each draw or particle source separately. If one changes, that effect keeps its original visuals. You can also exclude a projectile or disable a drawing rule.
+
 **Project Zenith 1.3** can follow OTC 5.1 through Local Settings / Appearance. With the link on, set armor set effects to 0% to hide the Apparition and halo while keeping wings at 100%. The dragon and apparition whips follow minions. [Supported drawing and particle skips](zero_opacity.md)
 
 ### 🎮 Playing with other mods
@@ -39,7 +41,7 @@ I've tested the five QoL tools with [Fargo's Souls](https://steamcommunity.com/s
 
 **Fargo's Souls with Calamity.** Automatic adaptation links enchantment auras, orbitals, segmented minions, armor and holdouts to their sliders. The aura slider also covers supported equipment sparks, including the crossover's Luminance Reaver effect. Set it to 0% with draw and particle skipping enabled to avoid spawning these effects. Custom projectile groups, layer overrides and exclusions take priority.
 
-Graze rings, precision markers, barrier readiness, boss tells and Mutant building previews stay visible under the default combat protections. Mutant also works on its own. DAYBREAK and FargoSeeds need no global rendering override. After an unrecognized update to a particle emitter, OTC leaves that emitter alone.
+Graze rings, precision markers, barrier readiness, boss tells and Mutant building previews stay visible under the default combat protections. Mutant also works on its own. DAYBREAK and FargoSeeds need no global rendering override.
 
 - **[Project Zenith](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)** - Change supported values with LMC. To use EVS invisibility settings while phased, opt in under Project Zenith local settings. If a status icon disappears, check the equipment group in SBM and any hide rules in Quality of Terraria.
 
@@ -74,6 +76,8 @@ Graze rings, precision markers, barrier readiness, boss tells and Mutant buildin
 
 ## 🇨🇳 简体中文
 
+内容模组可以正常更新。OTC 分别检查绘制方法和粒子来源，遇到无法识别的位置就保留该处的原始特效。也可以先排除个别弹幕，或关闭对应绘制规则。
+
 **天顶计划 1.3** 可以在本地设置 / 外观中开启「跟随 OTC 透明度」。套装特效调到 0%、翅膀保持 100%，就能隐藏神影和光环，保留剑翼。天顶龙和神影鞭跟随召唤物。[跳过绘制和粒子生成的适配范围](zero_opacity.md)
 
 ### 🎮 和其他模组一起玩
@@ -95,7 +99,7 @@ Graze rings, precision markers, barrier readiness, boss tells and Mutant buildin
 
 **Fargo 魂灵和灾厄双开。** 自动适配把附魔光环、环绕物、分节仆从、套装和手持武器接到对应滑条。光环滑条也控制部分装备火花，包括联动模组经 Luminance 生成的掠夺者火花。设为 0% 并启用跳过绘制和粒子生成，即可省去这些特效。自定义弹幕分组、图层规则和排除名单仍然优先。
 
-默认保护擦弹圈、精准判定框、屏障就绪提示、首领预警和突变的施工预览。突变可独立使用。DAYBREAK 和 FargoSeeds 无需全局绘制拦截。粒子来源版本不匹配时，保留原始生成逻辑。
+默认保护擦弹圈、精准判定框、屏障就绪提示、首领预警和突变的施工预览。突变可独立使用。DAYBREAK 和 FargoSeeds 无需全局绘制拦截。
 
 - **[天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)** - 可用 LMC 调整支持的数值。想让星璇虚化沿用 EVS 的隐身透明度，可在天顶计划的本地设置里开启联动。找不到套装状态图标时，先查看 SBM 的装备合集与 QoT 的隐藏规则。
 

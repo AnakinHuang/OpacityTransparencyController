@@ -1,5 +1,17 @@
 # 📋 Changelog
 
+## 5.1.2 - Keeping Effects in Sync
+
+- Particle filters for Fargo's Souls, Mutant, Calamity and their crossover now check each effect separately. When one trail changes, the remaining filters keep working.
+- The three Calamity aircraft, The Bee, the void field, Profaned Soul shields and the Zenith Armor guardian keep their controls across compatible updates. Custom projectile rules, exclusions and combat warnings still apply.
+
+### 🇨🇳 中文更新日志
+
+- 法狗魂灵、突变、灾厄及其联动的粒子控制会逐项检查。个别拖尾发生变化时，其他能识别的特效仍会跟随设置。
+- 灾厄的三种战机、蜜蜂护符、虚空力场、神圣护盾和 Zenith Armor 的守卫会在绘制方式兼容时继续响应设置。自定义弹幕规则、排除名单和战斗预警保护照常生效。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/OpacityTransparencyController/blob/main/docs/artwork.md) / [🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)
+
 ## 5.1.1 - Clear Skies
 
 - At 0% opacity, Calamity's Tactical Plague Jet, Cosmic Viper and Black Hawk now skip their spawn dust with both zero-opacity options on. This also clears the Viper's flight trail and missile bursts.

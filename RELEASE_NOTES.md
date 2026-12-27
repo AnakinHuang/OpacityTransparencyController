@@ -1,4 +1,4 @@
-# Opacity & Transparency Controller v5.1.1 - Clear Skies
+# Opacity & Transparency Controller v5.1.2 - Keeping Effects in Sync
 
 **Your effects. Your control.**
 
@@ -6,13 +6,13 @@
 
 ## ✨ What's new
 
-- At 0% opacity, Calamity's Tactical Plague Jet, Cosmic Viper and Black Hawk now skip their spawn dust with both zero-opacity options on. This also clears the Viper's flight trail and missile bursts.
-- With automatic compatibility on, their rockets and directly fired ammunition follow minion opacity. The same ammunition fired from your own gun keeps its usual setting. Custom projectile overrides and exclusions still apply.
+- Particle filters for Fargo's Souls, Mutant, Calamity and their crossover now check each effect separately. When one trail changes, the remaining filters keep working.
+- The three Calamity aircraft, The Bee, the void field, Profaned Soul shields and the Zenith Armor guardian keep their controls across compatible updates. Custom projectile rules, exclusions and combat warnings still apply.
 
 ## 🇨🇳 中文更新日志
 
-- 同时开启两项零透明度优化后，将召唤物调至 0%，灾厄的战术瘟疫引擎、宙极毒蝰引擎和黑鹰就不会再留下出场尘埃。宙极毒蝰的飞行尾迹和导弹爆开的粒子也会隐藏。
-- 开启自动适配后，战机的火箭和直接射出的子弹跟随召唤物不透明度。手持枪械发射同种子弹时，仍沿用原来的弹幕设置。自定义弹幕和排除名单继续生效。
+- 法狗魂灵、突变、灾厄及其联动的粒子控制会逐项检查。个别拖尾发生变化时，其他能识别的特效仍会跟随设置。
+- 灾厄的三种战机、蜜蜂护符、虚空力场、神圣护盾和 Zenith Armor 的守卫会在绘制方式兼容时继续响应设置。自定义弹幕规则、排除名单和战斗预警保护照常生效。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

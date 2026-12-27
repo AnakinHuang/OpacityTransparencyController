@@ -11,22 +11,22 @@ internal static class CalamityAircraft
     private static int[] owners = Array.Empty<int>();
     private static int viper, hawk;
 
-    internal static bool Reviewed(Guid build) =>
-        build == new Guid("7614607c-68d0-4303-b15c-f81f41595072") || // 2.2.4
-        build == new Guid("2d9d4ec7-e54c-4775-a69b-0b3f27150230");   // 22.22.22.22
-
     internal static void Prepare()
     {
         Clear();
-        if (!ModLoader.TryGetMod("CalamityMod", out var cal) || !Reviewed(cal.Code.ManifestModule.ModuleVersionId))
+        if (!ModLoader.TryGetMod("CalamityMod", out var cal))
             return;
         owners = new int[ProjectileLoader.ProjectileCount];
+        bool Registered(string name, out ModProjectile projectile) =>
+            cal.TryFind(name, out projectile) && projectile.Mod == cal && projectile.GetType().Assembly == cal.Code &&
+            projectile.Type > 0 && projectile.Type < owners.Length;
+
         int Bind(string body, params string[] attacks)
         {
-            if (!ModContent.TryFind<ModProjectile>("CalamityMod", body, out var minion)) return 0;
+            if (!Registered(body, out var minion)) return 0;
             owners[minion.Type] = minion.Type;
             foreach (string attack in attacks)
-                if (ModContent.TryFind<ModProjectile>("CalamityMod", attack, out var shot))
+                if (Registered(attack, out var shot))
                     owners[shot.Type] = minion.Type;
             return minion.Type;
         }
@@ -43,6 +43,7 @@ internal static class CalamityAircraft
     }
 
     internal static int Owner(int type) => (uint)type < owners.Length ? owners[type] : 0;
-    internal static ExtendedDrawTarget Target(int body) => body == viper ? ExtendedDrawTarget.CosmicViperSummon :
+    internal static ExtendedDrawTarget Target(int body) => body <= 0 ? ExtendedDrawTarget.None :
+        body == viper ? ExtendedDrawTarget.CosmicViperSummon :
         body == hawk ? ExtendedDrawTarget.BlackHawkSummon : ExtendedDrawTarget.None;
 }
